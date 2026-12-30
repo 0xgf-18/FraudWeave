@@ -6,6 +6,12 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
+// Debug targets the emulator host loopback; override with -Pscamstop.apiBaseUrl=https://host/api/v1/
+// for a deployed backend (cleartext is blocked outside the debug network security config).
+val apiBaseUrl: String = (project.findProperty("scamstop.apiBaseUrl") as String?)
+    ?.takeIf { it.isNotBlank() }
+    ?: "http://10.0.2.2:8000/api/v1/"
+
 android {
     namespace = "com.scamstop.app"
     compileSdk = 35
@@ -14,10 +20,11 @@ android {
         applicationId = "com.scamstop.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
     buildTypes {
         release {
@@ -59,6 +66,10 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.52")
     ksp("com.google.dagger:hilt-compiler:2.52")
     implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation("androidx.hilt:hilt-work:1.2.0")
+    ksp("androidx.hilt:hilt-compiler:1.2.0")
+
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
 
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")

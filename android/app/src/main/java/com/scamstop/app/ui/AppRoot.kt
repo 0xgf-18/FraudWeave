@@ -24,6 +24,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.scamstop.app.R
 import com.scamstop.app.data.AppLanguage
+import com.scamstop.app.data.export.ComplaintSharer
+import com.scamstop.app.data.local.CheckHistoryEntity
 import com.scamstop.app.ui.theme.ScamStopTheme
 
 @Composable
@@ -40,6 +43,7 @@ fun ScamStopRoot(
 ) {
     val mainState by mainViewModel.uiState.collectAsStateWithLifecycle()
     val checkState by checkViewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     ProvideAppLocale(mainState.language) {
         ScamStopTheme {
             when {
@@ -62,8 +66,16 @@ fun ScamStopRoot(
                     onLanguageSelected = mainViewModel::onLanguageSelected,
                     onKindSelected = checkViewModel::onKindSelected,
                     onInputChanged = checkViewModel::onInputChanged,
+                    onScreenshotPicked = checkViewModel::onScreenshotPicked,
                     onSubmit = checkViewModel::onSubmit,
                     onClearHistory = checkViewModel::clearHistory,
+                    onExportComplaint = { item ->
+                        ComplaintSharer.share(
+                            context = context,
+                            items = listOf(item),
+                            evidenceStatusByLocalId = checkState.evidenceStatuses,
+                        )
+                    },
                 )
             }
         }
@@ -77,8 +89,10 @@ private fun MainScaffold(
     onLanguageSelected: (AppLanguage) -> Unit,
     onKindSelected: (com.scamstop.app.core.CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
+    onScreenshotPicked: (String) -> Unit,
     onSubmit: () -> Unit,
     onClearHistory: () -> Unit,
+    onExportComplaint: (CheckHistoryEntity) -> Unit,
 ) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     Scaffold(
@@ -134,10 +148,15 @@ private fun MainScaffold(
                     state = checkState,
                     onKindSelected = onKindSelected,
                     onInputChanged = onInputChanged,
+                    onScreenshotPicked = onScreenshotPicked,
                     onSubmit = onSubmit,
                 )
             } else {
-                HistoryScreen(history = checkState.history, onClear = onClearHistory)
+                HistoryScreen(
+                    history = checkState.history,
+                    onClear = onClearHistory,
+                    onExportComplaint = onExportComplaint,
+                )
             }
         }
     }

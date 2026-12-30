@@ -13,7 +13,42 @@ data class CheckHistoryEntity(
     val reasonsCsv: String,
     val nextStepKey: String,
     val createdAt: Long,
+    val evidenceId: String? = null,
+    val remoteDecisionId: String? = null,
+    val syncStatus: String = SyncStatus.LOCAL,
+    val syncPayload: String? = null,
 )
+
+object SyncStatus {
+    const val LOCAL = "LOCAL"
+    const val SYNCED = "SYNCED"
+    const val FAILED = "FAILED"
+}
+
+@Entity(tableName = "evidence_uploads")
+data class EvidenceEntity(
+    @PrimaryKey val id: String,
+    val remoteId: String? = null,
+    val mediaType: String,
+    val originalFilename: String?,
+    val localPath: String,
+    val sizeBytes: Long,
+    val sha256: String?,
+    val status: String = EvidenceStatus.QUEUED,
+    val analysisSummary: String? = null,
+    val attemptCount: Int = 0,
+    val lastErrorKey: String? = null,
+    val createdAt: Long,
+    val updatedAt: Long,
+)
+
+object EvidenceStatus {
+    const val QUEUED = "QUEUED"
+    const val UPLOADED = "UPLOADED"
+    const val VERIFIED = "VERIFIED"
+    const val REJECTED = "REJECTED"
+    const val FAILED = "FAILED"
+}
 
 @Entity(tableName = "app_state")
 data class AppStateEntity(

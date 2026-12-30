@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_device, get_db_session
 from app.core.errors import AppError
-from app.db.models import AnalysisJob, DecisionRow
+from app.db.models import AnalysisJob, DecisionRow, EvidenceItem
 from app.domain.checks import CheckKind, CheckRequest
 from app.domain.decisions import DecisionRecord
 from app.services.audit_chain import append_audit_event
@@ -44,6 +44,19 @@ async def create_check(
         now = datetime.now(UTC)
         record = record.model_copy(
             update={"decision_id": str(uuid4()), "created_at": now, "updated_at": now}
+        )
+    if body.evidence_id is not None:
+        owned = await db.scalar(
+            select(EvidenceItem).where(
+                EvidenceItem.id == body.evidence_id,
+                EvidenceItem.device_id == ctx.device_id,
+            )
+        )
+        if owned is None:
+            # Same response for missing and foreign evidence: no existence leak.
+            raise AppError("not_found", "Evidence not found", 404)
+        record = record.model_copy(
+            update={"evidence_refs": [*record.evidence_refs, f"evidence:{body.evidence_id}"]}
         )
     job: AnalysisJob | None = None
     if body.kind is CheckKind.LINK:

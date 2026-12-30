@@ -128,13 +128,11 @@ def score_components(
     request: CheckRequest,
 ) -> tuple[list[tuple[ReasonCode, int]], int, list[Reason]]:
     """Return base text rule hits (deduped by reason), URL score, URL reasons."""
-    payload = request.text if request.kind.value == "message" else request.url
-    if payload is None:
-        raise ValueError("check payload missing")
+    payload = _payload(request)
     hits: list[tuple[ReasonCode, int]] = []
     url_score = 0
     url_reasons: list[Reason] = []
-    if request.kind.value == "message":
+    if request.kind.value in ("message", "screenshot"):
         text_forms = variants(strip_safe_context(payload))
         for code, weight, pattern in _RULES:
             if any(pattern.search(form) for form in text_forms):
@@ -147,6 +145,23 @@ def score_components(
     return hits, url_score, url_reasons
 
 
+def _payload(request: CheckRequest) -> str:
+    """Scored payload per kind: text for message/screenshot, url for link.
+
+    A screenshot check with no accompanying text scores against its evidence
+    reference so the decision stays reproducible from the request alone.
+    """
+    if request.kind.value == "link":
+        payload = request.url
+    else:
+        payload = request.text
+        if payload is None and request.evidence_id is not None:
+            payload = f"evidence:{request.evidence_id}"
+    if payload is None:
+        raise ValueError("check payload missing")
+    return payload
+
+
 def score_fast_path(request: CheckRequest) -> tuple[int, list[Reason]]:
     hits, url_score, url_reasons = score_components(request)
     score = sum(weight for _, weight in hits) + url_score
@@ -157,9 +172,7 @@ def score_fast_path(request: CheckRequest) -> tuple[int, list[Reason]]:
 def evaluate_fast_path(
     request: CheckRequest, *, artifact_hash: str | None = None
 ) -> DecisionRecord:
-    payload = request.text if request.kind.value == "message" else request.url
-    if payload is None:
-        raise ValueError("check payload missing")
+    payload = _payload(request)
     score, reasons = score_fast_path(request)
     limits = [
         "rule-based fast path; no deep analysis or link fetch; not proof of fraud; not a guarantee"

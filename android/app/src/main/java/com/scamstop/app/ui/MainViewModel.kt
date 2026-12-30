@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.scamstop.app.data.AppLanguage
 import com.scamstop.app.data.AppPreferencesRepository
+import com.scamstop.app.data.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,8 +24,13 @@ data class MainUiState(
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val preferencesRepository: AppPreferencesRepository,
+    syncScheduler: SyncScheduler,
 ) : ViewModel() {
     private val page = MutableStateFlow(0)
+
+    init {
+        runCatching { syncScheduler.ensurePeriodicSync() }
+    }
 
     val uiState: StateFlow<MainUiState> = combine(
         preferencesRepository.preferences,

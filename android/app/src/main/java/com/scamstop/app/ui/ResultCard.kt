@@ -13,6 +13,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.scamstop.app.R
@@ -25,14 +29,23 @@ fun ResultCard(result: LocalCheckResult) {
         RiskBand.HIGH -> MaterialTheme.colorScheme.errorContainer
         RiskBand.SUSPICIOUS -> MaterialTheme.colorScheme.secondaryContainer
         RiskBand.LOW -> MaterialTheme.colorScheme.primaryContainer
+        RiskBand.UNKNOWN -> MaterialTheme.colorScheme.surfaceVariant
     }
     val title = when (result.riskBand) {
         RiskBand.HIGH -> R.string.result_high_title
         RiskBand.SUSPICIOUS -> R.string.result_suspicious_title
         RiskBand.LOW -> R.string.result_low_title
+        RiskBand.UNKNOWN -> R.string.result_inconclusive_title
+    }
+    val statusLabel = if (result.status == "inconclusive") {
+        R.string.status_inconclusive
+    } else {
+        R.string.status_provisional
     }
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
         Column(Modifier.padding(16.dp)) {
@@ -41,10 +54,12 @@ fun ResultCard(result: LocalCheckResult) {
                     text = stringResource(title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { heading() },
                 )
                 Text(
-                    text = stringResource(R.string.status_provisional),
+                    text = stringResource(statusLabel),
                     style = MaterialTheme.typography.labelMedium,
                 )
             }
@@ -52,6 +67,13 @@ fun ResultCard(result: LocalCheckResult) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = stringResource(R.string.result_low_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (result.riskBand == RiskBand.UNKNOWN) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.result_inconclusive_note),
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }

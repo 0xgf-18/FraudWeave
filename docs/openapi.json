@@ -179,7 +179,8 @@
       "CheckKind": {
         "enum": [
           "message",
-          "link"
+          "link",
+          "screenshot"
         ],
         "title": "CheckKind",
         "type": "string"
@@ -187,6 +188,18 @@
       "CheckRequest": {
         "additionalProperties": false,
         "properties": {
+          "evidence_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Id"
+          },
           "kind": {
             "$ref": "#/components/schemas/CheckKind"
           },

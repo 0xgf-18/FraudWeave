@@ -19,6 +19,7 @@ from app.services.risk_fastpath import (
     MODEL_VERSION,
     POLICY_VERSION,
     _artifact_hash,
+    _payload,
     score_components,
 )
 from app.services.text_normalizer import strip_safe_context, variants
@@ -139,9 +140,7 @@ def _dedupe(reasons: list[Reason]) -> list[Reason]:
 
 
 def decision_cache_key(request: CheckRequest) -> str:
-    payload = request.text if request.kind.value == "message" else request.url
-    if payload is None:
-        raise ValueError("check payload missing")
+    payload = _payload(request)
     return f"{RULESET_VERSION}:{_artifact_hash(request.kind.value, payload)}"
 
 
@@ -151,14 +150,12 @@ def evaluate_risk_core(
     blocklist: BlocklistStore | None = None,
     identifiers: HmacIdentifierService | None = None,
 ) -> DecisionRecord:
-    payload = request.text if request.kind.value == "message" else request.url
-    if payload is None:
-        raise ValueError("check payload missing")
+    payload = _payload(request)
     base_hits, url_score, url_reasons = score_components(request)
     weights: dict[ReasonCode, int] = {}
     for code, weight in base_hits:
         weights[code] = max(weights.get(code, 0), weight)
-    if request.kind.value == "message":
+    if request.kind.value in ("message", "screenshot"):
         text_forms = variants(strip_safe_context(payload))
         for code, weight, pattern in _EXTRA_RULES:
             if any(pattern.search(form) for form in text_forms):
@@ -184,16 +181,28 @@ def evaluate_risk_core(
     if blocklist is not None:
         limits.append(f"intel blocklist {blocklist.version}; exact identifier hashes only")
     words = payload.split()
-    if request.kind.value == "message" and not candidates and len(words) < 2 and not reasons:
+    if (
+        request.kind.value in ("message", "screenshot")
+        and not candidates
+        and len(words) < 2
+        and not reasons
+    ):
+        if request.kind.value == "message":
+            abstain_code = ReasonCode.SHORT_MESSAGE_ABSTAIN
+            step = "Not enough context. Paste the full message or verify the sender independently."
+        else:
+            abstain_code = ReasonCode.INSUFFICIENT_EVIDENCE
+            step = (
+                "The screenshot alone is not enough for a rule verdict. Add the message text "
+                "or verify the sender independently."
+            )
         return DecisionRecord(
             artifact_hash=digest,
             status=DecisionStatus.INCONCLUSIVE,
             risk_band=RiskBand.UNKNOWN,
             confidence=None,
-            reasons=[Reason(code=ReasonCode.SHORT_MESSAGE_ABSTAIN)],
-            recommended_next_step=(
-                "Not enough context. Paste the full message or verify the sender independently."
-            ),
+            reasons=[Reason(code=abstain_code)],
+            recommended_next_step=step,
             limits=limits,
             ruleset_version=RULESET_VERSION,
             model_version=MODEL_VERSION,

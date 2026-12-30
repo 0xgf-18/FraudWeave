@@ -37,6 +37,7 @@ fun ProvideAppLocale(language: AppLanguage, content: @Composable () -> Unit) {
 private fun nextStepRes(key: String): Int = when (key) {
     "do_not_share_codes_or_money" -> R.string.next_high
     "verify_official_app" -> R.string.next_suspicious
+    "add_screenshot_text_or_verify" -> R.string.next_screenshot_inconclusive
     else -> R.string.next_low
 }
 
@@ -48,6 +49,31 @@ fun limitLabel(key: String): String = when (key) {
     "rule_based_not_proof" -> stringResource(R.string.limit_rule_based)
     else -> stringResource(R.string.limit_not_guarantee)
 }
+
+@StringRes
+private fun errorRes(key: String): Int = when (key) {
+    "input_required" -> R.string.input_required
+    "screenshot_required" -> R.string.screenshot_required
+    "error_screenshot_too_large" -> R.string.error_screenshot_too_large
+    "error_screenshot_type" -> R.string.error_screenshot_type
+    "error_screenshot_failed" -> R.string.error_screenshot_failed
+    else -> R.string.error_check_failed
+}
+
+@Composable
+fun errorLabel(key: String): String = stringResource(errorRes(key))
+
+@StringRes
+private fun evidenceStatusRes(key: String): Int = when (key) {
+    "evidence_status_queued" -> R.string.evidence_status_queued
+    "evidence_status_uploaded" -> R.string.evidence_status_uploaded
+    "evidence_status_verified" -> R.string.evidence_status_verified
+    "evidence_status_rejected" -> R.string.evidence_status_rejected
+    else -> R.string.evidence_status_failed
+}
+
+@Composable
+fun evidenceStatusLabel(key: String): String = stringResource(evidenceStatusRes(key))
 
 @Composable
 fun reasonLabel(code: String): String {
@@ -64,6 +90,7 @@ fun reasonLabel(code: String): String {
         "ip_literal_url" -> R.string.reason_ip_literal_url
         "punycode_domain" -> R.string.reason_punycode_domain
         "url_userinfo" -> R.string.reason_url_userinfo
+        "insufficient_evidence" -> R.string.reason_insufficient_evidence
         else -> R.string.reason_short_message_abstain
     }
     return stringResource(res)

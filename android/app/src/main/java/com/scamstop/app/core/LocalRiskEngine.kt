@@ -3,7 +3,7 @@ package com.scamstop.app.core
 import java.text.Normalizer
 import java.util.Locale
 
-enum class RiskBand { LOW, SUSPICIOUS, HIGH }
+enum class RiskBand { UNKNOWN, LOW, SUSPICIOUS, HIGH }
 
 enum class CheckKind { MESSAGE, LINK, SCREENSHOT }
 
@@ -13,6 +13,7 @@ data class LocalCheckResult(
     val reasons: List<String>,
     val nextStepKey: String,
     val limitKeys: List<String> = listOf("rule_based_not_proof", "not_a_guarantee"),
+    val status: String = "provisional",
 )
 
 object LocalRiskEngine {
@@ -92,7 +93,17 @@ object LocalRiskEngine {
     fun check(kind: CheckKind, input: String): LocalCheckResult {
         val raw = input.trim()
         if (raw.isEmpty()) {
-            return LocalCheckResult(RiskBand.LOW, 0, emptyList(), "verify_before_paying")
+            return if (kind == CheckKind.SCREENSHOT) {
+                LocalCheckResult(
+                    riskBand = RiskBand.UNKNOWN,
+                    score = 0,
+                    reasons = listOf("insufficient_evidence"),
+                    nextStepKey = "add_screenshot_text_or_verify",
+                    status = "inconclusive",
+                )
+            } else {
+                LocalCheckResult(RiskBand.LOW, 0, emptyList(), "verify_before_paying")
+            }
         }
         val text = normalize(raw)
         var score = 0
@@ -136,6 +147,15 @@ object LocalRiskEngine {
             val (_, flags) = urlScore(url)
             for (flag in flags) add(urlWeights[flag] ?: 0, flag)
         }
+        if (kind == CheckKind.SCREENSHOT && score == 0 && raw.split(Regex("\\s+")).size < 2) {
+            return LocalCheckResult(
+                riskBand = RiskBand.UNKNOWN,
+                score = 0,
+                reasons = listOf("insufficient_evidence"),
+                nextStepKey = "add_screenshot_text_or_verify",
+                status = "inconclusive",
+            )
+        }
         val band = when {
             score >= 60 -> RiskBand.HIGH
             score >= 30 -> RiskBand.SUSPICIOUS
@@ -145,6 +165,7 @@ object LocalRiskEngine {
             RiskBand.HIGH -> "do_not_share_codes_or_money"
             RiskBand.SUSPICIOUS -> "verify_official_app"
             RiskBand.LOW -> "verify_before_paying"
+            RiskBand.UNKNOWN -> "add_screenshot_text_or_verify"
         }
         return LocalCheckResult(band, score, reasons.toList(), nextStep)
     }

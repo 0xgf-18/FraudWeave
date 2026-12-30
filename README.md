@@ -1,14 +1,28 @@
 # ScamStop
 
 Fraud intelligence and prevention platform. Backend: FastAPI + PostgreSQL + Redis.
-Android client (Kotlin + Jetpack Compose + Material 3) shipped in W9–10.
+Android client (Kotlin + Jetpack Compose + Material 3) shipped through W11–12.
 
 ## Promise
 
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W9–10 complete
+## Current status: W11–12 complete (code/test gates; device perf pending)
+
+Screenshot/evidence/complaint flows shipped: backend `CheckKind.SCREENSHOT`
+(evidence ownership check, inconclusive without caption, multilingual scoring
+of caption text), OpenAPI snapshot regenerated; Android Room v2 migration,
+Retrofit API v1 client with device registration + rotating tokens,
+WorkManager evidence and check sync (bounded retries, payload cleared after
+sync), system screenshot picker with 5 MB PNG/JPEG validation + SHA-256,
+complaint text export via share sheet, and accessibility semantics
+(liveRegion result card, headings, page indicator labels, RTL preserved).
+Backend 103 tests / 89% coverage, W3–4 + W5 gates pass; Android 49 unit tests,
+debug + release + androidTest + benchmark builds and lint pass. Memory/jank
+budgets remain device-gated. Details: `docs/w11-12-acceptance.md`.
+
+## W9–10 (complete)
 
 Android foundation shipped: Compose + Material 3 app with onboarding,
 message/link local check, decision card, Room history, Hilt DI, offline-first

@@ -85,4 +85,31 @@ class LocalRiskEngineTest {
         assertTrue("url_uses_http" in result.reasons)
         assertTrue("ip_literal_url" in result.reasons)
     }
+
+    @Test
+    fun screenshotWithoutCaptionIsInconclusiveUnknown() {
+        val result = LocalRiskEngine.check(CheckKind.SCREENSHOT, "   ")
+        assertEquals(RiskBand.UNKNOWN, result.riskBand)
+        assertEquals("inconclusive", result.status)
+        assertEquals(listOf("insufficient_evidence"), result.reasons)
+        assertEquals("add_screenshot_text_or_verify", result.nextStepKey)
+    }
+
+    @Test
+    fun screenshotWithOtpCaptionScoresLikeMessage() {
+        val result = LocalRiskEngine.check(
+            CheckKind.SCREENSHOT,
+            "Bank alert: share your OTP code immediately or account blocked",
+        )
+        assertTrue(result.riskBand != RiskBand.UNKNOWN)
+        assertTrue("otp_requested" in result.reasons)
+        assertEquals("provisional", result.status)
+    }
+
+    @Test
+    fun screenshotWithSingleBenignWordStaysInconclusive() {
+        val result = LocalRiskEngine.check(CheckKind.SCREENSHOT, "hello")
+        assertEquals(RiskBand.UNKNOWN, result.riskBand)
+        assertEquals("inconclusive", result.status)
+    }
 }

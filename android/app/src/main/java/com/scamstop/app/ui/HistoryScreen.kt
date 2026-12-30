@@ -14,6 +14,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.scamstop.app.R
@@ -23,7 +25,11 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun HistoryScreen(history: List<CheckHistoryEntity>, onClear: () -> Unit) {
+fun HistoryScreen(
+    history: List<CheckHistoryEntity>,
+    onClear: () -> Unit,
+    onExportComplaint: (CheckHistoryEntity) -> Unit,
+) {
     Column(Modifier.padding(16.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -33,6 +39,7 @@ fun HistoryScreen(history: List<CheckHistoryEntity>, onClear: () -> Unit) {
                 text = stringResource(R.string.history_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
             )
             if (history.isNotEmpty()) {
                 TextButton(onClick = onClear) {
@@ -66,7 +73,18 @@ fun HistoryScreen(history: List<CheckHistoryEntity>, onClear: () -> Unit) {
                                     style = MaterialTheme.typography.labelSmall,
                                 )
                             }
-                            Text(text = item.inputPreview, style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                text = item.inputPreview.ifBlank { item.kind.lowercase() },
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End,
+                            ) {
+                                TextButton(onClick = { onExportComplaint(item) }) {
+                                    Text(stringResource(R.string.export_complaint))
+                                }
+                            }
                         }
                     }
                 }
@@ -80,6 +98,7 @@ private fun bandLabel(band: String): String = stringResource(
     when (band) {
         "HIGH" -> R.string.band_high
         "SUSPICIOUS" -> R.string.band_suspicious
+        "UNKNOWN" -> R.string.band_unknown
         else -> R.string.band_low
     },
 )

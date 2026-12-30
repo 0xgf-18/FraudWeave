@@ -22,6 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.scamstop.app.R
@@ -71,6 +75,7 @@ fun OnboardingScreen(
                 text = stringResource(titles[page]),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
             )
             Spacer(Modifier.height(16.dp))
             Text(
@@ -79,7 +84,17 @@ fun OnboardingScreen(
             )
         }
         Column {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val indicatorLabel = stringResource(
+                R.string.onboarding_page_indicator,
+                page + 1,
+                titles.size,
+            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.clearAndSetSemantics {
+                    contentDescription = indicatorLabel
+                },
+            ) {
                 repeat(titles.size) { index ->
                     Box(
                         modifier = Modifier
