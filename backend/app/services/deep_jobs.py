@@ -14,6 +14,11 @@ from app.db.models import AnalysisJob, DecisionRow
 from app.domain.decisions import DecisionRecord
 from app.services.audit_chain import append_audit_event
 from app.services.deep_analysis import apply_job_result, run_isolated_link_worker
+from app.services.security_center import (
+    SSRF_BLOCKED,
+    SSRF_ERROR_CODES,
+    record_security_event,
+)
 
 LinkAnalyzer = Callable[..., Awaitable[dict[str, Any]]]
 
@@ -86,6 +91,15 @@ async def execute_queued_job(
             "reason_codes": [reason.code.value for reason in updated.reasons],
         },
     )
+    if job.error_code in SSRF_ERROR_CODES:
+        await record_security_event(
+            session,
+            event_type=SSRF_BLOCKED,
+            severity="medium",
+            source="worker",
+            device_id=job.device_id,
+            payload={"error": job.error_code, "job_id": str(job.id)},
+        )
     await session.commit()
     await session.refresh(job)
     return job

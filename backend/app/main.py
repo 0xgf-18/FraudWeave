@@ -13,6 +13,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
+from fastapi.staticfiles import StaticFiles
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -25,6 +26,7 @@ from app.core.logging import configure_logging
 from app.core.readiness import DependencyProbe, ReadinessProbe
 from app.security.identifiers import HmacIdentifierService, HmacKeyring
 from app.security.rate_limit import InMemoryRateLimiter
+from app.security.reviewer_auth import ReviewerAuthenticator
 from app.security.tokens import TokenService
 from app.services.auth import AuthService
 from app.services.blocklist import BlocklistStore
@@ -61,6 +63,16 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
             raise
         duration_ms = round((time.perf_counter() - started) * 1000, 2)
         response.headers["X-Request-ID"] = request_id
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["X-Frame-Options"] = "DENY"
+        if request.url.path.startswith("/dashboard"):
+            response.headers["Content-Security-Policy"] = (
+                "default-src 'self'; script-src 'self'; style-src 'self'; "
+                "connect-src 'self'; img-src 'self' data:; frame-ancestors 'none'; "
+                "base-uri 'none'; form-action 'none'"
+            )
+            response.headers["Cache-Control"] = "no-store"
         logger.info(
             "request_completed",
             extra={
@@ -106,6 +118,13 @@ def create_app(
             active_version=app_settings.hmac_active_version,
         )
     intel_identifiers = HmacIdentifierService(keyring, purpose="intel_blocklist")
+    security_identifiers = HmacIdentifierService(keyring, purpose="security_subject")
+    if app_settings.reviewer_keys:
+        reviewer_authenticator = ReviewerAuthenticator.from_json(app_settings.reviewer_keys)
+    elif app_settings.environment in {"staging", "production"}:
+        raise RuntimeError("SCAMSTOP_REVIEWER_KEYS is required outside dev/test")
+    else:
+        reviewer_authenticator = ReviewerAuthenticator({"dev-reviewer": secrets.token_urlsafe(24)})
     seed_path = Path(app_settings.blocklist_data_path)
     if seed_path.exists():
         blocklist = BlocklistStore.from_seed(seed_path, intel_identifiers)
@@ -144,6 +163,8 @@ def create_app(
     app.state.auth_rate_limiter = InMemoryRateLimiter()
     app.state.blocklist = blocklist
     app.state.intel_identifiers = intel_identifiers
+    app.state.security_identifiers = security_identifiers
+    app.state.reviewer_authenticator = reviewer_authenticator
     app.state.evidence_signer = load_signer(app_settings)
     app.state.link_analyzer = run_isolated_link_worker
     app.state.decision_cache = InMemoryDecisionCache(
@@ -152,6 +173,8 @@ def create_app(
     app.add_middleware(RequestContextMiddleware)
     install_error_handlers(app)
     app.include_router(api_router, prefix=app_settings.api_v1_prefix)
+    dashboard_dir = Path(__file__).parent / "dashboard"
+    app.mount("/dashboard", StaticFiles(directory=str(dashboard_dir), html=True), name="dashboard")
 
     @app.get("/healthz", tags=["ops"], summary="Liveness (no dependencies)")
     async def healthz() -> dict[str, str]:

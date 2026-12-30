@@ -4,12 +4,27 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.deps import auth_rate_limit, get_auth_service, get_current_device
+from app.api.deps import (
+    auth_rate_limit,
+    client_subject,
+    get_auth_service,
+    get_current_device,
+    get_db_session,
+)
 from app.core.errors import AppError
+from app.security.identifiers import HmacIdentifierService
+from app.security.tokens import hash_refresh_token
 from app.services.auth import AuthContext, AuthError, AuthService
+from app.services.security_center import (
+    AUTH_FAILURE,
+    REFRESH_REUSE,
+    SESSION_REVOKED,
+    record_security_event,
+)
 
 router = APIRouter(tags=["auth"])
 
@@ -61,12 +76,34 @@ async def register_device(
 @router.post("/auth/refresh", response_model=TokenResponse)
 async def refresh_tokens(
     body: RefreshRequest,
+    request: Request,
     _: None = Depends(auth_rate_limit),
     service: AuthService = Depends(get_auth_service),
+    db: AsyncSession = Depends(get_db_session),
 ) -> TokenResponse:
     try:
         pair = await service.refresh(body.refresh_token)
     except AuthError as exc:
+        identifiers: HmacIdentifierService = request.app.state.security_identifiers
+        if exc.code == "refresh_token_reused":
+            await record_security_event(
+                db,
+                event_type=REFRESH_REUSE,
+                severity="critical",
+                source="api",
+                subject_hash=identifiers.subject(hash_refresh_token(body.refresh_token)),
+                payload={},
+            )
+        else:
+            await record_security_event(
+                db,
+                event_type=AUTH_FAILURE,
+                severity="low",
+                source="api",
+                subject_hash=client_subject(request),
+                payload={"code": exc.code[:64]},
+            )
+        await db.commit()
         raise AppError(exc.code, exc.message, exc.status_code) from exc
     return TokenResponse(**pair.__dict__)
 
@@ -75,8 +112,18 @@ async def refresh_tokens(
 async def revoke_device(
     ctx: AuthContext = Depends(get_current_device),
     service: AuthService = Depends(get_auth_service),
+    db: AsyncSession = Depends(get_db_session),
 ) -> RevokeResponse:
     count = await service.revoke_device(ctx.device_id)
+    await record_security_event(
+        db,
+        event_type=SESSION_REVOKED,
+        severity="low",
+        source="api",
+        device_id=ctx.device_id,
+        payload={"revoked_sessions": count, "self_revoked": True},
+    )
+    await db.commit()
     return RevokeResponse(revoked_sessions=count)
 
 

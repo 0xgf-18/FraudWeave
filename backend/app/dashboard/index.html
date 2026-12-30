@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamStop Security Center</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <h1>ScamStop Security Center</h1>
+    <form id="key-form" class="key-form" autocomplete="off">
+      <label for="reviewer-key">Reviewer key</label>
+      <input id="reviewer-key" name="reviewer-key" type="password" required
+             minlength="24" autocomplete="off" spellcheck="false">
+      <button type="submit">Unlock</button>
+      <button type="button" id="lock-button" hidden>Lock</button>
+    </form>
+    <p id="status-line" class="status" role="status" aria-live="polite">Locked.</p>
+  </header>
+  <main id="main" hidden>
+    <nav class="tabs" role="tablist" aria-label="Security Center sections">
+      <button role="tab" id="tab-detections" aria-controls="panel-detections"
+              aria-selected="true">Detections</button>
+      <button role="tab" id="tab-events" aria-controls="panel-events"
+              aria-selected="false" tabindex="-1">Events</button>
+      <button role="tab" id="tab-devices" aria-controls="panel-devices"
+              aria-selected="false" tabindex="-1">Devices</button>
+      <button role="tab" id="tab-integrity" aria-controls="panel-integrity"
+              aria-selected="false" tabindex="-1">Integrity</button>
+    </nav>
+    <section id="panel-detections" role="tabpanel" aria-labelledby="tab-detections">
+      <div class="toolbar">
+        <label for="status-filter">Status</label>
+        <select id="status-filter">
+          <option value="">All</option>
+          <option value="open">Open</option>
+          <option value="acknowledged">Acknowledged</option>
+          <option value="resolved">Resolved</option>
+          <option value="false_positive">False positive</option>
+        </select>
+        <button type="button" id="refresh-detections">Refresh detections</button>
+      </div>
+      <h2>Detections</h2>
+      <ul id="detection-list" class="cards"></ul>
+    </section>
+    <section id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+      <div class="toolbar">
+        <label for="event-filter">Event type</label>
+        <input id="event-filter" type="text" maxlength="64" placeholder="e.g. auth.failure">
+        <button type="button" id="refresh-events">Refresh events</button>
+      </div>
+      <h2>Security events</h2>
+      <ul id="event-list" class="cards"></ul>
+    </section>
+    <section id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" hidden>
+      <div class="toolbar">
+        <button type="button" id="refresh-devices">Refresh devices</button>
+      </div>
+      <h2>Devices</h2>
+      <ul id="device-list" class="cards"></ul>
+    </section>
+    <section id="panel-integrity" role="tabpanel" aria-labelledby="tab-integrity" hidden>
+      <div class="toolbar">
+        <button type="button" id="run-integrity">Run integrity check</button>
+      </div>
+      <h2>Integrity</h2>
+      <pre id="integrity-output" tabindex="0" aria-live="polite">Not checked yet.</pre>
+    </section>
+  </main>
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>

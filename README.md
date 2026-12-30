@@ -1,14 +1,30 @@
 # ScamStop
 
 Fraud intelligence and prevention platform. Backend: FastAPI + PostgreSQL + Redis.
-Android client (Kotlin + Jetpack Compose + Material 3) shipped through W11–12.
+Backend, reviewer dashboard, and Android client shipped through W13–14.
 
 ## Promise
 
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W11–12 complete (code/test gates; device perf pending)
+## Current status: W13–14 complete (Security Center + restore drill)
+
+Security Center shipped: append-only `security_events` and correlated
+`detections` (8 deterministic rules: auth failure burst, refresh-token reuse,
+rate-limit burst, evidence upload burst, evidence rejection spree, high-risk
+check burst, SSRF-blocked job, audit-chain integrity failure), reviewer-only
+`/api/v1/security/*` API authenticated by `X-Reviewer-Key`
+(`SCAMSTOP_REVIEWER_KEYS`), hash-chained audit entries for detection and
+revocation actions, self-hosted reviewer dashboard at `/dashboard/` with CSP,
+and an executable backup/restore drill (`backend/scripts/restore_drill.py`,
+report in `docs/restore-drill-report.json`, runbook in
+`docs/runbook-backup-restore.md`). Gates: 123 backend tests / 90% coverage,
+authz matrix over all 23 API operations, bandit + pip-audit clean
+(`cryptography` bumped to 50.x), restore drill 5/5 checks. Details:
+`docs/w13-14-acceptance.md`.
+
+## W11–12 (complete)
 
 Screenshot/evidence/complaint flows shipped: backend `CheckKind.SCREENSHOT`
 (evidence ownership check, inconclusive without caption, multilingual scoring

@@ -93,3 +93,16 @@ class HmacIdentifierService:
         digest = hmac.new(key, message, hashlib.sha256).digest()
         token = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
         return f"{kind.value}:{self._keyring.active_version}:{token}"
+
+    def subject(self, value: str) -> str:
+        """Pseudonymous subject key for security telemetry (IP, token fingerprint)."""
+        cleaned = value.strip().lower()
+        if not cleaned or len(cleaned) > 256:
+            raise ValueError("subject value must be 1..256 characters")
+        key = self._keyring.keys[self._keyring.active_version]
+        message = b"\x00".join(
+            [_DOMAIN, b"security_subject", self._purpose.encode(), cleaned.encode()]
+        )
+        digest = hmac.new(key, message, hashlib.sha256).digest()
+        token = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
+        return f"subject:{self._keyring.active_version}:{token}"

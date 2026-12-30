@@ -18,6 +18,7 @@ from app.services.audit_chain import append_audit_event
 from app.services.auth import AuthContext
 from app.services.decision_cache import InMemoryDecisionCache
 from app.services.risk_core import decision_cache_key, evaluate_risk_core
+from app.services.security_center import CHECK_HIGH_RISK, record_security_event
 
 router = APIRouter(prefix="/checks", tags=["checks"])
 
@@ -89,6 +90,15 @@ async def create_check(
             action="analysis.queued",
             resource=f"decision:{record.decision_id}",
             payload={"job_id": str(job.id), "job_type": job.job_type},
+        )
+    if record.risk_band.value == "high":
+        await record_security_event(
+            db,
+            event_type=CHECK_HIGH_RISK,
+            severity="low",
+            source="api",
+            device_id=ctx.device_id,
+            payload={"check_kind": body.kind.value},
         )
     await db.commit()
     return record

@@ -14,7 +14,7 @@ dependencies = [
   "redis>=5.0,<7",
   "pyjwt>=2.9,<3",
   "aiosqlite>=0.20,<1",
-  "cryptography>=43,<47",
+  "cryptography>=50,<51",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +26,7 @@ dev = [
   "ruff>=0.6,<1",
   "mypy>=1.11,<2",
   "bandit>=1.7,<2",
+  "pip-audit>=2.10,<3",
 ]
 
 [tool.pytest.ini_options]

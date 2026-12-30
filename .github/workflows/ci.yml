@@ -30,9 +30,11 @@ jobs:
       - name: Lint
         run: ruff check .
       - name: Type check
-        run: mypy app tests
+        run: mypy app tests scripts
       - name: Security static analysis
-        run: bandit -q -r app
+        run: bandit -q -r app scripts
+      - name: Dependency audit
+        run: pip-audit --progress-spinner off
       - name: Tests
         run: pytest --cov=app --cov-report=term-missing
       - name: Accuracy gate (W3-4)
@@ -43,6 +45,10 @@ jobs:
         run: pytest tests/test_w6_evidence.py -q
       - name: W7-8 SSRF timeout failure gate
         run: pytest tests/test_w7_deep.py -q
+      - name: W13 Security Center detections + authz matrix
+        run: pytest tests/test_w13_security_center.py tests/test_w13_authz_matrix.py tests/test_w13_dashboard.py -q
+      - name: W13 restore drill
+        run: pytest tests/test_w13_restore_drill.py -q
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:

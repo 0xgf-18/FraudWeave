@@ -14,6 +14,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
     Uuid,
     func,
 )
@@ -168,3 +169,63 @@ class AuditEvent(Base):
     payload: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
     prev_hash: Mapped[str | None] = mapped_column(String(64))
     entry_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+
+
+_SEVERITIES = "'info','low','medium','high','critical'"
+_DETECTION_STATUSES = "'open','acknowledged','resolved','false_positive'"
+
+
+class SecurityEvent(Base):
+    """Append-only security telemetry; payloads never hold raw content or secrets."""
+
+    __tablename__ = "security_events"
+    __table_args__ = (
+        CheckConstraint(f"severity IN ({_SEVERITIES})", name="ck_security_events_severity"),
+        Index("ix_security_events_type_occurred", "event_type", "occurred_at"),
+        Index("ix_security_events_subject_occurred", "subject_hash", "occurred_at"),
+        Index("ix_security_events_device_occurred", "device_id", "occurred_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False, default="info")
+    source: Mapped[str] = mapped_column(String(24), nullable=False)
+    device_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("devices.id", ondelete="SET NULL")
+    )
+    subject_hash: Mapped[str | None] = mapped_column(String(96))
+    payload: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class Detection(Base):
+    """Correlated finding from a deterministic detection rule over recent events."""
+
+    __tablename__ = "detections"
+    __table_args__ = (
+        CheckConstraint(f"severity IN ({_SEVERITIES})", name="ck_detections_severity"),
+        CheckConstraint(f"status IN ({_DETECTION_STATUSES})", name="ck_detections_status"),
+        UniqueConstraint("rule_id", "subject_key", name="uq_detections_rule_subject"),
+        Index("ix_detections_status_last_seen", "status", "last_seen_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    rule_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    subject_key: Mapped[str] = mapped_column(String(128), nullable=False)
+    title: Mapped[str] = mapped_column(String(160), nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="open")
+    device_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("devices.id", ondelete="SET NULL")
+    )
+    summary: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
+    occurrence_count: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status_updated_by: Mapped[str | None] = mapped_column(String(64))
+    status_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

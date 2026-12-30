@@ -28,6 +28,13 @@ from app.services.evidence_vault import (
     safe_filename,
     vault_dir,
 )
+from app.services.security_center import (
+    EVIDENCE_ANALYZED,
+    EVIDENCE_REJECTED,
+    EVIDENCE_UPLOADED,
+    record_integrity_failure,
+    record_security_event,
+)
 
 router = APIRouter(prefix="/evidence", tags=["evidence"])
 audit_router = APIRouter(prefix="/audit", tags=["audit"])
@@ -133,6 +140,14 @@ async def upload_evidence(
             resource=f"evidence:{new_id}",
             payload={"sha256": item.sha256, "size_bytes": size, "media_type": media_type},
         )
+        await record_security_event(
+            db,
+            event_type=EVIDENCE_UPLOADED,
+            severity="info",
+            source="api",
+            device_id=ctx.device_id,
+            payload={"media_type": media_type, "size_bytes": size},
+        )
         await db.commit()
         await db.refresh(item)
     except Exception:
@@ -183,6 +198,23 @@ async def analyze_evidence(
             "worker": "isolated_single_job",
         },
     )
+    await record_security_event(
+        db,
+        event_type=EVIDENCE_ANALYZED,
+        severity="info",
+        source="api",
+        device_id=ctx.device_id,
+        payload={"status": item.status, "reason": result.get("reason")},
+    )
+    if item.status == "rejected":
+        await record_security_event(
+            db,
+            event_type=EVIDENCE_REJECTED,
+            severity="medium",
+            source="api",
+            device_id=ctx.device_id,
+            payload={"reason": str(result.get("reason") or "rejected")[:64]},
+        )
     await db.commit()
     await db.refresh(item)
     return _to_read(item)
@@ -242,5 +274,9 @@ async def audit_verify(
     ctx: AuthContext = Depends(get_current_device),
     db: AsyncSession = Depends(get_db_session),
 ) -> dict[str, Any]:
+    result = await verify_audit_chain(db)
+    if not result["ok"]:
+        await record_integrity_failure(db, reason=str(result.get("reason") or "unknown"))
+        await db.commit()
     _ = ctx
-    return await verify_audit_chain(db)
+    return result
