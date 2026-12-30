@@ -1,5 +1,5 @@
 param(
-    [double]$MaxMedianMs = 2000,
+    [double]$MaxMedianMs = 1800,
     [string]$ResultsDir = (Join-Path $PSScriptRoot "..\benchmark\build\outputs")
 )
 

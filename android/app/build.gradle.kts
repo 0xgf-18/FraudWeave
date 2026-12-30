@@ -11,6 +11,10 @@ plugins {
 val apiBaseUrl: String = (project.findProperty("scamstop.apiBaseUrl") as String?)
     ?.takeIf { it.isNotBlank() }
     ?: "http://10.0.2.2:8000/api/v1/"
+// Release signing stays out of the repo (zero-cost/secret policy): set these env vars
+// on the release machine, otherwise assembleRelease emits an unsigned APK.
+val releaseStoreFile: String? =
+    providers.environmentVariable("SCAMSTOP_RELEASE_STORE_FILE").orNull?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.scamstop.app"
@@ -26,11 +30,24 @@ android {
         vectorDrawables { useSupportLibrary = true }
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = providers.environmentVariable("SCAMSTOP_RELEASE_STORE_PASSWORD").orNull
+                keyAlias = providers.environmentVariable("SCAMSTOP_RELEASE_KEY_ALIAS").orNull
+                keyPassword = providers.environmentVariable("SCAMSTOP_RELEASE_KEY_PASSWORD").orNull
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (releaseStoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug { isMinifyEnabled = false }
     }

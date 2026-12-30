@@ -1,14 +1,35 @@
 # ScamStop
 
 Fraud intelligence and prevention platform. Backend: FastAPI + PostgreSQL + Redis.
-Backend, reviewer dashboard, and Android client shipped through W13–14.
+Backend, reviewer dashboard, and Android client shipped through W15–16.
+Accuracy gates pass; device-gated PAC metrics and PostgreSQL staging load run
+remain open (`docs/w15-16-acceptance.md`).
 
 ## Promise
 
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W13–14 complete (Security Center + restore drill)
+## Current status: W15–16 shipped (external set, red team, load rig, release packaging)
+
+- External frozen test set + calibration harness: `eval/run_w15_eval.py`
+  → `docs/w15-external-eval.json` (53 rows, recall 1.00, FPR 4.55%, 0
+  contradictions; W5/W3–4 regression gates still pass).
+- Red team: `docs/red-team-w15.md` + `tests/test_w15_redteam.py` (0 open
+  critical/high; RT-02 MFA/four-eyes exception required before production).
+- Load rig: `infra/load/load_rig.py` (executed, `docs/w15-load-report.json`:
+  cache-hit p95 221.85 ms pass; evidence 100k/50c p95 1592 ms **fail on SQLite**)
+  and k6 script `infra/k6/check_load.js` for PostgreSQL staging.
+- Android: env-driven release signing (verified v2-signed with temp keystore),
+  cold/warm/jank Macrobenchmark module, release APK 1.42 MB
+  (`release/android/`, checksum), 49 unit tests, 0 lint errors.
+- Demo bootstrap: `scripts/setup-demo.ps1` (SQLite demo + fresh local secrets +
+  dashboard URL). Device runbook: `docs/w15-device-runbook.md`.
+- Gate verdict: accuracy PASS, automated security PASS with exceptions, PAC
+  **PARTIAL/FAIL pending device + staging runs** — details in
+  `docs/w15-16-acceptance.md`.
+
+## W13–14 (complete)
 
 Security Center shipped: append-only `security_events` and correlated
 `detections` (8 deterministic rules: auth failure burst, refresh-token reuse,

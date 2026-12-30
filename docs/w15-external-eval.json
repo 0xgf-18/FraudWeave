@@ -1,0 +1,376 @@
+{
+  "ruleset_version": "rules-core-0.3.0",
+  "dataset": "scamstop_external_w15.jsonl",
+  "dataset_sha256": "18fcecd016ba5b67ea792ceaa4d0b33780794e07c78187647255eac7e35fdc56",
+  "targets": {
+    "external_n_min": 50,
+    "external_recall_min": 0.9,
+    "external_fpr_max": 0.1,
+    "contradiction_violations_max": 0
+  },
+  "checks": {
+    "external_n": true,
+    "external_recall": true,
+    "external_fpr": true,
+    "external_no_contradictions": true,
+    "w5_generalization_gate": true,
+    "w3_4_recall_fpr_gate": true
+  },
+  "gate_pass": true,
+  "external": {
+    "dataset": "scamstop_external_w15.jsonl",
+    "dataset_sha256": "18fcecd016ba5b67ea792ceaa4d0b33780794e07c78187647255eac7e35fdc56",
+    "n": 53,
+    "class_balance": {
+      "scam": 31,
+      "benign": 22
+    },
+    "confusion": {
+      "tp": 31,
+      "fn": 0,
+      "fp": 1,
+      "tn": 21,
+      "abstained": 0
+    },
+    "metrics": {
+      "recall": 1.0,
+      "recall_wilson_95ci": [
+        0.8897,
+        1.0
+      ],
+      "precision": 0.9688,
+      "false_positive_rate": 0.0455,
+      "fpr_wilson_95ci": [
+        0.0081,
+        0.218
+      ],
+      "abstention_rate": 0.0,
+      "calibration_error_ece": null
+    },
+    "confusion_by_language": {
+      "en": {
+        "tp": 19,
+        "fn": 0,
+        "fp": 1,
+        "tn": 14
+      },
+      "roman_ur": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4
+      },
+      "ur": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3
+      }
+    },
+    "confusion_by_kind": {
+      "message": {
+        "tp": 26,
+        "fn": 0,
+        "fp": 1,
+        "tn": 16
+      },
+      "link": {
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5
+      }
+    },
+    "confusion_by_category": {
+      "wallet_kyc": {
+        "tp": 6,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "id_impersonation": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "prize": {
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "parcel": {
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "job": {
+        "tp": 3,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "utility": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "impersonation": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "loan": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "tax": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "remote_access": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "mistake_refund": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "blocklist": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "shortener": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "ip_literal": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "punycode": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "userinfo": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "bank_notice": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 3
+      },
+      "family": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "work": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "social": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 1,
+        "tn": 2
+      },
+      "school": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "shopping": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "finance": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2
+      },
+      "news": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "wallet": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "news_http": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "government": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "reference": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      }
+    },
+    "misses": [],
+    "false_positives": [
+      {
+        "id": "ext038",
+        "lang": "en",
+        "band": "high",
+        "codes": [
+          "otp_requested",
+          "credential_request"
+        ]
+      }
+    ],
+    "consistency_violations": []
+  },
+  "calibration": {
+    "n_scored": 209,
+    "by_corpus_and_band": {
+      "external": {
+        "high": {
+          "scam": 12,
+          "benign": 1,
+          "n": 13,
+          "observed_scam_rate": 0.9231
+        },
+        "low": {
+          "scam": 0,
+          "benign": 21,
+          "n": 21,
+          "observed_scam_rate": 0.0
+        },
+        "suspicious": {
+          "scam": 19,
+          "benign": 0,
+          "n": 19,
+          "observed_scam_rate": 1.0
+        }
+      },
+      "v1_frozen": {
+        "high": {
+          "scam": 13,
+          "benign": 0,
+          "n": 13,
+          "observed_scam_rate": 1.0
+        },
+        "low": {
+          "scam": 0,
+          "benign": 33,
+          "n": 33,
+          "observed_scam_rate": 0.0
+        },
+        "suspicious": {
+          "scam": 22,
+          "benign": 0,
+          "n": 22,
+          "observed_scam_rate": 1.0
+        },
+        "unknown": {
+          "scam": 0,
+          "benign": 2,
+          "n": 2,
+          "observed_scam_rate": 0.0
+        }
+      },
+      "w5_adversarial": {
+        "high": {
+          "scam": 8,
+          "benign": 0,
+          "n": 8,
+          "observed_scam_rate": 1.0
+        },
+        "low": {
+          "scam": 0,
+          "benign": 6,
+          "n": 6,
+          "observed_scam_rate": 0.0
+        },
+        "suspicious": {
+          "scam": 12,
+          "benign": 0,
+          "n": 12,
+          "observed_scam_rate": 1.0
+        }
+      },
+      "w5_independent": {
+        "high": {
+          "scam": 8,
+          "benign": 0,
+          "n": 8,
+          "observed_scam_rate": 1.0
+        },
+        "low": {
+          "scam": 3,
+          "benign": 28,
+          "n": 31,
+          "observed_scam_rate": 0.0968
+        },
+        "suspicious": {
+          "scam": 19,
+          "benign": 2,
+          "n": 21,
+          "observed_scam_rate": 0.9048
+        }
+      }
+    },
+    "probability_calibration": {
+      "ece": null,
+      "brier": null,
+      "note": "Risk Core emits deterministic categorical bands, not a probability; ECE/Brier are not applicable. Table above reports observed scam rate per emitted band per corpus (reliability by band)."
+    }
+  },
+  "regression": {
+    "w3_4_gate_pass": true,
+    "w5_gate_pass": true,
+    "w5_checks": {
+      "independent_recall": true,
+      "independent_fpr": true,
+      "adversarial_recall": true,
+      "adversarial_benign_fpr": true,
+      "no_contradictions": true,
+      "w3_4_regression_gate": true
+    }
+  }
+}

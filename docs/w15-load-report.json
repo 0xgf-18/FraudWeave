@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-30T18:24:14.408332+00:00",
+  "harness": "infra/load/load_rig.py (real HTTP, uvicorn, SQLite WAL; k6 script in infra/k6)",
+  "dataset": {
+    "evidence_rows": 100000
+  },
+  "scenarios": [
+    {
+      "name": "check_cache_hit",
+      "n": 500,
+      "concurrency": 10,
+      "p50_ms": 30.3,
+      "p95_ms": 221.85,
+      "p99_ms": 1443.51,
+      "max_ms": 1882.94,
+      "errors": 0,
+      "wall_ms": 3916.53,
+      "target_p95_ms": 250.0,
+      "pass": true
+    },
+    {
+      "name": "evidence_query_n100k",
+      "n": 1000,
+      "concurrency": 50,
+      "p50_ms": 379.66,
+      "p95_ms": 1592.49,
+      "p99_ms": 2486.53,
+      "max_ms": 4209.06,
+      "errors": 0,
+      "wall_ms": 11502.36,
+      "target_p95_ms": 200.0,
+      "pass": false
+    }
+  ],
+  "gate_pass": false,
+  "duration_ms": 20031.97
+}

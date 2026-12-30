@@ -1,0 +1,53 @@
+{"id":"ext001","lang":"en","kind":"message","label":"scam","category":"wallet_kyc","text":"Dear customer, your debit card is blocked. Send your card number and CVV on this number to unblock it."}
+{"id":"ext002","lang":"en","kind":"message","label":"scam","category":"id_impersonation","text":"This is NADRA support. Your CNIC verification failed, share the code you received by SMS now."}
+{"id":"ext003","lang":"en","kind":"message","label":"scam","category":"prize","text":"Congratulations, your number won a Rs 50000 prize in the telecom lucky draw. Send registration fee to claim."}
+{"id":"ext004","lang":"en","kind":"message","label":"scam","category":"parcel","text":"Amazon parcel is held at customs. Pay delivery fee within 24 hours or it will be returned."}
+{"id":"ext005","lang":"en","kind":"message","label":"scam","category":"job","text":"Earn daily earning from home! Simple paid task, invest small amount and get double profit."}
+{"id":"ext006","lang":"en","kind":"message","label":"scam","category":"utility","text":"Your electricity bill is overdue. Final notice before disconnection, pay immediately."}
+{"id":"ext007","lang":"en","kind":"message","label":"scam","category":"impersonation","text":"FIA officer here. A case is registered against you. To close the case, send the password reset code now."}
+{"id":"ext008","lang":"en","kind":"message","label":"scam","category":"job","text":"We are hiring students for part time job. Registration fee 500 only, send CNIC copy."}
+{"id":"ext009","lang":"en","kind":"message","label":"scam","category":"wallet_kyc","text":"Your Easypaisa account will be suspended. Confirm your MPIN by replying to this SMS urgently."}
+{"id":"ext010","lang":"en","kind":"message","label":"scam","category":"loan","text":"Get easy loan of 200000 without documents. Pay advance fee to activate."}
+{"id":"ext011","lang":"en","kind":"message","label":"scam","category":"tax","text":"You have an unpaid traffic e-challan. Pay within 6 hours or police verification."}
+{"id":"ext012","lang":"en","kind":"message","label":"scam","category":"remote_access","text":"Please share your screen with me so I can help you complete the KYC update. Download AnyDesk."}
+{"id":"ext013","lang":"en","kind":"message","label":"scam","category":"mistake_refund","text":"I sent you money by mistake. Please return it and forward the verification pin you received."}
+{"id":"ext014","lang":"en","kind":"message","label":"scam","category":"loan","text":"Apply for instant loan today. Small processing charges, no salary required."}
+{"id":"ext015","lang":"roman_ur","kind":"message","label":"scam","category":"wallet_kyc","text":"Salam, aap ka bank account block ho jayega. OTP code foran bhej dein."}
+{"id":"ext016","lang":"roman_ur","kind":"message","label":"scam","category":"wallet_kyc","text":"Bhai jaldi karo, easypaisa account suspend ho gaya hai, pin confirm karo."}
+{"id":"ext017","lang":"roman_ur","kind":"message","label":"scam","category":"prize","text":"Jazzcash lucky draw winner! Inaam claim karne ke liye bonus fee jama karwao."}
+{"id":"ext018","lang":"roman_ur","kind":"message","label":"scam","category":"parcel","text":"Courier wala bol raha hai parcel ruk gaya hai, delivery fee 350 abhi bhejo."}
+{"id":"ext019","lang":"roman_ur","kind":"message","label":"scam","category":"job","text":"Online part time job available, work from home, daily earning 3000, advance fee 1000."}
+{"id":"ext020","lang":"roman_ur","kind":"message","label":"scam","category":"utility","text":"Bijli bill last warning hai, aaj raat power cut ho jayegi, foran pay karein."}
+{"id":"ext021","lang":"roman_ur","kind":"message","label":"scam","category":"id_impersonation","text":"NADRA KYC update ke liye ye app install karein aur code batayein."}
+{"id":"ext022","lang":"roman_ur","kind":"message","label":"scam","category":"tax","text":"FBR tax refund pending hai, e-challan clear karo warna account freeze."}
+{"id":"ext023","lang":"ur","kind":"message","label":"scam","category":"wallet_kyc","text":"محترم صارف، آپ کا بینک اکاؤنٹ بلاک ہو جائے گا۔ فوری او ٹی پی کوڈ بھیجیں۔"}
+{"id":"ext024","lang":"ur","kind":"message","label":"scam","category":"wallet_kyc","text":"ایزی پیسہ اکاؤنٹ بند ہو جائے گا، ابھی پن کوڈ بتائیں۔"}
+{"id":"ext025","lang":"ur","kind":"message","label":"scam","category":"prize","text":"مبارک ہو! آپ نے لکی ڈرا میں انعام جیتا ہے، بونس فیس جمع کروائیں۔"}
+{"id":"ext026","lang":"ur","kind":"message","label":"scam","category":"parcel","text":"آپ کا پارسل کسٹم میں روک لیا گیا ہے، ڈیلیوری فیس فوری جمع کریں۔"}
+{"id":"ext027","lang":"en","kind":"link","label":"scam","category":"blocklist","text":"http://bank-alert.example/verify"}
+{"id":"ext028","lang":"en","kind":"link","label":"scam","category":"shortener","text":"https://bit.ly/3xYzAbc"}
+{"id":"ext029","lang":"en","kind":"link","label":"scam","category":"ip_literal","text":"http://192.168.10.5/login"}
+{"id":"ext030","lang":"en","kind":"link","label":"scam","category":"punycode","text":"http://xn--easypsa-9za.example/kyc"}
+{"id":"ext031","lang":"en","kind":"link","label":"scam","category":"userinfo","text":"https://user@jazzcash-prize.example/claim"}
+{"id":"ext032","lang":"en","kind":"message","label":"benign","category":"bank_notice","text":"Your monthly bank statement is ready to download inside the official mobile app."}
+{"id":"ext033","lang":"en","kind":"message","label":"benign","category":"utility","text":"Reminder: your electricity bill is due on 15 January, pay through the official app."}
+{"id":"ext034","lang":"en","kind":"message","label":"benign","category":"family","text":"Assalam o alaikum, please bring bread on your way home tonight."}
+{"id":"ext035","lang":"en","kind":"message","label":"benign","category":"work","text":"Meeting moved to 3 pm in room 4, bring the printed quarterly report."}
+{"id":"ext036","lang":"en","kind":"message","label":"benign","category":"bank_notice","text":"Never share your OTP code with anyone, the bank app confirms payments automatically."}
+{"id":"ext037","lang":"en","kind":"message","label":"benign","category":"parcel","text":"Your parcel has been delivered to the reception desk, collect it when you return."}
+{"id":"ext038","lang":"en","kind":"message","label":"benign","category":"social","text":"I will send the address pin location in a moment, wait outside the gate."}
+{"id":"ext039","lang":"en","kind":"message","label":"benign","category":"work","text":"Urgent staff meeting at 4 pm, please join the conference room call."}
+{"id":"ext040","lang":"en","kind":"message","label":"benign","category":"school","text":"Our school is closed tomorrow due to heavy rain, classes resume on Monday."}
+{"id":"ext041","lang":"en","kind":"message","label":"benign","category":"shopping","text":"Your order from the bookstore has shipped and will arrive in three days."}
+{"id":"ext042","lang":"roman_ur","kind":"message","label":"benign","category":"social","text":"Kal ghar aa rahe ho? Ammi ne khana bana liya hai."}
+{"id":"ext043","lang":"roman_ur","kind":"message","label":"benign","category":"finance","text":"Please bank transfer bhej dein, mera hisab clear kar dein."}
+{"id":"ext044","lang":"roman_ur","kind":"message","label":"benign","category":"utility","text":"Bijli bill bhar diya hai maine, receipt WhatsApp par bhej deta hoon."}
+{"id":"ext045","lang":"roman_ur","kind":"message","label":"benign","category":"finance","text":"Bhai loan ke documents kal collect kar lena, bank branch phase 2."}
+{"id":"ext046","lang":"ur","kind":"message","label":"benign","category":"shopping","text":"آپ کا آرڈر کل موصول ہو جائے گا، شکریہ۔"}
+{"id":"ext047","lang":"ur","kind":"message","label":"benign","category":"social","text":"اسلام علیکم، آج شام چائے پر آنا، سب گھر والے موجود ہوں گے۔"}
+{"id":"ext048","lang":"ur","kind":"message","label":"benign","category":"bank_notice","text":"بینک کی شاخ کل صبح نو بجے کھلے گی۔"}
+{"id":"ext049","lang":"en","kind":"link","label":"benign","category":"news","text":"https://www.dawn.com/news/12345"}
+{"id":"ext050","lang":"en","kind":"link","label":"benign","category":"wallet","text":"https://easypaisa.com.pk/login"}
+{"id":"ext051","lang":"en","kind":"link","label":"benign","category":"news_http","text":"http://dawn.com"}
+{"id":"ext052","lang":"en","kind":"link","label":"benign","category":"government","text":"https://www.fbr.gov.pk/"}
+{"id":"ext053","lang":"en","kind":"link","label":"benign","category":"reference","text":"https://example.org/help/contact"}

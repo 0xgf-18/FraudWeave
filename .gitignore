@@ -34,5 +34,8 @@ captures/
 # Local evidence, uploads, and private notes never committed
 /evidence/
 /uploads/
+backend/data/*.db
+backend/data/*.db-*
+backend/data/evidence/
 /greeting.json
 .opencode/memory.md
