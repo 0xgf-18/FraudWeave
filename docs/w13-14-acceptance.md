@@ -3,6 +3,7 @@
 Status: **PASS on build, contract, test, scan, authz-matrix, and restore-drill
 gates.** Live PostgreSQL restore and the gitleaks local binary were not
 available in this environment; both are named under Limitations.
+Implementation commit: `deea59f`.
 
 ## Results
 
