@@ -1,7 +1,7 @@
 # W6 Acceptance Report — Evidence Vault (Tamper + IDOR)
 
 Status: **PASS** on the W5–6 Evidence Vault gate.
-Implementation commit: `PENDING`.
+Implementation commit: `5aec7ae`.
 Scope: quarantined upload, isolated worker, hash-chained audit log, Ed25519-signed
 export bundle + independent verifier.
 
