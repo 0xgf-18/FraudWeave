@@ -1,0 +1,157 @@
+"""DecisionRecord contract and lifecycle.
+
+A decision is never a binary "safe" verdict. Analysis flows:
+pending -> provisional -> confirmed | rejected | inconclusive.
+Terminal states are immutable; a re-check creates a new decision.
+"""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from enum import StrEnum
+from typing import Any
+from uuid import uuid4
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class DecisionStatus(StrEnum):
+    PENDING = "pending"
+    PROVISIONAL = "provisional"
+    CONFIRMED = "confirmed"
+    REJECTED = "rejected"
+    INCONCLUSIVE = "inconclusive"
+
+
+class RiskBand(StrEnum):
+    UNKNOWN = "unknown"
+    LOW = "low"
+    SUSPICIOUS = "suspicious"
+    HIGH = "high"
+
+
+class ReasonCode(StrEnum):
+    OTP_REQUESTED = "otp_requested"
+    SENDER_NOT_OFFICIAL = "sender_not_official"
+    DOMAIN_AGE_LT_30D = "domain_age_lt_30d"
+    WALLET_ID_REPORTED = "wallet_id_reported"
+    SCREENSHOT_HASH_REUSED = "screenshot_hash_reused"
+    FONT_LAYOUT_MISMATCH = "font_layout_mismatch"
+    AMOUNT_OCR_INCONSISTENT = "amount_ocr_inconsistent"
+    URGENCY_LANGUAGE = "urgency_language"
+    SHORTENER_CHAIN = "shortener_chain"
+    INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    ANALYZER_UNAVAILABLE = "analyzer_unavailable"
+    MANUAL_REVIEW_REQUIRED = "manual_review_required"
+    MODEL_UNCERTAIN = "model_uncertain"
+
+
+TERMINAL_STATUSES = frozenset(
+    {DecisionStatus.CONFIRMED, DecisionStatus.REJECTED, DecisionStatus.INCONCLUSIVE}
+)
+ALLOWED_TRANSITIONS: dict[DecisionStatus, frozenset[DecisionStatus]] = {
+    DecisionStatus.PENDING: frozenset({DecisionStatus.PROVISIONAL, DecisionStatus.INCONCLUSIVE}),
+    DecisionStatus.PROVISIONAL: frozenset(
+        {DecisionStatus.CONFIRMED, DecisionStatus.REJECTED, DecisionStatus.INCONCLUSIVE}
+    ),
+    DecisionStatus.CONFIRMED: frozenset(),
+    DecisionStatus.REJECTED: frozenset(),
+    DecisionStatus.INCONCLUSIVE: frozenset(),
+}
+
+
+class Reason(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    code: ReasonCode
+    evidence_ref: str | None = None
+
+
+class DecisionRecord(BaseModel):
+    """Stable contract returned by /api/v1/checks and stored for replay."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    decision_id: str = Field(default_factory=lambda: str(uuid4()))
+    artifact_hash: str | None = Field(default=None, pattern=r"^sha256:[a-f0-9]{64}$")
+    status: DecisionStatus = DecisionStatus.PENDING
+    risk_band: RiskBand = RiskBand.UNKNOWN
+    confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    reasons: list[Reason] = Field(default_factory=list)
+    evidence_refs: list[str] = Field(default_factory=list)
+    recommended_next_step: str | None = None
+    limits: list[str] = Field(default_factory=list)
+    pending_jobs: list[str] = Field(default_factory=list)
+    ruleset_version: str
+    model_version: str
+    policy_version: str
+    feature_snapshot_hash: str | None = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+    @model_validator(mode="after")
+    def _check_invariants(self) -> DecisionRecord:
+        if self.status is DecisionStatus.PENDING:
+            if self.risk_band is not RiskBand.UNKNOWN:
+                raise ValueError("pending decisions must have risk_band=unknown")
+            if self.confidence is not None:
+                raise ValueError("pending decisions must not carry confidence")
+        if self.status is DecisionStatus.PROVISIONAL:
+            if self.risk_band is RiskBand.UNKNOWN:
+                raise ValueError("provisional decisions require a risk_band")
+            if not self.pending_jobs:
+                raise ValueError("provisional decisions require pending_jobs")
+        if self.status in TERMINAL_STATUSES and self.pending_jobs:
+            raise ValueError("terminal decisions cannot have pending_jobs")
+        return self
+
+
+def transition(
+    record: DecisionRecord,
+    new_status: DecisionStatus,
+    *,
+    risk_band: RiskBand | None = None,
+    confidence: float | None = None,
+    reasons: list[Reason] | None = None,
+    recommended_next_step: str | None = None,
+    limits: list[str] | None = None,
+    pending_jobs: list[str] | None = None,
+) -> DecisionRecord:
+    """Return an updated copy, rejecting illegal lifecycle moves."""
+    if new_status not in ALLOWED_TRANSITIONS[record.status]:
+        raise ValueError(f"illegal transition {record.status.value} -> {new_status.value}")
+    data: dict[str, Any] = record.model_dump()
+    data["status"] = new_status
+    data["updated_at"] = datetime.now(UTC)
+    if risk_band is not None:
+        data["risk_band"] = risk_band
+    if confidence is not None:
+        data["confidence"] = confidence
+    if reasons is not None:
+        data["reasons"] = reasons
+    if recommended_next_step is not None:
+        data["recommended_next_step"] = recommended_next_step
+    if limits is not None:
+        data["limits"] = limits
+    if pending_jobs is not None:
+        data["pending_jobs"] = pending_jobs
+    if new_status in TERMINAL_STATUSES and pending_jobs is None:
+        data["pending_jobs"] = []
+    if new_status is DecisionStatus.INCONCLUSIVE:
+        if risk_band is None:
+            data["risk_band"] = record.risk_band
+        if reasons is None and not data["reasons"]:
+            data["reasons"] = [Reason(code=ReasonCode.INSUFFICIENT_EVIDENCE)]
+    return DecisionRecord.model_validate(data)
+
+
+__all__ = [
+    "ALLOWED_TRANSITIONS",
+    "DecisionRecord",
+    "DecisionStatus",
+    "Reason",
+    "ReasonCode",
+    "RiskBand",
+    "TERMINAL_STATUSES",
+    "transition",
+]

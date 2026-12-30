@@ -1,0 +1,24 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from app.core.config import Settings
+from app.main import create_app
+
+SNAPSHOT = Path(__file__).resolve().parents[2] / "docs" / "openapi.json"
+
+
+def test_openapi_snapshot_matches_app() -> None:
+    app = create_app(Settings(environment="test"))
+    current = app.openapi()
+    committed = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    assert current == committed, "OpenAPI contract changed; regenerate docs/openapi.json"
+
+
+def test_contract_is_versioned_and_has_health_and_ready() -> None:
+    spec = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    assert spec["openapi"].startswith("3.")
+    assert spec["info"]["version"] == "0.1.0"
+    assert {"get"} <= set(spec["paths"]["/healthz"])
+    assert {"get"} <= set(spec["paths"]["/readyz"])

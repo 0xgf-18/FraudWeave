@@ -1,0 +1,48 @@
+# Local development only. Passwords here are dev-only, never production values.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scamstop
+      POSTGRES_PASSWORD: scamstop_dev_only
+      POSTGRES_DB: scamstop
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scamstop -d scamstop"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    environment:
+      SCAMSTOP_ENVIRONMENT: dev
+      SCAMSTOP_DATABASE_URL: postgresql+asyncpg://scamstop:scamstop_dev_only@postgres:5432/scamstop
+      SCAMSTOP_REDIS_URL: redis://redis:6379/0
+      SCAMSTOP_HMAC_KEYS: '{"v1":"REPLACE_WITH_BASE64_32_BYTE_DEV_KEY"}'
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

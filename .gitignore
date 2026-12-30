@@ -1,0 +1,27 @@
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Build / OS
+*.egg-info/
+.DS_Store
+Thumbs.db
+
+# Local evidence, uploads, and private notes never committed
+/evidence/
+/uploads/
+/greeting.json
+.opencode/memory.md

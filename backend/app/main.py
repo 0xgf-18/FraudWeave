@@ -1,0 +1,119 @@
+"""FastAPI application factory for ScamStop."""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import time
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
+from uuid import uuid4
+
+from fastapi import FastAPI, Request, Response
+from redis.asyncio import Redis
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from starlette.middleware.base import BaseHTTPMiddleware
+
+from app import __version__
+from app.core.config import Settings, get_settings
+from app.core.errors import install_error_handlers
+from app.core.logging import configure_logging
+from app.core.readiness import DependencyProbe, ReadinessProbe
+
+logger = logging.getLogger("scamstop.request")
+_REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
+
+
+class RequestContextMiddleware(BaseHTTPMiddleware):
+    async def dispatch(
+        self, request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        incoming = request.headers.get("X-Request-ID", "")
+        request_id = incoming if _REQUEST_ID_RE.fullmatch(incoming) else uuid4().hex
+        request.state.request_id = request_id
+        started = time.perf_counter()
+        response: Response
+        try:
+            response = await call_next(request)
+        except Exception:
+            duration_ms = round((time.perf_counter() - started) * 1000, 2)
+            logger.exception(
+                "request_failed",
+                extra={
+                    "request_id": request_id,
+                    "path": request.url.path,
+                    "method": request.method,
+                    "duration_ms": duration_ms,
+                },
+            )
+            raise
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        response.headers["X-Request-ID"] = request_id
+        logger.info(
+            "request_completed",
+            extra={
+                "request_id": request_id,
+                "path": request.url.path,
+                "method": request.method,
+                "status_code": response.status_code,
+                "duration_ms": duration_ms,
+            },
+        )
+        return response
+
+
+def create_app(settings: Settings | None = None, probe: ReadinessProbe | None = None) -> FastAPI:
+    app_settings = settings or get_settings()
+    configure_logging(app_settings.log_level)
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        engine: AsyncEngine | None = None
+        redis: Redis | None = None
+        if app.state.probe is None:
+            engine = create_async_engine(app_settings.database_url, pool_pre_ping=True)
+            redis = Redis.from_url(app_settings.redis_url, decode_responses=True)
+            app.state.probe = DependencyProbe(engine, redis)
+        try:
+            yield
+        finally:
+            if redis is not None:
+                await redis.aclose()
+            if engine is not None:
+                await engine.dispose()
+
+    app = FastAPI(
+        title=app_settings.app_name,
+        version=__version__,
+        lifespan=lifespan,
+        docs_url="/docs" if app_settings.environment != "production" else None,
+    )
+    app.state.settings = app_settings
+    app.state.probe = probe
+    app.add_middleware(RequestContextMiddleware)
+    install_error_handlers(app)
+
+    @app.get("/healthz", tags=["ops"], summary="Liveness (no dependencies)")
+    async def healthz() -> dict[str, str]:
+        return {"status": "ok", "service": "scamstop-api", "version": __version__}
+
+    @app.get("/readyz", tags=["ops"], summary="Readiness (database + redis)")
+    async def readyz(request: Request) -> Response:
+        active_probe: ReadinessProbe = request.app.state.probe
+        checks = await active_probe.check()
+        ready = bool(checks) and all(check.ok for check in checks)
+        body = {
+            "status": "ready" if ready else "not_ready",
+            "checks": [{"name": c.name, "ok": c.ok, "detail": c.detail} for c in checks],
+        }
+        return Response(
+            content=json.dumps(body),
+            status_code=200 if ready else 503,
+            media_type="application/json",
+        )
+
+    return app
+
+
+app = create_app()
