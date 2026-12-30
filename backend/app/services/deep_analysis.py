@@ -1,0 +1,165 @@
+"""Async deep-analysis orchestration: isolated link worker + provisional updates (W7-8)."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from datetime import UTC, datetime
+from typing import Any
+
+from app.domain.decisions import (
+    DecisionRecord,
+    DecisionStatus,
+    Reason,
+    ReasonCode,
+    RiskBand,
+    transition,
+)
+from app.services.evidence_vault import BACKEND_ROOT, worker_env
+
+_BAND_RANK = {RiskBand.LOW: 0, RiskBand.SUSPICIOUS: 1, RiskBand.HIGH: 2, RiskBand.UNKNOWN: 0}
+_DEEP_WEIGHTS = {
+    ReasonCode.CREDENTIAL_REQUEST: 35,
+    ReasonCode.SHORTENER_CHAIN: 15,
+    ReasonCode.URL_USES_HTTP: 10,
+    ReasonCode.IP_LITERAL_URL: 25,
+    ReasonCode.PUNYCODE_DOMAIN: 20,
+}
+
+
+async def run_isolated_link_worker(
+    url: str,
+    *,
+    job_timeout: float,
+    link_timeout: float,
+    allowed_hosts: list[str],
+) -> dict[str, Any]:
+    process = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-m",
+        "app.worker.link_analyzer",
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.DEVNULL,
+        env=worker_env(),
+        cwd=str(BACKEND_ROOT),
+    )
+    payload = json.dumps(
+        {"url": url, "timeout_seconds": link_timeout, "allowed_hosts": allowed_hosts}
+    ).encode("utf-8")
+    try:
+        stdout, _ = await asyncio.wait_for(process.communicate(payload), timeout=job_timeout)
+    except TimeoutError:
+        process.kill()
+        await process.wait()
+        return {"valid": False, "ok": False, "error": "timeout"}
+    if process.returncode != 0:
+        return {"valid": False, "ok": False, "error": "analyzer_failed"}
+    try:
+        parsed = json.loads(stdout.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {"valid": False, "ok": False, "error": "analyzer_failed"}
+    if not isinstance(parsed, dict):
+        return {"valid": False, "ok": False, "error": "analyzer_failed"}
+    return parsed
+
+
+def _with_reason(reasons: list[Reason], code: ReasonCode, ref: str) -> list[Reason]:
+    if any(item.code is code for item in reasons):
+        return reasons
+    return [*reasons, Reason(code=code, evidence_ref=ref)]
+
+
+def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> DecisionRecord:
+    now = datetime.now(UTC)
+    ok = bool(result.get("ok")) and bool(result.get("valid"))
+    if not ok:
+        error = str(result.get("error") or "analyzer_unavailable")[:64]
+        reasons = _with_reason(list(record.reasons), ReasonCode.ANALYZER_UNAVAILABLE, "deep:link")
+        extra_limit = f"Deep link analysis failed ({error}); the provisional warning is not proof."
+        limits = (
+            [*record.limits, extra_limit]
+            if extra_limit not in record.limits
+            else list(record.limits)
+        )
+        if record.risk_band in {RiskBand.SUSPICIOUS, RiskBand.HIGH}:
+            return record.model_copy(
+                update={
+                    "reasons": reasons,
+                    "pending_jobs": [],
+                    "updated_at": now,
+                    "limits": limits,
+                    "recommended_next_step": (
+                        "Deep link analysis could not complete; treat the existing advisory "
+                        "warning as unconfirmed and verify independently."
+                    ),
+                }
+            )
+        return transition(
+            record,
+            DecisionStatus.INCONCLUSIVE,
+            reasons=reasons,
+            pending_jobs=[],
+            limits=limits,
+            recommended_next_step=(
+                "Deep link analysis could not complete; treat the link as unknown and verify "
+                "independently."
+            ),
+        )
+    reasons = list(record.reasons)
+    deep_score = 0
+    if bool(result.get("has_password_form")):
+        reasons = _with_reason(reasons, ReasonCode.CREDENTIAL_REQUEST, "deep:link:form")
+        deep_score += _DEEP_WEIGHTS[ReasonCode.CREDENTIAL_REQUEST]
+    if int(result.get("redirect_count") or 0) > 0:
+        reasons = _with_reason(reasons, ReasonCode.SHORTENER_CHAIN, "deep:link:redirects")
+        deep_score += _DEEP_WEIGHTS[ReasonCode.SHORTENER_CHAIN]
+    if bool(result.get("used_http")):
+        reasons = _with_reason(reasons, ReasonCode.URL_USES_HTTP, "deep:link:scheme")
+        deep_score += _DEEP_WEIGHTS[ReasonCode.URL_USES_HTTP]
+    if bool(result.get("ip_literal")):
+        reasons = _with_reason(reasons, ReasonCode.IP_LITERAL_URL, "deep:link:host")
+        deep_score += _DEEP_WEIGHTS[ReasonCode.IP_LITERAL_URL]
+    if bool(result.get("punycode")):
+        reasons = _with_reason(reasons, ReasonCode.PUNYCODE_DOMAIN, "deep:link:host")
+        deep_score += _DEEP_WEIGHTS[ReasonCode.PUNYCODE_DOMAIN]
+    deep_band = (
+        RiskBand.HIGH
+        if deep_score >= 60
+        else RiskBand.SUSPICIOUS
+        if deep_score >= 30
+        else RiskBand.LOW
+    )
+    combined = max((record.risk_band, deep_band), key=lambda band: _BAND_RANK[band])
+    existing_limits = list(record.limits)
+    note = "Deep link analysis inspected a bounded snapshot; it cannot guarantee safety."
+    limits = [*existing_limits, note] if note not in existing_limits else existing_limits
+    summary = (
+        f"deep:link status={result.get('status_code')} redirects={result.get('redirect_count')}"
+    )
+    if combined in {RiskBand.SUSPICIOUS, RiskBand.HIGH}:
+        return transition(
+            record,
+            DecisionStatus.CONFIRMED,
+            risk_band=combined,
+            reasons=reasons,
+            pending_jobs=[],
+            limits=limits,
+            recommended_next_step=(
+                "Do not share codes, passwords, or money on this link; verify the organization "
+                "through its official app or number."
+            ),
+        ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})
+    return transition(
+        record,
+        DecisionStatus.REJECTED,
+        risk_band=RiskBand.LOW,
+        reasons=reasons,
+        pending_jobs=[],
+        limits=limits,
+        recommended_next_step=(
+            "Deep link analysis did not substantiate a risk signal. This is not a guarantee; "
+            "verify independently before sharing money or data."
+        ),
+    ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})

@@ -11,9 +11,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_device, get_db_session
 from app.core.errors import AppError
-from app.db.models import DecisionRow
-from app.domain.checks import CheckRequest
+from app.db.models import AnalysisJob, DecisionRow
+from app.domain.checks import CheckKind, CheckRequest
 from app.domain.decisions import DecisionRecord
+from app.services.audit_chain import append_audit_event
 from app.services.auth import AuthContext
 from app.services.decision_cache import InMemoryDecisionCache
 from app.services.risk_core import decision_cache_key, evaluate_risk_core
@@ -44,6 +45,19 @@ async def create_check(
         record = record.model_copy(
             update={"decision_id": str(uuid4()), "created_at": now, "updated_at": now}
         )
+    job: AnalysisJob | None = None
+    if body.kind is CheckKind.LINK:
+        job_id = uuid4()
+        job = AnalysisJob(
+            id=job_id,
+            decision_id=UUID(record.decision_id),
+            device_id=ctx.device_id,
+            job_type="link_sandbox",
+            target_url=body.url or "",
+        )
+        record = record.model_copy(
+            update={"pending_jobs": [f"analysis:{job_id}"], "updated_at": datetime.now(UTC)}
+        )
     row = DecisionRow(
         decision_id=UUID(record.decision_id),
         device_id=ctx.device_id,
@@ -53,6 +67,16 @@ async def create_check(
         payload=record.model_dump(mode="json"),
     )
     db.add(row)
+    if job is not None:
+        db.add(job)
+        await append_audit_event(
+            db,
+            actor_type="device",
+            actor_id=str(ctx.device_id),
+            action="analysis.queued",
+            resource=f"decision:{record.decision_id}",
+            payload={"job_id": str(job.id), "job_type": job.job_type},
+        )
     await db.commit()
     return record
 

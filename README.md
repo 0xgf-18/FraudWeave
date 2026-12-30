@@ -8,16 +8,16 @@ Android client (Kotlin + Jetpack Compose + Material 3) starts in W9.
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W6 complete
+## Current status: W7–8 complete
 
-Evidence Vault shipped: owner-scoped quarantined upload (allowlisted media,
-streaming 5 MiB cap), isolated single-job worker process (minimal env, no DB
-imports, magic/structural validation, timeout), SHA-256 hash-chained audit log
-with tamper verification, and Ed25519-signed export bundles with an independent
-verifier CLI. Tamper + IDOR gate: 11 W6 tests; full suite 77 passed, 92%
-coverage. W3–4 and W5 accuracy gates preserved. Reports: `docs/w5-acceptance.md`,
-`docs/w6-acceptance.md`. W5 summary: independent holdout recall 0.9000 / FPR
-0.0667; adversarial suite 100% scam recall / 0 benign FPs; W3–4 1.0000 / 0.0000.
+Deep link analysis + async jobs + provisional flow shipped: link checks enqueue
+an owner-scoped `analysis_jobs` row, an isolated `app.worker.link_analyzer`
+subprocess performs SSRF-hardened fetching (http/https only, ports 80/443,
+public-IP-only DNS check, pinned IP + SNI, validated redirects, 256 KiB cap,
+timeout), and job results move the provisional decision to
+confirmed/rejected/inconclusive without erasing fast-path warnings. SSRF /
+timeout / failure gate: 17 W7-8 tests; full suite 94 passed, 89% coverage.
+W3–4 and W5 gates preserved. Reports: `docs/w7-8-acceptance.md` (plus W5/W6).
 
 ## W3–4 (complete)
 

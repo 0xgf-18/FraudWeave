@@ -29,6 +29,7 @@ from app.security.tokens import TokenService
 from app.services.auth import AuthService
 from app.services.blocklist import BlocklistStore
 from app.services.decision_cache import InMemoryDecisionCache
+from app.services.deep_analysis import run_isolated_link_worker
 from app.services.evidence_signing import load_signer
 
 logger = logging.getLogger("scamstop.request")
@@ -144,6 +145,7 @@ def create_app(
     app.state.blocklist = blocklist
     app.state.intel_identifiers = intel_identifiers
     app.state.evidence_signer = load_signer(app_settings)
+    app.state.link_analyzer = run_isolated_link_worker
     app.state.decision_cache = InMemoryDecisionCache(
         ttl_seconds=app_settings.decision_cache_ttl_seconds
     )

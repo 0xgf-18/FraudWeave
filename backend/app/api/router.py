@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter
 
-from app.api import auth, checks, evidence, intel
+from app.api import analyses, auth, checks, evidence, intel
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -10,3 +10,4 @@ api_router.include_router(checks.router)
 api_router.include_router(intel.router)
 api_router.include_router(evidence.router)
 api_router.include_router(evidence.audit_router)
+api_router.include_router(analyses.router)
