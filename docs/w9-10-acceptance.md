@@ -3,7 +3,7 @@
 Status: **PASS** on the W9–10 Android foundation gate (build + unit tests +
 lint + local latency). Cold start is **unverified**: no device/emulator was
 connected during this milestone; the Macrobenchmark module builds but has not
-been run. Implementation commit: see `git log` for the W9–10 commit.
+been run. Implementation commit: `785e7c7`.
 
 ## Results
 
