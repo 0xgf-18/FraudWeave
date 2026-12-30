@@ -1,7 +1,7 @@
 # W5 Acceptance Report — Generalization & Adversarial Robustness
 
 Status: **PASS** on all W5 checks. Ruleset `rules-core-0.3.0`.
-Implementation commit: `PENDING`.
+Implementation commit: `f71a8cd`.
 Machine-readable results: `docs/w5-acceptance-report.json`.
 
 ## Criteria and results
@@ -98,3 +98,10 @@ url_obfuscation 5/0; benign_lookalike 6 TN.
 - Blocklist and cache are in-memory per worker; Redis/shared persistence and
   live link/OCR analysis remain deferred. Docker Compose not run locally
   (Docker Desktop unavailable).
+
+## Reproduce
+
+From `backend/`: `pytest --cov=app --cov-report=term-missing`;
+`python eval/run_eval.py --gate --out ../docs/accuracy-report-w3-4-regression.json`;
+`python eval/run_w5_eval.py --gate --out ../docs/w5-acceptance-report.json`;
+`ruff format --check . && ruff check . && mypy app tests eval && bandit -q -r app`.
