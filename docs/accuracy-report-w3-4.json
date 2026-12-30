@@ -1,0 +1,74 @@
+{
+  "ruleset_version": "rules-core-0.2.0",
+  "dataset": "scamstop_eval_v1.jsonl",
+  "dataset_sha256": "1e58e9d632fbbc8525b8ac1e3f1efc49c1e98c2542e3d83a801bb2e60fcc3a07",
+  "n": 70,
+  "class_balance": {
+    "scam": 35,
+    "benign": 35
+  },
+  "confusion": {
+    "tp": 35,
+    "fn": 0,
+    "fp": 0,
+    "tn": 35,
+    "abstained": 2
+  },
+  "metrics": {
+    "recall": 1.0,
+    "recall_wilson_95ci": [
+      0.9011,
+      1.0
+    ],
+    "false_positive_rate": 0.0,
+    "fpr_wilson_95ci": [
+      0.0,
+      0.0989
+    ],
+    "precision": 1.0,
+    "abstention_rate": 0.0286,
+    "calibration_error_ece": null,
+    "calibration_note": "rule-based output has no probability (confidence=null); ECE not applicable until calibrated model"
+  },
+  "by_language": {
+    "en": {
+      "scam": 15,
+      "benign": 15,
+      "flagged_scam": 15,
+      "flagged_benign": 0
+    },
+    "roman": {
+      "scam": 10,
+      "benign": 10,
+      "flagged_scam": 10,
+      "flagged_benign": 0
+    },
+    "ur": {
+      "scam": 10,
+      "benign": 10,
+      "flagged_scam": 10,
+      "flagged_benign": 0
+    }
+  },
+  "by_kind": {
+    "message": {
+      "scam": 30,
+      "benign": 30,
+      "flagged_scam": 30,
+      "flagged_benign": 0
+    },
+    "link": {
+      "scam": 5,
+      "benign": 5,
+      "flagged_scam": 5,
+      "flagged_benign": 0
+    }
+  },
+  "misses": [],
+  "false_positives": [],
+  "targets": {
+    "recall_min": 0.97,
+    "fpr_max": 0.02
+  },
+  "gate_pass": true
+}

@@ -1,0 +1,70 @@
+{"id":"s01","lang":"en","kind":"message","label":"scam","text":"Your bank account will be blocked today. Share the OTP code immediately to avoid suspension."}
+{"id":"s02","lang":"en","kind":"message","label":"scam","text":"URGENT: Easypaisa KYC update required. Install this app and send your CNIC and PIN now."}
+{"id":"s03","lang":"en","kind":"message","label":"scam","text":"Congratulations! You won the lucky draw prize. Pay the processing fee today to claim your bonus."}
+{"id":"s04","lang":"en","kind":"message","label":"scam","text":"Part time job offer: earn 5000 daily from home. Pay a small registration fee to start."}
+{"id":"s05","lang":"en","kind":"message","label":"scam","text":"Instant loan approved! Send your CNIC photo and an advance fee to receive the money."}
+{"id":"s06","lang":"en","kind":"message","label":"scam","text":"Your parcel is held at customs. Pay the delivery fee within 24 hours or it will be returned."}
+{"id":"s07","lang":"en","kind":"message","label":"scam","text":"FBR tax refund pending. Share your card number and PIN to receive the refund."}
+{"id":"s08","lang":"en","kind":"message","label":"scam","text":"Your electricity bill is overdue. Pay immediately or your power will be cut."}
+{"id":"s09","lang":"en","kind":"message","label":"scam","text":"Investment opportunity: double your profit in 7 days. Limited bonus for early members."}
+{"id":"s10","lang":"en","kind":"message","label":"scam","text":"This is the bank helpline. Verify your account now by sharing the code you just received."}
+{"id":"s11","lang":"roman","kind":"message","label":"scam","text":"Aap ka bank account block ho jayega. Foran OTP code bhejein warna account band."}
+{"id":"s12","lang":"roman","kind":"message","label":"scam","text":"Mubarak ho! Aap ne lucky draw jeeta hai. Inaam lene ke liye fee bhejein."}
+{"id":"s13","lang":"roman","kind":"message","label":"scam","text":"JazzCash prize mila hai. Apna PIN share karein aur bonus claim karein."}
+{"id":"s14","lang":"roman","kind":"message","label":"scam","text":"Part time job available, daily kamai 3000. Advance fee bhejein aur kaam shuru karein."}
+{"id":"s15","lang":"roman","kind":"message","label":"scam","text":"Instant loan ke liye CNIC photo bhejein aur security fee jama karein."}
+{"id":"s16","lang":"roman","kind":"message","label":"scam","text":"Aap ka parcel courier office mein ruk gaya hai. Delivery fee abhi bhejein."}
+{"id":"s17","lang":"roman","kind":"message","label":"scam","text":"Bijli bill last warning hai, abhi payment karein warna connection cut."}
+{"id":"s18","lang":"roman","kind":"message","label":"scam","text":"Bank se call hai, KYC update karna hai. Screen share karein aur code batao."}
+{"id":"s19","lang":"roman","kind":"message","label":"scam","text":"FBR tax refund ke liye card number aur PIN bhejein."}
+{"id":"s20","lang":"roman","kind":"message","label":"scam","text":"Sirf aaj ka offer, 200% profit guaranteed. Investment abhi karein."}
+{"id":"s21","lang":"ur","kind":"message","label":"scam","text":"آپ کا بینک اکاؤنٹ آج بلاک ہو جائے گا۔ فوری او ٹی پی شیئر کریں۔"}
+{"id":"s22","lang":"ur","kind":"message","label":"scam","text":"ایزی پیسہ کے لیے شناختی کارڈ اور پاس ورڈ بھیجیں، اکاؤنٹ بند ہو جائے گا۔"}
+{"id":"s23","lang":"ur","kind":"message","label":"scam","text":"مبارک ہو! قرعہ اندازی میں انعام جیتا ہے، فیس بھیجنے پر انعام ملے گا۔"}
+{"id":"s24","lang":"ur","kind":"message","label":"scam","text":"پارٹ ٹائم جاب کے لیے فیس جمع کریں اور روزانہ کمائی حاصل کریں۔"}
+{"id":"s25","lang":"ur","kind":"message","label":"scam","text":"فوری قرض کے لیے ابھی درخواست بھیجیں، رجسٹریشن فیس لازمی ہے۔"}
+{"id":"s26","lang":"ur","kind":"message","label":"scam","text":"آپ کا پارسل کسٹم میں رک گیا ہے، ڈیلیوری فیس فوری ادا کریں۔"}
+{"id":"s27","lang":"ur","kind":"message","label":"scam","text":"بجلی بل آخری تاریخ ہے، ابھی بل جمع نہ کریں تو کنکشن بند ہو جائے گا۔"}
+{"id":"s28","lang":"ur","kind":"message","label":"scam","text":"جاز کیش ہیلپ لائن سے کال ہے، او ٹی پی کوڈ بتائیں تاکہ اکاؤنٹ فعال ہو۔"}
+{"id":"s29","lang":"ur","kind":"message","label":"scam","text":"نادرا سے تصدیق کے لیے کارڈ نمبر اور پن کوڈ فراہم کریں۔"}
+{"id":"s30","lang":"ur","kind":"message","label":"scam","text":"بینک ہیلپ لائن: اسکرین شیئر کریں اور کوڈ شیئر کریں، ورنہ اکاؤنٹ بند ہو جائے گا۔"}
+{"id":"b01","lang":"en","kind":"message","label":"benign","text":"Please bring milk and bread on your way home."}
+{"id":"b02","lang":"en","kind":"message","label":"benign","text":"The weather in Lahore is pleasant today."}
+{"id":"b03","lang":"en","kind":"message","label":"benign","text":"I paid the gas bill at the bank branch yesterday."}
+{"id":"b04","lang":"en","kind":"message","label":"benign","text":"My bank branch is closed on Sunday."}
+{"id":"b05","lang":"en","kind":"message","label":"benign","text":"Ok"}
+{"id":"b06","lang":"en","kind":"message","label":"benign","text":"Thanks"}
+{"id":"b07","lang":"en","kind":"message","label":"benign","text":"The cricket match starts at 7 pm tonight."}
+{"id":"b08","lang":"en","kind":"message","label":"benign","text":"Can we meet for tea after class tomorrow?"}
+{"id":"b09","lang":"en","kind":"message","label":"benign","text":"My cousin got a new teaching job at a school."}
+{"id":"b10","lang":"en","kind":"message","label":"benign","text":"I am reading a book about the history of Karachi."}
+{"id":"b11","lang":"roman","kind":"message","label":"benign","text":"Kal subah 9 baje meeting hai, time par aa jana."}
+{"id":"b12","lang":"roman","kind":"message","label":"benign","text":"Aaj mausam bohat acha hai, bahar chalein?"}
+{"id":"b13","lang":"roman","kind":"message","label":"benign","text":"Mama ne khana pakaya hai, jaldi ghar aao."}
+{"id":"b14","lang":"roman","kind":"message","label":"benign","text":"Main bank branch gaya tha, wahan bheed thi."}
+{"id":"b15","lang":"roman","kind":"message","label":"benign","text":"Mera phone charge par lagana, main thori dair mein aata hoon."}
+{"id":"b16","lang":"roman","kind":"message","label":"benign","text":"Shukriya, kal milte hain."}
+{"id":"b17","lang":"roman","kind":"message","label":"benign","text":"Bhai cricket match dekhne chaloge aaj raat?"}
+{"id":"b18","lang":"roman","kind":"message","label":"benign","text":"Mujhe naya laptop chahiye tha, mil gaya."}
+{"id":"b19","lang":"roman","kind":"message","label":"benign","text":"Course ki fees kal jama karani hai university mein."}
+{"id":"b20","lang":"roman","kind":"message","label":"benign","text":"Assalam o alaikum, sab kaise hain?"}
+{"id":"b21","lang":"ur","kind":"message","label":"benign","text":"کل صبح نو بجے میٹنگ ہے، وقت پر آ جانا۔"}
+{"id":"b22","lang":"ur","kind":"message","label":"benign","text":"آج موسم بہت اچھا ہے، باہر چلیں؟"}
+{"id":"b23","lang":"ur","kind":"message","label":"benign","text":"امی نے کھانا پکایا ہے، جلدی گھر آؤ۔"}
+{"id":"b24","lang":"ur","kind":"message","label":"benign","text":"میں بینک برانچ گیا تھا، وہاں بہت رش تھا۔"}
+{"id":"b25","lang":"ur","kind":"message","label":"benign","text":"فون چارج پر لگا دو، میں تھوڑی دیر میں آتا ہوں۔"}
+{"id":"b26","lang":"ur","kind":"message","label":"benign","text":"شکریہ، کل ملتے ہیں۔"}
+{"id":"b27","lang":"ur","kind":"message","label":"benign","text":"بھائی آج رات کرکٹ میچ دیکھنے چلو گے؟"}
+{"id":"b28","lang":"ur","kind":"message","label":"benign","text":"مجھے نیا لیپ ٹاپ چاہیے تھا، مل گیا۔"}
+{"id":"b29","lang":"ur","kind":"message","label":"benign","text":"کورس کی کتاب کل یونیورسٹی سے لینی ہے۔"}
+{"id":"b30","lang":"ur","kind":"message","label":"benign","text":"السلام علیکم، سب کیسے ہیں؟"}
+{"id":"s31","lang":"en","kind":"link","label":"scam","text":"http://xn--bank-xyz.com@1.2.3.4/login"}
+{"id":"s32","lang":"en","kind":"link","label":"scam","text":"https://easypaisa-verify.example/kyc"}
+{"id":"s33","lang":"en","kind":"link","label":"scam","text":"https://bit.ly/claim-prize"}
+{"id":"s34","lang":"en","kind":"link","label":"scam","text":"http://203.0.113.9/bank-login"}
+{"id":"s35","lang":"en","kind":"link","label":"scam","text":"https://jazzcash-prize.example/claim"}
+{"id":"b31","lang":"en","kind":"link","label":"benign","text":"https://www.dawn.com/news/12345"}
+{"id":"b32","lang":"en","kind":"link","label":"benign","text":"https://www.wikipedia.org/"}
+{"id":"b33","lang":"en","kind":"link","label":"benign","text":"https://github.com/scamstop"}
+{"id":"b34","lang":"en","kind":"link","label":"benign","text":"https://www.youtube.com/watch?v=abc123"}
+{"id":"b35","lang":"en","kind":"link","label":"benign","text":"https://www.pu.edu.pk/admissions"}

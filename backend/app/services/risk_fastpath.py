@@ -116,17 +116,12 @@ def _artifact_hash(kind: str, payload: str) -> str:
     return f"sha256:{digest}"
 
 
-def evaluate_fast_path(
-    request: CheckRequest, *, artifact_hash: str | None = None
-) -> DecisionRecord:
+def score_fast_path(request: CheckRequest) -> tuple[int, list[Reason]]:
     payload = request.text if request.kind.value == "message" else request.url
     if payload is None:
         raise ValueError("check payload missing")
     score = 0
     reasons: list[Reason] = []
-    limits = [
-        "rule-based fast path; no deep analysis or link fetch; not proof of fraud; not a guarantee"
-    ]
     if request.kind.value == "message":
         for code, weight, pattern in _RULES:
             if pattern.search(payload):
@@ -139,7 +134,19 @@ def evaluate_fast_path(
             reasons.extend(url_reasons)
     else:
         score, reasons = _url_reasons(payload)
-    score = min(score, 100)
+    return min(score, 100), reasons
+
+
+def evaluate_fast_path(
+    request: CheckRequest, *, artifact_hash: str | None = None
+) -> DecisionRecord:
+    payload = request.text if request.kind.value == "message" else request.url
+    if payload is None:
+        raise ValueError("check payload missing")
+    score, reasons = score_fast_path(request)
+    limits = [
+        "rule-based fast path; no deep analysis or link fetch; not proof of fraud; not a guarantee"
+    ]
     digest = artifact_hash or _artifact_hash(request.kind.value, payload)
     if score >= _HIGH:
         band = RiskBand.HIGH

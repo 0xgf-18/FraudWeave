@@ -1,10 +1,11 @@
-"""Citizen check endpoints: authenticated fast-path decisions with ownership checks."""
+"""Citizen check endpoints: Risk Core fast path with cache and ownership checks."""
 
 from __future__ import annotations
 
-from uuid import UUID
+from datetime import UTC, datetime
+from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -14,7 +15,8 @@ from app.db.models import DecisionRow
 from app.domain.checks import CheckRequest
 from app.domain.decisions import DecisionRecord
 from app.services.auth import AuthContext
-from app.services.risk_fastpath import evaluate_fast_path
+from app.services.decision_cache import InMemoryDecisionCache
+from app.services.risk_core import decision_cache_key, evaluate_risk_core
 
 router = APIRouter(prefix="/checks", tags=["checks"])
 
@@ -22,10 +24,25 @@ router = APIRouter(prefix="/checks", tags=["checks"])
 @router.post("", response_model=DecisionRecord, status_code=status.HTTP_201_CREATED)
 async def create_check(
     body: CheckRequest,
+    request: Request,
     ctx: AuthContext = Depends(get_current_device),
     db: AsyncSession = Depends(get_db_session),
 ) -> DecisionRecord:
-    record = evaluate_fast_path(body)
+    cache: InMemoryDecisionCache = request.app.state.decision_cache
+    key = decision_cache_key(body)
+    record = cache.get(key)
+    if record is None:
+        record = evaluate_risk_core(
+            body,
+            blocklist=request.app.state.blocklist,
+            identifiers=request.app.state.intel_identifiers,
+        )
+        cache.set(key, record)
+    else:
+        now = datetime.now(UTC)
+        record = record.model_copy(
+            update={"decision_id": str(uuid4()), "created_at": now, "updated_at": now}
+        )
     row = DecisionRow(
         decision_id=UUID(record.decision_id),
         device_id=ctx.device_id,

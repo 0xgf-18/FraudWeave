@@ -29,6 +29,7 @@ def test_contract_is_versioned_and_has_health_and_ready() -> None:
         "/api/v1/devices/me",
         "/api/v1/checks",
         "/api/v1/checks/{decision_id}",
+        "/api/v1/intel/blocklist/delta",
     ):
         assert path in spec["paths"]
     assert spec["components"]["securitySchemes"]["HTTPBearer"]["scheme"] == "bearer"

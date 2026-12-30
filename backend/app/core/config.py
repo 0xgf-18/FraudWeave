@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     refresh_ttl_seconds: int = 2_592_000
     auth_rate_limit: int = 20
     auth_rate_window_seconds: int = 60
+    blocklist_data_path: str = "data/seed_intel.json"
+    decision_cache_ttl_seconds: int = 300
 
 
 @lru_cache

@@ -9,6 +9,7 @@ import secrets
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
@@ -22,9 +23,12 @@ from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.readiness import DependencyProbe, ReadinessProbe
+from app.security.identifiers import HmacIdentifierService, HmacKeyring
 from app.security.rate_limit import InMemoryRateLimiter
 from app.security.tokens import TokenService
 from app.services.auth import AuthService
+from app.services.blocklist import BlocklistStore
+from app.services.decision_cache import InMemoryDecisionCache
 
 logger = logging.getLogger("scamstop.request")
 _REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
@@ -90,6 +94,27 @@ def create_app(
             refresh_ttl_seconds=app_settings.refresh_ttl_seconds,
         ),
     )
+    if app_settings.hmac_keys:
+        keyring = HmacKeyring.from_json(app_settings.hmac_keys, app_settings.hmac_active_version)
+    elif app_settings.environment in {"staging", "production"}:
+        raise RuntimeError("SCAMSTOP_HMAC_KEYS is required outside dev/test")
+    else:
+        keyring = HmacKeyring(
+            keys={app_settings.hmac_active_version: secrets.token_bytes(32)},
+            active_version=app_settings.hmac_active_version,
+        )
+    intel_identifiers = HmacIdentifierService(keyring, purpose="intel_blocklist")
+    seed_path = Path(app_settings.blocklist_data_path)
+    if seed_path.exists():
+        blocklist = BlocklistStore.from_seed(seed_path, intel_identifiers)
+    else:
+        blocklist = BlocklistStore(
+            version="empty",
+            previous_version="empty",
+            entries={},
+            added_since_previous=[],
+            removed_since_previous=[],
+        )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -115,6 +140,11 @@ def create_app(
     app.state.session_factory = session_factory
     app.state.auth_service = auth_service
     app.state.auth_rate_limiter = InMemoryRateLimiter()
+    app.state.blocklist = blocklist
+    app.state.intel_identifiers = intel_identifiers
+    app.state.decision_cache = InMemoryDecisionCache(
+        ttl_seconds=app_settings.decision_cache_ttl_seconds
+    )
     app.add_middleware(RequestContextMiddleware)
     install_error_handlers(app)
     app.include_router(api_router, prefix=app_settings.api_v1_prefix)

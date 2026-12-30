@@ -1,0 +1,17 @@
+{
+  "version": "seed-2026.12.1",
+  "previous_version": "seed-2026.12.0",
+  "sources": ["public fraud advisories (synthetic examples)", "ScamStop seed data"],
+  "note": "Domains use RFC 2606 .example; phone numbers are fabricated for seeding. Replace with reviewed public advisories before pilot.",
+  "indicators": [
+    {"kind": "domain", "value": "easypaisa-verify.example", "category": "fake_wallet_kyc", "weight": 55},
+    {"kind": "domain", "value": "jazzcash-prize.example", "category": "fake_prize", "weight": 50},
+    {"kind": "domain", "value": "bank-alert.example", "category": "fake_bank_alert", "weight": 45},
+    {"kind": "domain", "value": "fbr-refund.example", "category": "fake_tax_refund", "weight": 45},
+    {"kind": "phone", "value": "03000000001", "category": "fake_helpline", "weight": 45},
+    {"kind": "phone", "value": "03000000002", "category": "fake_courier", "weight": 40}
+  ],
+  "removed_raw": [
+    {"kind": "domain", "value": "old-phish.example"}
+  ]
+}

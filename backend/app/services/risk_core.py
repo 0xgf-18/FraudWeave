@@ -1,0 +1,215 @@
+"""Risk Core v1: multilingual rules + HMAC blocklist lookup + abstain."""
+
+from __future__ import annotations
+
+import re
+from urllib.parse import urlsplit
+
+from app.domain.checks import CheckRequest
+from app.domain.decisions import (
+    DecisionRecord,
+    DecisionStatus,
+    Reason,
+    ReasonCode,
+    RiskBand,
+)
+from app.security.identifiers import HmacIdentifierService, IdentifierKind
+from app.services.blocklist import BlocklistStore
+from app.services.risk_fastpath import (
+    _URL_RE,
+    MODEL_VERSION,
+    POLICY_VERSION,
+    _artifact_hash,
+    score_fast_path,
+)
+
+RULESET_VERSION = "rules-core-0.2.0"
+_HIGH = 60
+_SUSPICIOUS = 30
+_PHONE_RE = re.compile(r"(?<!\d)(?:\+?92|0)?3\d{2}[\s-]?\d{7}(?!\d)")
+_EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
+    (
+        ReasonCode.OTP_REQUESTED,
+        35,
+        re.compile(
+            r"(او\s*ٹی\s*پی|اوٹیپی|کوڈ\s*(بھیج|شیئر|بتا)|کوڈ\s*بتائیں|کوڈ\s*بھیجیں|"
+            r"otp\s*(bhej|bata|share)|code\s*(bhejo|bhej|bata|batao|share)|"
+            r"shar(e|ing)\s+(the\s+|your\s+)?(code|otp|pin))",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.CREDENTIAL_REQUEST,
+        30,
+        re.compile(
+            r"(پاس\s*ورڈ|پن\s*کوڈ|کارڈ\s*نمبر|اسکرین\s*شیئر|کوئی\s*ایپ\s*انسٹال|"
+            r"mpin|cvv|pin\s*(bhej|bata)|screen\s*(share|sharing)|install\s+(this|any)\s*app)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.IMPERSONATION_LANGUAGE,
+        20,
+        re.compile(
+            r"(بینک|جاز\s*کیش|ایزی\s*پیسہ|نادرا|ایف\s*آئی\s*اے|ہیلپ\s*لائن|"
+            r"اکاؤنٹ\s*(بلاک|بند|منجمد)|بلاک\s*ہو\s*جائے|بند\s*ہو\s*جائے|"
+            r"account\s*(will\s*be\s*)?(block|suspend|freeze)|kyc\s*(update|complete)|"
+            r"sim\s*(block|band))",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.PRIZE_OR_INVESTMENT_LURE,
+        30,
+        re.compile(
+            r"(انعام|قرعہ\s*اندازی|لکی\s*ڈرا|انویسٹمنٹ|منافع|ڈبل|بونس|لٹری|"
+            r"investment|trading|crypto|profit|return|double\s+your|bonus|lucky\s*draw)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.JOB_OR_LOAN_LURE,
+        30,
+        re.compile(
+            r"(part[\s-]?time\s*(job|work)|work\s*from\s*home|paid\s*task|daily\s*earning|"
+            r"salary|naukri|nokri|kamai|easy\s*loan|instant\s*loan|qarz|advance\s*fee|"
+            r"security\s*fee|registration\s*fee|ٹائم\s*جاب|نوکری|کمائی|قرض|فیس)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.PARCEL_OR_BILL_LURE,
+        30,
+        re.compile(
+            r"(parcel|courier|delivery\s*fee|customs\s*(duty|fee)|shipment|"
+            r"electricity\s*bill|bijli\s*bill|wapda|e-?challan|tax\s*refund|fbr\s*refund|"
+            r"پارسل|کورئیر|ڈیلیوری|بجلی\s*بل|ٹیکس|چالان|بل\s*جمع)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        ReasonCode.URGENCY_LANGUAGE,
+        10,
+        re.compile(
+            r"(فوری|جلد|ابھی|آج\s*ہی|ورنہ|jaldi|foran|abhi|warna|last\s*chance|today\s*only|"
+            r"act\s*now|within\s+\d+\s*(minutes|hours))",
+            re.IGNORECASE,
+        ),
+    ),
+]
+
+
+def _candidates(request: CheckRequest) -> list[tuple[IdentifierKind, str]]:
+    found: list[tuple[IdentifierKind, str]] = []
+    if request.kind.value == "link" and request.url:
+        host = urlsplit(request.url).hostname
+        if host:
+            found.append((IdentifierKind.DOMAIN, host))
+        return found
+    text = request.text or ""
+    for url in _URL_RE.findall(text):
+        host = urlsplit(url).hostname
+        if host:
+            found.append((IdentifierKind.DOMAIN, host))
+    for phone in _PHONE_RE.findall(text):
+        found.append((IdentifierKind.PHONE, phone))
+    return found
+
+
+def _dedupe(reasons: list[Reason]) -> list[Reason]:
+    seen: set[tuple[str, str | None]] = set()
+    out: list[Reason] = []
+    for reason in reasons:
+        key = (reason.code.value, reason.evidence_ref)
+        if key not in seen:
+            seen.add(key)
+            out.append(reason)
+    return out
+
+
+def decision_cache_key(request: CheckRequest) -> str:
+    payload = request.text if request.kind.value == "message" else request.url
+    if payload is None:
+        raise ValueError("check payload missing")
+    return f"{RULESET_VERSION}:{_artifact_hash(request.kind.value, payload)}"
+
+
+def evaluate_risk_core(
+    request: CheckRequest,
+    *,
+    blocklist: BlocklistStore | None = None,
+    identifiers: HmacIdentifierService | None = None,
+) -> DecisionRecord:
+    payload = request.text if request.kind.value == "message" else request.url
+    if payload is None:
+        raise ValueError("check payload missing")
+    base_score, reasons = score_fast_path(request)
+    score = base_score
+    if request.kind.value == "message":
+        for code, weight, pattern in _EXTRA_RULES:
+            if pattern.search(payload):
+                score += weight
+                reasons.append(Reason(code=code, evidence_ref="text:rule"))
+    candidates = _candidates(request)
+    hits = 0
+    if blocklist is not None and identifiers is not None:
+        for kind, value in candidates:
+            indicator = blocklist.lookup(kind, value, identifiers)
+            if indicator is not None:
+                hits += 1
+                score += indicator.weight
+                reasons.append(
+                    Reason(code=ReasonCode.REPORTED_INDICATOR, evidence_ref="intel:blocklist")
+                )
+    reasons = _dedupe(reasons)
+    score = min(score, 100)
+    digest = _artifact_hash(request.kind.value, payload)
+    limits = [
+        "rule-based risk core; no deep link fetch or image forensics; "
+        "not proof of fraud; not a guarantee"
+    ]
+    if blocklist is not None:
+        limits.append(f"intel blocklist {blocklist.version}; exact identifier hashes only")
+    words = payload.split()
+    if request.kind.value == "message" and not candidates and len(words) < 2 and not reasons:
+        return DecisionRecord(
+            artifact_hash=digest,
+            status=DecisionStatus.INCONCLUSIVE,
+            risk_band=RiskBand.UNKNOWN,
+            confidence=None,
+            reasons=[Reason(code=ReasonCode.SHORT_MESSAGE_ABSTAIN)],
+            recommended_next_step=(
+                "Not enough context. Paste the full message or verify the sender independently."
+            ),
+            limits=limits,
+            ruleset_version=RULESET_VERSION,
+            model_version=MODEL_VERSION,
+            policy_version=POLICY_VERSION,
+        )
+    if score >= _HIGH:
+        band, step = (
+            RiskBand.HIGH,
+            "Do not share codes, install apps, or pay. Verify in your own bank/wallet app.",
+        )
+    elif score >= _SUSPICIOUS:
+        band, step = (
+            RiskBand.SUSPICIOUS,
+            "Slow down: verify sender and payment independently before acting.",
+        )
+    else:
+        band, step = (
+            RiskBand.LOW,
+            "No indicators matched. This is not a guarantee; verify money in your own app.",
+        )
+    return DecisionRecord(
+        artifact_hash=digest,
+        status=DecisionStatus.PROVISIONAL,
+        risk_band=band,
+        confidence=None,
+        reasons=reasons,
+        recommended_next_step=step,
+        limits=limits + ([] if reasons else ["no indicators matched"]),
+        ruleset_version=RULESET_VERSION,
+        model_version=MODEL_VERSION,
+        policy_version=POLICY_VERSION,
+    )

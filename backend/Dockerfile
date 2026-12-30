@@ -8,6 +8,7 @@ WORKDIR /app
 COPY pyproject.toml ./
 COPY app ./app
 COPY migrations ./migrations
+COPY data ./data
 COPY alembic.ini ./
 
 RUN pip install --no-cache-dir . && \

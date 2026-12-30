@@ -233,6 +233,61 @@
         }
       }
     },
+    "/api/v1/intel/blocklist/delta": {
+      "get": {
+        "tags": [
+          "intel"
+        ],
+        "summary": "Blocklist Delta",
+        "operationId": "blocklist_delta_api_v1_intel_blocklist_delta_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlocklistDelta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "tags": [
@@ -280,6 +335,80 @@
   },
   "components": {
     "schemas": {
+      "AddedIndicator": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "weight": {
+            "type": "integer",
+            "title": "Weight"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "token",
+          "category",
+          "weight"
+        ],
+        "title": "AddedIndicator"
+      },
+      "BlocklistDelta": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "full": {
+            "type": "boolean",
+            "title": "Full"
+          },
+          "added": {
+            "items": {
+              "$ref": "#/components/schemas/AddedIndicator"
+            },
+            "type": "array",
+            "title": "Added"
+          },
+          "removed": {
+            "items": {
+              "$ref": "#/components/schemas/RemovedIndicator"
+            },
+            "type": "array",
+            "title": "Removed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "since",
+          "full",
+          "added",
+          "removed"
+        ],
+        "title": "BlocklistDelta"
+      },
       "CheckKind": {
         "type": "string",
         "enum": [
@@ -561,11 +690,15 @@
           "shortener_chain",
           "impersonation_language",
           "prize_or_investment_lure",
+          "job_or_loan_lure",
+          "parcel_or_bill_lure",
           "credential_request",
           "url_uses_http",
           "ip_literal_url",
           "punycode_domain",
           "url_userinfo",
+          "reported_indicator",
+          "short_message_abstain",
           "insufficient_evidence",
           "analyzer_unavailable",
           "manual_review_required",
@@ -588,6 +721,24 @@
           "refresh_token"
         ],
         "title": "RefreshRequest"
+      },
+      "RemovedIndicator": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "token"
+        ],
+        "title": "RemovedIndicator"
       },
       "RevokeResponse": {
         "properties": {
