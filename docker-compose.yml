@@ -35,6 +35,7 @@ services:
       SCAMSTOP_DATABASE_URL: postgresql+asyncpg://scamstop:scamstop_dev_only@postgres:5432/scamstop
       SCAMSTOP_REDIS_URL: redis://redis:6379/0
       SCAMSTOP_HMAC_KEYS: '{"v1":"REPLACE_WITH_BASE64_32_BYTE_DEV_KEY"}'
+      SCAMSTOP_JWT_SECRET: "REPLACE_WITH_48_BYTE_RANDOM_DEV_SECRET"
     command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "127.0.0.1:8000:8000"

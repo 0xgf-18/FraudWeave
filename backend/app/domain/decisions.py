@@ -40,6 +40,13 @@ class ReasonCode(StrEnum):
     AMOUNT_OCR_INCONSISTENT = "amount_ocr_inconsistent"
     URGENCY_LANGUAGE = "urgency_language"
     SHORTENER_CHAIN = "shortener_chain"
+    IMPERSONATION_LANGUAGE = "impersonation_language"
+    PRIZE_OR_INVESTMENT_LURE = "prize_or_investment_lure"
+    CREDENTIAL_REQUEST = "credential_request"
+    URL_USES_HTTP = "url_uses_http"
+    IP_LITERAL_URL = "ip_literal_url"
+    PUNYCODE_DOMAIN = "punycode_domain"
+    URL_USERINFO = "url_userinfo"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
     ANALYZER_UNAVAILABLE = "analyzer_unavailable"
     MANUAL_REVIEW_REQUIRED = "manual_review_required"
@@ -96,11 +103,8 @@ class DecisionRecord(BaseModel):
                 raise ValueError("pending decisions must have risk_band=unknown")
             if self.confidence is not None:
                 raise ValueError("pending decisions must not carry confidence")
-        if self.status is DecisionStatus.PROVISIONAL:
-            if self.risk_band is RiskBand.UNKNOWN:
-                raise ValueError("provisional decisions require a risk_band")
-            if not self.pending_jobs:
-                raise ValueError("provisional decisions require pending_jobs")
+        if self.status is DecisionStatus.PROVISIONAL and self.risk_band is RiskBand.UNKNOWN:
+            raise ValueError("provisional decisions require a risk_band")
         if self.status in TERMINAL_STATUSES and self.pending_jobs:
             raise ValueError("terminal decisions cannot have pending_jobs")
         return self

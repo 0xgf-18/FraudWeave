@@ -8,7 +8,15 @@ Android client (Kotlin + Jetpack Compose + Material 3) starts in W9.
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W0
+## Current status: W1–2 complete
+
+Auth + fast-path checks shipped: device register, 15-min access JWT, rotating
+refresh tokens (reuse revokes family), session revocation, rate limiting,
+`POST /api/v1/checks` rule-based provisional decisions, owner-only check reads,
+migration 0002 device sessions. 36 tests, 93% coverage, local HTTP check p95
+24 ms. Details: `docs/w1-2-acceptance.md`.
+
+## W0 baseline
 
 - [x] Git repo + architecture ADR
 - [x] Threat model and trust boundaries

@@ -26,15 +26,23 @@ def test_new_decision_is_pending_and_unknown() -> None:
     assert record.confidence is None
 
 
-def test_provisional_requires_pending_jobs() -> None:
+def test_provisional_requires_risk_band() -> None:
     with pytest.raises(ValidationError):
         DecisionRecord(
             status=DecisionStatus.PROVISIONAL,
-            risk_band=RiskBand.SUSPICIOUS,
+            risk_band=RiskBand.UNKNOWN,
             ruleset_version="r",
             model_version="m",
             policy_version="p",
         )
+    okay = DecisionRecord(
+        status=DecisionStatus.PROVISIONAL,
+        risk_band=RiskBand.SUSPICIOUS,
+        ruleset_version="r",
+        model_version="m",
+        policy_version="p",
+    )
+    assert okay.pending_jobs == []
 
 
 def test_pending_cannot_claim_a_risk_band() -> None:

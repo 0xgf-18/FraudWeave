@@ -12,6 +12,8 @@ dependencies = [
   "asyncpg>=0.29,<1",
   "alembic>=1.13,<2",
   "redis>=5.0,<7",
+  "pyjwt>=2.9,<3",
+  "aiosqlite>=0.20,<1",
 ]
 
 [project.optional-dependencies]
@@ -38,7 +40,8 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S"]
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"tests/*" = ["S101", "S105"]
+"app/api/*" = ["B008"]
 
 [tool.mypy]
 python_version = "3.12"

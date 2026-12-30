@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import secrets
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
@@ -12,14 +13,18 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
 from redis.asyncio import Redis
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncEngine, async_sessionmaker, create_async_engine
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app import __version__
+from app.api.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.readiness import DependencyProbe, ReadinessProbe
+from app.security.rate_limit import InMemoryRateLimiter
+from app.security.tokens import TokenService
+from app.services.auth import AuthService
 
 logger = logging.getLogger("scamstop.request")
 _REQUEST_ID_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
@@ -63,25 +68,41 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         return response
 
 
-def create_app(settings: Settings | None = None, probe: ReadinessProbe | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    probe: ReadinessProbe | None = None,
+    engine: AsyncEngine | None = None,
+) -> FastAPI:
     app_settings = settings or get_settings()
     configure_logging(app_settings.log_level)
+    jwt_secret = app_settings.jwt_secret
+    if not jwt_secret:
+        if app_settings.environment in {"staging", "production"}:
+            raise RuntimeError("SCAMSTOP_JWT_SECRET is required outside dev/test")
+        jwt_secret = secrets.token_urlsafe(48)
+    db_engine = engine or create_async_engine(app_settings.database_url, pool_pre_ping=True)
+    session_factory = async_sessionmaker(db_engine, expire_on_commit=False)
+    auth_service = AuthService(
+        session_factory,
+        TokenService(
+            jwt_secret,
+            access_ttl_seconds=app_settings.access_ttl_seconds,
+            refresh_ttl_seconds=app_settings.refresh_ttl_seconds,
+        ),
+    )
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        engine: AsyncEngine | None = None
         redis: Redis | None = None
         if app.state.probe is None:
-            engine = create_async_engine(app_settings.database_url, pool_pre_ping=True)
             redis = Redis.from_url(app_settings.redis_url, decode_responses=True)
-            app.state.probe = DependencyProbe(engine, redis)
+            app.state.probe = DependencyProbe(db_engine, redis)
         try:
             yield
         finally:
             if redis is not None:
                 await redis.aclose()
-            if engine is not None:
-                await engine.dispose()
+            await db_engine.dispose()
 
     app = FastAPI(
         title=app_settings.app_name,
@@ -91,8 +112,12 @@ def create_app(settings: Settings | None = None, probe: ReadinessProbe | None = 
     )
     app.state.settings = app_settings
     app.state.probe = probe
+    app.state.session_factory = session_factory
+    app.state.auth_service = auth_service
+    app.state.auth_rate_limiter = InMemoryRateLimiter()
     app.add_middleware(RequestContextMiddleware)
     install_error_handlers(app)
+    app.include_router(api_router, prefix=app_settings.api_v1_prefix)
 
     @app.get("/healthz", tags=["ops"], summary="Liveness (no dependencies)")
     async def healthz() -> dict[str, str]:

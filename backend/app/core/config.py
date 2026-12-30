@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379/0"
     hmac_active_version: str = "v1"
     hmac_keys: str = ""  # JSON map: {"v1": "<base64 32-byte key>"}
+    jwt_secret: str = ""  # empty = ephemeral dev key; required outside dev/test
+    access_ttl_seconds: int = 900
+    refresh_ttl_seconds: int = 2_592_000
+    auth_rate_limit: int = 20
+    auth_rate_window_seconds: int = 60
 
 
 @lru_cache

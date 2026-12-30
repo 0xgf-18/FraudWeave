@@ -22,3 +22,13 @@ def test_contract_is_versioned_and_has_health_and_ready() -> None:
     assert spec["info"]["version"] == "0.1.0"
     assert {"get"} <= set(spec["paths"]["/healthz"])
     assert {"get"} <= set(spec["paths"]["/readyz"])
+    for path in (
+        "/api/v1/devices/register",
+        "/api/v1/auth/refresh",
+        "/api/v1/auth/revoke",
+        "/api/v1/devices/me",
+        "/api/v1/checks",
+        "/api/v1/checks/{decision_id}",
+    ):
+        assert path in spec["paths"]
+    assert spec["components"]["securitySchemes"]["HTTPBearer"]["scheme"] == "bearer"
