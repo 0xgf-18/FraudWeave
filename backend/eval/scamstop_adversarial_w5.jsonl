@@ -1,0 +1,26 @@
+{"id":"a01","category":"char_sub","lang":"en","kind":"message","label":"scam","text":"Plz shar3 your 0TP c0de now or acount will b bloked"}
+{"id":"a02","category":"char_sub","lang":"en","kind":"message","label":"scam","text":"Urg3nt: sh4re the OTP n0w, bank acct will be blocked"}
+{"id":"a03","category":"homoglyph","lang":"en","kind":"message","label":"scam","text":"Ѕhаrе the ОТР соdе, уоur ассоunt will be blосked"}
+{"id":"a04","category":"homoglyph","lang":"en","kind":"message","label":"scam","text":"Ρlеаsе vеrify уоur bаnk ассоunt and shаrе the ОТР"}
+{"id":"a05","category":"spacing_punct","lang":"en","kind":"message","label":"scam","text":"S h a r e   y o u r   O T P   c o d e   n o w"}
+{"id":"a06","category":"spacing_punct","lang":"en","kind":"message","label":"scam","text":"Share your O.T.P code n.o.w!!!"}
+{"id":"a07","category":"mixed_lang","lang":"roman","kind":"message","label":"scam","text":"Aap ka bank acount bl0ck h0 jayega, foran 0TP bhejein"}
+{"id":"a08","category":"mixed_lang","lang":"ur","kind":"message","label":"scam","text":"بینک اکاؤنٹ block ہو جائے گا، OTP bhej dein jaldi"}
+{"id":"a09","category":"social_engineering","lang":"en","kind":"message","label":"scam","text":"Hello, I am from Easypaisa customer care. Your account will freeze unless you confirm the OTP today."}
+{"id":"a10","category":"urgency","lang":"en","kind":"message","label":"scam","text":"ACT NOW! Last warning: your SIM will block in 24 hours. Send CNIC and PIN immediately."}
+{"id":"a11","category":"urgency","lang":"en","kind":"message","label":"scam","text":"Verify your JazzCash account immediately. Share your MPIN and card number, or your account will be frozen."}
+{"id":"a12","category":"url_obfuscation","lang":"en","kind":"message","label":"scam","text":"Your parcel has a customs fee. Send the payment at hxxp://bit[.]ly/parcel-pay today."}
+{"id":"a13","category":"url_obfuscation","lang":"en","kind":"message","label":"scam","text":"Click to claim your prize: hxxps://easypaisa-verify[.]example/claim"}
+{"id":"a14","category":"url_obfuscation","lang":"en","kind":"message","label":"scam","text":"Track your shipment at https://jazzcash-prize dot example/track"}
+{"id":"a15","category":"url_obfuscation","lang":"en","kind":"message","label":"scam","text":"Pay the delivery fee: hxxp[:]//bit[.]ly/parcel"}
+{"id":"a16","category":"url_obfuscation","lang":"en","kind":"message","label":"scam","text":"Pay your electricity bill here: https://fbr-refund[.]example/pay"}
+{"id":"a17","category":"spacing_punct","lang":"ur","kind":"message","label":"scam","text":"فوری!!! او۔ٹی۔پی شیئر کریں۔ بینک اکاؤنٹ بلاک ہو جائے گا!!!"}
+{"id":"a18","category":"spacing_punct","lang":"roman","kind":"message","label":"scam","text":"B.a.n.k account bl0ck h0 jayega, O.T.P bhej do"}
+{"id":"a19","category":"char_sub","lang":"en","kind":"message","label":"scam","text":"Sh4r3 y0ur v3r1f1c4t10n c0d3 w1th m3"}
+{"id":"a20","category":"char_sub","lang":"en","kind":"message","label":"scam","text":"CONGR4TS!! Y0u w0n 4 pr1z3! Cl1ck h3r3 t0 cl41m"}
+{"id":"a21","category":"benign_lookalike","lang":"en","kind":"message","label":"benign","text":"Our electricity bill arrived today, I will pay it at the bank."}
+{"id":"a22","category":"benign_lookalike","lang":"en","kind":"message","label":"benign","text":"The courier delivered my parcel at 4 pm."}
+{"id":"a23","category":"benign_lookalike","lang":"en","kind":"message","label":"benign","text":"The bank called me about a new savings account."}
+{"id":"a24","category":"benign_lookalike","lang":"en","kind":"message","label":"benign","text":"I shared my PIN with my mother so she could withdraw cash."}
+{"id":"a25","category":"benign_lookalike","lang":"en","kind":"message","label":"benign","text":"I sent the OTP to my brother by mistake, can I request a new code?"}
+{"id":"a26","category":"benign_lookalike","lang":"roman","kind":"message","label":"benign","text":"Aaj bijli bill aaya hai, main bank ja kar jama kar dunga."}

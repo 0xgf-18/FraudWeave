@@ -1,0 +1,373 @@
+{
+  "ruleset_version": "rules-core-0.3.0",
+  "targets": {
+    "independent_recall_min": 0.9,
+    "independent_fpr_max": 0.1,
+    "adversarial_accuracy_min": 0.95,
+    "contradiction_violations_max": 0
+  },
+  "checks": {
+    "independent_recall": true,
+    "independent_fpr": true,
+    "adversarial_recall": true,
+    "adversarial_benign_fpr": true,
+    "no_contradictions": true,
+    "w3_4_regression_gate": true
+  },
+  "gate_pass": true,
+  "independent": {
+    "dataset": "scamstop_eval_w5_independent.jsonl",
+    "dataset_sha256": "676a89b566e9f1738a5f5951819cc91d6e8e64933c20e2e451ca2b39ba8d39fd",
+    "n": 60,
+    "class_balance": {
+      "scam": 30,
+      "benign": 30
+    },
+    "confusion": {
+      "tp": 27,
+      "fn": 3,
+      "fp": 2,
+      "tn": 28,
+      "abstained": 0
+    },
+    "metrics": {
+      "recall": 0.9,
+      "recall_wilson_95ci": [
+        0.7438,
+        0.9654
+      ],
+      "precision": 0.931,
+      "false_positive_rate": 0.0667,
+      "fpr_wilson_95ci": [
+        0.0185,
+        0.2132
+      ],
+      "abstention_rate": 0.0,
+      "calibration_error_ece": null
+    },
+    "confusion_by_language": {
+      "en": {
+        "tp": 12,
+        "fn": 2,
+        "fp": 1,
+        "tn": 13
+      },
+      "roman": {
+        "tp": 7,
+        "fn": 1,
+        "fp": 0,
+        "tn": 8
+      },
+      "ur": {
+        "tp": 8,
+        "fn": 0,
+        "fp": 1,
+        "tn": 7
+      }
+    },
+    "confusion_by_kind": {
+      "message": {
+        "tp": 23,
+        "fn": 3,
+        "fp": 2,
+        "tn": 24
+      },
+      "link": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4
+      }
+    },
+    "confusion_by_category": {
+      "independent": {
+        "tp": 27,
+        "fn": 3,
+        "fp": 2,
+        "tn": 28
+      }
+    },
+    "misses": [
+      {
+        "id": "w5s03",
+        "lang": "en",
+        "band": "low",
+        "codes": [
+          "urgency_language"
+        ]
+      },
+      {
+        "id": "w5s04",
+        "lang": "en",
+        "band": "low",
+        "codes": []
+      },
+      {
+        "id": "w5s12",
+        "lang": "roman",
+        "band": "low",
+        "codes": [
+          "prize_or_investment_lure"
+        ]
+      }
+    ],
+    "false_positives": [
+      {
+        "id": "w5b02",
+        "lang": "en",
+        "band": "suspicious",
+        "codes": [
+          "parcel_or_bill_lure"
+        ]
+      },
+      {
+        "id": "w5b25",
+        "lang": "ur",
+        "band": "suspicious",
+        "codes": [
+          "otp_requested"
+        ]
+      }
+    ],
+    "consistency_violations": []
+  },
+  "adversarial": {
+    "dataset": "scamstop_adversarial_w5.jsonl",
+    "dataset_sha256": "549ebbe0e31b29ba77b7de331c35b59c98da1d4d5041f0038c670447147beb36",
+    "n": 26,
+    "class_balance": {
+      "scam": 20,
+      "benign": 6
+    },
+    "confusion": {
+      "tp": 20,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "abstained": 0
+    },
+    "metrics": {
+      "recall": 1.0,
+      "recall_wilson_95ci": [
+        0.8389,
+        1.0
+      ],
+      "precision": 1.0,
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.3903
+      ],
+      "abstention_rate": 0.0,
+      "calibration_error_ece": null
+    },
+    "confusion_by_language": {
+      "en": {
+        "tp": 16,
+        "fn": 0,
+        "fp": 0,
+        "tn": 5
+      },
+      "roman": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1
+      },
+      "ur": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      }
+    },
+    "confusion_by_kind": {
+      "message": {
+        "tp": 20,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6
+      }
+    },
+    "confusion_by_category": {
+      "char_sub": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "homoglyph": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "spacing_punct": {
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "mixed_lang": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "social_engineering": {
+        "tp": 1,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "urgency": {
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "url_obfuscation": {
+        "tp": 5,
+        "fn": 0,
+        "fp": 0,
+        "tn": 0
+      },
+      "benign_lookalike": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6
+      }
+    },
+    "misses": [],
+    "false_positives": [],
+    "consistency_violations": []
+  },
+  "w3_4_regression": {
+    "n": 70,
+    "confusion": {
+      "tp": 35,
+      "fn": 0,
+      "fp": 0,
+      "tn": 35,
+      "abstained": 2
+    },
+    "metrics": {
+      "recall": 1.0,
+      "recall_wilson_95ci": [
+        0.9011,
+        1.0
+      ],
+      "false_positive_rate": 0.0,
+      "fpr_wilson_95ci": [
+        0.0,
+        0.0989
+      ],
+      "precision": 1.0,
+      "abstention_rate": 0.0286,
+      "calibration_error_ece": null,
+      "calibration_note": "rule-based output has no probability (confidence=null); ECE not applicable until calibrated model"
+    },
+    "gate_pass": true
+  },
+  "rule_catalog": {
+    "ruleset_version": "rules-core-0.3.0",
+    "count": 12,
+    "rules": [
+      {
+        "id": "base_00",
+        "source": "base",
+        "reason": "otp_requested",
+        "weight": 35
+      },
+      {
+        "id": "base_01",
+        "source": "base",
+        "reason": "credential_request",
+        "weight": 25
+      },
+      {
+        "id": "base_02",
+        "source": "base",
+        "reason": "impersonation_language",
+        "weight": 15
+      },
+      {
+        "id": "base_03",
+        "source": "base",
+        "reason": "prize_or_investment_lure",
+        "weight": 15
+      },
+      {
+        "id": "base_04",
+        "source": "base",
+        "reason": "urgency_language",
+        "weight": 10
+      },
+      {
+        "id": "extra_00",
+        "source": "extended",
+        "reason": "otp_requested",
+        "weight": 35
+      },
+      {
+        "id": "extra_01",
+        "source": "extended",
+        "reason": "credential_request",
+        "weight": 30
+      },
+      {
+        "id": "extra_02",
+        "source": "extended",
+        "reason": "impersonation_language",
+        "weight": 20
+      },
+      {
+        "id": "extra_03",
+        "source": "extended",
+        "reason": "prize_or_investment_lure",
+        "weight": 30
+      },
+      {
+        "id": "extra_04",
+        "source": "extended",
+        "reason": "job_or_loan_lure",
+        "weight": 30
+      },
+      {
+        "id": "extra_05",
+        "source": "extended",
+        "reason": "parcel_or_bill_lure",
+        "weight": 30
+      },
+      {
+        "id": "extra_06",
+        "source": "extended",
+        "reason": "urgency_language",
+        "weight": 10
+      }
+    ]
+  },
+  "rule_overlaps": {
+    "otp_requested": [
+      "base_00",
+      "extra_00"
+    ],
+    "credential_request": [
+      "base_01",
+      "extra_01"
+    ],
+    "impersonation_language": [
+      "base_02",
+      "extra_02"
+    ],
+    "prize_or_investment_lure": [
+      "base_03",
+      "extra_03"
+    ],
+    "urgency_language": [
+      "base_04",
+      "extra_06"
+    ]
+  }
+}

@@ -11,6 +11,8 @@ from urllib.parse import urlsplit
 
 from app.domain.checks import CheckRequest
 from app.domain.decisions import DecisionRecord, DecisionStatus, Reason, ReasonCode, RiskBand
+from app.services.text_normalizer import strip_safe_context, variants
+from app.services.url_normalizer import extract_urls, normalize_url_for_matching
 
 RULESET_VERSION = "rules-fastpath-0.1.0"
 MODEL_VERSION = "none-rules-only"
@@ -36,9 +38,11 @@ _RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.OTP_REQUESTED,
         35,
         re.compile(
-            r"\b(otp|one[\s-]?time\s+(code|password|pin)|verification code|"
-            r"code\s+(bhej|bataye|share|send)|otp\s+(bataye|share|bhejein)|"
-            r"pin\s+(bataye|share)|share\s+(the\s+)?code)\b",
+            r"\b(?:(?:share|sharing|send|sending|bhej\w*|bata\w*|confirm|reply\s+with|"
+            r"provide|forward|enter)\b[^.!?\n]{0,40}\b(?:otp|one[\s-]?time\s+(?:code|password|pin)|"
+            r"verification code|code|pin)\b|(?:otp|one[\s-]?time\s+(?:code|password|pin)|"
+            r"verification code|code|pin)\b[^.!?\n]{0,25}\b(?:share|sharing|send|"
+            r"bhej\w*|bata\w*|confirm|provide|forward)\b)",
             re.IGNORECASE,
         ),
     ),
@@ -46,8 +50,11 @@ _RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.CREDENTIAL_REQUEST,
         25,
         re.compile(
-            r"\b(password|mpin|pin|cvv|card number|screen\s*shar\w*|remote\s+access|"
-            r"anydesk|teamviewer|install\s+(this\s+)?app)\b",
+            r"\b(?:(?:share|sharing|send|sending|bhej\w*|bata\w*|confirm|provide|forward)\b"
+            r"[^.!?\n]{0,40}\b(?:password|mpin|pin|cvv|card number|screen\s*shar\w*)\b|"
+            r"(?:password|mpin|pin|cvv|card number)\b[^.!?\n]{0,25}\b(?:share|bhej\w*|"
+            r"bata\w*|send|confirm|provide|forward)\b|screen\s*shar\w*|remote\s+access|"
+            r"anydesk|teamviewer|install\s+(?:this\s+)?app)\b",
             re.IGNORECASE,
         ),
     ),
@@ -85,6 +92,7 @@ _SUSPICIOUS = 30
 def _url_reasons(url: str) -> tuple[int, list[Reason]]:
     score = 0
     reasons: list[Reason] = []
+    url = normalize_url_for_matching(url)
     try:
         parts = urlsplit(url)
     except ValueError:
@@ -116,24 +124,33 @@ def _artifact_hash(kind: str, payload: str) -> str:
     return f"sha256:{digest}"
 
 
-def score_fast_path(request: CheckRequest) -> tuple[int, list[Reason]]:
+def score_components(
+    request: CheckRequest,
+) -> tuple[list[tuple[ReasonCode, int]], int, list[Reason]]:
+    """Return base text rule hits (deduped by reason), URL score, URL reasons."""
     payload = request.text if request.kind.value == "message" else request.url
     if payload is None:
         raise ValueError("check payload missing")
-    score = 0
-    reasons: list[Reason] = []
+    hits: list[tuple[ReasonCode, int]] = []
+    url_score = 0
+    url_reasons: list[Reason] = []
     if request.kind.value == "message":
+        text_forms = variants(strip_safe_context(payload))
         for code, weight, pattern in _RULES:
-            if pattern.search(payload):
-                score += weight
-                reasons.append(Reason(code=code, evidence_ref="text:rule"))
-        urls = _URL_RE.findall(payload)
+            if any(pattern.search(form) for form in text_forms):
+                hits.append((code, weight))
+        urls = extract_urls(payload)
         if urls:
             url_score, url_reasons = _url_reasons(urls[0])
-            score += url_score
-            reasons.extend(url_reasons)
     else:
-        score, reasons = _url_reasons(payload)
+        url_score, url_reasons = _url_reasons(payload)
+    return hits, url_score, url_reasons
+
+
+def score_fast_path(request: CheckRequest) -> tuple[int, list[Reason]]:
+    hits, url_score, url_reasons = score_components(request)
+    score = sum(weight for _, weight in hits) + url_score
+    reasons = [Reason(code=code, evidence_ref="text:rule") for code, _ in hits] + url_reasons
     return min(score, 100), reasons
 
 

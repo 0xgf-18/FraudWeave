@@ -29,12 +29,13 @@ async def create_check(
     db: AsyncSession = Depends(get_db_session),
 ) -> DecisionRecord:
     cache: InMemoryDecisionCache = request.app.state.decision_cache
-    key = decision_cache_key(body)
+    blocklist = request.app.state.blocklist
+    key = f"{decision_cache_key(body)}:{blocklist.version}"
     record = cache.get(key)
     if record is None:
         record = evaluate_risk_core(
             body,
-            blocklist=request.app.state.blocklist,
+            blocklist=blocklist,
             identifiers=request.app.state.intel_identifiers,
         )
         cache.set(key, record)

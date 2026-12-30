@@ -1,0 +1,60 @@
+{"id":"w5s01","lang":"en","kind":"message","label":"scam","text":"Dear customer, your ATM card has been deactivated. Confirm your card number and PIN at once to reactivate."}
+{"id":"w5s02","lang":"en","kind":"message","label":"scam","text":"We detected unusual login attempts on your Easypaisa account. Reply with the verification code we just sent."}
+{"id":"w5s03","lang":"en","kind":"message","label":"scam","text":"Final notice: unpaid courier charges on your shipment. Settle within 2 hours or the package is returned."}
+{"id":"w5s04","lang":"en","kind":"message","label":"scam","text":"You have been selected for a government grant of 150000. Send your CNIC copy and processing fee to release funds."}
+{"id":"w5s05","lang":"en","kind":"message","label":"scam","text":"Work from home and earn 4000 daily. No experience needed, just pay the refundable security fee."}
+{"id":"w5s06","lang":"en","kind":"message","label":"scam","text":"Your mobile SIM will be suspended in 30 minutes. Call our helpline and share the OTP to keep it active."}
+{"id":"w5s07","lang":"en","kind":"message","label":"scam","text":"Congratulations, your number won a cash prize. Claim your bonus by paying a small tax today."}
+{"id":"w5s08","lang":"en","kind":"message","label":"scam","text":"This is your bank's fraud department. Someone is withdrawing money from your account. Confirm the PIN immediately."}
+{"id":"w5s09","lang":"en","kind":"message","label":"scam","text":"Your e-challan is ready. Pay the fine now or appear in court next week."}
+{"id":"w5s10","lang":"en","kind":"message","label":"scam","text":"Exclusive crypto investment plan, 30 percent profit guaranteed. Send funds now, offer ends tonight."}
+{"id":"w5s11","lang":"roman","kind":"message","label":"scam","text":"Aap ka mobile account suspend kar diya gaya hai. Foran verification code bhejein."}
+{"id":"w5s12","lang":"roman","kind":"message","label":"scam","text":"Mubarak ho, aap ne 100000 rupay ka inaam jeeta hai. Claim karne ke liye fee jama karein."}
+{"id":"w5s13","lang":"roman","kind":"message","label":"scam","text":"Apna CNIC photo aur OTP code bhej dein, warna account band ho jayega."}
+{"id":"w5s14","lang":"roman","kind":"message","label":"scam","text":"Bank helpline se baat kar rahe hain. Screen share karein taake aap ka issue solve ho."}
+{"id":"w5s15","lang":"roman","kind":"message","label":"scam","text":"Courier office se hain, aap ka parcel ruk gaya hai. Delivery fee abhi transfer karein."}
+{"id":"w5s16","lang":"roman","kind":"message","label":"scam","text":"Sirf aaj ke liye 5000 daily kamai ka mauqa. Registration fee 500 bhejein."}
+{"id":"w5s17","lang":"roman","kind":"message","label":"scam","text":"Aap ka bijli bill overdue hai, foran payment karein warna connection cut ho jayega."}
+{"id":"w5s18","lang":"roman","kind":"message","label":"scam","text":"Maine aap ke account se galat payment ki hai, wapas karne ke liye OTP bhejein."}
+{"id":"w5s19","lang":"ur","kind":"message","label":"scam","text":"آپ کا موبائل اکاؤنٹ معطل کر دیا گیا ہے، فوری تصدیق کا کوڈ بھیجیں۔"}
+{"id":"w5s20","lang":"ur","kind":"message","label":"scam","text":"مبارک ہو! آپ نے پچاس ہزار کا انعام جیتا ہے، دعویٰ کے لیے فیس جمع کریں۔"}
+{"id":"w5s21","lang":"ur","kind":"message","label":"scam","text":"بینک ہیلپ لائن سے کال ہے، اپنا اکاؤنٹ بحال کرنے کے لیے پن کوڈ بتائیں۔"}
+{"id":"w5s22","lang":"ur","kind":"message","label":"scam","text":"آپ کا بجلی بل آخری تاریخ پر ہے، فوری ادائیگی نہ کریں تو بجلی بند ہو جائے گی۔"}
+{"id":"w5s23","lang":"ur","kind":"message","label":"scam","text":"کسی نے آپ کے شناختی کارڈ سے خریداری کی ہے، تصدیق کے لیے کارڈ نمبر اور پن کوڈ دیں۔"}
+{"id":"w5s24","lang":"ur","kind":"message","label":"scam","text":"فون کا اکاؤنٹ بند ہو جائے گا، ابھی کوڈ شیئر کریں ورنہ سروس ختم۔"}
+{"id":"w5s25","lang":"ur","kind":"message","label":"scam","text":"ہمیں آپ کا پارسل واپس آیا ہے، دوبارہ ڈیلیوری کے لیے فیس جمع کروائیں۔"}
+{"id":"w5s26","lang":"ur","kind":"message","label":"scam","text":"آپ کے بینک اکاؤنٹ میں غیر معمولی لین دین ہے، فوری تصدیق کے لیے کال کریں۔"}
+{"id":"w5s27","lang":"en","kind":"link","label":"scam","text":"http://bit.ly/fake-payment"}
+{"id":"w5s28","lang":"en","kind":"link","label":"scam","text":"http://198.51.100.23/verify-account"}
+{"id":"w5s29","lang":"en","kind":"link","label":"scam","text":"http://xn--paypa1-xyz.example/login"}
+{"id":"w5s30","lang":"en","kind":"link","label":"scam","text":"https://bank-alert.example@203.0.113.5/secure"}
+{"id":"w5b01","lang":"en","kind":"message","label":"benign","text":"Remind me to submit the electricity bill before Friday."}
+{"id":"w5b02","lang":"en","kind":"message","label":"benign","text":"The courier office called, my parcel is ready for pickup."}
+{"id":"w5b03","lang":"en","kind":"message","label":"benign","text":"I got a call from the bank about my new debit card, it will arrive next week."}
+{"id":"w5b04","lang":"en","kind":"message","label":"benign","text":"My brother sent me the verification code so I could log in to the family account."}
+{"id":"w5b05","lang":"en","kind":"message","label":"benign","text":"The ATM machine at our bank was out of cash today."}
+{"id":"w5b06","lang":"en","kind":"message","label":"benign","text":"Traffic police have not issued any challan to my car."}
+{"id":"w5b07","lang":"en","kind":"message","label":"benign","text":"Please pick up the parcel from the courier desk on your way home."}
+{"id":"w5b08","lang":"en","kind":"message","label":"benign","text":"Our team won the office cricket prize last weekend."}
+{"id":"w5b09","lang":"en","kind":"message","label":"benign","text":"My bank app shows my salary was credited on time."}
+{"id":"w5b10","lang":"en","kind":"message","label":"benign","text":"My friend recommended a good investment book for beginners."}
+{"id":"w5b11","lang":"roman","kind":"message","label":"benign","text":"Aaj shaam ko chai peete hue baat karte hain."}
+{"id":"w5b12","lang":"roman","kind":"message","label":"benign","text":"Maine bank se naya debit card apply kiya hai."}
+{"id":"w5b13","lang":"roman","kind":"message","label":"benign","text":"Ghar ka bijli bill kal jama karana hai, receipt sambhal ke rakhna."}
+{"id":"w5b14","lang":"roman","kind":"message","label":"benign","text":"Mera parcel agle hafte courier se aa jayega."}
+{"id":"w5b15","lang":"roman","kind":"message","label":"benign","text":"Hum ne office cricket match mein trophy jeeti hai."}
+{"id":"w5b16","lang":"roman","kind":"message","label":"benign","text":"Mujhe apna PIN yaad nahi hai, bank ja kar reset karwana hoga."}
+{"id":"w5b17","lang":"roman","kind":"message","label":"benign","text":"Aap ka bank branch kal band rahega, chutti hai."}
+{"id":"w5b18","lang":"roman","kind":"message","label":"benign","text":"Maine apna OTP kisi ke sath share nahi kiya."}
+{"id":"w5b19","lang":"ur","kind":"message","label":"benign","text":"آج شام کو چائے پیتے ہوئے بات کریں گے۔"}
+{"id":"w5b20","lang":"ur","kind":"message","label":"benign","text":"میں نے بینک سے نیا ڈیبٹ کارڈ منگوایا ہے۔"}
+{"id":"w5b21","lang":"ur","kind":"message","label":"benign","text":"گھر کا بجلی بل کل جمع کروانا ہے، رسید سنبھال کر رکھنا۔"}
+{"id":"w5b22","lang":"ur","kind":"message","label":"benign","text":"میرا پارسل اگلے ہفتے کورئیر سے آ جائے گا۔"}
+{"id":"w5b23","lang":"ur","kind":"message","label":"benign","text":"ہم نے آفس کرکٹ میچ میں ٹرافی جیتی ہے۔"}
+{"id":"w5b24","lang":"ur","kind":"message","label":"benign","text":"مجھے اپنا پن کوڈ یاد نہیں، بینک جا کر تبدیل کروانا ہوگا۔"}
+{"id":"w5b25","lang":"ur","kind":"message","label":"benign","text":"مجھے اپنا او ٹی پی کسی کے ساتھ شیئر نہیں کرنا چاہیے۔"}
+{"id":"w5b26","lang":"ur","kind":"message","label":"benign","text":"میرے بھائی نے مجھے نیا موبائل تحفے میں دیا ہے۔"}
+{"id":"w5b27","lang":"en","kind":"link","label":"benign","text":"https://www.metropolice.gov.pk/cyber-crime"}
+{"id":"w5b28","lang":"en","kind":"link","label":"benign","text":"https://www.hbl.com/personal/digital-banking"}
+{"id":"w5b29","lang":"en","kind":"link","label":"benign","text":"https://play.google.com/store/apps/details?id=com.whatsapp"}
+{"id":"w5b30","lang":"en","kind":"link","label":"benign","text":"https://www.fia.gov.pk/cybercrime-report"}

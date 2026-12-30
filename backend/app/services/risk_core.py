@@ -16,14 +16,15 @@ from app.domain.decisions import (
 from app.security.identifiers import HmacIdentifierService, IdentifierKind
 from app.services.blocklist import BlocklistStore
 from app.services.risk_fastpath import (
-    _URL_RE,
     MODEL_VERSION,
     POLICY_VERSION,
     _artifact_hash,
-    score_fast_path,
+    score_components,
 )
+from app.services.text_normalizer import strip_safe_context, variants
+from app.services.url_normalizer import extract_urls, normalize_url_for_matching
 
-RULESET_VERSION = "rules-core-0.2.0"
+RULESET_VERSION = "rules-core-0.3.0"
 _HIGH = 60
 _SUSPICIOUS = 30
 _PHONE_RE = re.compile(r"(?<!\d)(?:\+?92|0)?3\d{2}[\s-]?\d{7}(?!\d)")
@@ -42,7 +43,10 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.CREDENTIAL_REQUEST,
         30,
         re.compile(
-            r"(پاس\s*ورڈ|پن\s*کوڈ|کارڈ\s*نمبر|اسکرین\s*شیئر|کوئی\s*ایپ\s*انسٹال|"
+            r"(?:(?:پاس\s*ورڈ|پن\s*کوڈ|کارڈ\s*نمبر|اسکرین\s*شیئر|کوئی\s*ایپ\s*انسٹال)"
+            r"[^۔.!?\n]{0,25}(?:بھیج|شیئر|بتا|فراہم|دیں|دے|کریں)|"
+            r"(?:بھیج|شیئر|بتا|فراہم|دیں|دے)[^۔.!?\n]{0,25}"
+            r"(?:پاس\s*ورڈ|پن\s*کوڈ|کارڈ\s*نمبر|اسکرین\s*شیئر)|"
             r"mpin|cvv|pin\s*(bhej|bata)|screen\s*(share|sharing)|install\s+(this|any)\s*app)",
             re.IGNORECASE,
         ),
@@ -63,7 +67,8 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         30,
         re.compile(
             r"(انعام|قرعہ\s*اندازی|لکی\s*ڈرا|انویسٹمنٹ|منافع|ڈبل|بونس|لٹری|"
-            r"investment|trading|crypto|profit|return|double\s+your|bonus|lucky\s*draw)",
+            r"crypto|profit|double\s+your|bonus|lucky\s*draw|"
+            r"(?:claim|won)[^.!?\n]{0,12}prize|prize[^.!?\n]{0,40}(?:claim|bonus|cash))",
             re.IGNORECASE,
         ),
     ),
@@ -72,7 +77,7 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         30,
         re.compile(
             r"(part[\s-]?time\s*(job|work)|work\s*from\s*home|paid\s*task|daily\s*earning|"
-            r"salary|naukri|nokri|kamai|easy\s*loan|instant\s*loan|qarz|advance\s*fee|"
+            r"naukri|nokri|kamai|easy\s*loan|instant\s*loan|qarz|advance\s*fee|"
             r"security\s*fee|registration\s*fee|ٹائم\s*جاب|نوکری|کمائی|قرض|فیس)",
             re.IGNORECASE,
         ),
@@ -81,9 +86,14 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.PARCEL_OR_BILL_LURE,
         30,
         re.compile(
-            r"(parcel|courier|delivery\s*fee|customs\s*(duty|fee)|shipment|"
-            r"electricity\s*bill|bijli\s*bill|wapda|e-?challan|tax\s*refund|fbr\s*refund|"
-            r"پارسل|کورئیر|ڈیلیوری|بجلی\s*بل|ٹیکس|چالان|بل\s*جمع)",
+            r"(delivery\s*fee|customs\s*(duty|fee)|tax\s*refund|fbr\s*refund|e-?challan|"
+            r"(?:parcel|courier|shipment|پارسل|کورئیر)[^.!?\n]{0,50}"
+            r"(?:fee|held|stuck|customs|return|office|ruk|فیس|کسٹم|روک|رک)|"
+            r"(?:fee|held|stuck|customs|office|فیس|کسٹم|روک|رک)[^.!?\n]{0,50}"
+            r"(?:parcel|courier|shipment|پارسل|کورئیر)|"
+            r"(?:electricity\s*bill|bijli\s*bill|بجلی\s*بل)[^.!?\n]{0,40}"
+            r"(?:overdue|last\s*warning|final\s*notice|disconnect|power\s*cut|آخری|بند)|"
+            r"ڈیلیوری\s*فیس)",
             re.IGNORECASE,
         ),
     ),
@@ -102,17 +112,18 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
 def _candidates(request: CheckRequest) -> list[tuple[IdentifierKind, str]]:
     found: list[tuple[IdentifierKind, str]] = []
     if request.kind.value == "link" and request.url:
-        host = urlsplit(request.url).hostname
+        host = urlsplit(normalize_url_for_matching(request.url)).hostname
         if host:
             found.append((IdentifierKind.DOMAIN, host))
         return found
     text = request.text or ""
-    for url in _URL_RE.findall(text):
+    for url in extract_urls(text):
         host = urlsplit(url).hostname
         if host:
             found.append((IdentifierKind.DOMAIN, host))
-    for phone in _PHONE_RE.findall(text):
-        found.append((IdentifierKind.PHONE, phone))
+    for form in variants(text):
+        for phone in _PHONE_RE.findall(form):
+            found.append((IdentifierKind.PHONE, phone))
     return found
 
 
@@ -143,20 +154,22 @@ def evaluate_risk_core(
     payload = request.text if request.kind.value == "message" else request.url
     if payload is None:
         raise ValueError("check payload missing")
-    base_score, reasons = score_fast_path(request)
-    score = base_score
+    base_hits, url_score, url_reasons = score_components(request)
+    weights: dict[ReasonCode, int] = {}
+    for code, weight in base_hits:
+        weights[code] = max(weights.get(code, 0), weight)
     if request.kind.value == "message":
+        text_forms = variants(strip_safe_context(payload))
         for code, weight, pattern in _EXTRA_RULES:
-            if pattern.search(payload):
-                score += weight
-                reasons.append(Reason(code=code, evidence_ref="text:rule"))
+            if any(pattern.search(form) for form in text_forms):
+                weights[code] = max(weights.get(code, 0), weight)
+    score = sum(weights.values()) + url_score
+    reasons = [Reason(code=code, evidence_ref="text:rule") for code in weights] + url_reasons
     candidates = _candidates(request)
-    hits = 0
     if blocklist is not None and identifiers is not None:
         for kind, value in candidates:
             indicator = blocklist.lookup(kind, value, identifiers)
             if indicator is not None:
-                hits += 1
                 score += indicator.weight
                 reasons.append(
                     Reason(code=ReasonCode.REPORTED_INDICATOR, evidence_ref="intel:blocklist")

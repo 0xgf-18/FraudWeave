@@ -35,8 +35,10 @@ jobs:
         run: bandit -q -r app
       - name: Tests
         run: pytest --cov=app --cov-report=term-missing
-      - name: Accuracy gate
-        run: python eval/run_eval.py --gate --out ../docs/accuracy-report-w3-4.json
+      - name: Accuracy gate (W3-4)
+        run: python eval/run_eval.py --gate --out ../docs/accuracy-report-w3-4-regression.json
+      - name: W5 generalization and adversarial gate
+        run: python eval/run_w5_eval.py --gate --out ../docs/w5-acceptance-report.json
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v2
         env:

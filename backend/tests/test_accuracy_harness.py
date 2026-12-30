@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+from app.services.risk_core import RULESET_VERSION
 from eval.run_eval import TARGET_FPR, TARGET_RECALL, run, wilson_interval
 
 
 def test_accuracy_gate_passes_on_frozen_set() -> None:
     report = run()
     assert report["gate_pass"] is True
-    assert report["ruleset_version"] == "rules-core-0.2.0"
+    assert report["ruleset_version"] == RULESET_VERSION
     assert report["n"] == 70
     assert report["class_balance"] == {"scam": 35, "benign": 35}
     metrics = report["metrics"]
