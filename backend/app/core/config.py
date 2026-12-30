@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     auth_rate_window_seconds: int = 60
     blocklist_data_path: str = "data/seed_intel.json"
     decision_cache_ttl_seconds: int = 300
+    evidence_dir: str = "data/evidence"
+    evidence_max_upload_bytes: int = 5 * 1024 * 1024
+    evidence_worker_timeout_seconds: float = 10.0
+    evidence_signing_key: str = ""  # base64 Ed25519 seed; empty = ephemeral dev/test key
 
 
 @lru_cache

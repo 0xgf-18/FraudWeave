@@ -41,6 +41,7 @@ def make_client(tmp_path: Path, *, ok: bool = True, **overrides: object) -> Test
         "environment": "test",
         "jwt_secret": TEST_JWT_SECRET,
         "auth_rate_limit": 1000,
+        "evidence_dir": str(tmp_path / "evidence"),
     }
     values.update(overrides)
     settings = Settings(**values)  # type: ignore[arg-type]

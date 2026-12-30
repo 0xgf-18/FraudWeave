@@ -1,373 +1,53 @@
 {
-  "openapi": "3.1.0",
-  "info": {
-    "title": "ScamStop API",
-    "version": "0.1.0"
-  },
-  "paths": {
-    "/api/v1/devices/register": {
-      "post": {
-        "tags": [
-          "auth"
-        ],
-        "summary": "Register Device",
-        "operationId": "register_device_api_v1_devices_register_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeviceRegisterRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TokenResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/refresh": {
-      "post": {
-        "tags": [
-          "auth"
-        ],
-        "summary": "Refresh Tokens",
-        "operationId": "refresh_tokens_api_v1_auth_refresh_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RefreshRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TokenResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/auth/revoke": {
-      "post": {
-        "tags": [
-          "auth"
-        ],
-        "summary": "Revoke Device",
-        "operationId": "revoke_device_api_v1_auth_revoke_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RevokeResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/devices/me": {
-      "get": {
-        "tags": [
-          "auth"
-        ],
-        "summary": "Device Identity",
-        "operationId": "device_identity_api_v1_devices_me_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MeResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/checks": {
-      "post": {
-        "tags": [
-          "checks"
-        ],
-        "summary": "Create Check",
-        "operationId": "create_check_api_v1_checks_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CheckRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DecisionRecord"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/checks/{decision_id}": {
-      "get": {
-        "tags": [
-          "checks"
-        ],
-        "summary": "Get Check",
-        "operationId": "get_check_api_v1_checks__decision_id__get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "decision_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Decision Id"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DecisionRecord"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/intel/blocklist/delta": {
-      "get": {
-        "tags": [
-          "intel"
-        ],
-        "summary": "Blocklist Delta",
-        "operationId": "blocklist_delta_api_v1_intel_blocklist_delta_get",
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "since",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "maxLength": 64
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Since"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BlocklistDelta"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/healthz": {
-      "get": {
-        "tags": [
-          "ops"
-        ],
-        "summary": "Liveness (no dependencies)",
-        "operationId": "healthz_healthz_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "type": "object",
-                  "title": "Response Healthz Healthz Get"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/readyz": {
-      "get": {
-        "tags": [
-          "ops"
-        ],
-        "summary": "Readiness (database + redis)",
-        "operationId": "readyz_readyz_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      }
-    }
-  },
   "components": {
     "schemas": {
       "AddedIndicator": {
         "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
           "kind": {
-            "type": "string",
-            "title": "Kind"
+            "title": "Kind",
+            "type": "string"
           },
           "token": {
-            "type": "string",
-            "title": "Token"
-          },
-          "category": {
-            "type": "string",
-            "title": "Category"
+            "title": "Token",
+            "type": "string"
           },
           "weight": {
-            "type": "integer",
-            "title": "Weight"
+            "title": "Weight",
+            "type": "integer"
           }
         },
-        "type": "object",
         "required": [
           "kind",
           "token",
           "category",
           "weight"
         ],
-        "title": "AddedIndicator"
+        "title": "AddedIndicator",
+        "type": "object"
       },
       "BlocklistDelta": {
         "properties": {
-          "version": {
-            "type": "string",
-            "title": "Version"
+          "added": {
+            "items": {
+              "$ref": "#/components/schemas/AddedIndicator"
+            },
+            "title": "Added",
+            "type": "array"
+          },
+          "full": {
+            "title": "Full",
+            "type": "boolean"
+          },
+          "removed": {
+            "items": {
+              "$ref": "#/components/schemas/RemovedIndicator"
+            },
+            "title": "Removed",
+            "type": "array"
           },
           "since": {
             "anyOf": [
@@ -380,26 +60,11 @@
             ],
             "title": "Since"
           },
-          "full": {
-            "type": "boolean",
-            "title": "Full"
-          },
-          "added": {
-            "items": {
-              "$ref": "#/components/schemas/AddedIndicator"
-            },
-            "type": "array",
-            "title": "Added"
-          },
-          "removed": {
-            "items": {
-              "$ref": "#/components/schemas/RemovedIndicator"
-            },
-            "type": "array",
-            "title": "Removed"
+          "version": {
+            "title": "Version",
+            "type": "string"
           }
         },
-        "type": "object",
         "required": [
           "version",
           "since",
@@ -407,17 +72,19 @@
           "added",
           "removed"
         ],
-        "title": "BlocklistDelta"
+        "title": "BlocklistDelta",
+        "type": "object"
       },
       "CheckKind": {
-        "type": "string",
         "enum": [
           "message",
           "link"
         ],
-        "title": "CheckKind"
+        "title": "CheckKind",
+        "type": "string"
       },
       "CheckRequest": {
+        "additionalProperties": false,
         "properties": {
           "kind": {
             "$ref": "#/components/schemas/CheckKind"
@@ -425,9 +92,9 @@
           "text": {
             "anyOf": [
               {
-                "type": "string",
                 "maxLength": 5000,
-                "minLength": 1
+                "minLength": 1,
+                "type": "string"
               },
               {
                 "type": "null"
@@ -438,9 +105,9 @@
           "url": {
             "anyOf": [
               {
-                "type": "string",
                 "maxLength": 2048,
-                "minLength": 1
+                "minLength": 1,
+                "type": "string"
               },
               {
                 "type": "null"
@@ -449,24 +116,21 @@
             "title": "Url"
           }
         },
-        "additionalProperties": false,
-        "type": "object",
         "required": [
           "kind"
         ],
-        "title": "CheckRequest"
+        "title": "CheckRequest",
+        "type": "object"
       },
       "DecisionRecord": {
+        "additionalProperties": false,
+        "description": "Stable contract returned by /api/v1/checks and stored for replay.",
         "properties": {
-          "decision_id": {
-            "type": "string",
-            "title": "Decision Id"
-          },
           "artifact_hash": {
             "anyOf": [
               {
-                "type": "string",
-                "pattern": "^sha256:[a-f0-9]{64}$"
+                "pattern": "^sha256:[a-f0-9]{64}$",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -474,20 +138,12 @@
             ],
             "title": "Artifact Hash"
           },
-          "status": {
-            "$ref": "#/components/schemas/DecisionStatus",
-            "default": "pending"
-          },
-          "risk_band": {
-            "$ref": "#/components/schemas/RiskBand",
-            "default": "unknown"
-          },
           "confidence": {
             "anyOf": [
               {
-                "type": "number",
                 "maximum": 1.0,
-                "minimum": 0.0
+                "minimum": 0.0,
+                "type": "number"
               },
               {
                 "type": "null"
@@ -495,56 +151,21 @@
             ],
             "title": "Confidence"
           },
-          "reasons": {
-            "items": {
-              "$ref": "#/components/schemas/Reason"
-            },
-            "type": "array",
-            "title": "Reasons"
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "decision_id": {
+            "title": "Decision Id",
+            "type": "string"
           },
           "evidence_refs": {
             "items": {
               "type": "string"
             },
-            "type": "array",
-            "title": "Evidence Refs"
-          },
-          "recommended_next_step": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Recommended Next Step"
-          },
-          "limits": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Limits"
-          },
-          "pending_jobs": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Pending Jobs"
-          },
-          "ruleset_version": {
-            "type": "string",
-            "title": "Ruleset Version"
-          },
-          "model_version": {
-            "type": "string",
-            "title": "Model Version"
-          },
-          "policy_version": {
-            "type": "string",
-            "title": "Policy Version"
+            "title": "Evidence Refs",
+            "type": "array"
           },
           "feature_snapshot_hash": {
             "anyOf": [
@@ -557,29 +178,73 @@
             ],
             "title": "Feature Snapshot Hash"
           },
-          "created_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Created At"
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limits",
+            "type": "array"
+          },
+          "model_version": {
+            "title": "Model Version",
+            "type": "string"
+          },
+          "pending_jobs": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Pending Jobs",
+            "type": "array"
+          },
+          "policy_version": {
+            "title": "Policy Version",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "recommended_next_step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recommended Next Step"
+          },
+          "risk_band": {
+            "$ref": "#/components/schemas/RiskBand",
+            "default": "unknown"
+          },
+          "ruleset_version": {
+            "title": "Ruleset Version",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DecisionStatus",
+            "default": "pending"
           },
           "updated_at": {
-            "type": "string",
             "format": "date-time",
-            "title": "Updated At"
+            "title": "Updated At",
+            "type": "string"
           }
         },
-        "additionalProperties": false,
-        "type": "object",
         "required": [
           "ruleset_version",
           "model_version",
           "policy_version"
         ],
         "title": "DecisionRecord",
-        "description": "Stable contract returned by /api/v1/checks and stored for replay."
+        "type": "object"
       },
       "DecisionStatus": {
-        "type": "string",
         "enum": [
           "pending",
           "provisional",
@@ -587,40 +252,118 @@
           "rejected",
           "inconclusive"
         ],
-        "title": "DecisionStatus"
+        "title": "DecisionStatus",
+        "type": "string"
       },
       "DeviceRegisterRequest": {
+        "additionalProperties": false,
         "properties": {
-          "platform": {
-            "type": "string",
-            "enum": [
-              "android",
-              "ios",
-              "web",
-              "test"
-            ],
-            "title": "Platform"
-          },
           "app_version": {
             "anyOf": [
               {
-                "type": "string",
                 "maxLength": 32,
-                "minLength": 1
+                "minLength": 1,
+                "type": "string"
               },
               {
                 "type": "null"
               }
             ],
             "title": "App Version"
+          },
+          "platform": {
+            "enum": [
+              "android",
+              "ios",
+              "web",
+              "test"
+            ],
+            "title": "Platform",
+            "type": "string"
           }
         },
-        "additionalProperties": false,
-        "type": "object",
         "required": [
           "platform"
         ],
-        "title": "DeviceRegisterRequest"
+        "title": "DeviceRegisterRequest",
+        "type": "object"
+      },
+      "EvidenceRead": {
+        "properties": {
+          "analysis": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analysis"
+          },
+          "analyzed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Analyzed At"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "media_type": {
+            "title": "Media Type",
+            "type": "string"
+          },
+          "original_filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Filename"
+          },
+          "sha256": {
+            "title": "Sha256",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "media_type",
+          "original_filename",
+          "size_bytes",
+          "sha256",
+          "status",
+          "analysis",
+          "created_at",
+          "analyzed_at"
+        ],
+        "title": "EvidenceRead",
+        "type": "object"
       },
       "HTTPValidationError": {
         "properties": {
@@ -628,30 +371,30 @@
             "items": {
               "$ref": "#/components/schemas/ValidationError"
             },
-            "type": "array",
-            "title": "Detail"
+            "title": "Detail",
+            "type": "array"
           }
         },
-        "type": "object",
-        "title": "HTTPValidationError"
+        "title": "HTTPValidationError",
+        "type": "object"
       },
       "MeResponse": {
         "properties": {
           "device_id": {
-            "type": "string",
-            "title": "Device Id"
+            "title": "Device Id",
+            "type": "string"
           },
           "session_id": {
-            "type": "string",
-            "title": "Session Id"
+            "title": "Session Id",
+            "type": "string"
           }
         },
-        "type": "object",
         "required": [
           "device_id",
           "session_id"
         ],
-        "title": "MeResponse"
+        "title": "MeResponse",
+        "type": "object"
       },
       "Reason": {
         "properties": {
@@ -670,14 +413,13 @@
             "title": "Evidence Ref"
           }
         },
-        "type": "object",
         "required": [
           "code"
         ],
-        "title": "Reason"
+        "title": "Reason",
+        "type": "object"
       },
       "ReasonCode": {
-        "type": "string",
         "enum": [
           "otp_requested",
           "sender_not_official",
@@ -704,94 +446,94 @@
           "manual_review_required",
           "model_uncertain"
         ],
-        "title": "ReasonCode"
+        "title": "ReasonCode",
+        "type": "string"
       },
       "RefreshRequest": {
+        "additionalProperties": false,
         "properties": {
           "refresh_token": {
-            "type": "string",
             "maxLength": 256,
             "minLength": 20,
-            "title": "Refresh Token"
+            "title": "Refresh Token",
+            "type": "string"
           }
         },
-        "additionalProperties": false,
-        "type": "object",
         "required": [
           "refresh_token"
         ],
-        "title": "RefreshRequest"
+        "title": "RefreshRequest",
+        "type": "object"
       },
       "RemovedIndicator": {
         "properties": {
           "kind": {
-            "type": "string",
-            "title": "Kind"
+            "title": "Kind",
+            "type": "string"
           },
           "token": {
-            "type": "string",
-            "title": "Token"
+            "title": "Token",
+            "type": "string"
           }
         },
-        "type": "object",
         "required": [
           "kind",
           "token"
         ],
-        "title": "RemovedIndicator"
+        "title": "RemovedIndicator",
+        "type": "object"
       },
       "RevokeResponse": {
         "properties": {
           "revoked_sessions": {
-            "type": "integer",
-            "title": "Revoked Sessions"
+            "title": "Revoked Sessions",
+            "type": "integer"
           }
         },
-        "type": "object",
         "required": [
           "revoked_sessions"
         ],
-        "title": "RevokeResponse"
+        "title": "RevokeResponse",
+        "type": "object"
       },
       "RiskBand": {
-        "type": "string",
         "enum": [
           "unknown",
           "low",
           "suspicious",
           "high"
         ],
-        "title": "RiskBand"
+        "title": "RiskBand",
+        "type": "string"
       },
       "TokenResponse": {
         "properties": {
-          "device_id": {
-            "type": "string",
-            "title": "Device Id"
-          },
           "access_token": {
-            "type": "string",
-            "title": "Access Token"
+            "title": "Access Token",
+            "type": "string"
           },
-          "token_type": {
-            "type": "string",
-            "title": "Token Type",
-            "default": "bearer"
+          "device_id": {
+            "title": "Device Id",
+            "type": "string"
           },
           "expires_in": {
-            "type": "integer",
-            "title": "Expires In"
-          },
-          "refresh_token": {
-            "type": "string",
-            "title": "Refresh Token"
+            "title": "Expires In",
+            "type": "integer"
           },
           "refresh_expires_in": {
-            "type": "integer",
-            "title": "Refresh Expires In"
+            "title": "Refresh Expires In",
+            "type": "integer"
+          },
+          "refresh_token": {
+            "title": "Refresh Token",
+            "type": "string"
+          },
+          "token_type": {
+            "default": "bearer",
+            "title": "Token Type",
+            "type": "string"
           }
         },
-        "type": "object",
         "required": [
           "device_id",
           "access_token",
@@ -799,10 +541,18 @@
           "refresh_token",
           "refresh_expires_in"
         ],
-        "title": "TokenResponse"
+        "title": "TokenResponse",
+        "type": "object"
       },
       "ValidationError": {
         "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
           "loc": {
             "items": {
               "anyOf": [
@@ -814,38 +564,558 @@
                 }
               ]
             },
-            "type": "array",
-            "title": "Location"
+            "title": "Location",
+            "type": "array"
           },
           "msg": {
-            "type": "string",
-            "title": "Message"
+            "title": "Message",
+            "type": "string"
           },
           "type": {
-            "type": "string",
-            "title": "Error Type"
-          },
-          "input": {
-            "title": "Input"
-          },
-          "ctx": {
-            "type": "object",
-            "title": "Context"
+            "title": "Error Type",
+            "type": "string"
           }
         },
-        "type": "object",
         "required": [
           "loc",
           "msg",
           "type"
         ],
-        "title": "ValidationError"
+        "title": "ValidationError",
+        "type": "object"
       }
     },
     "securitySchemes": {
       "HTTPBearer": {
-        "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "ScamStop API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/audit/verify": {
+      "get": {
+        "operationId": "audit_verify_api_v1_audit_verify_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Audit Verify Api V1 Audit Verify Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Audit Verify",
+        "tags": [
+          "audit"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "refresh_tokens_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Refresh Tokens",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/revoke": {
+      "post": {
+        "operationId": "revoke_device_api_v1_auth_revoke_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevokeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Revoke Device",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/checks": {
+      "post": {
+        "operationId": "create_check_api_v1_checks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create Check",
+        "tags": [
+          "checks"
+        ]
+      }
+    },
+    "/api/v1/checks/{decision_id}": {
+      "get": {
+        "operationId": "get_check_api_v1_checks__decision_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decision_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Decision Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionRecord"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Check",
+        "tags": [
+          "checks"
+        ]
+      }
+    },
+    "/api/v1/devices/me": {
+      "get": {
+        "operationId": "device_identity_api_v1_devices_me_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Device Identity",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/devices/register": {
+      "post": {
+        "operationId": "register_device_api_v1_devices_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceRegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Register Device",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/evidence": {
+      "post": {
+        "operationId": "upload_evidence_api_v1_evidence_post",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Upload Evidence",
+        "tags": [
+          "evidence"
+        ]
+      }
+    },
+    "/api/v1/evidence/{evidence_id}": {
+      "get": {
+        "operationId": "get_evidence_api_v1_evidence__evidence_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get Evidence",
+        "tags": [
+          "evidence"
+        ]
+      }
+    },
+    "/api/v1/evidence/{evidence_id}/analyze": {
+      "post": {
+        "operationId": "analyze_evidence_api_v1_evidence__evidence_id__analyze_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Analyze Evidence",
+        "tags": [
+          "evidence"
+        ]
+      }
+    },
+    "/api/v1/evidence/{evidence_id}/export": {
+      "get": {
+        "operationId": "export_evidence_api_v1_evidence__evidence_id__export_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "title": "Evidence Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Export Evidence",
+        "tags": [
+          "evidence"
+        ]
+      }
+    },
+    "/api/v1/intel/blocklist/delta": {
+      "get": {
+        "operationId": "blocklist_delta_api_v1_intel_blocklist_delta_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlocklistDelta"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Blocklist Delta",
+        "tags": [
+          "intel"
+        ]
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Healthz Healthz Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness (no dependencies)",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Readiness (database + redis)",
+        "tags": [
+          "ops"
+        ]
       }
     }
   }
