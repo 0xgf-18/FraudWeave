@@ -1,7 +1,7 @@
 # W7–8 Acceptance Report — Deep Analyzers, Async Jobs, Provisional Flow
 
 Status: **PASS** on the W7–8 SSRF / timeout / failure gate.
-Implementation commit: `PENDING`.
+Implementation commit: `8e7a424`.
 
 ## Results
 
