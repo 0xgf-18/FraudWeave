@@ -5,6 +5,7 @@ performance gate (memory + jank budgets) is **device-gated and unmeasured**:
 no emulator or device was attached, so PSS (idle < 120 MB, decision < 220 MB),
 janky frames < 1%, crash-free ≥ 99.5% and ANR < 0.1% remain open for the
 W15–16 device run.
+Implementation commit: `27da3cf`.
 
 ## Results
 
