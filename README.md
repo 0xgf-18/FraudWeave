@@ -1,14 +1,24 @@
 # ScamStop
 
 Fraud intelligence and prevention platform. Backend: FastAPI + PostgreSQL + Redis.
-Android client (Kotlin + Jetpack Compose + Material 3) starts in W9.
+Android client (Kotlin + Jetpack Compose + Material 3) shipped in W9–10.
 
 ## Promise
 
 ScamStop helps identify suspicious activity, explains the evidence, and gives
 the user a moment to stop before money leaves. It does not guarantee safety.
 
-## Current status: W7–8 complete
+## Current status: W9–10 complete
+
+Android foundation shipped: Compose + Material 3 app with onboarding,
+message/link local check, decision card, Room history, Hilt DI, offline-first
+`LocalRiskEngine` mirroring backend Risk Core rules (English / Roman Urdu /
+Urdu), RTL Urdu strings, debug + release builds, androidTest APK, and a
+`com.android.test` benchmark module for cold-start Macrobenchmark (device run
+pending). Gate results and limits: `docs/w9-10-acceptance.md`. CI builds and
+tests Android (`android` job in `.github/workflows/ci.yml`).
+
+## W7–8 (complete)
 
 Deep link analysis + async jobs + provisional flow shipped: link checks enqueue
 an owner-scoped `analysis_jobs` row, an isolated `app.worker.link_analyzer`

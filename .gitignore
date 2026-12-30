@@ -20,6 +20,17 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+
 # Local evidence, uploads, and private notes never committed
 /evidence/
 /uploads/
