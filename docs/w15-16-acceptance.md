@@ -78,6 +78,12 @@ prompts. Remaining open: RT-03 staging/scanner runs, RT-04 device run.
   (`URGENT your bank account blocked share OTP now`) returned High-risk signs
   (asks one-time code, impersonation, urgency; status Provisional); backend
   recorded 1 device and 1 decision. No crash in crash buffer.
+- **Gallery format fix (`39179d5`):** selecting a gallery GIF/HEIC/WebP
+  showed red "Only PNG and JPEG screenshots are supported." ScreenshotImporter
+  now locally transcodes any decodable non-PNG/JPEG image to JPEG (max 2048 px,
+  bounded decode + 5 MB cap). Re-tested with a GIF in the real Google Photos
+  picker: `Selected: 1000008376.jpg`, backend status "verified by the server",
+  `evidence_items` row `image/jpeg`.
 - `:app:connectedDebugAndroidTest`: 2 tests passed on the phone.
 - Cold start (`adb shell am start -W`, debug build): 2035 ms immediately
   after install, then 1719 ms and 1686 ms after warm dex — under the 1.8 s
