@@ -157,18 +157,19 @@ def analyze_dynamic(url: str, html: str, timeout_s: float = DEFAULT_TIMEOUT_S) -
     server, port, _authority, stats, _lock = start_replay_server(body)
     tmp = Path(tempfile.mkdtemp(prefix="scamstop-browser-"))
     profile = tmp / "profile"; profile.mkdir(parents=True, exist_ok=True)
+    result: dict = {}
     try:
         replay = f"http://127.0.0.1:{port}/"
         result = run_browser({"target": replay, "proxy": f"http://127.0.0.1:{port}"}, profile, max(1.0, min(float(timeout_s), 30.0)))
         result.update({"version": VERSION, "egress_allowed": stats["allowed"], "egress_blocked": stats["blocked"],
-                       "profile_disposed": True, "total_elapsed_ms": round((time.perf_counter() - started) * 1000, 2)})
+                       "total_elapsed_ms": round((time.perf_counter() - started) * 1000, 2)})
         result["rendered_bytes"] = len(result.get("html", "").encode("utf-8", errors="replace"))
         result["html"] = result.get("html", "")[:MAX_RENDER_BYTES]
         return result
     finally:
         server.shutdown(); server.server_close()
         shutil.rmtree(tmp, ignore_errors=True)
-        result_clean = True
+        result["profile_disposed"] = not tmp.exists()
 
 
 def main() -> int:

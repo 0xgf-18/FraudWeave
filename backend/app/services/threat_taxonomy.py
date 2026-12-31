@@ -67,10 +67,11 @@ def classify_decision(record: DecisionRecord, site: dict | None = None, text: st
         out.append(_mk(C.MALWARE_DISTRIBUTION, 0.70, refs_site + ["website:content:malware"],
                        f"Download/install lure '{mal.group(0)}' with executable or obfuscated delivery evidence."))
     redir = site.get("redirects") or {}
-    if redir.get("suspicious") or ReasonCode.WEBSITE_REDIRECT_RISK in codes or (ReasonCode.REDIRECT_CROSS_DOMAIN in codes and ReasonCode.URL_USES_HTTP in codes):
+    redirect_behavior = any(b in {"inline_js_obfuscated_redirect", "double_encoded_nested_link", "meta_refresh_script_scheme"} for b in behaviors)
+    if redir.get("suspicious") or ReasonCode.WEBSITE_REDIRECT_RISK in codes or redirect_behavior or (ReasonCode.REDIRECT_CROSS_DOMAIN in codes and ReasonCode.URL_USES_HTTP in codes):
         out.append(_mk(C.MALICIOUS_REDIRECT, 0.72, _refs(record, {ReasonCode.WEBSITE_REDIRECT_RISK, ReasonCode.REDIRECT_CROSS_DOMAIN, ReasonCode.REDIRECT_CHAIN_EXCESSIVE}) + ["website:redirects"],
                        "Cross-domain or insecure redirect behavior."))
-    compromised_behavior = any("js_obfuscated" in b or "external_base_href" in b for b in behaviors)
+    compromised_behavior = any(("js_obfuscated" in b or "external_base_href" in b) for b in behaviors) and not redirect_behavior
     if (compromised_behavior or ReasonCode.WEBSITE_CONTENT_INCONSISTENCY in codes) and not (cred or otp or brand_hit) and not (mal and (direct_exec or obf)):
         out.append(_mk(C.COMPROMISED_WEBSITE, 0.55, refs_site + ["website:behavior:injection"],
                        "Injection-like page behavior on a page without brand/credential intent."))
