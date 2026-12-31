@@ -1,0 +1,10 @@
+{
+  "count": 120,
+  "license": "CC BY 4.0 anti-phishing research terms",
+  "normalized_file": "corpus/v19/normalized/phreshphish_websites.jsonl",
+  "normalized_sha256": "982630e6acf75effd7965e8fbfc9cd7f95c991ddbd2914f87f43cd8a67c07ace",
+  "provenance": "phreshphish/phreshphish v1.0.1 test-000.parquet",
+  "raw_dir": "corpus/raw/v19/phreshphish_websites",
+  "retrieved_at": "2026-12-31",
+  "source": "phreshphish_websites"
+}

@@ -1,0 +1,10 @@
+{
+  "count": 0,
+  "license": "reference only; government guidance not verified scam samples",
+  "normalized_file": "corpus/v19/normalized/nccia_guidance.jsonl",
+  "normalized_sha256": "",
+  "provenance": "NCCIA safety page",
+  "raw_dir": "corpus/raw/v19/nccia_guidance",
+  "retrieved_at": "2026-12-31",
+  "source": "nccia_guidance"
+}

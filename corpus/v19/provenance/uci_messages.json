@@ -1,0 +1,10 @@
+{
+  "count": 5574,
+  "license": "CC BY 4.0",
+  "normalized_file": "corpus/v19/normalized/uci_messages.jsonl",
+  "normalized_sha256": "d90a25cfb7b010d17f62afd2fc4ea2588e6627e5b3cf2408cfca8978251225b6",
+  "provenance": "UCI SMS Spam Collection imported rows re-normalized",
+  "raw_dir": "corpus/raw/v19/uci_messages",
+  "retrieved_at": "2026-12-31",
+  "source": "uci_messages"
+}

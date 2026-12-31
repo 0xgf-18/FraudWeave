@@ -1,0 +1,100 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "39a749405ba72d174128c216063480406c40c1e2a6208167b41e262ca952269d",
+  "locked_digest": "ead377134d40b530ba58936a928ab1bd74c1bb52fc7daa3cc5e59ba75b4ed71a",
+  "item_count": 1002,
+  "predictions_supplied": false,
+  "track": "urls",
+  "detector": "risk_core_url_rules",
+  "metrics": {
+    "n": 228,
+    "tp": 0,
+    "fn": 30,
+    "fp": 0,
+    "tn": 198,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "fpr": 0.0
+  },
+  "performance": {
+    "items": 228,
+    "wall_ms": 91.011,
+    "cpu_ms": 78.125,
+    "p50_ms": 0.371,
+    "p95_ms": 0.548,
+    "max_ms": 0.655,
+    "peak_python_alloc_bytes": 61945
+  },
+  "errors": [],
+  "by_category": {
+    "openphish_threat": {
+      "n": 30,
+      "tp": 0,
+      "fn": 30,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "tranco_legit": {
+      "n": 198,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 198,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    }
+  },
+  "temporal_by_first_seen": {
+    "unknown": {
+      "n": 228,
+      "tp": 0,
+      "fn": 30,
+      "fp": 0,
+      "tn": 198,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    }
+  },
+  "missed_malicious": [
+    "w19url_0393896a9155db",
+    "w19url_0c045765e9454d",
+    "w19url_0c226c4087bfe8",
+    "w19url_0fd354f95f403a",
+    "w19url_1c50a2a06e4cda",
+    "w19url_278c7430cafd1a",
+    "w19url_2a931e4e360938",
+    "w19url_2f347cefb01de5",
+    "w19url_2f64e8faf8cccc",
+    "w19url_30de3d84add087",
+    "w19url_3ca6cdbfd0fda6",
+    "w19url_524e4682d7043d",
+    "w19url_536e50a2060adc",
+    "w19url_5a1f18f577aff6",
+    "w19url_6558f8a4d656b7",
+    "w19url_71dc0f51c33aaf",
+    "w19url_77988855e8cbb4",
+    "w19url_77e49196a298cd",
+    "w19url_80f86b041a2586",
+    "w19url_91a3367f889254",
+    "w19url_960b76ede74c02",
+    "w19url_971b809cb0c912",
+    "w19url_b51e053c1a7149",
+    "w19url_bd9f4c5f74d9eb",
+    "w19url_c7f59d6e2bea2c",
+    "w19url_ca9d57262b1a7d",
+    "w19url_ec045640c6a3f8",
+    "w19url_f1f43a4536562b",
+    "w19url_f2088a99656a7c",
+    "w19url_fe0ebf96129d3f"
+  ],
+  "false_positives": []
+}

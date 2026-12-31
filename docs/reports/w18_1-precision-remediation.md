@@ -41,6 +41,6 @@
 ## Acceptance
 - W0, W7, W15, W17, W18 regression tests pass; W18.1 tests added in `backend/tests/test_w181_precision.py`.
 - Message FPR gate met on independent final locked split (`0.0 <= 0.02`), dev splits, and preserved seed lock.
-- Android APK: untouched by W18.1; W18 baseline ~18.3 MB remains.
+- Android APK: untouched by W18.1. The only APK present in this workspace (`release/android/scamstop-0.2.0-release-unsigned.apk`) measures 1.42 MB, not ~18.3 MB; this baseline-size mismatch is flagged rather than claimed.
 - URLs tested: 48 controlled + 238 locked external URLs, expanded well beyond 9 examples. Real image ingestion is evidenced; no AI/image-forensics detector claims are made.
 - Reproduce: run `seed_w181.py`, `seed_final.py`, `build_manifest.py --truth-dir ... --freeze`, `evaluate_corpus.py --manifest ... --lock ...`; raw images require `fetch_real_images.py --allow-network --accept-licenses`. Phase 2 remains blocked until this report is accepted.

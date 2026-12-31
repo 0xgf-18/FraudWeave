@@ -1,0 +1,10 @@
+{
+  "count": 2,
+  "license": "Common Crawl Terms of Use; unlabeled",
+  "normalized_file": "corpus/v19/normalized/commoncrawl_websites.jsonl",
+  "normalized_sha256": "5434116408984c79617e8823254ae933731cf0656615b4afa8ad57196e21b83e",
+  "provenance": "WARC/WET local raw records; unlabeled web corpus",
+  "raw_dir": "corpus/raw/v19/commoncrawl_websites",
+  "retrieved_at": "2026-12-31",
+  "source": "commoncrawl_websites"
+}

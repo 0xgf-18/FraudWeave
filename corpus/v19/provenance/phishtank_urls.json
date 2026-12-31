@@ -1,0 +1,10 @@
+{
+  "count": 0,
+  "license": "PhishTank terms; verified export required",
+  "normalized_file": "corpus/v19/normalized/phishtank_urls.jsonl",
+  "normalized_sha256": "",
+  "provenance": "official export only; API key/download terms required",
+  "raw_dir": "corpus/raw/v19/phishtank_urls",
+  "retrieved_at": "2026-12-31",
+  "source": "phishtank_urls"
+}

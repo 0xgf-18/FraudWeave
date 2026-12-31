@@ -1,0 +1,10 @@
+{
+  "count": 200,
+  "license": "OpenPhish terms; raw not redistributed",
+  "normalized_file": "corpus/v19/normalized/openphish_urls.jsonl",
+  "normalized_sha256": "163e25072b49e7905004824415159ef372688be567b5c0149a4d2a13870e6b2b",
+  "provenance": "OpenPhish community feed imported rows; retrieval timestamp recorded",
+  "raw_dir": "corpus/raw/v19/openphish_urls",
+  "retrieved_at": "2026-12-31",
+  "source": "openphish_urls"
+}

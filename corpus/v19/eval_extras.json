@@ -1,0 +1,35 @@
+{
+  "brand_impersonation_on_phresh_urls": {
+    "any_url_rule_hits_by_label": {
+      "benign": 0,
+      "phish": 2
+    },
+    "brand_hits_by_source_label": {},
+    "prevalence_note": "descriptive, not a binary phishing classifier; no overall accuracy claim"
+  },
+  "html_form_extraction": {
+    "note": "extraction coverage only; no standalone HTML-form classifier exists, accuracy not claimed",
+    "with_external_form_action": 4,
+    "with_external_scripts": 81,
+    "with_forms": 55,
+    "with_password_input": 7,
+    "with_title": 114
+  },
+  "phreshphish_records": 120,
+  "redirect_fixture_evaluation": [
+    {
+      "codes": [
+        "redirect_cross_domain"
+      ],
+      "fixture": "cross_domain_phish",
+      "score": 15
+    },
+    {
+      "codes": [
+        "deceptive_url_structure"
+      ],
+      "fixture": "same_host_benign",
+      "score": 15
+    }
+  ]
+}

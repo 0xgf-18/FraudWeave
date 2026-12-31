@@ -1,0 +1,10 @@
+{
+  "count": 1500,
+  "license": "Tranco research terms; raw not redistributed",
+  "normalized_file": "corpus/v19/normalized/tranco_urls.jsonl",
+  "normalized_sha256": "0f30606e3874fc64063ff8e9eb3055496dbf1fa1cd13cbab881cfb85b33f92e1",
+  "provenance": "Tranco WNVV9 imported rows",
+  "raw_dir": "corpus/raw/v19/tranco_urls",
+  "retrieved_at": "2026-12-31",
+  "source": "tranco_urls"
+}

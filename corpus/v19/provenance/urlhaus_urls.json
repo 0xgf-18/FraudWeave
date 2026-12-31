@@ -1,0 +1,10 @@
+{
+  "count": 0,
+  "license": "abuse.ch terms; Auth-Key/export required",
+  "normalized_file": "corpus/v19/normalized/urlhaus_urls.jsonl",
+  "normalized_sha256": "",
+  "provenance": "community API/export only; malware label distinct",
+  "raw_dir": "corpus/raw/v19/urlhaus_urls",
+  "retrieved_at": "2026-12-31",
+  "source": "urlhaus_urls"
+}

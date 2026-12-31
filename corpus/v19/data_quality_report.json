@@ -1,0 +1,24 @@
+{
+  "features": {
+    "commoncrawl_unlabeled": 2,
+    "exact_duplicate_html_groups": 0,
+    "form_archetypes": 59,
+    "malware_distribution_labeled_separately": 0,
+    "near_duplicate_visible_text_groups": 1,
+    "openphish_malicious": 200,
+    "phresh_brands_found": 45,
+    "phresh_total": 120,
+    "phresh_with_external_form_action": 4,
+    "phresh_with_external_scripts": 81,
+    "phresh_with_forms": 55,
+    "phresh_with_password_input": 7,
+    "phresh_with_title": 114,
+    "shared_host_groups": 4,
+    "tranco_benign": 1500
+  },
+  "labels": {
+    "benign": 66,
+    "phish": 54
+  },
+  "provenance_files": 8
+}

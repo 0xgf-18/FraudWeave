@@ -1,0 +1,13 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "39a749405ba72d174128c216063480406c40c1e2a6208167b41e262ca952269d",
+  "locked_digest": "ead377134d40b530ba58936a928ab1bd74c1bb52fc7daa3cc5e59ba75b4ed71a",
+  "item_count": 1002,
+  "predictions_supplied": false,
+  "track": "images",
+  "detector_available": false,
+  "status": "corpus_ready_detector_pending_phase4_no_accuracy_claimed",
+  "image_level_ai_detection": null,
+  "localized_manipulation_detection": null,
+  "note": "AI detection and localized manipulation are separate metrics."
+}
