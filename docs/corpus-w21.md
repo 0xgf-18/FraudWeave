@@ -13,7 +13,7 @@
 - Locked digest: `e3df57833edabf464d58275cd6a55de524d1a2809591a5cc610ebd3d84c89e93`
 - Per-item hashes: 183; curated 23; fresh real 160.
 - The lock file was never edited after freezing. Final reports include the digest.
-- During the first dynamic curated run, a merge helper exception (`dict.fromkeys` on payment-link dicts) and a payment-link destination gap were corrected; the fix was validated on a new dev dynamic payment fixture before re-scoring. No thresholds or brand carve-outs were tuned against locked labels; residual locked FPs/misses are reported in `docs/reports/w21-website-evaluation.md`.
+- During the first dynamic curated run, a merge helper exception (`dict.fromkeys` on payment-link dicts) and a payment-link destination gap were corrected; the fix was validated on a new dev dynamic payment fixture before re-scoring. No thresholds or brand carve-outs were tuned against locked labels; residual locked FPs/misses are reported in `docs/archive/w0-w22/reports/w21-website-evaluation.md`.
 
 ## Source and license provenance
 

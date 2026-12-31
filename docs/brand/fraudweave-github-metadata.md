@@ -1,15 +1,21 @@
-# GitHub Project Metadata (Prepared, Not Published)
+# GitHub project metadata (applied)
 
-No git remote or GitHub CLI authentication is configured in this workspace, so repository metadata was not changed externally.
+Repository: https://github.com/0xgf-18/FraudWeave
 
-Suggested repository description:
+## Description
 
-> FraudWeave — digital fraud intelligence and prevention platform that detects suspicious messages, phishing links, fraudulent websites, manipulated payment evidence and connected scam campaigns.
+> FraudWeave is a free, privacy-first Android scam checker for suspicious SMS messages and phishing links, with English and Urdu support.
 
-Suggested tagline:
+## Homepage
 
-> Connect the Signals. Stop the Scam.
+https://0xgf-18.github.io/FraudWeave/
 
-Suggested topics: `fraud-detection`, `scam-prevention`, `phishing-detection`, `android`, `kotlin`, `jetpack-compose`, `fastapi`, `risk-scoring`, `digital-forensics`.
+## Topics
 
-Suggested website field: leave blank until domain and brand clearance are resolved.
+`android`, `android-security`, `cybersecurity`, `digital-forensics`, `fraud-detection`, `fraud-prevention`, `jetpack-compose`, `kotlin`, `phishing-detection`, `phishing-url-checker`, `privacy-first`, `roman-urdu`, `scam-detection`, `scam-prevention`
+
+## Notes
+
+- Applied 2026-12-31 via the GitHub REST API. Update with `PATCH /repos/0xgf-18/FraudWeave` (description, homepage) and `PUT /repos/0xgf-18/FraudWeave/topics`.
+- Topics describe the public Android app plus the self-hosted/website stack; README and website must keep backend-only research clearly separated from APK features.
+- License status: no `LICENSE` file exists yet; source is public but not open-source until a license is selected and added.

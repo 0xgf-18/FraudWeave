@@ -29,7 +29,7 @@ Confidence values are rule-derived evidence confidences, not statistically calib
 - Fresh real PhreshPhish subset (n=160): precision 0.8182, recall 0.2466, F1 0.3789, FPR 0.0460.
 - Curated held-out categories/hard negatives (n=23): binary precision 1.0, recall 0.8333, F1 0.9091; hard-negative FPR 0/10.
 - Per-category static F1 ranges 0.6667–1.0 on curated fixtures; JS-rendered financial phishing and payment fixtures are missed statically and recovered to 1.0 precision/recall with the optional dynamic worker (curated n=23, 12/12 malicious, 0 FP).
-- Full methodology and reports: `docs/reports/w21-website-evaluation.md`, `corpus/w21/reports/`, `corpus/scripts/eval_w21.py`.
+- Full methodology and reports: `docs/archive/w0-w22/reports/w21-website-evaluation.md`, `corpus/w21/reports/`, `corpus/scripts/eval_w21.py`.
 
 ## Limitations
 
