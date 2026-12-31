@@ -1,8 +1,8 @@
 # W15–16 Acceptance Report — External Set, Red Team, Load Rig, Release, Pilot Readiness
 
-Status: **Accuracy PASS. Automated security PASS with documented medium gaps.
-PAC v1.0 PARTIAL / NOT PASSED — device gates and PostgreSQL staging load run
-remain open.** No device/adb/emulator, Docker/PostgreSQL, k6, gitleaks binary
+Status: **Accuracy PASS. Automated security PASS (MFA + four-eyes closed;
+staging scanners/device runs remain open). PAC v1.0 PARTIAL / NOT PASSED —
+device gates and PostgreSQL staging load run remain open.** No device/adb/emulator, Docker/PostgreSQL, k6, gitleaks binary
 or OWASP ZAP were available locally; those gates are runnable via
 `docs/w15-device-runbook.md` and must be recorded here before claiming full PAC.
 
@@ -12,8 +12,8 @@ or OWASP ZAP were available locally; those gates are runnable via
 |---|---|---|
 | External test set (`eval/run_w15_eval.py --gate`) | 53 rows (31 scam / 22 benign; en/roman_ur/ur; message+link); recall 1.00 (95% CI 0.89–1.00), FPR 0.0455 (CI 0.008–0.218), precision 0.9688, 0 abstained, 0 contradictions; regression W3–4 and W5 gates true | PASS |
 | Calibration / reliability | 209 scored across 4 corpora; external: `high` 12/13 scam (92.3%), `suspicious` 19/19 (100%), `low` 0/21 (0%); ECE/Brier null (rule output has no probability, declared) | PASS (declared-categorical) |
-| Red team (`test_w15_redteam.py` + W5–W13 suites) | 0 open critical/high; 1 low rule FP, 3 medium governance/deployment gaps; full table `docs/red-team-w15.md` | PASS with exceptions |
-| Backend gates | ruff format/check, mypy (72 files), bandit clean; **131 tests, 0 failed, 90% coverage**; pip-audit 0 known vulns | PASS |
+| Red team (`test_w15_redteam.py` + W5–W13 suites) | 0 open critical/high; 1 low rule FP, 2 medium deployment/device gaps; RT-02 MFA + four-eyes closed (TOTP + two-reviewer revoke approval); full table `docs/red-team-w15.md` | PASS with exceptions |
+| Backend gates | ruff format/check, mypy (72 files), bandit clean; **133 tests, 0 failed, 90% coverage**; pip-audit 0 known vulns | PASS |
 | Backend load rig (`docs/w15-load-report.json`) | 4 uvicorn workers + SQLite WAL, 100k evidence rows; `check_cache_hit` c10: p50 30.3 / **p95 221.85 ms** (<250 PASS); `evidence_query_n100k` c50: p50 379.66 / **p95 1592.49 ms** (<200 FAIL) | **FAIL** (SQLite stand-in; Postgres/Redis run pending) |
 | Android build/lint/tests | `:app:testDebugUnitTest` 49/49 pass (8 suites); `:app:lintRelease` 0 errors / 18 warnings; `:app:assembleRelease` 1.42 MB unsigned; `:benchmark:assembleBenchmark` 34.97 MB with cold+warm+jank tests; androidTest APK 0.92 MB | PASS (build gate) |
 | Android signing path | Temporary keystore + env vars → signed APK 1.44 MB, apksigner: v2 scheme **true** | PASS |
@@ -46,8 +46,11 @@ SQL metacharacters/zero-width/RTL/NUL payloads, forged `alg=none`/tampered JWT,
 cross-tenant IDOR 404, oversized/mixed-shape/5 MiB+ uploads fail closed, and
 reviewer-key brute force raising `auth_failure_burst`. Existing W6–W13 suites
 cover SSRF, refresh reuse, rate limits, authz matrix, audit tamper, restore
-tamper. Open items: RT-02 static reviewer key vs MFA+four-eyes (exception
-needed before production pilot), RT-03 staging/scanner runs, RT-04 device run.
+tamper. Added reviewer MFA (RFC 6238 TOTP via `X-Reviewer-TOTP`, required in
+staging/production through `SCAMSTOP_REVIEWER_TOTP_SECRETS`) and four-eyes
+approval for device revocation (`X-Approver-Key`/`X-Approver-TOTP`, distinct
+reviewer, both audited); dashboard updated with TOTP input and approver
+prompts. Remaining open: RT-03 staging/scanner runs, RT-04 device run.
 
 ## Load rig
 
@@ -80,8 +83,8 @@ needed before production pilot), RT-03 staging/scanner runs, RT-04 device run.
 ## Gate verdict
 
 - **Accuracy: PASS** (external + existing corpora).
-- **Security: PASS automated, with RT-02 medium governance exception required
-  before pilot; scanners/DAST pending.**
+- **Security: PASS automated (MFA + four-eyes closed); staging scanners/DAST
+  and external staging/device runs pending.**
 - **PAC v1.0: FAIL / PENDING** — backend evidence-query p95 fails local rig;
   device cold start, jank, memory, crash-free, ANR, baseline profiles, staging
   Docker boot, and connected UI tests are unmeasured. Final "full PAC gate"

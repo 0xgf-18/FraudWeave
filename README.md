@@ -16,7 +16,7 @@ the user a moment to stop before money leaves. It does not guarantee safety.
   → `docs/w15-external-eval.json` (53 rows, recall 1.00, FPR 4.55%, 0
   contradictions; W5/W3–4 regression gates still pass).
 - Red team: `docs/red-team-w15.md` + `tests/test_w15_redteam.py` (0 open
-  critical/high; RT-02 MFA/four-eyes exception required before production).
+  critical/high; MFA TOTP + four-eyes revoke approval closed).
 - Load rig: `infra/load/load_rig.py` (executed, `docs/w15-load-report.json`:
   cache-hit p95 221.85 ms pass; evidence 100k/50c p95 1592 ms **fail on SQLite**)
   and k6 script `infra/k6/check_load.js` for PostgreSQL staging.

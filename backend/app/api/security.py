@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Depends, Header, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,6 +16,7 @@ from app.api.deps import (
     get_auth_service,
     get_current_reviewer,
     get_db_session,
+    get_reviewer_authenticator,
     get_security_identifiers,
 )
 from app.core.errors import AppError
@@ -297,10 +298,22 @@ async def list_devices(
 @router.post("/devices/{device_id}/revoke", response_model=RevokeResponse)
 async def revoke_device_sessions(
     device_id: UUID,
+    request: Request,
     reviewer: ReviewerContext = Depends(get_current_reviewer),
+    approver_key: str | None = Header(default=None, alias="X-Approver-Key"),
+    approver_totp: str | None = Header(default=None, alias="X-Approver-TOTP"),
     db: AsyncSession = Depends(get_db_session),
     service: AuthService = Depends(get_auth_service),
 ) -> RevokeResponse:
+    if not approver_key:
+        raise AppError(
+            "four_eyes_required", "A second, distinct reviewer approval is required", 403
+        )
+    approver = get_reviewer_authenticator(request).authenticate(approver_key, approver_totp)
+    if approver is None:
+        raise AppError("invalid_approver", "Approver credentials are invalid", 401)
+    if approver.reviewer_id == reviewer.reviewer_id:
+        raise AppError("four_eyes_required", "Approver must be a different reviewer", 403)
     device = await db.get(Device, device_id)
     if device is None:
         raise AppError("not_found", "Device not found", 404)
@@ -311,7 +324,7 @@ async def revoke_device_sessions(
         actor_id=reviewer.reviewer_id,
         action="device.sessions_revoked",
         resource=f"device:{device_id}",
-        payload={"revoked_sessions": count},
+        payload={"revoked_sessions": count, "approved_by": approver.reviewer_id},
     )
     await record_security_event(
         db,
@@ -319,7 +332,11 @@ async def revoke_device_sessions(
         severity="low",
         source="dashboard",
         device_id=device_id,
-        payload={"revoked_sessions": count, "reviewer_id": reviewer.reviewer_id},
+        payload={
+            "revoked_sessions": count,
+            "reviewer_id": reviewer.reviewer_id,
+            "approved_by": approver.reviewer_id,
+        },
     )
     await db.commit()
     return RevokeResponse(device_id=str(device_id), revoked_sessions=count)

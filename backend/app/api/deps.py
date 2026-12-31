@@ -107,13 +107,14 @@ def get_reviewer_authenticator(request: Request) -> ReviewerAuthenticator:
 async def get_current_reviewer(
     request: Request,
     reviewer_key: str | None = Header(default=None, alias="X-Reviewer-Key"),
+    reviewer_totp: str | None = Header(default=None, alias="X-Reviewer-TOTP"),
 ) -> ReviewerContext:
     if not reviewer_key:
         if request.headers.get("Authorization"):
             raise AppError("forbidden_role", "Reviewer credentials required", 403)
         raise AppError("missing_reviewer_key", "Reviewer key required", 401)
-    context = get_reviewer_authenticator(request).authenticate(reviewer_key)
+    context = get_reviewer_authenticator(request).authenticate(reviewer_key, reviewer_totp)
     if context is None:
         await _emit_auth_failure(request, code="invalid_reviewer_key", source="dashboard")
-        raise AppError("invalid_reviewer_key", "Reviewer key is invalid", 401)
+        raise AppError("invalid_reviewer_key", "Reviewer key or TOTP is invalid", 401)
     return context

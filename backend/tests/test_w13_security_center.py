@@ -12,7 +12,9 @@ from app.db.models import AuditEvent
 from tests.conftest import make_client
 
 REVIEWER_KEY = "reviewer-secret-key-0123456789abcdef"
+APPROVER_KEY = "approver-secret-key-0123456789abcdef"
 REVIEWER = {"X-Reviewer-Key": REVIEWER_KEY}
+APPROVER = {"X-Approver-Key": APPROVER_KEY}
 HIGH_RISK_TEXT = "URGENT! Your bank account block ho jayega. OTP bataye abhi."
 
 
@@ -20,7 +22,7 @@ def sec_client(tmp_path: Path, ok: bool = True, **overrides: object) -> TestClie
     return make_client(
         tmp_path,
         ok=ok,
-        reviewer_keys=json.dumps({"rev-1": REVIEWER_KEY}),
+        reviewer_keys=json.dumps({"rev-1": REVIEWER_KEY, "rev-2": APPROVER_KEY}),
         **overrides,
     )
 
@@ -357,7 +359,8 @@ def test_integrity_and_reviewer_device_revocation(tmp_path: Path) -> None:
         devices = client.get("/api/v1/security/devices", headers=REVIEWER).json()
         assert len(devices) == 2
         revoked = client.post(
-            f"/api/v1/security/devices/{first['device_id']}/revoke", headers=REVIEWER
+            f"/api/v1/security/devices/{first['device_id']}/revoke",
+            headers={**REVIEWER, **APPROVER},
         )
         assert revoked.status_code == 200
         assert revoked.json()["revoked_sessions"] >= 1
@@ -365,7 +368,7 @@ def test_integrity_and_reviewer_device_revocation(tmp_path: Path) -> None:
         assert client.get("/api/v1/devices/me", headers=second_headers).status_code == 200
         missing = client.post(
             "/api/v1/security/devices/00000000-0000-0000-0000-000000000000/revoke",
-            headers=REVIEWER,
+            headers={**REVIEWER, **APPROVER},
         )
         assert missing.status_code == 404
         events = client.get(

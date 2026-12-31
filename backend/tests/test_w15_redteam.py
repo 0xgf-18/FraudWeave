@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import base64
 import json
+import time
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from app.security.reviewer_auth import totp_code
 from tests.conftest import make_client
 
 
@@ -146,3 +148,61 @@ def test_reviewer_key_brute_force_is_rate_visible_and_detected(tmp_path: Path) -
         ).json()
         assert len(detections) == 1
         assert detections[0]["severity"] == "high"
+
+
+def _totp_now(secret: bytes) -> str:
+    return totp_code(secret, int(time.time() // 30))
+
+
+def test_reviewer_totp_mfa_required_when_configured(tmp_path: Path) -> None:
+    key = "w15-mfa-reviewer-secret-0123456789"
+    secret = bytes(range(20))
+    totp_map = json.dumps({"rev-mfa": base64.b64encode(secret).decode()})
+    with make_client(
+        tmp_path,
+        reviewer_keys=json.dumps({"rev-mfa": key}),
+        reviewer_totp_secrets=totp_map,
+    ) as client:
+        missing = client.get("/api/v1/security/me", headers={"X-Reviewer-Key": key})
+        assert missing.status_code == 401
+        wrong = client.get(
+            "/api/v1/security/me",
+            headers={"X-Reviewer-Key": key, "X-Reviewer-TOTP": "000000"},
+        )
+        assert wrong.status_code == 401
+        valid = client.get(
+            "/api/v1/security/me",
+            headers={"X-Reviewer-Key": key, "X-Reviewer-TOTP": _totp_now(secret)},
+        )
+        assert valid.status_code == 200
+        assert valid.json()["reviewer_id"] == "rev-mfa"
+
+
+def test_privileged_revoke_requires_second_distinct_reviewer(tmp_path: Path) -> None:
+    first_key = "w15-four-eyes-first-0123456789abcdef"
+    second_key = "w15-four-eyes-second-0123456789abcdef"
+    keys = json.dumps({"rev-a": first_key, "rev-b": second_key})
+    with make_client(tmp_path, reviewer_keys=keys) as client:
+        device = client.post("/api/v1/devices/register", json={"platform": "test"}).json()
+        path = f"/api/v1/security/devices/{device['device_id']}/revoke"
+        solo = client.post(path, headers={"X-Reviewer-Key": first_key})
+        assert solo.status_code == 403
+        assert solo.json()["error"]["code"] == "four_eyes_required"
+        same = client.post(
+            path,
+            headers={"X-Reviewer-Key": first_key, "X-Approver-Key": first_key},
+        )
+        assert same.status_code == 403
+        assert same.json()["error"]["code"] == "four_eyes_required"
+        bad_approver = client.post(
+            path,
+            headers={"X-Reviewer-Key": first_key, "X-Approver-Key": "wrong-approver-key"},
+        )
+        assert bad_approver.status_code == 401
+        assert bad_approver.json()["error"]["code"] == "invalid_approver"
+        ok = client.post(
+            path,
+            headers={"X-Reviewer-Key": first_key, "X-Approver-Key": second_key},
+        )
+        assert ok.status_code == 200
+        assert ok.json()["revoked_sessions"] >= 1

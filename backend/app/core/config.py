@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     evidence_worker_timeout_seconds: float = 10.0
     evidence_signing_key: str = ""  # base64 Ed25519 seed; empty = ephemeral dev/test key
     reviewer_keys: str = ""  # JSON map {"reviewer-id": "<24+ char secret>"}
+    reviewer_totp_secrets: str = ""  # JSON map {"reviewer-id": "<base64 >=20-byte TOTP secret>"}
     deep_job_timeout_seconds: float = 8.0
     deep_link_timeout_seconds: float = 5.0
     deep_host_allowlist: str = ""  # comma-separated suffixes; empty = public internet

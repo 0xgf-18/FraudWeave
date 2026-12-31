@@ -7,14 +7,15 @@ Security Center, dashboard, audit chain, backup/restore. Automated tests live in
 ## Result
 
 **0 open critical, 0 open high security findings.** One low-severity rule
-false positive and three medium governance/deployment gaps are recorded below.
+false positive and two medium deployment/device gaps remain open; RT-02
+(MFA + four-eyes) is closed in this milestone.
 
 ## Findings
 
 | ID | Severity | Status | Finding | Evidence / action |
 |---|---|---|---|---|
 | RT-01 | Low | Open (accepted) | Benign “send the address pin location” (`ext038`) is flagged `high` because `send … pin` matches credential/OTP rules | Documented in `docs/w15-external-eval.json` (`false_positives`); 1/22 benign, FPR 4.55% within 10% gate. Fix only via supervised rule/model change on dev set, not by editing the external set |
-| RT-02 | Medium | Open (exception needed) | Reviewer access uses static API keys, not TOTP MFA + four-eyes approval | Compensating controls: ≥24-char keys, constant-time compare, `no-store` dashboard, CSP, audit trail, brute-force detection. Required before production pilot per PLAN security rules |
+| RT-02 | Medium | **Closed** | Reviewer access previously used static API keys only, not TOTP MFA + four-eyes | Added RFC 6238 TOTP (`X-Reviewer-TOTP`, ±1 step, 6 digits, ≥20-byte base64 secret per reviewer in `SCAMSTOP_REVIEWER_TOTP_SECRETS`; required at startup in staging/production) and four-eyes on device revoke (`X-Approver-Key`/`X-Approver-TOTP`, distinct reviewer enforced, both ids audited). Dashboard supports TOTP + approver prompts. Tests in `test_w15_redteam.py` |
 | RT-03 | Medium | Open | Production PostgreSQL + Redis load rig, docker staging boot, ZAP/DAST, MobSF, gitleaks binary and k6 were not run locally | k6 script shipped (`infra/k6/check_load.js`) and Python load rig run (`docs/w15-load-report.json`); CI keeps gitleaks action; staging rehearsal required before pilot |
 | RT-04 | Medium | Open | Device-runtime security/perf checks (release APK on physical device, Macrobenchmark, connected tests) not run — no adb/emulator attached | Runbook `docs/w15-device-runbook.md`; release APK unsigned until signing env is supplied |
 

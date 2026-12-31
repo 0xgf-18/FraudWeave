@@ -1,7 +1,7 @@
 "use strict";
 
 const KEY_STORAGE = "scamstop_reviewer_key";
-const state = { key: sessionStorage.getItem(KEY_STORAGE) || "" };
+const state = { key: sessionStorage.getItem(KEY_STORAGE) || "", totp: "" };
 const $ = (id) => document.getElementById(id);
 
 function el(tag, attrs, ...children) {
@@ -25,6 +25,7 @@ function setStatus(message, kind) {
 
 async function api(path, options = {}) {
   const headers = { "X-Reviewer-Key": state.key, ...(options.headers || {}) };
+  if (state.totp) headers["X-Reviewer-TOTP"] = state.totp;
   if (options.body) headers["Content-Type"] = "application/json";
   const response = await fetch(`/api/v1${path}`, { ...options, headers });
   if (!response.ok) {
@@ -142,8 +143,19 @@ async function loadDevices() {
 
 async function revokeDevice(deviceId) {
   if (!window.confirm(`Revoke all sessions for device ${deviceId}?`)) return;
+  const approverKey = (window.prompt("Second reviewer key (four-eyes approval):") || "").trim();
+  if (!approverKey) {
+    setStatus("Revoke cancelled: second reviewer approval required.", "error");
+    return;
+  }
+  const approverTotp = (window.prompt("Approver TOTP (blank if MFA disabled):") || "").trim();
+  const approval = { "X-Approver-Key": approverKey };
+  if (approverTotp) approval["X-Approver-TOTP"] = approverTotp;
   try {
-    const result = await api(`/security/devices/${deviceId}/revoke`, { method: "POST" });
+    const result = await api(`/security/devices/${deviceId}/revoke`, {
+      method: "POST",
+      headers: approval,
+    });
     setStatus(`Revoked ${result.revoked_sessions} session(s).`, "ok");
     await loadDevices();
   } catch (error) {
@@ -172,8 +184,10 @@ async function refreshAll() {
 
 function lock(message) {
   state.key = "";
+  state.totp = "";
   sessionStorage.removeItem(KEY_STORAGE);
   $("reviewer-key").value = "";
+  $("reviewer-totp").value = "";
   $("main").hidden = true;
   $("lock-button").hidden = true;
   $("detection-list").replaceChildren();
@@ -188,6 +202,7 @@ async function unlock(event) {
   const key = $("reviewer-key").value.trim();
   if (!key) return;
   state.key = key;
+  state.totp = $("reviewer-totp").value.trim();
   try {
     const me = await api("/security/me");
     sessionStorage.setItem(KEY_STORAGE, key);

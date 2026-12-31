@@ -119,8 +119,15 @@ def create_app(
         )
     intel_identifiers = HmacIdentifierService(keyring, purpose="intel_blocklist")
     security_identifiers = HmacIdentifierService(keyring, purpose="security_subject")
+    require_reviewer_totp = app_settings.environment in {"staging", "production"}
+    if require_reviewer_totp and not app_settings.reviewer_totp_secrets:
+        raise RuntimeError("SCAMSTOP_REVIEWER_TOTP_SECRETS is required outside dev/test")
     if app_settings.reviewer_keys:
-        reviewer_authenticator = ReviewerAuthenticator.from_json(app_settings.reviewer_keys)
+        reviewer_authenticator = ReviewerAuthenticator.from_json(
+            app_settings.reviewer_keys,
+            app_settings.reviewer_totp_secrets,
+            require_totp=require_reviewer_totp,
+        )
     elif app_settings.environment in {"staging", "production"}:
         raise RuntimeError("SCAMSTOP_REVIEWER_KEYS is required outside dev/test")
     else:
