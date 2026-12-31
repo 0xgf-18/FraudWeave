@@ -52,7 +52,7 @@ object ComplaintExporter {
     fun render(input: ComplaintInput, generatedAtMs: Long, appVersion: String): String {
         val status = if (input.riskBand == "UNKNOWN") "INCONCLUSIVE" else "PROVISIONAL"
         val lines = buildList {
-            add("ScamStop complaint summary")
+            add("FraudWeave complaint summary")
             add("========================")
             add("Generated (UTC): ${Instant.ofEpochMilli(generatedAtMs)}")
             add("App version: $appVersion")
@@ -82,7 +82,7 @@ object ComplaintExporter {
                 add("Screenshot evidence status: ${statusValue.lowercase()}")
             }
             add("")
-            add("Limits: ScamStop is a rule-based helper. It cannot guarantee safety,")
+            add("Limits: FraudWeave is a rule-based helper. It cannot guarantee safety,")
             add("cannot prove fraud, and does not identify any person as a criminal.")
         }
         return lines.joinToString("\n")

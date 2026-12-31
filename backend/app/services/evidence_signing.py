@@ -137,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     import argparse
     import sys
 
-    parser = argparse.ArgumentParser(description="Verify a ScamStop evidence export bundle")
+    parser = argparse.ArgumentParser(description="Verify a FraudWeave evidence export bundle")
     parser.add_argument("path", nargs="?", help="export JSON file; stdin if omitted")
     parser.add_argument("--public-key", help="trusted raw Ed25519 public key (base64url)")
     args = parser.parse_args(argv)

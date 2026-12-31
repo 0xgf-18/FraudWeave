@@ -6,11 +6,13 @@ plugins {
     id("com.google.dagger.hilt.android")
 }
 
-// Debug targets the emulator host loopback; override with -Pscamstop.apiBaseUrl=https://host/api/v1/
-// for a deployed backend (cleartext is blocked outside the debug network security config).
-val apiBaseUrl: String = (project.findProperty("scamstop.apiBaseUrl") as String?)
+// Debug targets the emulator host loopback; release ships with NO backend configured
+// (empty API_BASE_URL, BACKEND_CONFIGURED=false) so no placeholder or localhost address is
+// published. Pass -Pscamstop.apiBaseUrl=https://host/api/v1/ to enable server sync in a build.
+val apiBaseUrlOverride: String? = (project.findProperty("scamstop.apiBaseUrl") as String?)
     ?.takeIf { it.isNotBlank() }
-    ?: "http://10.0.2.2:8000/api/v1/"
+val debugApiBaseUrl: String = apiBaseUrlOverride ?: "http://10.0.2.2:8000/api/v1/"
+val releaseApiBaseUrl: String = apiBaseUrlOverride ?: ""
 // Release signing stays out of the repo (zero-cost/secret policy): set these env vars
 // on the release machine, otherwise assembleRelease emits an unsigned APK.
 val releaseStoreFile: String? =
@@ -24,11 +26,10 @@ android {
         applicationId = "com.scamstop.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.2.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
-        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
     }
     signingConfigs {
         if (releaseStoreFile != null) {
@@ -45,11 +46,17 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
+            buildConfigField("Boolean", "BACKEND_CONFIGURED", (apiBaseUrlOverride != null).toString())
             if (releaseStoreFile != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
-        debug { isMinifyEnabled = false }
+        debug {
+            isMinifyEnabled = false
+            buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
+            buildConfigField("Boolean", "BACKEND_CONFIGURED", "true")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

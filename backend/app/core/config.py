@@ -16,7 +16,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "ScamStop API"
+    app_name: str = "FraudWeave API"
     environment: Literal["dev", "test", "staging", "production"] = "dev"
     api_v1_prefix: str = "/api/v1"
     log_level: str = "INFO"

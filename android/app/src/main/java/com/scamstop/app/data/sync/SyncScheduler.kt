@@ -9,6 +9,7 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.scamstop.app.BuildConfig
 import com.scamstop.app.worker.CheckSyncWorker
 import com.scamstop.app.worker.EvidenceSyncWorker
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -27,6 +28,7 @@ class WorkManagerSyncScheduler @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : SyncScheduler {
     override fun requestEvidenceSync() {
+        if (!BuildConfig.BACKEND_CONFIGURED) return
         val request = OneTimeWorkRequestBuilder<EvidenceSyncWorker>()
             .setConstraints(CONNECTED)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
@@ -39,6 +41,7 @@ class WorkManagerSyncScheduler @Inject constructor(
     }
 
     override fun requestCheckSync() {
+        if (!BuildConfig.BACKEND_CONFIGURED) return
         val request = OneTimeWorkRequestBuilder<CheckSyncWorker>()
             .setConstraints(CONNECTED)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
@@ -51,6 +54,7 @@ class WorkManagerSyncScheduler @Inject constructor(
     }
 
     override fun ensurePeriodicSync() {
+        if (!BuildConfig.BACKEND_CONFIGURED) return
         val evidence = PeriodicWorkRequestBuilder<EvidenceSyncWorker>(15, TimeUnit.MINUTES)
             .setConstraints(CONNECTED)
             .build()

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="FraudWeave shield and connected-signal logo">
+  <rect width="108" height="108" rx="24" fill="#042F2B"/>
+  <path d="M54,23 L80,32 V51 C80,67 69,80 54,87 C39,80 28,67 28,51 V32 Z" fill="#FFFAF4" stroke="#129B7D" stroke-width="1.5"/>
+  <path d="M54,38 L54,52 M54,52 L40,63 M54,52 L68,63 M40,63 L54,38 M68,63 L54,38" fill="none" stroke="#0B6B5B" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="54" cy="38" r="4.2" fill="#FF9E72"/>
+  <circle cx="54" cy="52" r="4.8" fill="#0B6B5B"/>
+  <circle cx="40" cy="63" r="4.2" fill="#129B7D"/>
+  <circle cx="68" cy="63" r="4.2" fill="#FF9E72"/>
+</svg>

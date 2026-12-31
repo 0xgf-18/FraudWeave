@@ -4,6 +4,11 @@
 !.env.example
 *.pem
 *.key
+*.jks
+*.keystore
+*.p12
+keystore.properties
+release-secrets/
 
 # Python
 __pycache__/
@@ -39,3 +44,7 @@ backend/data/*.db-*
 backend/data/evidence/
 /greeting.json
 .opencode/memory.md
+
+# Large local model binaries and third-party image datasets (never redistributed)
+/models/
+/corpus/phase4b_image/

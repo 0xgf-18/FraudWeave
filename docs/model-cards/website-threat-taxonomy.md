@@ -2,7 +2,7 @@
 
 ## Intended use
 
-Advisory triage for suspicious websites/links in ScamStop. The taxonomy describes **why** a URL/website looks risky, preserves the original source label, and is separate from risk-band scoring and enforcement. It is not an accusation engine and does not automatically block accounts, payments, or domains.
+Advisory triage for suspicious websites/links in FraudWeave. The taxonomy describes **why** a URL/website looks risky, preserves the original source label, and is separate from risk-band scoring and enforcement. It is not an accusation engine and does not automatically block accounts, payments, or domains.
 
 ## Inputs and outputs
 

@@ -1,0 +1,10 @@
+{
+  "corpus/data/payments/originals/pay_template_0.png": "used for development smoke tests",
+  "corpus/data/payments/variants/pay_template_0_*": "used for development smoke tests",
+  "corpus/data/payments/ai_generated/ai_synthetic_*": "only 4 samples; train/validation ones excluded, locked two retained",
+  "corpus/raw/w181_real/imd2020/imd20_au_00006_orig.png": "used for development smoke tests",
+  "corpus/raw/w181_real/imd2020/imd20_tp_forged_c95je2e_0*": "signal calibration",
+  "corpus/raw/w181_real/imd2020/imd20_tp_forged_c95kdy8_0*": "signal calibration",
+  "corpus/raw/w181_real/imd2020/imd20_tp_forged_c95ku3b_0*": "signal calibration",
+  "corpus/raw/w181_real/synthbuster/dalle3/*": "used for development smoke tests"
+}

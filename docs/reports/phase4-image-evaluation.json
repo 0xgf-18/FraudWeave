@@ -1,0 +1,1954 @@
+{
+  "schema": "phase4-image-evaluation-1",
+  "dataset": "corpus/phase4_image/manifest.json",
+  "locked_items": 30,
+  "category_counts": {
+    "photo_ai_generated": 8,
+    "photo_authentic": 3,
+    "photo_spliced": 5,
+    "receipt_ai_generated": 2,
+    "receipt_amount_modified": 2,
+    "receipt_benign_variant": 8,
+    "receipt_original": 2
+  },
+  "ruleset_version": "image-1.0.0",
+  "elapsed_seconds": 68.38,
+  "metadata": {
+    "valid_rate": 0.7,
+    "status_counts": {
+      "valid": 21,
+      "declared_media_mismatch": 9
+    },
+    "c2pa_status_counts": {
+      "missing": 30
+    },
+    "c2pa_note": "Locked set has no signed C2PA manifests; verified/invalid states are exercised by adapter/worker unit seams, not claimed as dataset accuracy."
+  },
+  "forensics": {
+    "tp": 0,
+    "fn": 7,
+    "fp": 0,
+    "tn": 23,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "accuracy": 0.7667,
+    "tampered_localization_hits": 0,
+    "tampered_total": 7,
+    "tampered_localization_mean_iou": 0.0,
+    "clean_items_with_processing_indicators": 11,
+    "by_category": {
+      "receipt_original": {
+        "n": 2,
+        "predicted_positive": 0,
+        "tampered": 0,
+        "localization_hits": 0
+      },
+      "receipt_benign_variant": {
+        "n": 8,
+        "predicted_positive": 0,
+        "tampered": 0,
+        "localization_hits": 0
+      },
+      "receipt_amount_modified": {
+        "n": 2,
+        "predicted_positive": 0,
+        "tampered": 2,
+        "localization_hits": 0
+      },
+      "receipt_ai_generated": {
+        "n": 2,
+        "predicted_positive": 0,
+        "tampered": 0,
+        "localization_hits": 0
+      },
+      "photo_authentic": {
+        "n": 3,
+        "predicted_positive": 0,
+        "tampered": 0,
+        "localization_hits": 0
+      },
+      "photo_spliced": {
+        "n": 5,
+        "predicted_positive": 0,
+        "tampered": 5,
+        "localization_hits": 0
+      },
+      "photo_ai_generated": {
+        "n": 8,
+        "predicted_positive": 0,
+        "tampered": 0,
+        "localization_hits": 0
+      }
+    },
+    "note": "Clean same-render PNG amount replacements may leave no classical forensic trace; a negative is not proof of authenticity."
+  },
+  "ocr": {
+    "by_field": {
+      "amount": {
+        "matched": 7,
+        "total": 14,
+        "accuracy": 0.5
+      },
+      "currency": {
+        "matched": 7,
+        "total": 14,
+        "accuracy": 0.5
+      },
+      "date": {
+        "matched": 14,
+        "total": 14,
+        "accuracy": 1.0
+      },
+      "organization": {
+        "matched": 10,
+        "total": 14,
+        "accuracy": 0.7143
+      },
+      "receiver": {
+        "matched": 11,
+        "total": 14,
+        "accuracy": 0.7857
+      },
+      "sender": {
+        "matched": 13,
+        "total": 14,
+        "accuracy": 0.9286
+      },
+      "status": {
+        "matched": 14,
+        "total": 14,
+        "accuracy": 1.0
+      },
+      "time": {
+        "matched": 10,
+        "total": 14,
+        "accuracy": 0.7143
+      },
+      "transaction_id": {
+        "matched": 14,
+        "total": 14,
+        "accuracy": 1.0
+      }
+    },
+    "by_variant": {
+      "ai_generated_synthetic": {
+        "matched": 14,
+        "total": 18,
+        "accuracy": 0.7778
+      },
+      "cropped": {
+        "matched": 17,
+        "total": 18,
+        "accuracy": 0.9444
+      },
+      "jpeg_q35": {
+        "matched": 13,
+        "total": 18,
+        "accuracy": 0.7222
+      },
+      "manipulated_amount": {
+        "matched": 18,
+        "total": 18,
+        "accuracy": 1.0
+      },
+      "original": {
+        "matched": 18,
+        "total": 18,
+        "accuracy": 1.0
+      },
+      "reencoded_png": {
+        "matched": 13,
+        "total": 18,
+        "accuracy": 0.7222
+      },
+      "resized_50": {
+        "matched": 7,
+        "total": 18,
+        "accuracy": 0.3889
+      }
+    },
+    "coordinate_presence": 0.5,
+    "confidence_note": "Reported OCR confidence is text confidence only, not fraud probability."
+  },
+  "ai_detection": {
+    "available": 30,
+    "unavailable": 0,
+    "thresholds": {
+      "ai_generated_likely": 0.65,
+      "human_or_non_ai_likely": 0.35
+    },
+    "positives": 10,
+    "negatives": 20,
+    "tp": 2,
+    "fp": 12,
+    "fn": 8,
+    "tn": 8,
+    "roc_auc": 0.24,
+    "by_category": {
+      "receipt_original": {
+        "n": 2,
+        "mean_probability": 0.9757,
+        "predicted_ai": 2
+      },
+      "receipt_benign_variant": {
+        "n": 8,
+        "mean_probability": 0.9708,
+        "predicted_ai": 8
+      },
+      "receipt_amount_modified": {
+        "n": 2,
+        "mean_probability": 0.9778,
+        "predicted_ai": 2
+      },
+      "receipt_ai_generated": {
+        "n": 2,
+        "mean_probability": 0.9224,
+        "predicted_ai": 2
+      },
+      "photo_authentic": {
+        "n": 3,
+        "mean_probability": 0.0028,
+        "predicted_ai": 0
+      },
+      "photo_spliced": {
+        "n": 5,
+        "mean_probability": 0.0065,
+        "predicted_ai": 0
+      },
+      "photo_ai_generated": {
+        "n": 8,
+        "mean_probability": 0.0589,
+        "predicted_ai": 0
+      }
+    },
+    "note": "AI-generation is not fraud; model trained externally on general images; receipt domain shift is expected.",
+    "accuracy": 0.3333,
+    "precision": 0.1429,
+    "recall": 0.2
+  },
+  "payment_baseline": {
+    "status_counts": {
+      "not_verified": 14
+    },
+    "expected_status": "not_verified",
+    "matches_expected": true
+  },
+  "urdu_mixed_smoke": {
+    "fixture": "backend/tests/fixtures/urdu_receipt_sample.png",
+    "available": true,
+    "engines": [
+      {
+        "engine": "rapidocr-ppocr-onnx",
+        "status": "rapidocr",
+        "regions": 2
+      },
+      {
+        "engine": "easyocr-arabic-urdu",
+        "status": "easyocr",
+        "regions": 3
+      }
+    ],
+    "status_normalized": "successful",
+    "amount": "2500.00",
+    "currency": "PKR",
+    "ocr_mean_confidence": 0.6975,
+    "note": "Qualitative Urdu/mixed smoke sample (not part of locked metrics)."
+  },
+  "per_item": [
+    {
+      "item_id": "pay_template_6_original",
+      "category": "receipt_original",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.984124,
+      "ocr": {
+        "available": true,
+        "fields_matched": 9,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          38,
+          254,
+          313,
+          289
+        ],
+        "ocr_mean_confidence": 0.8465,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_6_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.980106,
+      "ocr": {
+        "available": true,
+        "fields_matched": 7,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.8488,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_6_resized_50",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.982238,
+      "ocr": {
+        "available": true,
+        "fields_matched": 4,
+        "fields_total": 9,
+        "per_field": {
+          "organization": false,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": false,
+          "transaction_id": true,
+          "date": true,
+          "time": false
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.8436,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_6_cropped",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.976889,
+      "ocr": {
+        "available": true,
+        "fields_matched": 9,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          17,
+          235,
+          293,
+          270
+        ],
+        "ocr_mean_confidence": 0.8521,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_6_reencoded_png",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.979667,
+      "ocr": {
+        "available": true,
+        "fields_matched": 7,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.8394,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_6_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.984781,
+      "ocr": {
+        "available": true,
+        "fields_matched": 9,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          39,
+          254,
+          364,
+          289
+        ],
+        "ocr_mean_confidence": 0.8453,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_original",
+      "category": "receipt_original",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.967317,
+      "ocr": {
+        "available": true,
+        "fields_matched": 9,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          39,
+          254,
+          337,
+          289
+        ],
+        "ocr_mean_confidence": 0.8441,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.960382,
+      "ocr": {
+        "available": true,
+        "fields_matched": 6,
+        "fields_total": 9,
+        "per_field": {
+          "organization": false,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.846,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_resized_50",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.964744,
+      "ocr": {
+        "available": true,
+        "fields_matched": 3,
+        "fields_total": 9,
+        "per_field": {
+          "organization": false,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": false,
+          "receiver": false,
+          "transaction_id": true,
+          "date": true,
+          "time": false
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.846,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_cropped",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.962143,
+      "ocr": {
+        "available": true,
+        "fields_matched": 8,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": false,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          18,
+          235,
+          318,
+          270
+        ],
+        "ocr_mean_confidence": 0.8352,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_reencoded_png",
+      "category": "receipt_benign_variant",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.959988,
+      "ocr": {
+        "available": true,
+        "fields_matched": 6,
+        "fields_total": 9,
+        "per_field": {
+          "organization": false,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.8481,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "pay_template_7_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.970832,
+      "ocr": {
+        "available": true,
+        "fields_matched": 9,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": true
+        },
+        "amount_bbox": [
+          39,
+          254,
+          364,
+          289
+        ],
+        "ocr_mean_confidence": 0.8451,
+        "region_count": 17
+      }
+    },
+    {
+      "item_id": "ai_synthetic_0_ai",
+      "category": "receipt_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.923343,
+      "ocr": {
+        "available": true,
+        "fields_matched": 8,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": true,
+          "currency": true,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": false
+        },
+        "amount_bbox": [
+          38,
+          244,
+          296,
+          279
+        ],
+        "ocr_mean_confidence": 0.8581,
+        "region_count": 13
+      }
+    },
+    {
+      "item_id": "ai_synthetic_1_ai",
+      "category": "receipt_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.921362,
+      "ocr": {
+        "available": true,
+        "fields_matched": 6,
+        "fields_total": 9,
+        "per_field": {
+          "organization": true,
+          "status": true,
+          "amount": false,
+          "currency": false,
+          "sender": true,
+          "receiver": true,
+          "transaction_id": true,
+          "date": true,
+          "time": false
+        },
+        "amount_bbox": null,
+        "ocr_mean_confidence": 0.8572,
+        "region_count": 13
+      }
+    },
+    {
+      "item_id": "phase4_imd20_au_00009_orig",
+      "category": "photo_authentic",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.002663,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_au_00010_orig",
+      "category": "photo_authentic",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.001707,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_au_00011_orig",
+      "category": "photo_authentic",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.004141,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95kras_0",
+      "category": "photo_spliced",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.006791,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95l9tm_0",
+      "category": "photo_spliced",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.007917,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lr06_0",
+      "category": "photo_spliced",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.005408,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lzlj_0",
+      "category": "photo_spliced",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.005208,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95m7eb_0",
+      "category": "photo_spliced",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.00726,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_dalle2",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.003117,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_firefly",
+      "category": "photo_ai_generated",
+      "metadata_valid": false,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.001219,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_glide",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.004202,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_midjourney-v5",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.059085,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-3",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.322067,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-4",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.076193,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-2",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.002741,
+      "ocr": null
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-xl",
+      "category": "photo_ai_generated",
+      "metadata_valid": true,
+      "c2pa_status": "missing",
+      "forensics_positive": false,
+      "ai_probability": 0.00252,
+      "ocr": null
+    }
+  ],
+  "forensics_items": [
+    {
+      "item_id": "pay_template_6_original",
+      "category": "receipt_original",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        336,
+        624,
+        880
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_6_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 3,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        176,
+        336,
+        304
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_6_resized_50",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 1,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        0,
+        320,
+        448
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "pay_template_6_cropped",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 1,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        800,
+        384,
+        848
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity"
+      ]
+    },
+    {
+      "item_id": "pay_template_6_reencoded_png",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 3,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        16,
+        640,
+        304
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_6_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        30,
+        236,
+        471,
+        317
+      ],
+      "best_region_bbox": [
+        16,
+        336,
+        608,
+        880
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_7_original",
+      "category": "receipt_original",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        336,
+        592,
+        880
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_7_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 3,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        176,
+        352,
+        304
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_7_resized_50",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 1,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        128,
+        400,
+        176,
+        448
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "pay_template_7_cropped",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        0,
+        592,
+        288
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity"
+      ]
+    },
+    {
+      "item_id": "pay_template_7_reencoded_png",
+      "category": "receipt_benign_variant",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 3,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        32,
+        640,
+        304
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "pay_template_7_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        30,
+        236,
+        471,
+        317
+      ],
+      "best_region_bbox": [
+        16,
+        336,
+        592,
+        880
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "ai_synthetic_0_ai",
+      "category": "receipt_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        320,
+        256,
+        704
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "ai_synthetic_1_ai",
+      "category": "receipt_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        16,
+        320,
+        256,
+        704
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_imd20_au_00009_orig",
+      "category": "photo_authentic",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 6,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        432,
+        192,
+        576,
+        272
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_imd20_au_00010_orig",
+      "category": "photo_authentic",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "no_manipulation_evidence",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 0,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": null,
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_imd20_au_00011_orig",
+      "category": "photo_authentic",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 10,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        368,
+        800,
+        416,
+        832
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "resampling_or_sharpening_periodicity",
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95kras_0",
+      "category": "photo_spliced",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 10,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        240,
+        272,
+        450,
+        427
+      ],
+      "best_region_bbox": [
+        64,
+        656,
+        160,
+        816
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95l9tm_0",
+      "category": "photo_spliced",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 7,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        140,
+        280,
+        422,
+        478
+      ],
+      "best_region_bbox": [
+        624,
+        544,
+        688,
+        672
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lr06_0",
+      "category": "photo_spliced",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 8,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        308,
+        284,
+        381,
+        360
+      ],
+      "best_region_bbox": [
+        0,
+        320,
+        48,
+        368
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lzlj_0",
+      "category": "photo_spliced",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 10,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        261,
+        320,
+        415,
+        454
+      ],
+      "best_region_bbox": [
+        64,
+        656,
+        160,
+        816
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95m7eb_0",
+      "category": "photo_spliced",
+      "is_tampered": true,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 8,
+      "corroborated_regions": 0,
+      "gt_bbox": [
+        169,
+        319,
+        531,
+        589
+      ],
+      "best_region_bbox": [
+        64,
+        656,
+        144,
+        816
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": [
+        "jpeg_compression_blockiness"
+      ]
+    },
+    {
+      "item_id": "phase4_synthbuster_dalle2",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 7,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        416,
+        320,
+        480,
+        416
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_firefly",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 7,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        2394,
+        1092,
+        2689,
+        1345
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "ela",
+        "noise_residual",
+        "ela",
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_glide",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        0,
+        64,
+        80,
+        160
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_midjourney-v5",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 4,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        1217,
+        0,
+        1344,
+        126
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "noise_residual",
+        "noise_residual",
+        "noise_residual",
+        "noise_residual"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-3",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "no_manipulation_evidence",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 0,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": null,
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-4",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 2,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        480,
+        0,
+        512,
+        64
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela",
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-2",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "no_manipulation_evidence",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 0,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": null,
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [],
+      "ordinary_processing_indicators": []
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-xl",
+      "category": "photo_ai_generated",
+      "is_tampered": false,
+      "predicted_positive": false,
+      "assessment": "inconclusive_localized_anomaly",
+      "likelihood": "low",
+      "confidence": "low",
+      "region_count": 1,
+      "corroborated_regions": 0,
+      "gt_bbox": null,
+      "best_region_bbox": [
+        109,
+        0,
+        682,
+        1320
+      ],
+      "localization_iou": 0.0,
+      "localization_hit": false,
+      "signals": [
+        "ela"
+      ],
+      "ordinary_processing_indicators": []
+    }
+  ],
+  "ai_items": [
+    {
+      "item_id": "pay_template_6_original",
+      "category": "receipt_original",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.984124,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_6_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.980106,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_6_resized_50",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.982238,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_6_cropped",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.976889,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_6_reencoded_png",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.979667,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_6_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.984781,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_original",
+      "category": "receipt_original",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.967317,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_jpeg_q35",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.960382,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_resized_50",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.964744,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_cropped",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.962143,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_reencoded_png",
+      "category": "receipt_benign_variant",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.959988,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "pay_template_7_manipulated_amount",
+      "category": "receipt_amount_modified",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.970832,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "ai_synthetic_0_ai",
+      "category": "receipt_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.923343,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "ai_synthetic_1_ai",
+      "category": "receipt_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.921362,
+      "classification": "ai_generated_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_au_00009_orig",
+      "category": "photo_authentic",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.002663,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_au_00010_orig",
+      "category": "photo_authentic",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.001707,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_au_00011_orig",
+      "category": "photo_authentic",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.004141,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95kras_0",
+      "category": "photo_spliced",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.006791,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95l9tm_0",
+      "category": "photo_spliced",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.007917,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lr06_0",
+      "category": "photo_spliced",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.005408,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95lzlj_0",
+      "category": "photo_spliced",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.005208,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_imd20_tp_forged_c95m7eb_0",
+      "category": "photo_spliced",
+      "ai_generated_label": false,
+      "available": true,
+      "probability": 0.00726,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_dalle2",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.003117,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_firefly",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.001219,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_glide",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.004202,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_midjourney-v5",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.059085,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-3",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.322067,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-1-4",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.076193,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-2",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.002741,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    },
+    {
+      "item_id": "phase4_synthbuster_stable-diffusion-xl",
+      "category": "photo_ai_generated",
+      "ai_generated_label": true,
+      "available": true,
+      "probability": 0.00252,
+      "classification": "human_or_non_ai_likely",
+      "status": "ok"
+    }
+  ]
+}

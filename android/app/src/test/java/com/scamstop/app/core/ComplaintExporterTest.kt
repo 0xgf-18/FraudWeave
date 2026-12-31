@@ -22,6 +22,7 @@ class ComplaintExporterTest {
     @Test
     fun rendersCaseEvidenceAndReasons() {
         val text = ComplaintExporter.render(sample(), generatedAtMs = 0L, appVersion = "0.2.0")
+        assertTrue(text.startsWith("FraudWeave complaint summary"))
         assertTrue(text.contains("Case ID: case-123"))
         assertTrue(text.contains("Check type: screenshot"))
         assertTrue(text.contains("Risk band: high"))
@@ -55,5 +56,6 @@ class ComplaintExporterTest {
         )
         assertTrue(text.contains("Warning signs found:\n- None matched"))
         assertTrue(text.contains("cannot prove fraud"))
+        assertTrue(text.contains("Limits: FraudWeave is a rule-based helper"))
     }
 }

@@ -43,7 +43,7 @@ async def _main(once: bool, interval: float) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ScamStop deep-analysis job runner")
+    parser = argparse.ArgumentParser(description="FraudWeave deep-analysis job runner")
     parser.add_argument("--once", action="store_true", help="drain currently queued jobs and exit")
     parser.add_argument("--interval", type=float, default=2.0)
     args = parser.parse_args()

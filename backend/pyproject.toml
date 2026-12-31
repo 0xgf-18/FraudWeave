@@ -1,7 +1,7 @@
 [project]
 name = "scamstop-backend"
 version = "0.1.0"
-description = "ScamStop fraud intelligence and prevention backend"
+description = "FraudWeave digital fraud intelligence and prevention backend"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115,<1",

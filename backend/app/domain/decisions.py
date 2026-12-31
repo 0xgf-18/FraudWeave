@@ -73,6 +73,12 @@ class ReasonCode(StrEnum):
     WEBSITE_REDIRECT_RISK = "website_redirect_risk"
     WEBSITE_PAYMENT_DESTINATION_RISK = "website_payment_destination_risk"
     WEBSITE_CONTENT_INCONSISTENCY = "website_content_inconsistency"
+    IMAGE_C2PA_PROVENANCE = "image_c2pa_provenance"
+    IMAGE_METADATA_SIGNAL = "image_metadata_signal"
+    IMAGE_OCR_FIELDS_EXTRACTED = "image_ocr_fields_extracted"
+    IMAGE_FORENSIC_SIGNAL = "image_forensic_signal"
+    IMAGE_AI_GENERATION_SIGNAL = "image_ai_generation_signal"
+    IMAGE_PAYMENT_NOT_VERIFIED = "image_payment_not_verified"
 
 
 TERMINAL_STATUSES = frozenset(

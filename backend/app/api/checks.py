@@ -11,9 +11,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_device, get_db_session
 from app.core.errors import AppError
-from app.db.models import AnalysisJob, DecisionRow, EvidenceItem
+from app.db.models import AnalysisJob, DecisionRow, EvidenceItem, ImageAnalysisRun
 from app.domain.checks import CheckKind, CheckRequest
-from app.domain.decisions import DecisionRecord
+from app.domain.decisions import DecisionRecord, Finding, ReasonCode
 from app.services.audit_chain import append_audit_event
 from app.services.auth import AuthContext
 from app.services.decision_cache import InMemoryDecisionCache
@@ -21,6 +21,39 @@ from app.services.risk_core import decision_cache_key, evaluate_risk_core
 from app.services.security_center import CHECK_HIGH_RISK, record_security_event
 
 router = APIRouter(prefix="/checks", tags=["checks"])
+
+_IMAGE_FINDING_MAP = {
+    "provenance": ReasonCode.IMAGE_C2PA_PROVENANCE,
+    "metadata": ReasonCode.IMAGE_METADATA_SIGNAL,
+    "ocr": ReasonCode.IMAGE_OCR_FIELDS_EXTRACTED,
+    "manipulation": ReasonCode.IMAGE_FORENSIC_SIGNAL,
+    "ai_generation": ReasonCode.IMAGE_AI_GENERATION_SIGNAL,
+    "payment": ReasonCode.IMAGE_PAYMENT_NOT_VERIFIED,
+}
+
+
+def _map_image_findings(run: ImageAnalysisRun) -> list[Finding]:
+    mapped: list[Finding] = []
+    seen: set[tuple[str, str | None]] = set()
+    for raw in (run.findings or [])[:24]:
+        category = str(raw.get("category") or "")
+        code = _IMAGE_FINDING_MAP.get(category)
+        if code is None:
+            continue
+        ev_ref = raw.get("evidence_ref")
+        key = (code.value, ev_ref)
+        if key in seen:
+            continue
+        seen.add(key)
+        severity = "suspicious" if code is ReasonCode.IMAGE_FORENSIC_SIGNAL and raw.get("corroborated") else "info"
+        mapped.append(Finding(
+            code=code, layer="image_analysis", severity=severity,
+            confidence=float(raw.get("confidence") or 0.0), evidence_ref=ev_ref,
+            explanation=str(raw.get("explanation") or "")[:500],
+            provenance=f"image_service:{run.ruleset_version}:{raw.get('detector_version', 'unknown')}",
+            rule_version=run.ruleset_version,
+        ))
+    return mapped
 
 
 @router.post("", response_model=DecisionRecord, status_code=status.HTTP_201_CREATED)
@@ -58,8 +91,27 @@ async def create_check(
         if owned is None:
             # Same response for missing and foreign evidence: no existence leak.
             raise AppError("not_found", "Evidence not found", 404)
+        extra_refs: list[str] = []
+        if body.kind is CheckKind.SCREENSHOT:
+            image_run = await db.scalar(
+                select(ImageAnalysisRun).where(
+                    ImageAnalysisRun.evidence_id == owned.id,
+                    ImageAnalysisRun.device_id == ctx.device_id,
+                    ImageAnalysisRun.status == "completed",
+                ).order_by(ImageAnalysisRun.created_at.desc())
+            )
+            if image_run is not None:
+                mapped = _map_image_findings(image_run)
+                extra_refs = [f"image:{image_run.id}"] + [
+                    f.evidence_ref for f in mapped if f.evidence_ref and f.evidence_ref not in extra_refs
+                ]
+                record = record.model_copy(update={"findings": [*record.findings, *mapped]})
         record = record.model_copy(
-            update={"evidence_refs": [*record.evidence_refs, f"evidence:{body.evidence_id}"]}
+            update={
+                "evidence_refs": [
+                    *record.evidence_refs, f"evidence:{body.evidence_id}", *extra_refs
+                ]
+            }
         )
     from app.api.ecg import tenant_scope
     from app.services.ecg_ingest import ingest_check_decision, ingest_evidence_analysis

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — FraudWeave</title>
+  <meta name="description" content="FraudWeave privacy policy: local-first checks, no accounts, no analytics, no telemetry.">
+  <link rel="canonical" href="https://0xgf-18.github.io/FraudWeave/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/privacy.html">
+  <link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/privacy.html">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="FraudWeave logo"><span>FraudWeave<small>Connect the Signals. Stop the Scam.</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./#download">Download</a>
+      <a href="./#security">Security</a>
+      <a href="./#support">Support</a>
+      <a class="lang-pill" href="ur/privacy.html" lang="ur">اردو</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <h2>FraudWeave Privacy Policy</h2>
+    <p class="section-sub">Effective: December 2026 · Applies to the FraudWeave Android app (package <code>com.scamstop.app</code>) and this website.</p>
+    <div class="card">
+      <h3>What the app handles</h3>
+      <ul>
+        <li><strong>Local checks:</strong> Message and link checks run on your device. Recent check history is stored locally so you can review it, clear it, or export a complaint summary.</li>
+        <li><strong>Screenshots:</strong> A screenshot you choose is read on your device. The file and its SHA-256 stay in the app's private storage on this phone.</li>
+        <li><strong>Complaint export:</strong> Export creates a plain-text summary from what you already see in the app and opens the system share sheet. FraudWeave does not send it until you choose a destination.</li>
+        <li><strong>Update check:</strong> When you tap "Check for updates", the app requests the latest release metadata from GitHub (<code>api.github.com</code>). GitHub may receive your IP address as part of that request. No other data is sent.</li>
+      </ul>
+      <h3>What the app does not do</h3>
+      <ul>
+        <li>No accounts, no sign-in, no analytics, no advertising SDKs, no telemetry.</li>
+        <li>No detection data is uploaded to any FraudWeave server — the released app ships with no backend endpoint configured.</li>
+        <li>It does not sell personal data.</li>
+        <li>It does not guarantee that a message, link, website, or payment is safe.</li>
+        <li>It does not identify any person as a criminal or make a final legal determination.</li>
+      </ul>
+      <h3>Permissions</h3>
+      <ul>
+        <li><strong>Internet:</strong> used only for the optional GitHub release update check. Local checks work with no network connection.</li>
+        <li><strong>WorkManager permissions</strong> (network state, wake lock, boot completed, foreground service): declared by the Android WorkManager library; scheduled background sync is disabled in this release because no backend is configured.</li>
+      </ul>
+      <h3>Backend (self-hosted, optional)</h3>
+      <p>The open-source backend repository can provide device registration, evidence upload, analysis, and reviewer workflows when someone deploys it and builds the app with an API endpoint. In that configuration the app may register a device identifier, store access/refresh tokens, and upload screenshots and captions for verification. The public release APK does not use any backend.</p>
+      <h3>Your choices and contact</h3>
+      <p>You can avoid the update check, clear local history in the app, and choose whether to share an exported complaint. For privacy questions, open an issue at <a href="https://github.com/0xgf-18/FraudWeave/issues">github.com/0xgf-18/FraudWeave/issues</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>FraudWeave</strong> — Connect the Signals. Stop the Scam.</div>
+    <div><a href="./">Home</a> · <a href="https://github.com/0xgf-18/FraudWeave">GitHub</a> · <a href="ur/privacy.html" lang="ur">اردو</a></div>
+  </div>
+</footer>
+</body>
+</html>

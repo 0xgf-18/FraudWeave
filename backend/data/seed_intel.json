@@ -1,7 +1,7 @@
 {
   "version": "seed-2026.12.1",
   "previous_version": "seed-2026.12.0",
-  "sources": ["public fraud advisories (synthetic examples)", "ScamStop seed data"],
+  "sources": ["public fraud advisories (synthetic examples)", "FraudWeave seed data"],
   "note": "Domains use RFC 2606 .example; phone numbers are fabricated for seeding. Replace with reviewed public advisories before pilot.",
   "indicators": [
     {"kind": "domain", "value": "easypaisa-verify.example", "category": "fake_wallet_kyc", "weight": 55},

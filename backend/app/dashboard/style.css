@@ -1,13 +1,14 @@
 :root {
-  --bg: #0f1419;
-  --panel: #1a2129;
-  --line: #33404d;
-  --text: #e8eef4;
-  --muted: #9fb0bf;
-  --accent: #3ba3c7;
-  --danger: #d9534f;
-  --warn: #d9a441;
-  --ok: #4caf7a;
+  --bg: #042f2b;
+  --panel: #0a3d38;
+  --line: #1f5a52;
+  --text: #fffaf4;
+  --muted: #b9cdc7;
+  --accent: #4ad6b3;
+  --peach: #ffc6a3;
+  --danger: #ff8a7a;
+  --warn: #ffc6a3;
+  --ok: #4ad6b3;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -15,7 +16,8 @@ body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: #000; padding: 0.5rem; }
 .skip:focus { left: 0.5rem; z-index: 10; }
 .topbar { padding: 1rem 1.5rem; border-bottom: 1px solid var(--line); }
-h1 { font-size: 1.35rem; margin: 0 0 0.75rem; }
+h1 { font-size: 1.35rem; margin: 0 0 0.25rem; }
+.brand-tagline { margin: 0 0 0.75rem; color: var(--peach); font-size: 0.9rem; }
 h2 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
 .key-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 input, select, button {

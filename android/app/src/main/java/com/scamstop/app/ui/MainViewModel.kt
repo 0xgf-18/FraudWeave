@@ -5,14 +5,19 @@ import androidx.lifecycle.viewModelScope
 import com.scamstop.app.data.AppLanguage
 import com.scamstop.app.data.AppPreferencesRepository
 import com.scamstop.app.data.sync.SyncScheduler
+import com.scamstop.app.data.update.UpdateCheckResult
+import com.scamstop.app.data.update.UpdateChecker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class MainUiState(
     val loading: Boolean = true,
@@ -21,15 +26,42 @@ data class MainUiState(
     val onboardingPage: Int = 0,
 )
 
+data class UpdateUiState(
+    val checking: Boolean = false,
+    val upToDate: Boolean = false,
+    val availableVersion: String? = null,
+    val releaseUrl: String? = null,
+    val failed: Boolean = false,
+)
+
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val preferencesRepository: AppPreferencesRepository,
     syncScheduler: SyncScheduler,
+    private val updateChecker: UpdateChecker,
 ) : ViewModel() {
     private val page = MutableStateFlow(0)
+    private val _update = MutableStateFlow(UpdateUiState())
+    val updateState: StateFlow<UpdateUiState> = _update.asStateFlow()
 
     init {
         runCatching { syncScheduler.ensurePeriodicSync() }
+    }
+
+    fun checkForUpdates() {
+        if (_update.value.checking) return
+        _update.value = UpdateUiState(checking = true)
+        viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) { updateChecker.check() }
+            _update.value = when (result) {
+                is UpdateCheckResult.Available -> UpdateUiState(
+                    availableVersion = result.version,
+                    releaseUrl = result.url,
+                )
+                UpdateCheckResult.UpToDate -> UpdateUiState(upToDate = true)
+                UpdateCheckResult.Failed -> UpdateUiState(failed = true)
+            }
+        }
     }
 
     val uiState: StateFlow<MainUiState> = combine(

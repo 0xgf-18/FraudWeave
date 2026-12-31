@@ -217,7 +217,7 @@ async def run_restore_drill(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run the ScamStop backup/restore drill")
+    parser = argparse.ArgumentParser(description="Run the FraudWeave backup/restore drill")
     parser.add_argument("--source-url", required=True, help="SQLAlchemy async URL of source DB")
     parser.add_argument("--workdir", default="data/restore-drill")
     parser.add_argument("--report-out", default=None)

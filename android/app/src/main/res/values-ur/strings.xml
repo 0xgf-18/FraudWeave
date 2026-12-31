@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ScamStop</string>
-    <string name="tagline">پیسے جانے سے پہلے ایک وقفہ۔</string>
+    <string name="app_name">FraudWeave</string>
+    <string name="tagline">سگنلز کو جوڑیں۔ اسکیم کو روکیں۔</string>
     <string name="onboarding_title_1">ادائیگی سے پہلے جانچیں</string>
-    <string name="onboarding_body_1">مشکوک پیغام یا لنک چسپاں کریں۔ ScamStop پیسے، کوڈ یا پاس ورڈ شیئر کرنے سے پہلے آپ کی زبان میں خبردار کرتا ہے۔</string>
+    <string name="onboarding_body_1">مشکوک پیغام یا لنک چسپاں کریں۔ FraudWeave خطرے کی علامات کو جوڑ کر پیسے، کوڈ یا پاس ورڈ شیئر کرنے سے پہلے آپ کی زبان میں خبردار کرتا ہے۔</string>
     <string name="onboarding_title_2">ثبوت دیکھیں</string>
-    <string name="onboarding_body_2">ہر وارننگ اپنی وجوہات اور اگلا قدم دکھاتی ہے۔ ScamStop مکمل تحفظ کی ضمانت نہیں دے سکتا اور نہ یہ ثابت کرتا ہے کہ کوئی چیز دھوکہ ہے۔</string>
+    <string name="onboarding_body_2">ہر وارننگ اپنی وجوہات اور اگلا قدم دکھاتی ہے۔ FraudWeave مکمل تحفظ کی ضمانت نہیں دے سکتا اور نہ یہ ثابت کرتا ہے کہ کوئی چیز دھوکہ ہے۔</string>
     <string name="onboarding_title_3">پہلے آف لائن کام کرتا ہے</string>
     <string name="onboarding_body_3">مقامی جانچ آپ کے فون پر ملی سیکنڈوں میں چلتی ہے۔ اپنی زبان چنیں اور جانچ شروع کریں۔</string>
     <string name="onboarding_page_indicator">%1$d از %2$d</string>
@@ -62,13 +62,13 @@
     <string name="history_clear">تاریخ صاف کریں</string>
     <string name="export_complaint">شکایت برآمد کریں</string>
     <string name="switch_language">زبان</string>
-    <string name="disclaimer">ScamStop مشکوک سرگرمی پہچاننے میں مدد کرتا ہے۔ یہ مکمل تحفظ کی ضمانت نہیں دے سکتا۔</string>
+    <string name="disclaimer">FraudWeave مشکوک سرگرمی پہچاننے میں مدد کرتا ہے۔ یہ مکمل تحفظ کی ضمانت نہیں دے سکتا۔</string>
     <string name="next_high">کوڈ، پاس ورڈ یا پیسے شیئر نہ کریں۔ سرکاری ایپ یا نمبر سے تصدیق کریں۔</string>
     <string name="next_suspicious">رکیں اور ادائیگی یا ڈیٹا شیئر کرنے سے پہلے سرکاری ایپ یا نمبر سے تصدیق کریں۔</string>
     <string name="next_low">کم خطرہ ضمانت نہیں۔ ادائیگی یا ڈیٹا شیئر کرنے سے پہلے تصدیق کریں۔</string>
     <string name="next_screenshot_inconclusive">اسکرین شاٹ میں نظر آنے والا متن شامل کریں یا بھیجنے والے سے آزادانہ تصدیق کریں۔</string>
     <string name="limit_rule_based">اصولوں پر مبنی مقامی جانچ؛ یہ ثبوت نہیں۔</string>
-    <string name="limit_not_guarantee">ScamStop یہ ضمانت نہیں دے سکتا کہ کوئی چیز محفوظ ہے۔</string>
+    <string name="limit_not_guarantee">FraudWeave یہ ضمانت نہیں دے سکتا کہ کوئی چیز محفوظ ہے۔</string>
     <string name="reason_otp_requested">ایک بار کا کوڈ مانگتا ہے</string>
     <string name="reason_credential_request">پاس ورڈ، پن یا کارڈ تفصیلات مانگتا ہے</string>
     <string name="reason_impersonation_language">سرکاری ادارے کا روپ دھارتا ہے</string>
@@ -83,4 +83,27 @@
     <string name="reason_url_userinfo">لنک اصل منزل چھپاتا ہے</string>
     <string name="reason_short_message_abstain">پیغام فیصلے کے لیے بہت مختصر ہے</string>
     <string name="reason_insufficient_evidence">فیصلے کے لیے کافی ثبوت نہیں</string>
+    <string name="hero_eyebrow">آف لائن اسکیم تحفظ</string>
+    <string name="hero_title">ادائیگی سے پہلے\nایک وقفہ۔</string>
+    <string name="hero_subtitle">پیغام، لنک یا اسکرین شاٹ میں خطرے کی علامات جانچیں۔ مقامی جانچ آپ کے فون پر ہی رہتی ہے۔</string>
+    <string name="privacy_badge">پہلے سے نجی</string>
+    <string name="screenshot_drop_title">اسکرین شاٹ منتخب کریں</string>
+    <string name="screenshot_change">تبدیل کرنے کے لیے دبائیں</string>
+    <string name="history_subtitle">صرف اسی فون پر محفوظ</string>
+    <string name="history_empty_title">ابھی کچھ جانچا نہیں</string>
+    <string name="history_empty_body">اپنی پہلی جانچ کریں؛ یہ یہاں نظر آئے گی اور شکایت کے طور پر برآمد کی جا سکے گی۔</string>
+    <string name="onboarding_kicker">FraudWeave میں خوش آمدید</string>
+    <string name="onboarding_highlight_1">فون پر فوری جانچ</string>
+    <string name="onboarding_highlight_2">واضح وجوہات اور اگلا قدم</string>
+    <string name="onboarding_highlight_3">ضرورت پر آف لائن بھی کام کرے</string>
+    <string name="onboarding_language_label">اپنی زبان چنیں</string>
+    <string name="update_title">ایپ اپ ڈیٹس</string>
+    <string name="update_current_version">v%1$s</string>
+    <string name="update_check">اپ ڈیٹ چیک کریں</string>
+    <string name="update_checking">چیک ہو رہا ہے…</string>
+    <string name="update_available">ورژن %1$s GitHub پر دستیاب ہے۔</string>
+    <string name="update_up_to_date">آپ تازہ ترین ورژن (%1$s) پر ہیں۔</string>
+    <string name="update_failed">اپ ڈیٹ چیک نہیں ہو سکا۔ کنکشن دیکھیں اور دوبارہ کوشش کریں۔</string>
+    <string name="update_note">اپ ڈیٹس GitHub پر کھلتے ہیں؛ انسٹال سے پہلے Android تصدیق مانگتا ہے۔</string>
+    <string name="update_open">ریلیز صفحہ کھولیں</string>
 </resources>

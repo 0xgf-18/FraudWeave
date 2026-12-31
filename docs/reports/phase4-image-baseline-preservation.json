@@ -1,0 +1,31 @@
+{
+  "schema": "phase4-baseline-preservation-1",
+  "recorded_at_utc": "2026-12-31T08:14:43.665220+00:00",
+  "locked_items": 37,
+  "locked_file_hash_mismatches": [],
+  "locked_set_all_hashes_match": true,
+  "baseline_ai_roc_auc": 0.24,
+  "baseline_detector": "Tamarillo/ai-image-forensics-guard-small",
+  "files": {
+    "corpus/phase4_image/manifest.json": {
+      "sha256": "ccbcaa3886892c6c998dde7b719ba716d06496e60107ab92375b355ed562b14b",
+      "bytes": 36259
+    },
+    "corpus/phase4_image/locked_eval.sha256.json": {
+      "sha256": "51047aa9e7f4d5d8e327ac68bc68d2713c4b4e727bf684ecd1ad09aab4d8c3a6",
+      "bytes": 4975
+    },
+    "corpus/phase4_image/exclusions.json": {
+      "sha256": "4f778656312dc0c69b7fe110fbde84e683da85bddadfcc8dfa5fdedc146c0b8d",
+      "bytes": 743
+    },
+    "docs/reports/phase4-image-evaluation.json": {
+      "sha256": "c5bfe5a92218812b7533b5a540a948793e921c2a64366ea407d3e478510143da",
+      "bytes": 51380
+    },
+    "docs/reports/phase4-image-evaluation.md": {
+      "sha256": "2ed166709f52ba1fbab0193bb5144860da2a8865e298d1d13868ce09488ae050",
+      "bytes": 3810
+    }
+  }
+}

@@ -1,6 +1,8 @@
-# ScamStop — Build Plan
+# FraudWeave — Build Plan
 
-Fraud intelligence and prevention platform. Stack: Kotlin + Jetpack Compose + Material 3 + FastAPI.
+**Connect the Signals. Stop the Scam.**
+
+FraudWeave is a digital fraud intelligence and prevention platform that detects suspicious messages, phishing links, fraudulent websites, manipulated payment evidence and connected scam campaigns. Stack: Kotlin + Jetpack Compose + Material 3 + FastAPI.
 
 ## Zero-cost rule
 
@@ -8,7 +10,7 @@ Local Windows dev; GitHub free source control/CI; free hosting only for demo pha
 
 ## Product promise
 
-"ScamStop helps you spot suspicious activity, shows the evidence behind its warning, and gives you a moment to stop before money leaves. It cannot guarantee safety."
+"FraudWeave connects the signals behind suspicious activity, shows the evidence behind its warning, and gives you a moment to stop before money leaves. It cannot guarantee safety."
 
 ## Precedence (release gates, in order)
 

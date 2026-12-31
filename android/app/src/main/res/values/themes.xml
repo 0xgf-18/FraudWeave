@@ -2,9 +2,10 @@
 <resources>
     <style name="Theme.ScamStop" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/scamstop_bg</item>
-        <item name="android:statusBarColor">@color/scamstop_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/scamstop_bg</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="android:fontFamily">sans</item>
     </style>
 </resources>

@@ -113,6 +113,10 @@ class EvidenceItem(Base):
     original_media_type: Mapped[str | None] = mapped_column(String(64))
     original_size_bytes: Mapped[int | None] = mapped_column(BigInteger)
     normalization: Mapped[str | None] = mapped_column(String(64))
+    parent_artifact_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True), index=True)
+    provenance: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    transformation_metadata: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    processing_history: Mapped[list[dict[str, object]] | None] = mapped_column(JSON_TYPE)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="quarantined")
     analysis: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
     storage_name: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -120,6 +124,41 @@ class EvidenceItem(Base):
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
     analyzed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ImageAnalysisRun(Base):
+    """Immutable image-authenticity analysis record linked to original/derived evidence."""
+
+    __tablename__ = "image_analysis_runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('completed','failed')", name="ck_image_analysis_status"),
+        Index("ix_image_analysis_evidence_created", "evidence_id", "created_at"),
+        Index("ix_image_analysis_device_created", "device_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
+    evidence_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("evidence_items.id", ondelete="CASCADE"), nullable=False
+    )
+    device_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("devices.id", ondelete="CASCADE"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="completed")
+    error: Mapped[str | None] = mapped_column(String(120))
+    ruleset_version: Mapped[str] = mapped_column(String(32), nullable=False, default="image-1.0.0")
+    metadata_json: Mapped[dict[str, object] | None] = mapped_column("metadata", JSON_TYPE)
+    ocr: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    forensics: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    ai_detection: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    payment_verification: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    findings: Mapped[list[dict[str, object]] | None] = mapped_column(JSON_TYPE)
+    summary: Mapped[dict[str, object] | None] = mapped_column(JSON_TYPE)
+    derived_artifact_ids: Mapped[list[str] | None] = mapped_column(JSON_TYPE)
+    processing_ms: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class AnalysisJob(Base):

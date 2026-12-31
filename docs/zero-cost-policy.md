@@ -1,6 +1,6 @@
 # Zero-Cost Build Policy
 
-ScamStop stays at zero recurring cost through every phase.
+FraudWeave stays at zero recurring cost through every phase.
 
 1. Develop and test locally on Windows (venv, pytest, FastAPI TestClient).
 2. Source control on GitHub free private repo; GitHub Actions free minutes.

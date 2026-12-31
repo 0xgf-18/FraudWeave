@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ScamStop</string>
-    <string name="tagline">A pause before money leaves.</string>
+    <string name="app_name">FraudWeave</string>
+    <string name="tagline">Connect the Signals. Stop the Scam.</string>
     <string name="onboarding_title_1">Check before you pay</string>
-    <string name="onboarding_body_1">Paste a suspicious message or link. ScamStop warns you in your language before you share money, codes, or passwords.</string>
+    <string name="onboarding_body_1">Paste a suspicious message or link. FraudWeave connects the warning signs and warns you in your language before you share money, codes, or passwords.</string>
     <string name="onboarding_title_2">See the evidence</string>
-    <string name="onboarding_body_2">Every warning shows the reasons behind it and what to do next. ScamStop cannot guarantee safety or prove that something is a scam.</string>
+    <string name="onboarding_body_2">Every warning shows the reasons behind it and what to do next. FraudWeave cannot guarantee safety or prove that something is a scam.</string>
     <string name="onboarding_title_3">Works offline first</string>
     <string name="onboarding_body_3">Local checks run on your phone in milliseconds. Choose your language and start checking.</string>
     <string name="onboarding_page_indicator">%1$d of %2$d</string>
@@ -62,13 +62,13 @@
     <string name="history_clear">Clear history</string>
     <string name="export_complaint">Export complaint</string>
     <string name="switch_language">Language</string>
-    <string name="disclaimer">ScamStop helps you spot suspicious activity. It cannot guarantee safety.</string>
+    <string name="disclaimer">FraudWeave helps you spot suspicious activity. It cannot guarantee safety.</string>
     <string name="next_high">Do not share codes, passwords, or money. Verify through the official app or number.</string>
     <string name="next_suspicious">Pause and verify through the official app or number before paying or sharing data.</string>
     <string name="next_low">Low risk is not a guarantee. Verify before paying or sharing data.</string>
     <string name="next_screenshot_inconclusive">Add the text shown in the screenshot, or verify the sender independently.</string>
     <string name="limit_rule_based">Rule-based local check; this is not proof.</string>
-    <string name="limit_not_guarantee">ScamStop cannot guarantee that something is safe.</string>
+    <string name="limit_not_guarantee">FraudWeave cannot guarantee that something is safe.</string>
     <string name="reason_otp_requested">Asks for a one-time code</string>
     <string name="reason_credential_request">Asks for password, PIN, or card details</string>
     <string name="reason_impersonation_language">Pretends to be an official organization</string>
@@ -83,4 +83,27 @@
     <string name="reason_url_userinfo">Link hides its real destination</string>
     <string name="reason_short_message_abstain">Message is too short to judge</string>
     <string name="reason_insufficient_evidence">Not enough evidence for a verdict</string>
+    <string name="hero_eyebrow">Offline-first scam shield</string>
+    <string name="hero_title">Pause before\nyou pay.</string>
+    <string name="hero_subtitle">Check a message, link, or screenshot for warning signs. Local checks stay on your phone.</string>
+    <string name="privacy_badge">Private by default</string>
+    <string name="screenshot_drop_title">Choose a screenshot</string>
+    <string name="screenshot_change">Tap to change</string>
+    <string name="history_subtitle">Saved on this device only</string>
+    <string name="history_empty_title">Nothing checked yet</string>
+    <string name="history_empty_body">Run your first check and it will appear here, ready to export as a complaint.</string>
+    <string name="onboarding_kicker">Welcome to FraudWeave</string>
+    <string name="onboarding_highlight_1">Instant, on-device checks</string>
+    <string name="onboarding_highlight_2">Clear reasons and next steps</string>
+    <string name="onboarding_highlight_3">Works offline when you need it</string>
+    <string name="onboarding_language_label">Choose your language</string>
+    <string name="update_title">App updates</string>
+    <string name="update_current_version">v%1$s</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_available">Version %1$s is available on GitHub.</string>
+    <string name="update_up_to_date">You are on the latest version (%1$s).</string>
+    <string name="update_failed">Could not check for updates. Check your connection and try again.</string>
+    <string name="update_note">Updates open on GitHub; Android asks you to confirm before installing.</string>
+    <string name="update_open">Open release page</string>
 </resources>

@@ -36,7 +36,7 @@ object ComplaintSharer {
             appVersion = BuildConfig.VERSION_NAME,
         )
         val dir = File(context.filesDir, "exports").apply { mkdirs() }
-        val file = File(dir, "scamstop-complaint-${item.id}.txt")
+        val file = File(dir, "fraudweave-complaint-${item.id}.txt")
         return runCatching {
             file.writeText(text)
             val uri: Uri = FileProvider.getUriForFile(
@@ -47,7 +47,7 @@ object ComplaintSharer {
             val send = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "ScamStop complaint summary")
+                putExtra(Intent.EXTRA_SUBJECT, "FraudWeave complaint summary")
                 putExtra(Intent.EXTRA_TEXT, text)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }

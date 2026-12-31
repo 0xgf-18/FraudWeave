@@ -1,14 +1,31 @@
-# ScamStop
+# FraudWeave
 
-Fraud intelligence and prevention platform. Backend: FastAPI + PostgreSQL + Redis.
-Backend, reviewer dashboard, and Android client shipped through W15–16.
-Accuracy gates pass; device-gated PAC metrics and PostgreSQL staging load run
-remain open (`docs/w15-16-acceptance.md`).
+**Connect the Signals. Stop the Scam.**
+
+FraudWeave is a digital fraud intelligence and prevention platform that detects suspicious messages, phishing links, fraudulent websites, manipulated payment evidence and connected scam campaigns.
+
+Backend: FastAPI + PostgreSQL + Redis. Backend, reviewer dashboard, and Android client shipped through W15–16. Accuracy gates pass; device-gated PAC metrics and PostgreSQL staging load run remain open (`docs/w15-16-acceptance.md`).
+
+## Public release
+
+- **Download (Android 8.0+, signed APK):** https://github.com/0xgf-18/FraudWeave/releases/latest
+- **Website (English / اردو):** https://0xgf-18.github.io/FraudWeave/
+- **Privacy policy:** https://0xgf-18.github.io/FraudWeave/privacy.html
+- **Obtainium:** add `https://github.com/0xgf-18/FraudWeave` as a source.
+- The release APK is offline-first: message, link, and screenshot-caption checks, local history, complaint export, English/Urdu UI, and an optional GitHub update check. No backend is deployed, so server-dependent features (Evidence Vault, deep link sandbox, image forensics, reviewer dashboard, Security Center) are **not available** to app users; the app ships with no API endpoint configured.
+- Release engineering: `docs/release-process.md` · Distribution and F-Droid status: `docs/distribution.md` · Rule-pack infrastructure: `docs/detection-rule-packs.md`.
 
 ## Promise
 
-ScamStop helps identify suspicious activity, explains the evidence, and gives
-the user a moment to stop before money leaves. It does not guarantee safety.
+FraudWeave helps identify suspicious activity, connects the evidence, and gives the user a moment to stop before money leaves. It does not guarantee safety.
+
+## Brand and compatibility
+
+- Public product name: **FraudWeave** (tagline: *Connect the Signals. Stop the Scam.*).
+- The Android package/application ID remains `com.scamstop.app`; release signing identity is unchanged, so FraudWeave APKs install as upgrades over existing builds.
+- Backend `SCAMSTOP_*` environment variables, API routes, JWT/HMAC identifiers, database identity and historical evaluation records are intentionally preserved for compatibility and provenance.
+- Rename audit: `docs/brand/fraudweave-rename-audit.md` · Brand availability: `docs/brand/fraudweave-brand-availability.md` · Privacy policy: `docs/privacy-policy.md` · Release notes: `release/android/README.md`.
+- Brand remains proposed pending formal trademark clearance; no public release is published by this migration.
 
 ## Current status: W15–16 shipped (external set, red team, load rig, release packaging)
 

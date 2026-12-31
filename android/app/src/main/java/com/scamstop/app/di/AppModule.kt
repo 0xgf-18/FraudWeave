@@ -108,11 +108,10 @@ object AppModule {
     @Provides
     @Singleton
     fun provideRetrofit(client: OkHttpClient, gson: Gson): Retrofit {
-        val baseUrl = if (BuildConfig.API_BASE_URL.endsWith("/")) {
-            BuildConfig.API_BASE_URL
-        } else {
-            "${BuildConfig.API_BASE_URL}/"
-        }
+        // Release builds ship without a backend: keep Retrofit constructible on an RFC 2606
+        // .invalid host and let SyncScheduler stay idle when BACKEND_CONFIGURED is false.
+        val configured = BuildConfig.API_BASE_URL.takeIf { it.isNotBlank() } ?: "https://backend.invalid/"
+        val baseUrl = if (configured.endsWith("/")) configured else "$configured/"
         return Retrofit.Builder()
             .baseUrl(baseUrl)
             .client(client)

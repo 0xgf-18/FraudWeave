@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FraudWeave — Connect the Signals. Stop the Scam.</title>
+  <meta name="description" content="FraudWeave is an offline-first Android scam shield that checks suspicious messages and links on your device, shows the warning signs, and helps you pause before money leaves.">
+  <link rel="canonical" href="https://0xgf-18.github.io/FraudWeave/">
+  <link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/">
+  <link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FraudWeave — Connect the Signals. Stop the Scam.">
+  <meta property="og:description" content="Offline-first Android scam shield: check messages and links on your device.">
+  <meta property="og:url" content="https://0xgf-18.github.io/FraudWeave/">
+  <meta property="og:image" content="https://0xgf-18.github.io/FraudWeave/assets/logo.svg">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"FraudWeave","slogan":"Connect the Signals. Stop the Scam.","operatingSystem":"Android 8.0+","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/0xgf-18/FraudWeave/releases/latest","softwareVersion":"0.2.1"}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="FraudWeave logo"><span>FraudWeave<small>Connect the Signals. Stop the Scam.</small></span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#download">Download</a>
+      <a href="#releases">Releases</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#evaluation">Evaluation</a>
+      <a href="#security">Security</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="#support">Support</a>
+      <a class="lang-pill" href="ur/" lang="ur">اردو</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Offline-first scam shield</p>
+      <h1>FraudWeave</h1>
+      <p class="tagline">Connect the Signals. Stop the Scam.</p>
+      <p class="lead">FraudWeave checks suspicious messages and links on your phone, shows the warning signs behind its verdict, and gives you a moment to pause before money, codes, or passwords leave your hands. It cannot guarantee safety or prove that something is a scam.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.1.apk">Download APK · v0.2.1</a>
+        <a class="btn btn-ghost" href="https://github.com/0xgf-18/FraudWeave">Source on GitHub</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="shots">
+        <img src="assets/screenshots/check.png" alt="FraudWeave check screen on Android" width="360" height="780">
+        <img src="assets/screenshots/history.png" alt="FraudWeave check history screen on Android" width="360" height="780">
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <h2>What works right now</h2>
+    <p class="section-sub">This is the first public release (v0.2.1). There is no funded backend server, so the app ships as an offline tool. Everything below is implemented in the APK you download here.</p>
+    <div class="grid grid-2">
+      <div class="card offline">
+        <span class="badge badge-ok">Works offline · in this release</span>
+        <h3>On-device checks</h3>
+        <ul>
+          <li><strong>Message check</strong> — paste an SMS, WhatsApp message, or email text. The local rule engine scores warning signs in English, Roman Urdu, and Urdu.</li>
+          <li><strong>Link check</strong> — paste a URL. Flags unencrypted http, hidden userinfo, raw IP addresses, punycode lookalike domains, and shortened links.</li>
+          <li><strong>Screenshot check</strong> — pick a PNG or JPEG (up to 5 MB), add the text shown in it, and the caption is scored locally. A screenshot with no text returns <em>inconclusive</em>, never a false "safe".</li>
+          <li><strong>Clear verdicts</strong> — High, Suspicious, Low, or Inconclusive, with the exact reasons and a next step.</li>
+          <li><strong>Local history</strong> — recent checks stay in the app's private database on this device; clear them any time.</li>
+          <li><strong>Complaint export</strong> — turn a check into a plain-text complaint summary and share it through Android's share sheet.</li>
+          <li><strong>English and Urdu UI</strong> — full right-to-left Urdu layout.</li>
+          <li><strong>Update check</strong> — asks GitHub Releases whether a newer version exists and opens the release page; Android handles installation with its normal confirmation.</li>
+        </ul>
+      </div>
+      <div class="card backend">
+        <span class="badge badge-warn">Requires a backend · not available in this release</span>
+        <h3>Server-side analysis</h3>
+        <p>These features exist in the open-source backend repository, but no public server is deployed. The released app does not contact any server for detection and does not advertise these features in the app.</p>
+        <ul>
+          <li>Evidence Vault upload, hash chain, and signature verification</li>
+          <li>Deep link sandbox and website intelligence</li>
+          <li>Image forensics, OCR, and payment-receipt verification</li>
+          <li>Reviewer dashboard and Security Center</li>
+          <li>Account sync and server-side check history</li>
+        </ul>
+        <p class="section-sub" style="margin:10px 0 0">Self-hosters can build the backend from the repository; the release APK ships with no API endpoint configured.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="section-sub">Free, signed release APK distributed through GitHub Releases. Android will ask you to confirm installation.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>FraudWeave 0.2.1</h3>
+        <table class="kv">
+          <tr><th>APK</th><td><a href="https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.1.apk">FraudWeave-0.2.1.apk</a></td></tr>
+          <tr><th>Size</th><td>1.50 MiB (1,569,192 bytes)</td></tr>
+          <tr><th>SHA-256</th><td><code>e2bd8c7ae52b0c7dc8e7d6044d57cd81dda14c7860fcb625087eb76131e007e0</code></td></tr>
+          <tr><th>Package</th><td><code>com.scamstop.app</code> (unchanged for upgrade compatibility)</td></tr>
+          <tr><th>Version</th><td>0.2.1 (versionCode 3)</td></tr>
+          <tr><th>Android</th><td>8.0+ (API 26), target API 35</td></tr>
+          <tr><th>Signing cert SHA-256</th><td><code>9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19</code></td></tr>
+          <tr><th>Permissions</th><td>Internet (optional update check); WorkManager also contributes network-state, wake-lock, boot-completed, and foreground-service permissions for scheduled sync, which is disabled in this release. Local checks work offline.</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Install</h3>
+        <ol>
+          <li>Download the APK from the release page.</li>
+          <li>Open the file and allow installation from that source when Android asks.</li>
+          <li>Launch FraudWeave, choose your language, and run a check.</li>
+        </ol>
+        <h3>Update</h3>
+        <ol>
+          <li>Open <strong>History → App updates → Check for updates</strong>, or use Obtainium.</li>
+          <li>Install the newer APK over the existing app. The signing identity is unchanged, so local data survives upgrades.</li>
+        </ol>
+        <p class="section-sub" style="margin:8px 0 0">Optional checksum check: <code>certutil -hashfile FraudWeave-0.2.1.apk SHA256</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="releases">
+  <div class="wrap">
+    <h2>Release history</h2>
+    <table class="kv card">
+      <tr><th>v0.2.1</th><td>First public release (December 2026). Offline message, link, and screenshot-caption checks; history; complaint export; English/Urdu; in-app update check; signed release APK. <a href="https://github.com/0xgf-18/FraudWeave/releases/latest">Release page</a></td></tr>
+      <tr><th>v0.2.0</th><td>Historical internal baseline (not published). Retained in the repository only for upgrade testing.</td></tr>
+    </table>
+    <p class="section-sub" style="margin-top:12px">Not published on Google Play or F-Droid. GitHub Releases is the official channel; Obtainium can track it.</p>
+  </div>
+</section>
+
+<section id="methodology">
+  <div class="wrap">
+    <h2>Detection methodology</h2>
+    <p class="section-sub">FraudWeave's local check is a deterministic rule engine that mirrors the backend Risk Core. There is no generative AI and no tool-using model in the decision path.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Message and caption signals</h3>
+        <ul>
+          <li>Asks for a one-time code / OTP (+30)</li>
+          <li>Asks for password, PIN, CVV, CNIC, or card number (+30)</li>
+          <li>Impersonates a bank, wallet, courier, or agency (+15)</li>
+          <li>Prize, lottery, investment, or crypto lure (+20)</li>
+          <li>Job, salary, or loan lure (+15)</li>
+          <li>Parcel, bill, or fine lure (+15)</li>
+          <li>Urgency or threat language (+15)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Link signals and verdicts</h3>
+        <ul>
+          <li>Unencrypted http (+10), hidden userinfo (+25), raw IP address (+25), punycode lookalike domain (+20), shortener (+30)</li>
+          <li><strong>High</strong> at 60+ points, <strong>Suspicious</strong> at 30+, <strong>Low</strong> below 30</li>
+          <li>Short or empty input abstains as <strong>Inconclusive</strong> instead of guessing</li>
+          <li>Low risk is not a guarantee; every verdict shows its reasons and limits</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">FraudWeave cannot prove that something is a scam or guarantee that anything is safe. It gives you reasons to pause and verify through official channels.</div>
+  </div>
+</section>
+
+<section id="evaluation">
+  <div class="wrap">
+    <h2>Evaluation reports</h2>
+    <p class="section-sub">Frozen evaluation sets run before release. Small sample sizes mean wide confidence intervals — read the numbers as a floor, not a promise.</p>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>W3–4 frozen set (70 items)</h3>
+        <ul>
+          <li>35 scam / 35 benign across English, Roman Urdu, Urdu; messages and links</li>
+          <li>Recall 35/35 (100%; Wilson 95% CI 90.1%–100%)</li>
+          <li>False-positive rate 0/35 (0%; Wilson 95% CI 0%–9.9%)</li>
+          <li>2 items abstained; ECE not applicable to rule scores without probabilities</li>
+          <li>Gate passed (recall ≥ 97%, FPR ≤ 2%)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>W15 external set (53 items)</h3>
+        <ul>
+          <li>31 scam / 22 benign, frozen before evaluation</li>
+          <li>Recall 31/31 (100%; Wilson 95% CI 88.97%–100%)</li>
+          <li>False-positive rate 1/22 (4.55%; Wilson 95% CI 0.81%–21.8%)</li>
+          <li>Precision 96.88%; W5 adversarial/generalization gate also passed</li>
+        </ul>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:12px">Full reports live in the repository: <a href="https://github.com/0xgf-18/FraudWeave/tree/main/docs">docs/</a> (accuracy-report-w3-4.json, w5-acceptance-report.json, w15-external-eval.json). The backend image-forensics research evaluation is documented there too and is not part of this Android release.</p>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Security &amp; privacy</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>What the app does with your data</h3>
+        <ul>
+          <li>Message, link, and caption checks run on the device. Input is not sent anywhere.</li>
+          <li>Check history is stored only in the app's private database on this phone.</li>
+          <li>No accounts, no analytics, no advertising SDKs, no telemetry.</li>
+          <li>Complaint export only opens Android's share sheet; nothing is sent until you pick a destination.</li>
+          <li>The update check contacts <code>api.github.com</code> only when you tap <em>Check for updates</em>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Build and disclosure</h3>
+        <ul>
+          <li>Release APK signed with the permanent FraudWeave/ScamStop release key (fingerprint above); v2 signature scheme.</li>
+          <li>Cleartext network traffic is blocked by the app's network security config.</li>
+          <li>Source code, CI tests, threat model, and privacy policy are public in the repository.</li>
+          <li>Report a vulnerability through GitHub Issues or a private security advisory on the repository.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:12px">Read the full <a href="privacy.html">Privacy Policy</a> · <a href="https://github.com/0xgf-18/FraudWeave/blob/main/docs/threat-model.md">Threat model</a> · <a href="https://github.com/0xgf-18/FraudWeave/blob/main/docs/privacy-policy.md">Policy source</a></p>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p class="section-sub">FraudWeave is a free, open-source project. Questions, bug reports, and feature requests go through GitHub Issues.</p>
+    <div class="card">
+      <ul>
+        <li><a href="https://github.com/0xgf-18/FraudWeave/issues">Open an issue</a> — include your Android version and app version.</li>
+        <li><a href="https://github.com/0xgf-18/FraudWeave">Repository and source code</a></li>
+        <li><a href="https://github.com/0xgf-18/FraudWeave/releases">All releases</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>FraudWeave</strong> — Connect the Signals. Stop the Scam.<br>Free and open source. Not affiliated with any bank or government agency.</div>
+    <div><a href="https://github.com/0xgf-18/FraudWeave">GitHub</a> · <a href="privacy.html">Privacy</a> · <a href="ur/" lang="ur">اردو</a></div>
+  </div>
+</footer>
+</body>
+</html>

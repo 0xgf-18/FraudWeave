@@ -1,4 +1,4 @@
-"""FastAPI application factory for ScamStop."""
+"""FastAPI application factory for FraudWeave."""
 
 from __future__ import annotations
 

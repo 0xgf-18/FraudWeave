@@ -1,3 +1,3 @@
-"""ScamStop backend application package."""
+"""FraudWeave backend application package."""
 
 __version__ = "0.1.0"
