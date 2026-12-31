@@ -32,8 +32,8 @@ BACKEND = ROOT / "backend"
 if str(BACKEND) not in sys.path:
     sys.path.insert(0, str(BACKEND))
 
-from app.db.base import Base  # noqa: E402
-from app.db.models import EvidenceItem  # noqa: E402
+from app.db.base import Base
+from app.db.models import EvidenceItem
 
 CHECK_N = 500
 CHECK_CONCURRENCY = 10
@@ -46,7 +46,7 @@ EVIDENCE_ROWS = 100_000
 
 def pct(values: list[float], q: float) -> float:
     ordered = sorted(values)
-    index = max(0, min(len(ordered) - 1, int(round(q * len(ordered) + 0.5)) - 1))
+    index = max(0, min(len(ordered) - 1, round(q * len(ordered) + 0.5) - 1))
     return round(ordered[index], 2)
 
 
@@ -206,7 +206,7 @@ def main() -> int:
     asyncio.run(init_db(db_url))
     env = server_env(db_url, str(workdir / "evidence"), port)
     os.environ["LOAD_RIG_DB_URL"] = db_url
-    process = subprocess.Popen(  # noqa: S603 - fixed interpreter/args, local rig only
+    process = subprocess.Popen(
         [
             sys.executable,
             "-m",

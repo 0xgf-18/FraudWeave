@@ -22,8 +22,7 @@ or OWASP ZAP were available locally; those gates are runnable via
 | Scans | bandit, pip-audit, ruff `S` clean; gitleaks/MobSF/ZAP not run locally | PARTIAL |
 | Demo setup | `scripts/setup-demo.ps1 -NoStart` generated env secrets, created 8-table SQLite demo DB, printed dashboard/reviewer info | PASS |
 
-Implementation commit (see below stamp): this report is updated with the hash
-in the final commit.
+Implementation commit: `b6fd65a`.
 
 ## External test set + calibration
 
