@@ -1,0 +1,3708 @@
+{
+  "generated_at": "2026-12-31T13:49:28Z",
+  "root": "D:\\404",
+  "scope": "tracked files from git ls-files at audit time; checks exclude docs/archive for stale refs and absolute paths",
+  "summary": {
+    "tracked_files": 688,
+    "tracked_bytes": 32613435,
+    "category_count": 7,
+    "severity_counts": {
+      "error": 0,
+      "warning": 1,
+      "info": 3
+    },
+    "total_issues": 4,
+    "markdown_relative_links_checked": 44,
+    "markdown_broken_links": 0,
+    "stale_reference_hits": 0,
+    "readme_ok": true,
+    "absolute_windows_path_hits": 0,
+    "unexpected_tracked_root_files": 0,
+    "unexpected_nonignored_root_entries": 0,
+    "ignored_local_root_items": 3,
+    "license_file_present": false,
+    "uncategorized_files": 0
+  },
+  "categories": [
+    {
+      "category": "Essential application source",
+      "files": 164,
+      "bytes": 1399774,
+      "percent_files": 23.8
+    },
+    {
+      "category": "Development infrastructure",
+      "files": 32,
+      "bytes": 240322,
+      "percent_files": 4.7
+    },
+    {
+      "category": "Testing and evaluation",
+      "files": 437,
+      "bytes": 27744324,
+      "percent_files": 63.5
+    },
+    {
+      "category": "User documentation",
+      "files": 28,
+      "bytes": 2753053,
+      "percent_files": 4.1
+    },
+    {
+      "category": "Historical documentation",
+      "files": 23,
+      "bytes": 141437,
+      "percent_files": 3.3
+    },
+    {
+      "category": "Agent-specific configuration",
+      "files": 1,
+      "bytes": 2696,
+      "percent_files": 0.1
+    },
+    {
+      "category": "Generated or unnecessary material",
+      "files": 3,
+      "bytes": 331829,
+      "percent_files": 0.4
+    }
+  ],
+  "inventory": [
+    {
+      "path": ".env.example",
+      "category": "Development infrastructure",
+      "bytes": 1293
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "category": "Development infrastructure",
+      "bytes": 2883
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "category": "Development infrastructure",
+      "bytes": 627
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "category": "Development infrastructure",
+      "bytes": 3358
+    },
+    {
+      "path": ".gitignore",
+      "category": "Development infrastructure",
+      "bytes": 693
+    },
+    {
+      "path": ".opencode/skills/fraudweave-build/SKILL.md",
+      "category": "Agent-specific configuration",
+      "bytes": 2696
+    },
+    {
+      "path": "PLAN.md",
+      "category": "User documentation",
+      "bytes": 3735
+    },
+    {
+      "path": "README.md",
+      "category": "User documentation",
+      "bytes": 8037
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "category": "Development infrastructure",
+      "bytes": 5089
+    },
+    {
+      "path": "android/app/proguard-rules.pro",
+      "category": "Development infrastructure",
+      "bytes": 162
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/scamstop/app/LocalizationUiTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1574
+    },
+    {
+      "path": "android/app/src/debug/res/xml/network_security_config.xml",
+      "category": "Development infrastructure",
+      "bytes": 485
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "category": "Essential application source",
+      "bytes": 2024
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/MainActivity.kt",
+      "category": "Essential application source",
+      "bytes": 722
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ScamStopApp.kt",
+      "category": "Essential application source",
+      "bytes": 510
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/core/ComplaintExporter.kt",
+      "category": "Essential application source",
+      "bytes": 3913
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/core/LocalRiskEngine.kt",
+      "category": "Essential application source",
+      "bytes": 7109
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/AppPreferencesRepository.kt",
+      "category": "Essential application source",
+      "bytes": 1697
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/CheckRepository.kt",
+      "category": "Essential application source",
+      "bytes": 3408
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/evidence/ScreenshotImporter.kt",
+      "category": "Essential application source",
+      "bytes": 10479
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/export/ComplaintSharer.kt",
+      "category": "Essential application source",
+      "bytes": 2295
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/local/AppDatabase.kt",
+      "category": "Essential application source",
+      "bytes": 3322
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/local/Daos.kt",
+      "category": "Essential application source",
+      "bytes": 2029
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/local/Entities.kt",
+      "category": "Essential application source",
+      "bytes": 1826
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/remote/ApiDtos.kt",
+      "category": "Essential application source",
+      "bytes": 3279
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/remote/AuthRepository.kt",
+      "category": "Essential application source",
+      "bytes": 4370
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/remote/RetrofitRemoteGateway.kt",
+      "category": "Essential application source",
+      "bytes": 3671
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/remote/ScamStopApi.kt",
+      "category": "Essential application source",
+      "bytes": 1700
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/sync/CheckSyncProcessor.kt",
+      "category": "Essential application source",
+      "bytes": 2626
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/sync/EvidenceSyncProcessor.kt",
+      "category": "Essential application source",
+      "bytes": 4677
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/sync/SyncScheduler.kt",
+      "category": "Essential application source",
+      "bytes": 2977
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/data/update/UpdateChecker.kt",
+      "category": "Essential application source",
+      "bytes": 2776
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/di/AppModule.kt",
+      "category": "Essential application source",
+      "bytes": 5932
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/AboutScreen.kt",
+      "category": "Essential application source",
+      "bytes": 14449
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/AppRoot.kt",
+      "category": "Essential application source",
+      "bytes": 7506
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/BrandBottomBar.kt",
+      "category": "Essential application source",
+      "bytes": 6070
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/BrandHeader.kt",
+      "category": "Essential application source",
+      "bytes": 4620
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/BrandSurfaces.kt",
+      "category": "Essential application source",
+      "bytes": 5134
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/CheckScreen.kt",
+      "category": "Essential application source",
+      "bytes": 21821
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/CheckViewModel.kt",
+      "category": "Essential application source",
+      "bytes": 5906
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/HistoryScreen.kt",
+      "category": "Essential application source",
+      "bytes": 9974
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/Localization.kt",
+      "category": "Essential application source",
+      "bytes": 4426
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/MainViewModel.kt",
+      "category": "Essential application source",
+      "bytes": 3301
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/OnboardingScreen.kt",
+      "category": "Essential application source",
+      "bytes": 14094
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/ResultCard.kt",
+      "category": "Essential application source",
+      "bytes": 8117
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/ui/theme/Theme.kt",
+      "category": "Essential application source",
+      "bytes": 5379
+    },
+    {
+      "path": "android/app/src/main/java/com/scamstop/app/worker/EvidenceSyncWorker.kt",
+      "category": "Essential application source",
+      "bytes": 1301
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_github.xml",
+      "category": "Essential application source",
+      "bytes": 1127
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher.xml",
+      "category": "Essential application source",
+      "bytes": 1111
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_foreground.xml",
+      "category": "Essential application source",
+      "bytes": 1032
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_monochrome.xml",
+      "category": "Essential application source",
+      "bytes": 858
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "category": "Essential application source",
+      "bytes": 239
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml",
+      "category": "Essential application source",
+      "bytes": 310
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi/ic_launcher.xml",
+      "category": "Essential application source",
+      "bytes": 1111
+    },
+    {
+      "path": "android/app/src/main/res/values-ur/strings.xml",
+      "category": "Essential application source",
+      "bytes": 13931
+    },
+    {
+      "path": "android/app/src/main/res/values-v31/themes.xml",
+      "category": "Essential application source",
+      "bytes": 751
+    },
+    {
+      "path": "android/app/src/main/res/values/colors.xml",
+      "category": "Essential application source",
+      "bytes": 175
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "category": "Essential application source",
+      "bytes": 10858
+    },
+    {
+      "path": "android/app/src/main/res/values/themes.xml",
+      "category": "Essential application source",
+      "bytes": 635
+    },
+    {
+      "path": "android/app/src/main/res/xml/data_extraction_rules.xml",
+      "category": "Essential application source",
+      "bytes": 450
+    },
+    {
+      "path": "android/app/src/main/res/xml/file_paths.xml",
+      "category": "Essential application source",
+      "bytes": 106
+    },
+    {
+      "path": "android/app/src/main/res/xml/network_security_config.xml",
+      "category": "Essential application source",
+      "bytes": 205
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/core/ComplaintExporterTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 2393
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/core/LocalCheckLatencyTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1511
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/core/LocalRiskEngineTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 4032
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/data/evidence/ScreenshotBytesTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 2443
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/data/remote/RemoteAuthRepositoryTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 6062
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/data/sync/CheckSyncProcessorTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 7669
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/data/sync/EvidenceSyncProcessorTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 8862
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/data/update/UpdateCheckerTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 775
+    },
+    {
+      "path": "android/app/src/test/java/com/scamstop/app/ui/CheckViewModelTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 8691
+    },
+    {
+      "path": "android/benchmark/build.gradle.kts",
+      "category": "Testing and evaluation",
+      "bytes": 1132
+    },
+    {
+      "path": "android/benchmark/src/main/AndroidManifest.xml",
+      "category": "Testing and evaluation",
+      "bytes": 111
+    },
+    {
+      "path": "android/benchmark/src/main/java/com/scamstop/benchmark/ColdStartBenchmark.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1159
+    },
+    {
+      "path": "android/benchmark/src/main/java/com/scamstop/benchmark/W15Benchmarks.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1735
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "category": "Development infrastructure",
+      "bytes": 467
+    },
+    {
+      "path": "android/gradle.properties",
+      "category": "Development infrastructure",
+      "bytes": 172
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "category": "Development infrastructure",
+      "bytes": 43504
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "category": "Development infrastructure",
+      "bytes": 250
+    },
+    {
+      "path": "android/gradlew",
+      "category": "Development infrastructure",
+      "bytes": 8762
+    },
+    {
+      "path": "android/gradlew.bat",
+      "category": "Development infrastructure",
+      "bytes": 2966
+    },
+    {
+      "path": "android/scripts/cold_start_gate.ps1",
+      "category": "Testing and evaluation",
+      "bytes": 1631
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "category": "Development infrastructure",
+      "bytes": 348
+    },
+    {
+      "path": "backend/Dockerfile",
+      "category": "Development infrastructure",
+      "bytes": 605
+    },
+    {
+      "path": "backend/alembic.ini",
+      "category": "Development infrastructure",
+      "bytes": 627
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "category": "Essential application source",
+      "bytes": 69
+    },
+    {
+      "path": "backend/app/api/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/api/analyses.py",
+      "category": "Essential application source",
+      "bytes": 3060
+    },
+    {
+      "path": "backend/app/api/auth.py",
+      "category": "Essential application source",
+      "bytes": 4046
+    },
+    {
+      "path": "backend/app/api/checks.py",
+      "category": "Essential application source",
+      "bytes": 7143
+    },
+    {
+      "path": "backend/app/api/deps.py",
+      "category": "Essential application source",
+      "bytes": 4365
+    },
+    {
+      "path": "backend/app/api/ecg.py",
+      "category": "Essential application source",
+      "bytes": 15766
+    },
+    {
+      "path": "backend/app/api/evidence.py",
+      "category": "Essential application source",
+      "bytes": 23863
+    },
+    {
+      "path": "backend/app/api/intel.py",
+      "category": "Essential application source",
+      "bytes": 956
+    },
+    {
+      "path": "backend/app/api/router.py",
+      "category": "Essential application source",
+      "bytes": 573
+    },
+    {
+      "path": "backend/app/api/security.py",
+      "category": "Essential application source",
+      "bytes": 11637
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "category": "Essential application source",
+      "bytes": 1813
+    },
+    {
+      "path": "backend/app/core/errors.py",
+      "category": "Essential application source",
+      "bytes": 2725
+    },
+    {
+      "path": "backend/app/core/logging.py",
+      "category": "Essential application source",
+      "bytes": 1123
+    },
+    {
+      "path": "backend/app/core/readiness.py",
+      "category": "Essential application source",
+      "bytes": 1431
+    },
+    {
+      "path": "backend/app/dashboard/app.js",
+      "category": "Essential application source",
+      "bytes": 8885
+    },
+    {
+      "path": "backend/app/dashboard/index.html",
+      "category": "Essential application source",
+      "bytes": 3953
+    },
+    {
+      "path": "backend/app/dashboard/style.css",
+      "category": "Essential application source",
+      "bytes": 2674
+    },
+    {
+      "path": "backend/app/db/__init__.py",
+      "category": "Essential application source",
+      "bytes": 296
+    },
+    {
+      "path": "backend/app/db/base.py",
+      "category": "Essential application source",
+      "bytes": 119
+    },
+    {
+      "path": "backend/app/db/models.py",
+      "category": "Essential application source",
+      "bytes": 22613
+    },
+    {
+      "path": "backend/app/domain/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/domain/checks.py",
+      "category": "Essential application source",
+      "bytes": 1182
+    },
+    {
+      "path": "backend/app/domain/decisions.py",
+      "category": "Essential application source",
+      "bytes": 8090
+    },
+    {
+      "path": "backend/app/domain/ecg.py",
+      "category": "Essential application source",
+      "bytes": 6192
+    },
+    {
+      "path": "backend/app/domain/taxonomy.py",
+      "category": "Essential application source",
+      "bytes": 1137
+    },
+    {
+      "path": "backend/app/main.py",
+      "category": "Essential application source",
+      "bytes": 8615
+    },
+    {
+      "path": "backend/app/security/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/security/identifiers.py",
+      "category": "Essential application source",
+      "bytes": 3940
+    },
+    {
+      "path": "backend/app/security/rate_limit.py",
+      "category": "Essential application source",
+      "bytes": 966
+    },
+    {
+      "path": "backend/app/security/reviewer_auth.py",
+      "category": "Essential application source",
+      "bytes": 4719
+    },
+    {
+      "path": "backend/app/security/tokens.py",
+      "category": "Essential application source",
+      "bytes": 2802
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/services/audit_chain.py",
+      "category": "Essential application source",
+      "bytes": 3386
+    },
+    {
+      "path": "backend/app/services/auth.py",
+      "category": "Essential application source",
+      "bytes": 5498
+    },
+    {
+      "path": "backend/app/services/blocklist.py",
+      "category": "Essential application source",
+      "bytes": 3259
+    },
+    {
+      "path": "backend/app/services/browser_dynamic.py",
+      "category": "Essential application source",
+      "bytes": 4327
+    },
+    {
+      "path": "backend/app/services/decision_cache.py",
+      "category": "Essential application source",
+      "bytes": 1403
+    },
+    {
+      "path": "backend/app/services/deep_analysis.py",
+      "category": "Essential application source",
+      "bytes": 10575
+    },
+    {
+      "path": "backend/app/services/deep_jobs.py",
+      "category": "Essential application source",
+      "bytes": 4409
+    },
+    {
+      "path": "backend/app/services/deep_runner.py",
+      "category": "Essential application source",
+      "bytes": 1811
+    },
+    {
+      "path": "backend/app/services/ecg_campaigns.py",
+      "category": "Essential application source",
+      "bytes": 19145
+    },
+    {
+      "path": "backend/app/services/ecg_graph.py",
+      "category": "Essential application source",
+      "bytes": 9781
+    },
+    {
+      "path": "backend/app/services/ecg_ingest.py",
+      "category": "Essential application source",
+      "bytes": 16309
+    },
+    {
+      "path": "backend/app/services/evidence_signing.py",
+      "category": "Essential application source",
+      "bytes": 5533
+    },
+    {
+      "path": "backend/app/services/evidence_vault.py",
+      "category": "Essential application source",
+      "bytes": 4575
+    },
+    {
+      "path": "backend/app/services/image_analysis.py",
+      "category": "Essential application source",
+      "bytes": 19343
+    },
+    {
+      "path": "backend/app/services/message_intel.py",
+      "category": "Essential application source",
+      "bytes": 5435
+    },
+    {
+      "path": "backend/app/services/payment_verification.py",
+      "category": "Essential application source",
+      "bytes": 5765
+    },
+    {
+      "path": "backend/app/services/reputation.py",
+      "category": "Essential application source",
+      "bytes": 2660
+    },
+    {
+      "path": "backend/app/services/risk_core.py",
+      "category": "Essential application source",
+      "bytes": 11548
+    },
+    {
+      "path": "backend/app/services/risk_fastpath.py",
+      "category": "Essential application source",
+      "bytes": 7237
+    },
+    {
+      "path": "backend/app/services/rule_diagnostics.py",
+      "category": "Essential application source",
+      "bytes": 2645
+    },
+    {
+      "path": "backend/app/services/security_center.py",
+      "category": "Essential application source",
+      "bytes": 10300
+    },
+    {
+      "path": "backend/app/services/text_normalizer.py",
+      "category": "Essential application source",
+      "bytes": 5522
+    },
+    {
+      "path": "backend/app/services/threat_taxonomy.py",
+      "category": "Essential application source",
+      "bytes": 7771
+    },
+    {
+      "path": "backend/app/services/url_intel.py",
+      "category": "Essential application source",
+      "bytes": 7454
+    },
+    {
+      "path": "backend/app/services/url_normalizer.py",
+      "category": "Essential application source",
+      "bytes": 1104
+    },
+    {
+      "path": "backend/app/worker/__init__.py",
+      "category": "Essential application source",
+      "bytes": 0
+    },
+    {
+      "path": "backend/app/worker/ai_image_detector.py",
+      "category": "Essential application source",
+      "bytes": 7435
+    },
+    {
+      "path": "backend/app/worker/browser_worker.py",
+      "category": "Essential application source",
+      "bytes": 9440
+    },
+    {
+      "path": "backend/app/worker/evidence_analyzer.py",
+      "category": "Essential application source",
+      "bytes": 4331
+    },
+    {
+      "path": "backend/app/worker/image_forensics.py",
+      "category": "Essential application source",
+      "bytes": 17214
+    },
+    {
+      "path": "backend/app/worker/image_metadata.py",
+      "category": "Essential application source",
+      "bytes": 15258
+    },
+    {
+      "path": "backend/app/worker/image_ocr.py",
+      "category": "Essential application source",
+      "bytes": 16461
+    },
+    {
+      "path": "backend/app/worker/link_analyzer.py",
+      "category": "Essential application source",
+      "bytes": 11268
+    },
+    {
+      "path": "backend/app/worker/website_intel.py",
+      "category": "Essential application source",
+      "bytes": 36437
+    },
+    {
+      "path": "backend/data/seed_intel.json",
+      "category": "Essential application source",
+      "bytes": 984
+    },
+    {
+      "path": "backend/eval/__init__.py",
+      "category": "Testing and evaluation",
+      "bytes": 0
+    },
+    {
+      "path": "backend/eval/phase1_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 3204
+    },
+    {
+      "path": "backend/eval/run_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 5115
+    },
+    {
+      "path": "backend/eval/run_w15_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 5255
+    },
+    {
+      "path": "backend/eval/run_w5_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 6899
+    },
+    {
+      "path": "backend/eval/scamstop_adversarial_w5.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 4058
+    },
+    {
+      "path": "backend/eval/scamstop_eval_v1.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 9244
+    },
+    {
+      "path": "backend/eval/scamstop_eval_w5_independent.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 8856
+    },
+    {
+      "path": "backend/eval/scamstop_external_w15.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 8743
+    },
+    {
+      "path": "backend/migrations/env.py",
+      "category": "Essential application source",
+      "bytes": 1554
+    },
+    {
+      "path": "backend/migrations/versions/0001_initial.py",
+      "category": "Essential application source",
+      "bytes": 3202
+    },
+    {
+      "path": "backend/migrations/versions/0002_device_sessions.py",
+      "category": "Essential application source",
+      "bytes": 1666
+    },
+    {
+      "path": "backend/migrations/versions/0003_evidence_vault.py",
+      "category": "Essential application source",
+      "bytes": 1718
+    },
+    {
+      "path": "backend/migrations/versions/0004_analysis_jobs.py",
+      "category": "Essential application source",
+      "bytes": 2500
+    },
+    {
+      "path": "backend/migrations/versions/0005_security_center.py",
+      "category": "Essential application source",
+      "bytes": 3913
+    },
+    {
+      "path": "backend/migrations/versions/0006_evidence_artifact_schema.py",
+      "category": "Essential application source",
+      "bytes": 1269
+    },
+    {
+      "path": "backend/migrations/versions/0007_ecg_graph.py",
+      "category": "Essential application source",
+      "bytes": 936
+    },
+    {
+      "path": "backend/migrations/versions/0008_image_evidence_analysis.py",
+      "category": "Essential application source",
+      "bytes": 3232
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "category": "Development infrastructure",
+      "bytes": 1304
+    },
+    {
+      "path": "backend/scripts/__init__.py",
+      "category": "Development infrastructure",
+      "bytes": 0
+    },
+    {
+      "path": "backend/scripts/init_demo_db.py",
+      "category": "Development infrastructure",
+      "bytes": 1217
+    },
+    {
+      "path": "backend/scripts/restore_drill.py",
+      "category": "Development infrastructure",
+      "bytes": 8628
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "category": "Testing and evaluation",
+      "bytes": 0
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "category": "Testing and evaluation",
+      "bytes": 1910
+    },
+    {
+      "path": "backend/tests/fixtures/urdu_receipt_sample.png",
+      "category": "Testing and evaluation",
+      "bytes": 13165
+    },
+    {
+      "path": "backend/tests/test_accuracy_harness.py",
+      "category": "Testing and evaluation",
+      "bytes": 1482
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "category": "Testing and evaluation",
+      "bytes": 3806
+    },
+    {
+      "path": "backend/tests/test_checks.py",
+      "category": "Testing and evaluation",
+      "bytes": 5602
+    },
+    {
+      "path": "backend/tests/test_decisions.py",
+      "category": "Testing and evaluation",
+      "bytes": 3252
+    },
+    {
+      "path": "backend/tests/test_health.py",
+      "category": "Testing and evaluation",
+      "bytes": 1483
+    },
+    {
+      "path": "backend/tests/test_identifiers.py",
+      "category": "Testing and evaluation",
+      "bytes": 1968
+    },
+    {
+      "path": "backend/tests/test_openapi_contract.py",
+      "category": "Testing and evaluation",
+      "bytes": 1837
+    },
+    {
+      "path": "backend/tests/test_phase3_ecg.py",
+      "category": "Testing and evaluation",
+      "bytes": 9746
+    },
+    {
+      "path": "backend/tests/test_phase3_ecg_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 1808
+    },
+    {
+      "path": "backend/tests/test_phase3_ecg_migration.py",
+      "category": "Testing and evaluation",
+      "bytes": 1833
+    },
+    {
+      "path": "backend/tests/test_phase4_image_evidence.py",
+      "category": "Testing and evaluation",
+      "bytes": 13482
+    },
+    {
+      "path": "backend/tests/test_risk_core.py",
+      "category": "Testing and evaluation",
+      "bytes": 5578
+    },
+    {
+      "path": "backend/tests/test_rule_pack_verifier.py",
+      "category": "Testing and evaluation",
+      "bytes": 3203
+    },
+    {
+      "path": "backend/tests/test_w11_screenshot_contract.py",
+      "category": "Testing and evaluation",
+      "bytes": 5451
+    },
+    {
+      "path": "backend/tests/test_w13_authz_matrix.py",
+      "category": "Testing and evaluation",
+      "bytes": 4995
+    },
+    {
+      "path": "backend/tests/test_w13_dashboard.py",
+      "category": "Testing and evaluation",
+      "bytes": 1608
+    },
+    {
+      "path": "backend/tests/test_w13_restore_drill.py",
+      "category": "Testing and evaluation",
+      "bytes": 3842
+    },
+    {
+      "path": "backend/tests/test_w13_security_center.py",
+      "category": "Testing and evaluation",
+      "bytes": 15616
+    },
+    {
+      "path": "backend/tests/test_w15_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 1738
+    },
+    {
+      "path": "backend/tests/test_w15_redteam.py",
+      "category": "Testing and evaluation",
+      "bytes": 8336
+    },
+    {
+      "path": "backend/tests/test_w17_phase1_intel.py",
+      "category": "Testing and evaluation",
+      "bytes": 5853
+    },
+    {
+      "path": "backend/tests/test_w181_precision.py",
+      "category": "Testing and evaluation",
+      "bytes": 1342
+    },
+    {
+      "path": "backend/tests/test_w18_corpus.py",
+      "category": "Testing and evaluation",
+      "bytes": 8632
+    },
+    {
+      "path": "backend/tests/test_w19_ingestion.py",
+      "category": "Testing and evaluation",
+      "bytes": 1398
+    },
+    {
+      "path": "backend/tests/test_w20_website_phase2.py",
+      "category": "Testing and evaluation",
+      "bytes": 7911
+    },
+    {
+      "path": "backend/tests/test_w21_website_intel.py",
+      "category": "Testing and evaluation",
+      "bytes": 8247
+    },
+    {
+      "path": "backend/tests/test_w22_website_generalization.py",
+      "category": "Testing and evaluation",
+      "bytes": 8438
+    },
+    {
+      "path": "backend/tests/test_w5_adversarial.py",
+      "category": "Testing and evaluation",
+      "bytes": 2747
+    },
+    {
+      "path": "backend/tests/test_w5_diagnostics.py",
+      "category": "Testing and evaluation",
+      "bytes": 3683
+    },
+    {
+      "path": "backend/tests/test_w5_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 2096
+    },
+    {
+      "path": "backend/tests/test_w5_security.py",
+      "category": "Testing and evaluation",
+      "bytes": 7012
+    },
+    {
+      "path": "backend/tests/test_w6_evidence.py",
+      "category": "Testing and evaluation",
+      "bytes": 16446
+    },
+    {
+      "path": "backend/tests/test_w7_deep.py",
+      "category": "Testing and evaluation",
+      "bytes": 15916
+    },
+    {
+      "path": "corpus/.gitignore",
+      "category": "Testing and evaluation",
+      "bytes": 114
+    },
+    {
+      "path": "corpus/README.md",
+      "category": "Testing and evaluation",
+      "bytes": 3883
+    },
+    {
+      "path": "corpus/SOURCES.md",
+      "category": "Testing and evaluation",
+      "bytes": 2669
+    },
+    {
+      "path": "corpus/data/mock_web/web_048a2c94113f679d.html",
+      "category": "Testing and evaluation",
+      "bytes": 273
+    },
+    {
+      "path": "corpus/data/mock_web/web_1dd194f2f11cc696.html",
+      "category": "Testing and evaluation",
+      "bytes": 255
+    },
+    {
+      "path": "corpus/data/mock_web/web_22092efd5da7bb50.html",
+      "category": "Testing and evaluation",
+      "bytes": 251
+    },
+    {
+      "path": "corpus/data/mock_web/web_290ba37f9302a904.html",
+      "category": "Testing and evaluation",
+      "bytes": 253
+    },
+    {
+      "path": "corpus/data/mock_web/web_3792ea222b4bd210.html",
+      "category": "Testing and evaluation",
+      "bytes": 149
+    },
+    {
+      "path": "corpus/data/mock_web/web_97e09934f061a26e.html",
+      "category": "Testing and evaluation",
+      "bytes": 147
+    },
+    {
+      "path": "corpus/data/mock_web/web_9ed84f4e264832bd.html",
+      "category": "Testing and evaluation",
+      "bytes": 247
+    },
+    {
+      "path": "corpus/data/mock_web/web_bb4d66e0aec0aa55.html",
+      "category": "Testing and evaluation",
+      "bytes": 143
+    },
+    {
+      "path": "corpus/data/payments/ai_generated/ai_synthetic_0.png",
+      "category": "Testing and evaluation",
+      "bytes": 40426
+    },
+    {
+      "path": "corpus/data/payments/ai_generated/ai_synthetic_1.png",
+      "category": "Testing and evaluation",
+      "bytes": 41482
+    },
+    {
+      "path": "corpus/data/payments/ai_generated/ai_synthetic_2.png",
+      "category": "Testing and evaluation",
+      "bytes": 42912
+    },
+    {
+      "path": "corpus/data/payments/ai_generated/ai_synthetic_3.png",
+      "category": "Testing and evaluation",
+      "bytes": 43308
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_0_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_1_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_2_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_3_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_4_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_5_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_6_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/masks/pay_template_7_manipulated_amount_mask.png",
+      "category": "Testing and evaluation",
+      "bytes": 810
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_0.png",
+      "category": "Testing and evaluation",
+      "bytes": 41024
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_1.png",
+      "category": "Testing and evaluation",
+      "bytes": 43066
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_2.png",
+      "category": "Testing and evaluation",
+      "bytes": 41549
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_3.png",
+      "category": "Testing and evaluation",
+      "bytes": 43518
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_4.png",
+      "category": "Testing and evaluation",
+      "bytes": 42911
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_5.png",
+      "category": "Testing and evaluation",
+      "bytes": 39606
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_6.png",
+      "category": "Testing and evaluation",
+      "bytes": 40124
+    },
+    {
+      "path": "corpus/data/payments/originals/pay_template_7.png",
+      "category": "Testing and evaluation",
+      "bytes": 42353
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_0_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 41449
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_0_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 23948
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_0_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 41573
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_0_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 146614
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_0_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 36578
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_1_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 43500
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_1_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 24082
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_1_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 43439
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_1_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 145292
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_1_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 37418
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_2_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 41940
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_2_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 24650
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_2_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 42632
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_2_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 146738
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_2_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 37098
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_3_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 43897
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_3_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 24451
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_3_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 44016
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_3_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 149066
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_3_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 37909
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_4_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 43298
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_4_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 24444
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_4_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 43264
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_4_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 148799
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_4_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 37359
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_5_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 39986
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_5_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 23951
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_5_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 40276
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_5_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 142396
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_5_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 36223
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_6_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 40447
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_6_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 23661
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_6_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 40727
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_6_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 142030
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_6_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 35882
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_7_cropped.png",
+      "category": "Testing and evaluation",
+      "bytes": 42763
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_7_jpeg_q35.jpg",
+      "category": "Testing and evaluation",
+      "bytes": 25050
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_7_manipulated_amount.png",
+      "category": "Testing and evaluation",
+      "bytes": 42690
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_7_reencoded_png.png",
+      "category": "Testing and evaluation",
+      "bytes": 154950
+    },
+    {
+      "path": "corpus/data/payments/variants/pay_template_7_resized_50.png",
+      "category": "Testing and evaluation",
+      "bytes": 39137
+    },
+    {
+      "path": "corpus/diagnostic_regression/retired_w181_cases.json",
+      "category": "Testing and evaluation",
+      "bytes": 1484
+    },
+    {
+      "path": "corpus/ground_truth/images.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 34161
+    },
+    {
+      "path": "corpus/ground_truth/messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 11375
+    },
+    {
+      "path": "corpus/ground_truth/payments.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 53092
+    },
+    {
+      "path": "corpus/ground_truth/urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 5728
+    },
+    {
+      "path": "corpus/ground_truth/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 4554
+    },
+    {
+      "path": "corpus/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 5782
+    },
+    {
+      "path": "corpus/manifest.json",
+      "category": "Testing and evaluation",
+      "bytes": 143485
+    },
+    {
+      "path": "corpus/phase3_ecg/dev.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 5167
+    },
+    {
+      "path": "corpus/phase3_ecg/locked.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 8810
+    },
+    {
+      "path": "corpus/phase3_ecg/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 498
+    },
+    {
+      "path": "corpus/phase3_ecg/reports/benchmark.json",
+      "category": "Testing and evaluation",
+      "bytes": 915
+    },
+    {
+      "path": "corpus/phase3_ecg/reports/dev_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 5402
+    },
+    {
+      "path": "corpus/phase3_ecg/reports/dev_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 528
+    },
+    {
+      "path": "corpus/phase3_ecg/reports/locked_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 9844
+    },
+    {
+      "path": "corpus/phase3_ecg/reports/locked_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 529
+    },
+    {
+      "path": "corpus/phase4_image/exclusions.json",
+      "category": "Testing and evaluation",
+      "bytes": 743
+    },
+    {
+      "path": "corpus/phase4_image/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 4975
+    },
+    {
+      "path": "corpus/phase4_image/manifest.json",
+      "category": "Testing and evaluation",
+      "bytes": 36259
+    },
+    {
+      "path": "corpus/reports/corpus_build.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 953
+    },
+    {
+      "path": "corpus/reports/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 549
+    },
+    {
+      "path": "corpus/reports/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1580
+    },
+    {
+      "path": "corpus/reports/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 3349
+    },
+    {
+      "path": "corpus/reports/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 681
+    },
+    {
+      "path": "corpus/reports/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 2550
+    },
+    {
+      "path": "corpus/reports/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 861
+    },
+    {
+      "path": "corpus/reports_external/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 551
+    },
+    {
+      "path": "corpus/reports_external/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1605
+    },
+    {
+      "path": "corpus/reports_external/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 10117
+    },
+    {
+      "path": "corpus/reports_external/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 683
+    },
+    {
+      "path": "corpus/reports_external/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 4029
+    },
+    {
+      "path": "corpus/reports_external/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 863
+    },
+    {
+      "path": "corpus/reports_external_w181/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 551
+    },
+    {
+      "path": "corpus/reports_external_w181/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1605
+    },
+    {
+      "path": "corpus/reports_external_w181/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 10087
+    },
+    {
+      "path": "corpus/reports_external_w181/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 683
+    },
+    {
+      "path": "corpus/reports_external_w181/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 4027
+    },
+    {
+      "path": "corpus/reports_external_w181/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 861
+    },
+    {
+      "path": "corpus/requirements-eval.txt",
+      "category": "Testing and evaluation",
+      "bytes": 32
+    },
+    {
+      "path": "corpus/scripts/analyze_w21_misses.py",
+      "category": "Testing and evaluation",
+      "bytes": 5690
+    },
+    {
+      "path": "corpus/scripts/annotate_w21_misses.py",
+      "category": "Testing and evaluation",
+      "bytes": 9303
+    },
+    {
+      "path": "corpus/scripts/bench_phase3_ecg.py",
+      "category": "Testing and evaluation",
+      "bytes": 7699
+    },
+    {
+      "path": "corpus/scripts/build_ecg_corpus.py",
+      "category": "Testing and evaluation",
+      "bytes": 9762
+    },
+    {
+      "path": "corpus/scripts/build_manifest.py",
+      "category": "Testing and evaluation",
+      "bytes": 10875
+    },
+    {
+      "path": "corpus/scripts/build_phase4_image_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 7364
+    },
+    {
+      "path": "corpus/scripts/build_w20_website_eval.py",
+      "category": "Testing and evaluation",
+      "bytes": 3410
+    },
+    {
+      "path": "corpus/scripts/build_w21_curated.py",
+      "category": "Testing and evaluation",
+      "bytes": 15753
+    },
+    {
+      "path": "corpus/scripts/build_w21_lock.py",
+      "category": "Testing and evaluation",
+      "bytes": 3186
+    },
+    {
+      "path": "corpus/scripts/build_w22_fixtures.py",
+      "category": "Testing and evaluation",
+      "bytes": 18787
+    },
+    {
+      "path": "corpus/scripts/build_w22_lock.py",
+      "category": "Testing and evaluation",
+      "bytes": 3521
+    },
+    {
+      "path": "corpus/scripts/common.py",
+      "category": "Testing and evaluation",
+      "bytes": 3343
+    },
+    {
+      "path": "corpus/scripts/eval_phase3_ecg.py",
+      "category": "Testing and evaluation",
+      "bytes": 15762
+    },
+    {
+      "path": "corpus/scripts/eval_w19_extras.py",
+      "category": "Testing and evaluation",
+      "bytes": 2938
+    },
+    {
+      "path": "corpus/scripts/eval_w20_websites.py",
+      "category": "Testing and evaluation",
+      "bytes": 6301
+    },
+    {
+      "path": "corpus/scripts/eval_w21.py",
+      "category": "Testing and evaluation",
+      "bytes": 14018
+    },
+    {
+      "path": "corpus/scripts/eval_w21_calibration.py",
+      "category": "Testing and evaluation",
+      "bytes": 2757
+    },
+    {
+      "path": "corpus/scripts/eval_w22.py",
+      "category": "Testing and evaluation",
+      "bytes": 16265
+    },
+    {
+      "path": "corpus/scripts/evaluate_corpus.py",
+      "category": "Testing and evaluation",
+      "bytes": 17354
+    },
+    {
+      "path": "corpus/scripts/evaluate_phase4_image.py",
+      "category": "Testing and evaluation",
+      "bytes": 19244
+    },
+    {
+      "path": "corpus/scripts/fetch_real_images.py",
+      "category": "Testing and evaluation",
+      "bytes": 7508
+    },
+    {
+      "path": "corpus/scripts/generate_payments.py",
+      "category": "Testing and evaluation",
+      "bytes": 10285
+    },
+    {
+      "path": "corpus/scripts/import_public.py",
+      "category": "Testing and evaluation",
+      "bytes": 13128
+    },
+    {
+      "path": "corpus/scripts/ingest_w19.py",
+      "category": "Testing and evaluation",
+      "bytes": 21662
+    },
+    {
+      "path": "corpus/scripts/seed_fixtures.py",
+      "category": "Testing and evaluation",
+      "bytes": 10336
+    },
+    {
+      "path": "corpus/scripts/w19_diagnostic.py",
+      "category": "Testing and evaluation",
+      "bytes": 5906
+    },
+    {
+      "path": "corpus/scripts/w19_report.py",
+      "category": "Testing and evaluation",
+      "bytes": 4346
+    },
+    {
+      "path": "corpus/sources.json",
+      "category": "Testing and evaluation",
+      "bytes": 4782
+    },
+    {
+      "path": "corpus/v19/corpus_build.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 48457
+    },
+    {
+      "path": "corpus/v19/data_quality_report.json",
+      "category": "Testing and evaluation",
+      "bytes": 640
+    },
+    {
+      "path": "corpus/v19/diagnostic_after_review.json",
+      "category": "Testing and evaluation",
+      "bytes": 3252
+    },
+    {
+      "path": "corpus/v19/eval_extras.json",
+      "category": "Testing and evaluation",
+      "bytes": 906
+    },
+    {
+      "path": "corpus/v19/ground_truth/messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 2404437
+    },
+    {
+      "path": "corpus/v19/ground_truth/urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 551686
+    },
+    {
+      "path": "corpus/v19/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 98366
+    },
+    {
+      "path": "corpus/v19/manifest.json",
+      "category": "Testing and evaluation",
+      "bytes": 3356238
+    },
+    {
+      "path": "corpus/v19/normalized/commoncrawl_websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 8662
+    },
+    {
+      "path": "corpus/v19/normalized/openphish_urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 93984
+    },
+    {
+      "path": "corpus/v19/normalized/phreshphish_websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 4840701
+    },
+    {
+      "path": "corpus/v19/normalized/tranco_urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 551443
+    },
+    {
+      "path": "corpus/v19/normalized/uci_messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 3099278
+    },
+    {
+      "path": "corpus/v19/provenance/commoncrawl_websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 432
+    },
+    {
+      "path": "corpus/v19/provenance/nccia_guidance.json",
+      "category": "Testing and evaluation",
+      "bytes": 344
+    },
+    {
+      "path": "corpus/v19/provenance/openphish_urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 438
+    },
+    {
+      "path": "corpus/v19/provenance/phishtank_urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 360
+    },
+    {
+      "path": "corpus/v19/provenance/phreshphish_websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 435
+    },
+    {
+      "path": "corpus/v19/provenance/tranco_urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 394
+    },
+    {
+      "path": "corpus/v19/provenance/uci_messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 387
+    },
+    {
+      "path": "corpus/v19/provenance/urlhaus_urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 349
+    },
+    {
+      "path": "corpus/v19/reports/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 551
+    },
+    {
+      "path": "corpus/v19/reports/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1583
+    },
+    {
+      "path": "corpus/v19/reports/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 4102
+    },
+    {
+      "path": "corpus/v19/reports/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 683
+    },
+    {
+      "path": "corpus/v19/reports/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 2314
+    },
+    {
+      "path": "corpus/v19/reports/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 846
+    },
+    {
+      "path": "corpus/w181/corpus_build.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 1083
+    },
+    {
+      "path": "corpus/w181/data/websites/site_00.html",
+      "category": "Testing and evaluation",
+      "bytes": 254
+    },
+    {
+      "path": "corpus/w181/data/websites/site_01.html",
+      "category": "Testing and evaluation",
+      "bytes": 263
+    },
+    {
+      "path": "corpus/w181/data/websites/site_02.html",
+      "category": "Testing and evaluation",
+      "bytes": 179
+    },
+    {
+      "path": "corpus/w181/data/websites/site_03.html",
+      "category": "Testing and evaluation",
+      "bytes": 154
+    },
+    {
+      "path": "corpus/w181/data/websites/site_04.html",
+      "category": "Testing and evaluation",
+      "bytes": 233
+    },
+    {
+      "path": "corpus/w181/data/websites/site_05.html",
+      "category": "Testing and evaluation",
+      "bytes": 242
+    },
+    {
+      "path": "corpus/w181/ground_truth/images.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 18677
+    },
+    {
+      "path": "corpus/w181/ground_truth/messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 36117
+    },
+    {
+      "path": "corpus/w181/ground_truth/urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 20583
+    },
+    {
+      "path": "corpus/w181/ground_truth/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 3197
+    },
+    {
+      "path": "corpus/w181/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 4529
+    },
+    {
+      "path": "corpus/w181/locked_eval_v2.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 6817
+    },
+    {
+      "path": "corpus/w181/manifest.json",
+      "category": "Testing and evaluation",
+      "bytes": 94133
+    },
+    {
+      "path": "corpus/w181/manifest_v2.json",
+      "category": "Testing and evaluation",
+      "bytes": 106651
+    },
+    {
+      "path": "corpus/w181/reports/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 549
+    },
+    {
+      "path": "corpus/w181/reports/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1591
+    },
+    {
+      "path": "corpus/w181/reports/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 4608
+    },
+    {
+      "path": "corpus/w181/reports/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 681
+    },
+    {
+      "path": "corpus/w181/reports/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 4285
+    },
+    {
+      "path": "corpus/w181/reports/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 860
+    },
+    {
+      "path": "corpus/w181/reports_v2/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 549
+    },
+    {
+      "path": "corpus/w181/reports_v2/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1592
+    },
+    {
+      "path": "corpus/w181/reports_v2/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 5103
+    },
+    {
+      "path": "corpus/w181/reports_v2/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 681
+    },
+    {
+      "path": "corpus/w181/reports_v2/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 4281
+    },
+    {
+      "path": "corpus/w181/reports_v2/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 861
+    },
+    {
+      "path": "corpus/w181/scripts/seed_w181.py",
+      "category": "Testing and evaluation",
+      "bytes": 18279
+    },
+    {
+      "path": "corpus/w181_extra/ground_truth/messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 11112
+    },
+    {
+      "path": "corpus/w181_extra/scripts/seed_extra.py",
+      "category": "Testing and evaluation",
+      "bytes": 4931
+    },
+    {
+      "path": "corpus/w181_final/corpus_build.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 880
+    },
+    {
+      "path": "corpus/w181_final/ground_truth/images.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 18677
+    },
+    {
+      "path": "corpus/w181_final/ground_truth/messages.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 12562
+    },
+    {
+      "path": "corpus/w181_final/ground_truth/urls.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 20583
+    },
+    {
+      "path": "corpus/w181_final/ground_truth/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 3197
+    },
+    {
+      "path": "corpus/w181_final/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 4759
+    },
+    {
+      "path": "corpus/w181_final/manifest.json",
+      "category": "Testing and evaluation",
+      "bytes": 66797
+    },
+    {
+      "path": "corpus/w181_final/reports/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 549
+    },
+    {
+      "path": "corpus/w181_final/reports/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1584
+    },
+    {
+      "path": "corpus/w181_final/reports/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 4699
+    },
+    {
+      "path": "corpus/w181_final/reports/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 681
+    },
+    {
+      "path": "corpus/w181_final/reports/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 4281
+    },
+    {
+      "path": "corpus/w181_final/reports/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 861
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/images.json",
+      "category": "Testing and evaluation",
+      "bytes": 549
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/integrated.json",
+      "category": "Testing and evaluation",
+      "bytes": 1569
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/messages.json",
+      "category": "Testing and evaluation",
+      "bytes": 3312
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/payment_screenshots.json",
+      "category": "Testing and evaluation",
+      "bytes": 681
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/urls.json",
+      "category": "Testing and evaluation",
+      "bytes": 2548
+    },
+    {
+      "path": "corpus/w181_final/reports_seed/websites.json",
+      "category": "Testing and evaluation",
+      "bytes": 861
+    },
+    {
+      "path": "corpus/w181_final/scripts/seed_final.py",
+      "category": "Testing and evaluation",
+      "bytes": 5507
+    },
+    {
+      "path": "corpus/w20/ground_truth/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 5773938
+    },
+    {
+      "path": "corpus/w20/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 15926
+    },
+    {
+      "path": "corpus/w20/reports/locked_eval.json",
+      "category": "Testing and evaluation",
+      "bytes": 154508
+    },
+    {
+      "path": "corpus/w20/reports/locked_eval_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 973
+    },
+    {
+      "path": "corpus/w21/dev/curated.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 14103
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 152
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_brand.html",
+      "category": "Testing and evaluation",
+      "bytes": 121
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_compromised.html",
+      "category": "Testing and evaluation",
+      "bytes": 236
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_cred_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 243
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_dynamic_fin.html",
+      "category": "Testing and evaluation",
+      "bytes": 326
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_dynamic_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 335
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_fin_bank.html",
+      "category": "Testing and evaluation",
+      "bytes": 221
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_fin_otp.html",
+      "category": "Testing and evaluation",
+      "bytes": 210
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_analytics.html",
+      "category": "Testing and evaluation",
+      "bytes": 304
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_article.html",
+      "category": "Testing and evaluation",
+      "bytes": 172
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_checkout.html",
+      "category": "Testing and evaluation",
+      "bytes": 301
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_hidden_csrf.html",
+      "category": "Testing and evaluation",
+      "bytes": 280
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_newsletter.html",
+      "category": "Testing and evaluation",
+      "bytes": 218
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_official_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 213
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_hn_self_refresh.html",
+      "category": "Testing and evaluation",
+      "bytes": 142
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_malware.html",
+      "category": "Testing and evaluation",
+      "bytes": 309
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_otp_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 162
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 314
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_promo_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 170
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_redirect.html",
+      "category": "Testing and evaluation",
+      "bytes": 192
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_spam.html",
+      "category": "Testing and evaluation",
+      "bytes": 157
+    },
+    {
+      "path": "corpus/w21/dev/html/w21dev_unknown.html",
+      "category": "Testing and evaluation",
+      "bytes": 69
+    },
+    {
+      "path": "corpus/w21/locked/curated.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 15101
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 144
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_brand.html",
+      "category": "Testing and evaluation",
+      "bytes": 127
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_compromised.html",
+      "category": "Testing and evaluation",
+      "bytes": 249
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_cred_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 241
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_dynamic_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 234
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_dynamic_fin.html",
+      "category": "Testing and evaluation",
+      "bytes": 326
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_dynamic_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 335
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_fin_bank.html",
+      "category": "Testing and evaluation",
+      "bytes": 233
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_fin_otp.html",
+      "category": "Testing and evaluation",
+      "bytes": 215
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_ads_js.html",
+      "category": "Testing and evaluation",
+      "bytes": 303
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_article.html",
+      "category": "Testing and evaluation",
+      "bytes": 182
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_checkout.html",
+      "category": "Testing and evaluation",
+      "bytes": 300
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_hidden_fields.html",
+      "category": "Testing and evaluation",
+      "bytes": 251
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_newsletter.html",
+      "category": "Testing and evaluation",
+      "bytes": 220
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_official_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 222
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_hn_refresh.html",
+      "category": "Testing and evaluation",
+      "bytes": 149
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_malware.html",
+      "category": "Testing and evaluation",
+      "bytes": 314
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_otp_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 173
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 287
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_promo.html",
+      "category": "Testing and evaluation",
+      "bytes": 155
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_redirect.html",
+      "category": "Testing and evaluation",
+      "bytes": 178
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_spam.html",
+      "category": "Testing and evaluation",
+      "bytes": 147
+    },
+    {
+      "path": "corpus/w21/locked/html/w21lock_unknown.html",
+      "category": "Testing and evaluation",
+      "bytes": 69
+    },
+    {
+      "path": "corpus/w21/locked/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 150861
+    },
+    {
+      "path": "corpus/w21/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 18316
+    },
+    {
+      "path": "corpus/w21/reports/calibration_report.json",
+      "category": "Testing and evaluation",
+      "bytes": 1619
+    },
+    {
+      "path": "corpus/w21/reports/dev_dynamic_curated.json",
+      "category": "Testing and evaluation",
+      "bytes": 45964
+    },
+    {
+      "path": "corpus/w21/reports/dev_dynamic_curated_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 3798
+    },
+    {
+      "path": "corpus/w21/reports/dev_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 238786
+    },
+    {
+      "path": "corpus/w21/reports/dev_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 3939
+    },
+    {
+      "path": "corpus/w21/reports/locked_dynamic_curated.json",
+      "category": "Testing and evaluation",
+      "bytes": 48370
+    },
+    {
+      "path": "corpus/w21/reports/locked_dynamic_curated_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 3863
+    },
+    {
+      "path": "corpus/w21/reports/locked_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 296371
+    },
+    {
+      "path": "corpus/w21/reports/locked_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 4023
+    },
+    {
+      "path": "corpus/w21/reports/w20_fp_remediation.json",
+      "category": "Testing and evaluation",
+      "bytes": 2681
+    },
+    {
+      "path": "corpus/w22/dev/curated.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 16739
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 144
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_brand.html",
+      "category": "Testing and evaluation",
+      "bytes": 127
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_compromised.html",
+      "category": "Testing and evaluation",
+      "bytes": 240
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_cred_brandless.html",
+      "category": "Testing and evaluation",
+      "bytes": 252
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_cred_external_base.html",
+      "category": "Testing and evaluation",
+      "bytes": 246
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_cred_org_mismatch.html",
+      "category": "Testing and evaluation",
+      "bytes": 225
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_dynamic_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 234
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_dynamic_brandless.html",
+      "category": "Testing and evaluation",
+      "bytes": 358
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_fin_bank.html",
+      "category": "Testing and evaluation",
+      "bytes": 240
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_fin_otp.html",
+      "category": "Testing and evaluation",
+      "bytes": 210
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_analytics.html",
+      "category": "Testing and evaluation",
+      "bytes": 303
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_article.html",
+      "category": "Testing and evaluation",
+      "bytes": 182
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_checkout.html",
+      "category": "Testing and evaluation",
+      "bytes": 300
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_hidden_fields.html",
+      "category": "Testing and evaluation",
+      "bytes": 251
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_official_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 222
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_ordinary_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 227
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_hn_self_refresh.html",
+      "category": "Testing and evaluation",
+      "bytes": 149
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_malware.html",
+      "category": "Testing and evaluation",
+      "bytes": 311
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_otp_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 173
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 342
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_promo.html",
+      "category": "Testing and evaluation",
+      "bytes": 175
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_redirect_double_encoded.html",
+      "category": "Testing and evaluation",
+      "bytes": 184
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_redirect_meta.html",
+      "category": "Testing and evaluation",
+      "bytes": 178
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_redirect_obf_js.html",
+      "category": "Testing and evaluation",
+      "bytes": 187
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_spam.html",
+      "category": "Testing and evaluation",
+      "bytes": 157
+    },
+    {
+      "path": "corpus/w22/dev/html/w22dev_unknown.html",
+      "category": "Testing and evaluation",
+      "bytes": 69
+    },
+    {
+      "path": "corpus/w22/diagnostics/w21_miss_analysis.md",
+      "category": "Testing and evaluation",
+      "bytes": 26165
+    },
+    {
+      "path": "corpus/w22/diagnostics/w21_miss_annotations.json",
+      "category": "Testing and evaluation",
+      "bytes": 71592
+    },
+    {
+      "path": "corpus/w22/diagnostics/w21_miss_features.json",
+      "category": "Testing and evaluation",
+      "bytes": 164581
+    },
+    {
+      "path": "corpus/w22/locked/curated.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 19869
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 144
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_brand.html",
+      "category": "Testing and evaluation",
+      "bytes": 126
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_compromised.html",
+      "category": "Testing and evaluation",
+      "bytes": 249
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_cred_base_href.html",
+      "category": "Testing and evaluation",
+      "bytes": 251
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_cred_brandless.html",
+      "category": "Testing and evaluation",
+      "bytes": 237
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_cred_mailto_action.html",
+      "category": "Testing and evaluation",
+      "bytes": 261
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_cred_org_mismatch.html",
+      "category": "Testing and evaluation",
+      "bytes": 230
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_dynamic_benign.html",
+      "category": "Testing and evaluation",
+      "bytes": 234
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_dynamic_brandless.html",
+      "category": "Testing and evaluation",
+      "bytes": 358
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_dynamic_fin.html",
+      "category": "Testing and evaluation",
+      "bytes": 326
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_dynamic_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 335
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_fin_bank.html",
+      "category": "Testing and evaluation",
+      "bytes": 233
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_fin_otp.html",
+      "category": "Testing and evaluation",
+      "bytes": 215
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_ads_js.html",
+      "category": "Testing and evaluation",
+      "bytes": 303
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_article.html",
+      "category": "Testing and evaluation",
+      "bytes": 182
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_checkout.html",
+      "category": "Testing and evaluation",
+      "bytes": 300
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_hidden_fields.html",
+      "category": "Testing and evaluation",
+      "bytes": 251
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_newsletter.html",
+      "category": "Testing and evaluation",
+      "bytes": 220
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_official_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 222
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_ordinary_login.html",
+      "category": "Testing and evaluation",
+      "bytes": 225
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_hn_refresh.html",
+      "category": "Testing and evaluation",
+      "bytes": 149
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_malware.html",
+      "category": "Testing and evaluation",
+      "bytes": 314
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_otp_generic.html",
+      "category": "Testing and evaluation",
+      "bytes": 173
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_payment.html",
+      "category": "Testing and evaluation",
+      "bytes": 323
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_promo.html",
+      "category": "Testing and evaluation",
+      "bytes": 155
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_redirect_double_encoded.html",
+      "category": "Testing and evaluation",
+      "bytes": 184
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_redirect_meta.html",
+      "category": "Testing and evaluation",
+      "bytes": 178
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_redirect_obf_js.html",
+      "category": "Testing and evaluation",
+      "bytes": 187
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_spam.html",
+      "category": "Testing and evaluation",
+      "bytes": 147
+    },
+    {
+      "path": "corpus/w22/locked/html/w22lock_unknown.html",
+      "category": "Testing and evaluation",
+      "bytes": 69
+    },
+    {
+      "path": "corpus/w22/locked/websites.jsonl",
+      "category": "Testing and evaluation",
+      "bytes": 155839
+    },
+    {
+      "path": "corpus/w22/locked_eval.sha256.json",
+      "category": "Testing and evaluation",
+      "bytes": 19072
+    },
+    {
+      "path": "corpus/w22/reports/dev_dynamic_curated.json",
+      "category": "Testing and evaluation",
+      "bytes": 57854
+    },
+    {
+      "path": "corpus/w22/reports/dev_dynamic_curated_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 8904
+    },
+    {
+      "path": "corpus/w22/reports/dev_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 257649
+    },
+    {
+      "path": "corpus/w22/reports/dev_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 9047
+    },
+    {
+      "path": "corpus/w22/reports/locked_dynamic.json",
+      "category": "Testing and evaluation",
+      "bytes": 156034
+    },
+    {
+      "path": "corpus/w22/reports/locked_dynamic_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 9330
+    },
+    {
+      "path": "corpus/w22/reports/locked_static.json",
+      "category": "Testing and evaluation",
+      "bytes": 346260
+    },
+    {
+      "path": "corpus/w22/reports/locked_static_summary.json",
+      "category": "Testing and evaluation",
+      "bytes": 9190
+    },
+    {
+      "path": "docker-compose.yml",
+      "category": "Development infrastructure",
+      "bytes": 1472
+    },
+    {
+      "path": "docs/README.md",
+      "category": "User documentation",
+      "bytes": 2358
+    },
+    {
+      "path": "docs/accuracy-evaluation.md",
+      "category": "Testing and evaluation",
+      "bytes": 1504
+    },
+    {
+      "path": "docs/accuracy-report-w3-4-regression.json",
+      "category": "Testing and evaluation",
+      "bytes": 1528
+    },
+    {
+      "path": "docs/accuracy-report-w3-4.json",
+      "category": "Testing and evaluation",
+      "bytes": 1528
+    },
+    {
+      "path": "docs/adr/0001-architecture.md",
+      "category": "User documentation",
+      "bytes": 1928
+    },
+    {
+      "path": "docs/api-phase3-ecg.md",
+      "category": "User documentation",
+      "bytes": 3662
+    },
+    {
+      "path": "docs/archive/w0-w22/PLAN-early.md",
+      "category": "Historical documentation",
+      "bytes": 4891
+    },
+    {
+      "path": "docs/archive/w0-w22/README.md",
+      "category": "Historical documentation",
+      "bytes": 877
+    },
+    {
+      "path": "docs/archive/w0-w22/red-team-w15.md",
+      "category": "Historical documentation",
+      "bytes": 3767
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w17-phase0-phase1-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 4628
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w18_1-precision-remediation.md",
+      "category": "Historical documentation",
+      "bytes": 5380
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w19-web-intelligence-ingestion.md",
+      "category": "Historical documentation",
+      "bytes": 4274
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w20-phase2-website-intelligence.md",
+      "category": "Historical documentation",
+      "bytes": 5432
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w21-website-evaluation.md",
+      "category": "Historical documentation",
+      "bytes": 5547
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w22-w21-miss-analysis.md",
+      "category": "Historical documentation",
+      "bytes": 26165
+    },
+    {
+      "path": "docs/archive/w0-w22/reports/w22-website-evaluation.md",
+      "category": "Historical documentation",
+      "bytes": 8667
+    },
+    {
+      "path": "docs/archive/w0-w22/w0-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 2766
+    },
+    {
+      "path": "docs/archive/w0-w22/w1-2-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 2968
+    },
+    {
+      "path": "docs/archive/w0-w22/w11-12-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 5516
+    },
+    {
+      "path": "docs/archive/w0-w22/w13-14-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 6938
+    },
+    {
+      "path": "docs/archive/w0-w22/w15-16-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 8177
+    },
+    {
+      "path": "docs/archive/w0-w22/w15-device-runbook.md",
+      "category": "Historical documentation",
+      "bytes": 3523
+    },
+    {
+      "path": "docs/archive/w0-w22/w17-audit-design.md",
+      "category": "Historical documentation",
+      "bytes": 15749
+    },
+    {
+      "path": "docs/archive/w0-w22/w23-phase3-ecg.md",
+      "category": "Historical documentation",
+      "bytes": 4187
+    },
+    {
+      "path": "docs/archive/w0-w22/w3-4-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 2923
+    },
+    {
+      "path": "docs/archive/w0-w22/w5-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 5385
+    },
+    {
+      "path": "docs/archive/w0-w22/w6-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 3914
+    },
+    {
+      "path": "docs/archive/w0-w22/w7-8-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 5236
+    },
+    {
+      "path": "docs/archive/w0-w22/w9-10-acceptance.md",
+      "category": "Historical documentation",
+      "bytes": 4527
+    },
+    {
+      "path": "docs/brand/fraudweave-brand-availability.md",
+      "category": "User documentation",
+      "bytes": 3321
+    },
+    {
+      "path": "docs/brand/fraudweave-brand-guide.md",
+      "category": "User documentation",
+      "bytes": 1506
+    },
+    {
+      "path": "docs/brand/fraudweave-github-metadata.md",
+      "category": "User documentation",
+      "bytes": 1016
+    },
+    {
+      "path": "docs/brand/fraudweave-logo.svg",
+      "category": "User documentation",
+      "bytes": 682
+    },
+    {
+      "path": "docs/brand/fraudweave-rename-audit.md",
+      "category": "User documentation",
+      "bytes": 4444
+    },
+    {
+      "path": "docs/brand/screenshots/02-check-screen.png",
+      "category": "User documentation",
+      "bytes": 171483
+    },
+    {
+      "path": "docs/brand/screenshots/03-history-after-upgrade.png",
+      "category": "User documentation",
+      "bytes": 114576
+    },
+    {
+      "path": "docs/corpus-w21.md",
+      "category": "Testing and evaluation",
+      "bytes": 4856
+    },
+    {
+      "path": "docs/corpus-w22.md",
+      "category": "Testing and evaluation",
+      "bytes": 2382
+    },
+    {
+      "path": "docs/detection-rule-packs.md",
+      "category": "User documentation",
+      "bytes": 2164
+    },
+    {
+      "path": "docs/distribution.md",
+      "category": "User documentation",
+      "bytes": 2075
+    },
+    {
+      "path": "docs/model-cards/website-threat-taxonomy.md",
+      "category": "Testing and evaluation",
+      "bytes": 4253
+    },
+    {
+      "path": "docs/openapi.json",
+      "category": "User documentation",
+      "bytes": 125188
+    },
+    {
+      "path": "docs/phase3-ecg-architecture.md",
+      "category": "User documentation",
+      "bytes": 4883
+    },
+    {
+      "path": "docs/privacy-policy.md",
+      "category": "User documentation",
+      "bytes": 1921
+    },
+    {
+      "path": "docs/release-process.md",
+      "category": "User documentation",
+      "bytes": 3687
+    },
+    {
+      "path": "docs/reports/phase4-image-baseline-preservation.json",
+      "category": "Testing and evaluation",
+      "bytes": 1147
+    },
+    {
+      "path": "docs/reports/phase4-image-evaluation.baseline.json",
+      "category": "Testing and evaluation",
+      "bytes": 51380
+    },
+    {
+      "path": "docs/reports/phase4-image-evaluation.baseline.md",
+      "category": "Testing and evaluation",
+      "bytes": 3810
+    },
+    {
+      "path": "docs/reports/phase4-image-evaluation.json",
+      "category": "Testing and evaluation",
+      "bytes": 51380
+    },
+    {
+      "path": "docs/reports/phase4-image-evaluation.md",
+      "category": "Testing and evaluation",
+      "bytes": 3810
+    },
+    {
+      "path": "docs/reports/w18-evaluation-corpus.md",
+      "category": "Testing and evaluation",
+      "bytes": 5022
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/AndroidScreenshotAnalyzer.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1694
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ImageForensicsEngine.kt",
+      "category": "Testing and evaluation",
+      "bytes": 5060
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/OcrEngine.kt",
+      "category": "Testing and evaluation",
+      "bytes": 3487
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/README.md",
+      "category": "Testing and evaluation",
+      "bytes": 1542
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScamIntelEngine.kt",
+      "category": "Testing and evaluation",
+      "bytes": 3730
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScreenshotAnalysis.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1136
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScreenshotAnalysisCard.kt",
+      "category": "Testing and evaluation",
+      "bytes": 3518
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScreenshotAnalysisTest.kt",
+      "category": "Testing and evaluation",
+      "bytes": 2825
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScreenshotFields.kt",
+      "category": "Testing and evaluation",
+      "bytes": 1852
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/ScreenshotForensics.kt",
+      "category": "Testing and evaluation",
+      "bytes": 3779
+    },
+    {
+      "path": "docs/research/screenshot-ocr-prototype/prototype-tracked.patch",
+      "category": "Testing and evaluation",
+      "bytes": 25390
+    },
+    {
+      "path": "docs/restore-drill-report.json",
+      "category": "Testing and evaluation",
+      "bytes": 985
+    },
+    {
+      "path": "docs/runbook-backup-restore.md",
+      "category": "User documentation",
+      "bytes": 4055
+    },
+    {
+      "path": "docs/schemas/rule-pack-manifest.schema.json",
+      "category": "User documentation",
+      "bytes": 797
+    },
+    {
+      "path": "docs/schemas/rule-pack.schema.json",
+      "category": "User documentation",
+      "bytes": 1426
+    },
+    {
+      "path": "docs/threat-model.md",
+      "category": "User documentation",
+      "bytes": 2398
+    },
+    {
+      "path": "docs/w15-external-eval.json",
+      "category": "Testing and evaluation",
+      "bytes": 7592
+    },
+    {
+      "path": "docs/w15-load-report.json",
+      "category": "Testing and evaluation",
+      "bytes": 872
+    },
+    {
+      "path": "docs/w28/screenshots/desktop-home.png",
+      "category": "User documentation",
+      "bytes": 865064
+    },
+    {
+      "path": "docs/w28/screenshots/desktop-urdu-home.png",
+      "category": "User documentation",
+      "bytes": 886056
+    },
+    {
+      "path": "docs/w28/screenshots/mobile-home.png",
+      "category": "User documentation",
+      "bytes": 530670
+    },
+    {
+      "path": "docs/w5-acceptance-report.json",
+      "category": "Testing and evaluation",
+      "bytes": 7612
+    },
+    {
+      "path": "docs/website-analysis.md",
+      "category": "Testing and evaluation",
+      "bytes": 3322
+    },
+    {
+      "path": "docs/zero-cost-policy.md",
+      "category": "User documentation",
+      "bytes": 1293
+    },
+    {
+      "path": "infra/k6/check_load.js",
+      "category": "Development infrastructure",
+      "bytes": 2255
+    },
+    {
+      "path": "infra/load/load_rig.py",
+      "category": "Development infrastructure",
+      "bytes": 9079
+    },
+    {
+      "path": "release/android/README.md",
+      "category": "User documentation",
+      "bytes": 1523
+    },
+    {
+      "path": "release/android/RELEASE_NOTES.md",
+      "category": "User documentation",
+      "bytes": 3105
+    },
+    {
+      "path": "release/android/SHA256SUMS.txt",
+      "category": "Development infrastructure",
+      "bytes": 88
+    },
+    {
+      "path": "release/android/signing-cert.sha256",
+      "category": "Development infrastructure",
+      "bytes": 164
+    },
+    {
+      "path": "scripts/build_website.py",
+      "category": "Development infrastructure",
+      "bytes": 22478
+    },
+    {
+      "path": "scripts/create_release_keystore.py",
+      "category": "Development infrastructure",
+      "bytes": 1769
+    },
+    {
+      "path": "scripts/setup-demo.ps1",
+      "category": "Development infrastructure",
+      "bytes": 2623
+    },
+    {
+      "path": "scripts/site_content_en.py",
+      "category": "Development infrastructure",
+      "bytes": 49125
+    },
+    {
+      "path": "scripts/site_content_ur.py",
+      "category": "Development infrastructure",
+      "bytes": 59998
+    },
+    {
+      "path": "scripts/verify_rule_pack.py",
+      "category": "Development infrastructure",
+      "bytes": 7831
+    },
+    {
+      "path": "website/404.html",
+      "category": "Essential application source",
+      "bytes": 1598
+    },
+    {
+      "path": "website/about/index.html",
+      "category": "Essential application source",
+      "bytes": 9559
+    },
+    {
+      "path": "website/android-app/index.html",
+      "category": "Essential application source",
+      "bytes": 11055
+    },
+    {
+      "path": "website/assets/logo.svg",
+      "category": "Essential application source",
+      "bytes": 682
+    },
+    {
+      "path": "website/assets/og.png",
+      "category": "Essential application source",
+      "bytes": 40357
+    },
+    {
+      "path": "website/assets/screenshots/about-developer.webp",
+      "category": "Essential application source",
+      "bytes": 60532
+    },
+    {
+      "path": "website/assets/screenshots/about-fraudweave.webp",
+      "category": "Essential application source",
+      "bytes": 67952
+    },
+    {
+      "path": "website/assets/screenshots/about-updates.webp",
+      "category": "Essential application source",
+      "bytes": 52284
+    },
+    {
+      "path": "website/assets/screenshots/check.png",
+      "category": "Generated or unnecessary material",
+      "bytes": 171483
+    },
+    {
+      "path": "website/assets/screenshots/history.png",
+      "category": "Generated or unnecessary material",
+      "bytes": 114576
+    },
+    {
+      "path": "website/assets/screenshots/history.webp",
+      "category": "Generated or unnecessary material",
+      "bytes": 45770
+    },
+    {
+      "path": "website/assets/screenshots/install-walkthrough.webp",
+      "category": "Essential application source",
+      "bytes": 31538
+    },
+    {
+      "path": "website/assets/screenshots/link-check.webp",
+      "category": "Essential application source",
+      "bytes": 42544
+    },
+    {
+      "path": "website/assets/screenshots/message-check.webp",
+      "category": "Essential application source",
+      "bytes": 44130
+    },
+    {
+      "path": "website/assets/screenshots/screenshot-check.webp",
+      "category": "Essential application source",
+      "bytes": 44618
+    },
+    {
+      "path": "website/assets/screenshots/urdu-interface.webp",
+      "category": "Essential application source",
+      "bytes": 40466
+    },
+    {
+      "path": "website/assets/style.css",
+      "category": "Essential application source",
+      "bytes": 23918
+    },
+    {
+      "path": "website/faq/index.html",
+      "category": "Essential application source",
+      "bytes": 10107
+    },
+    {
+      "path": "website/how-it-works/index.html",
+      "category": "Essential application source",
+      "bytes": 9556
+    },
+    {
+      "path": "website/index.html",
+      "category": "Essential application source",
+      "bytes": 14753
+    },
+    {
+      "path": "website/message-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 9609
+    },
+    {
+      "path": "website/phishing-link-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 9539
+    },
+    {
+      "path": "website/privacy.html",
+      "category": "Essential application source",
+      "bytes": 9435
+    },
+    {
+      "path": "website/research/index.html",
+      "category": "Essential application source",
+      "bytes": 14249
+    },
+    {
+      "path": "website/robots.txt",
+      "category": "Essential application source",
+      "bytes": 81
+    },
+    {
+      "path": "website/screenshot-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 9223
+    },
+    {
+      "path": "website/security.html",
+      "category": "Essential application source",
+      "bytes": 9527
+    },
+    {
+      "path": "website/sitemap.xml",
+      "category": "Essential application source",
+      "bytes": 11286
+    },
+    {
+      "path": "website/ur/about/index.html",
+      "category": "Essential application source",
+      "bytes": 11297
+    },
+    {
+      "path": "website/ur/android-app/index.html",
+      "category": "Essential application source",
+      "bytes": 12872
+    },
+    {
+      "path": "website/ur/faq/index.html",
+      "category": "Essential application source",
+      "bytes": 11125
+    },
+    {
+      "path": "website/ur/how-it-works/index.html",
+      "category": "Essential application source",
+      "bytes": 11790
+    },
+    {
+      "path": "website/ur/index.html",
+      "category": "Essential application source",
+      "bytes": 17989
+    },
+    {
+      "path": "website/ur/message-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 11225
+    },
+    {
+      "path": "website/ur/phishing-link-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 10397
+    },
+    {
+      "path": "website/ur/privacy.html",
+      "category": "Essential application source",
+      "bytes": 11827
+    },
+    {
+      "path": "website/ur/research/index.html",
+      "category": "Essential application source",
+      "bytes": 14194
+    },
+    {
+      "path": "website/ur/screenshot-checker/index.html",
+      "category": "Essential application source",
+      "bytes": 9930
+    },
+    {
+      "path": "website/ur/security.html",
+      "category": "Essential application source",
+      "bytes": 11825
+    }
+  ],
+  "checks": {
+    "markdown_links": {
+      "markdown_files": 55,
+      "total_links": 53,
+      "relative_checked": 44,
+      "skipped_external_or_anchor": 9,
+      "broken": [],
+      "directory_targets": []
+    },
+    "stale_references": {
+      "archive_docs_checked": 23,
+      "files_scanned": 32,
+      "hits": []
+    },
+    "readme": {
+      "exists": true,
+      "bytes": 8037,
+      "milestone_matches": [],
+      "tests_passed_matches": [],
+      "ok": true
+    },
+    "absolute_windows_paths": {
+      "files_scanned": 585,
+      "hits": []
+    },
+    "root_files": {
+      "tracked_root_files": [
+        ".env.example",
+        ".gitignore",
+        "PLAN.md",
+        "README.md",
+        "docker-compose.yml"
+      ],
+      "unexpected_tracked": [],
+      "working_tree_entries": [
+        {
+          "name": ".env.example",
+          "kind": "file",
+          "bytes": 1293,
+          "ignored": false
+        },
+        {
+          "name": ".github",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": ".gitignore",
+          "kind": "file",
+          "bytes": 693,
+          "ignored": false
+        },
+        {
+          "name": ".opencode",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "android",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "backend",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "corpus",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "docker-compose.yml",
+          "kind": "file",
+          "bytes": 1472,
+          "ignored": false
+        },
+        {
+          "name": "docs",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "infra",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "PLAN.md",
+          "kind": "file",
+          "bytes": 3735,
+          "ignored": false
+        },
+        {
+          "name": "README.md",
+          "kind": "file",
+          "bytes": 8037,
+          "ignored": false
+        },
+        {
+          "name": "release",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "scripts",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        },
+        {
+          "name": "website",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": false
+        }
+      ],
+      "unexpected_working_tree_nonignored": [],
+      "ignored_local_items_at_root": [
+        {
+          "name": ".ruff_cache",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": true,
+          "note": "ignored local item"
+        },
+        {
+          "name": "greeting.json",
+          "kind": "file",
+          "bytes": 3934861,
+          "ignored": true,
+          "note": "ignored local item"
+        },
+        {
+          "name": "models",
+          "kind": "dir",
+          "bytes": null,
+          "ignored": true,
+          "note": "ignored local item"
+        }
+      ]
+    },
+    "license": {
+      "files_present": [],
+      "exists": false,
+      "readme_mentions_all_rights_reserved": true,
+      "readme_mentions_no_license": true,
+      "status": "No LICENSE file; README documents public source with no open-source license published, all rights reserved."
+    }
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "check": "root_files",
+      "message": "Ignored local item at repository root: .ruff_cache/ (ignored local item)",
+      "name": ".ruff_cache",
+      "kind": "dir",
+      "bytes": null,
+      "ignored": true,
+      "note": "ignored local item"
+    },
+    {
+      "severity": "warning",
+      "check": "root_files",
+      "message": "Ignored local file at repository root: greeting.json (3.9 MB; listed in .gitignore under private notes)",
+      "name": "greeting.json",
+      "kind": "file",
+      "bytes": 3934861,
+      "ignored": true,
+      "note": "ignored local item"
+    },
+    {
+      "severity": "info",
+      "check": "root_files",
+      "message": "Ignored local item at repository root: models/ (ignored local item)",
+      "name": "models",
+      "kind": "dir",
+      "bytes": null,
+      "ignored": true,
+      "note": "ignored local item"
+    },
+    {
+      "severity": "info",
+      "check": "license",
+      "message": "No LICENSE file present; README documents no open-source license published and all rights reserved."
+    }
+  ]
+}

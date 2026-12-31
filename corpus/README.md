@@ -15,7 +15,7 @@ Dedicated, reproducible evaluation system for messages, URLs, websites, AI/manip
 
 ## Reproduce
 ```powershell
-cd D:\404
+cd <repository-root>
 backend\.venv\Scripts\python.exe corpus\scripts\generate_payments.py
 backend\.venv\Scripts\python.exe corpus\scripts\seed_fixtures.py
 backend\.venv\Scripts\python.exe corpus\scripts\build_manifest.py --freeze

@@ -158,4 +158,4 @@ The backend and its research features are **not included in the APK** and no pub
 
 ## 22. License Status
 
-The source code is public on GitHub, but no open-source license has been published yet. All rights are reserved until a license is selected and added, and redistribution rights are not granted at this time.
+The source code is public on GitHub, but no open-source license has been published yet. All rights reserved until a license is selected and added; redistribution rights are not granted at this time.

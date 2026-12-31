@@ -2,7 +2,7 @@
 """Static site generator for the FraudWeave website (Python 3 stdlib only).
 
 Reads scripts/site_content_en.py and scripts/site_content_ur.py, then renders
-the bilingual static site into D:\\404\\website.
+the bilingual static site into website/.
 """
 from __future__ import annotations
 

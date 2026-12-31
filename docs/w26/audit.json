@@ -1,0 +1,3682 @@
+{
+  "generated_at": "2026-12-31T13:46:07Z",
+  "site_root": "D:\\404\\website",
+  "domain": "https://0xgf-18.github.io/FraudWeave/",
+  "options": {
+    "check_external": false,
+    "apk": "D:\\404\\release\\android\\FraudWeave-0.2.2.apk",
+    "old_apk": "D:\\404\\release\\android\\scamstop-0.2.0-release-unsigned.apk",
+    "old_public_size": 1569192
+  },
+  "summary": {
+    "severity_counts": {
+      "error": 0,
+      "warning": 24,
+      "info": 23
+    },
+    "total_issues": 47,
+    "issues_by_check": {
+      "description_length": 1,
+      "heading_order": 19,
+      "image_loading": 23,
+      "screenshots": 1,
+      "unused_image": 3
+    },
+    "page_count": 23,
+    "expected_page_count": 23,
+    "missing_pages": [],
+    "extra_pages": [],
+    "internal_links_checked": 412,
+    "broken_links": 0,
+    "broken_anchors": 0,
+    "placeholders_remaining": 0,
+    "nav_issues": 0,
+    "homepage_failed_checks": [],
+    "duplicate_title_groups": 0,
+    "duplicate_description_groups": 0,
+    "duplicate_content_pairs": 0,
+    "sitemap_url_count": 22,
+    "sitemap_missing": 0,
+    "sitemap_extra": 0,
+    "sitemap_nonexistent": 0,
+    "robots_ok": true,
+    "external_links_count": 12,
+    "external_links_checked": false,
+    "screenshot_checks_passed": 9,
+    "css_bytes": 23918,
+    "html_total_bytes": 252681,
+    "images_total_bytes": 756932,
+    "apk_new_bytes": 1582532,
+    "apk_delta_vs_0_2_1": 13340,
+    "apk_delta_pct_vs_0_2_1": 0.85
+  },
+  "pages": [
+    {
+      "path": "404.html",
+      "url_path": "/404.html",
+      "bytes": 1598,
+      "lang": "en",
+      "dir": null,
+      "title": "Page not found — FraudWeave",
+      "title_length": 27,
+      "description": "The page you were looking for was not found. Return to the FraudWeave home page or download the Android app.",
+      "description_length": 108,
+      "canonical": null,
+      "hreflang": {},
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": "noindex",
+      "og": {},
+      "twitter": {},
+      "jsonld": {
+        "block_count": 0,
+        "valid": true,
+        "errors": [],
+        "types": []
+      },
+      "h1_count": 1,
+      "h1": [
+        "Page not found"
+      ],
+      "heading_levels": [
+        1
+      ],
+      "heading_issues": [],
+      "images": {
+        "count": 1,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "/FraudWeave/assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "/FraudWeave/assets/logo.svg"
+      ],
+      "inline_script_count": 0,
+      "inline_script_non_jsonld_count": 0,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "/FraudWeave/assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "about/index.html",
+      "url_path": "/about/",
+      "bytes": 9559,
+      "lang": "en",
+      "dir": null,
+      "title": "About Fahad (0xGF18) — FraudWeave",
+      "title_length": 33,
+      "description": "Fahad (0xGF18) is the Founder and Developer of FraudWeave. GitHub projects, mission and licensing: source public, no OSS license published yet.",
+      "description_length": 143,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/about/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/about/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/about/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "About Fahad (0xGF18) — FraudWeave",
+        "og:description": "Fahad (0xGF18) is the Founder and Developer of FraudWeave. GitHub projects, mission and licensing: source public, no OSS license published yet.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/about/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "About Fahad (0xGF18) — FraudWeave",
+        "twitter:description": "Fahad (0xGF18) is the Founder and Developer of FraudWeave. GitHub projects, mission and licensing: source public, no OSS license published yet.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Fahad (0xGF18)"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 5,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/screenshots/about-fraudweave.webp",
+        "../assets/screenshots/about-developer.webp",
+        "../assets/screenshots/about-updates.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "android-app/index.html",
+      "url_path": "/android-app/",
+      "bytes": 11055,
+      "lang": "en",
+      "dir": null,
+      "title": "Download FraudWeave for Android",
+      "title_length": 31,
+      "description": "Download FraudWeave for Android 8.0+. Package details, SHA-256, install and update steps, permissions, release history and integrity information.",
+      "description_length": 145,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/android-app/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/android-app/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/android-app/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Download FraudWeave for Android",
+        "og:description": "Download FraudWeave for Android 8.0+. Package details, SHA-256, install and update steps, permissions, release history and integrity information.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/android-app/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Download FraudWeave for Android",
+        "twitter:description": "Download FraudWeave for Android 8.0+. Package details, SHA-256, install and update steps, permissions, release history and integrity information.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Download for Android"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 4,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/screenshots/install-walkthrough.webp",
+        "../assets/screenshots/urdu-interface.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "faq/index.html",
+      "url_path": "/faq/",
+      "bytes": 10107,
+      "lang": "en",
+      "dir": null,
+      "title": "Frequently Asked Questions — FraudWeave",
+      "title_length": 39,
+      "description": "Answers about FraudWeave availability, price, offline checks, safety limits, screenshot OCR, backend features, languages, updates, source and licensing.",
+      "description_length": 152,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/faq/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/faq/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/faq/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Frequently Asked Questions — FraudWeave",
+        "og:description": "Answers about FraudWeave availability, price, offline checks, safety limits, screenshot OCR, backend features, languages, updates, source and licensing.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/faq/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Frequently Asked Questions — FraudWeave",
+        "twitter:description": "Answers about FraudWeave availability, price, offline checks, safety limits, screenshot OCR, backend features, languages, updates, source and licensing.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Frequently Asked Questions"
+      ],
+      "heading_levels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h1->h3 at 'Is FraudWeave available now?'",
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "how-it-works/index.html",
+      "url_path": "/how-it-works/",
+      "bytes": 9556,
+      "lang": "en",
+      "dir": null,
+      "title": "How FraudWeave Works",
+      "title_length": 20,
+      "description": "How FraudWeave turns a message, link or screenshot caption into a clear verdict: deterministic local rules, explicit thresholds and no generative AI.",
+      "description_length": 149,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/how-it-works/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "How FraudWeave Works",
+        "og:description": "How FraudWeave turns a message, link or screenshot caption into a clear verdict: deterministic local rules, explicit thresholds and no generative AI.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "How FraudWeave Works",
+        "twitter:description": "How FraudWeave turns a message, link or screenshot caption into a clear verdict: deterministic local rules, explicit thresholds and no generative AI.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "How It Works"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "index.html",
+      "url_path": "/",
+      "bytes": 14753,
+      "lang": "en",
+      "dir": null,
+      "title": "FraudWeave — Stop. Think. Verify. Before You Pay",
+      "title_length": 48,
+      "description": "Check suspicious messages, links and screenshot captions on your Android phone. FraudWeave shows the warning signs and helps you pause before you pay.",
+      "description_length": 150,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "FraudWeave — Stop. Think. Verify. Before You Pay",
+        "og:description": "Check suspicious messages, links and screenshot captions on your Android phone. FraudWeave shows the warning signs and helps you pause before you pay.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "FraudWeave — Stop. Think. Verify. Before You Pay",
+        "twitter:description": "Check suspicious messages, links and screenshot captions on your Android phone. FraudWeave shows the warning signs and helps you pause before you pay.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Stop. Think. Verify."
+      ],
+      "heading_levels": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "heading_issues": [],
+      "images": {
+        "count": 4,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "./assets/logo.svg",
+          "./assets/logo.svg",
+          "./assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "./assets/logo.svg",
+        "./assets/logo.svg",
+        "./assets/screenshots/message-check.webp",
+        "./assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "./assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "message-checker/index.html",
+      "url_path": "/message-checker/",
+      "bytes": 9609,
+      "lang": "en",
+      "dir": null,
+      "title": "Message Checker — FraudWeave",
+      "title_length": 28,
+      "description": "Paste an SMS, chat or email and see which scam warning signs fire. On-device rule scoring in English, Roman Urdu and Urdu. Nothing is uploaded.",
+      "description_length": 143,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/message-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Message Checker — FraudWeave",
+        "og:description": "Paste an SMS, chat or email and see which scam warning signs fire. On-device rule scoring in English, Roman Urdu and Urdu. Nothing is uploaded.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Message Checker — FraudWeave",
+        "twitter:description": "Paste an SMS, chat or email and see which scam warning signs fire. On-device rule scoring in English, Roman Urdu and Urdu. Nothing is uploaded.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Message Check"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/screenshots/message-check.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "phishing-link-checker/index.html",
+      "url_path": "/phishing-link-checker/",
+      "bytes": 9539,
+      "lang": "en",
+      "dir": null,
+      "title": "Link Checker — FraudWeave",
+      "title_length": 25,
+      "description": "Paste a URL and see structural warning signs: unencrypted http, hidden userinfo, raw IP addresses, punycode and shorteners. Offline, no live lookup.",
+      "description_length": 148,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Link Checker — FraudWeave",
+        "og:description": "Paste a URL and see structural warning signs: unencrypted http, hidden userinfo, raw IP addresses, punycode and shorteners. Offline, no live lookup.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Link Checker — FraudWeave",
+        "twitter:description": "Paste a URL and see structural warning signs: unencrypted http, hidden userinfo, raw IP addresses, punycode and shorteners. Offline, no live lookup.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Link Check"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/screenshots/link-check.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "privacy.html",
+      "url_path": "/privacy.html",
+      "bytes": 9435,
+      "lang": "en",
+      "dir": null,
+      "title": "Privacy Policy — FraudWeave",
+      "title_length": 27,
+      "description": "How the FraudWeave Android app handles checks, history, screenshots, complaint exports and update requests. No accounts, analytics or telemetry.",
+      "description_length": 144,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/privacy.html"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Privacy Policy — FraudWeave",
+        "og:description": "How the FraudWeave Android app handles checks, history, screenshots, complaint exports and update requests. No accounts, analytics or telemetry.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Privacy Policy — FraudWeave",
+        "twitter:description": "How the FraudWeave Android app handles checks, history, screenshots, complaint exports and update requests. No accounts, analytics or telemetry.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Privacy Policy"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "./assets/logo.svg",
+          "./assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "./assets/logo.svg",
+        "./assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "./assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "research/index.html",
+      "url_path": "/research/",
+      "bytes": 14249,
+      "lang": "en",
+      "dir": null,
+      "title": "Research & Evaluation — FraudWeave",
+      "title_length": 34,
+      "description": "Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.",
+      "description_length": 153,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/research/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/research/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/research/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Research & Evaluation — FraudWeave",
+        "og:description": "Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/research/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Research & Evaluation — FraudWeave",
+        "twitter:description": "Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Research & Evaluation"
+      ],
+      "heading_levels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h1->h3 at '1 · Public Android release regression'",
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "screenshot-checker/index.html",
+      "url_path": "/screenshot-checker/",
+      "bytes": 9223,
+      "lang": "en",
+      "dir": null,
+      "title": "Screenshot Caption Check — FraudWeave",
+      "title_length": 37,
+      "description": "Check the caption of a screenshot on your Android device. Add the visible text from a PNG or JPEG up to 5 MB; the file stays on your phone. No OCR.",
+      "description_length": 147,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Screenshot Caption Check — FraudWeave",
+        "og:description": "Check the caption of a screenshot on your Android device. Add the visible text from a PNG or JPEG up to 5 MB; the file stays on your phone. No OCR.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Screenshot Caption Check — FraudWeave",
+        "twitter:description": "Check the caption of a screenshot on your Android device. Add the visible text from a PNG or JPEG up to 5 MB; the file stays on your phone. No OCR.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Screenshot Check"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/screenshots/screenshot-check.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "security.html",
+      "url_path": "/security.html",
+      "bytes": 9527,
+      "lang": "en",
+      "dir": null,
+      "title": "Security — FraudWeave",
+      "title_length": 21,
+      "description": "FraudWeave security model: local-first checks, no analytics, minimal permissions, no backend endpoint in the release, signed builds and honest limits.",
+      "description_length": 150,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/security.html",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/security.html",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/security.html"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Security — FraudWeave",
+        "og:description": "FraudWeave security model: local-first checks, no analytics, minimal permissions, no backend endpoint in the release, signed builds and honest limits.",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/security.html",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "en_US",
+        "og:locale:alternate": "ur_PK"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Security — FraudWeave",
+        "twitter:description": "FraudWeave security model: local-first checks, no analytics, minimal permissions, no backend endpoint in the release, signed builds and honest limits.",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Security Model"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'Explore'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "./assets/logo.svg",
+          "./assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "./assets/logo.svg",
+        "./assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "./assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/about/index.html",
+      "url_path": "/ur/about/",
+      "bytes": 11297,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "Fahad (0xGF18) — FraudWeave کے بانی اور ڈویلپر",
+      "title_length": 46,
+      "description": "Fahad، عرف 0xGF18، FraudWeave کے بانی اور ڈویلپر ہیں۔ GitHub منصوبے، مشن اور لائسنسنگ کی تفصیلات۔",
+      "description_length": 97,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/about/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/about/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "Fahad (0xGF18) — FraudWeave کے بانی اور ڈویلپر",
+        "og:description": "Fahad، عرف 0xGF18، FraudWeave کے بانی اور ڈویلپر ہیں۔ GitHub منصوبے، مشن اور لائسنسنگ کی تفصیلات۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "Fahad (0xGF18) — FraudWeave کے بانی اور ڈویلپر",
+        "twitter:description": "Fahad، عرف 0xGF18، FraudWeave کے بانی اور ڈویلپر ہیں۔ GitHub منصوبے، مشن اور لائسنسنگ کی تفصیلات۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "Fahad — 0xGF18"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 5,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/screenshots/about-fraudweave.webp",
+        "../../assets/screenshots/about-developer.webp",
+        "../../assets/screenshots/about-updates.webp",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/android-app/index.html",
+      "url_path": "/ur/android-app/",
+      "bytes": 12872,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "اینڈرائیڈ ایپ اور APK — FraudWeave",
+      "title_length": 34,
+      "description": "FraudWeave Android APK: پیکج com.scamstop.app، Android 8.0+ (API 26)، دستخط شدہ ریلیز، SHA-256 اور سرٹیفکیٹ، انسٹالیشن اور اپ ڈیٹ کے قدم۔",
+      "description_length": 137,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/android-app/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/android-app/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "اینڈرائیڈ ایپ اور APK — FraudWeave",
+        "og:description": "FraudWeave Android APK: پیکج com.scamstop.app، Android 8.0+ (API 26)، دستخط شدہ ریلیز، SHA-256 اور سرٹیفکیٹ، انسٹالیشن اور اپ ڈیٹ کے قدم۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "اینڈرائیڈ ایپ اور APK — FraudWeave",
+        "twitter:description": "FraudWeave Android APK: پیکج com.scamstop.app، Android 8.0+ (API 26)، دستخط شدہ ریلیز، SHA-256 اور سرٹیفکیٹ، انسٹالیشن اور اپ ڈیٹ کے قدم۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "FraudWeave APK"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "heading_issues": [],
+      "images": {
+        "count": 4,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/screenshots/install-walkthrough.webp",
+        "../../assets/screenshots/urdu-interface.webp",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/faq/index.html",
+      "url_path": "/ur/faq/",
+      "bytes": 11125,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "عام سوالات — FraudWeave",
+      "title_length": 23,
+      "description": "FraudWeave کے عام سوالات: دستیابی، قیمت، آف لائن جانچ، تحفظ کی ضمانت، اسکرین شاٹ OCR، بیک اینڈ، زبانیں، اکاؤنٹس، Android ورژن، اپ ڈیٹس اور سورس۔",
+      "description_length": 144,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/faq/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/faq/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "عام سوالات — FraudWeave",
+        "og:description": "FraudWeave کے عام سوالات: دستیابی، قیمت، آف لائن جانچ، تحفظ کی ضمانت، اسکرین شاٹ OCR، بیک اینڈ، زبانیں، اکاؤنٹس، Android ورژن، اپ ڈیٹس اور سورس۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "عام سوالات — FraudWeave",
+        "twitter:description": "FraudWeave کے عام سوالات: دستیابی، قیمت، آف لائن جانچ، تحفظ کی ضمانت، اسکرین شاٹ OCR، بیک اینڈ، زبانیں، اکاؤنٹس، Android ورژن، اپ ڈیٹس اور سورس۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "عام سوالات"
+      ],
+      "heading_levels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h1->h3 at 'کیا FraudWeave دستیاب ہے اور کہاں سے ملے گی؟'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/how-it-works/index.html",
+      "url_path": "/ur/how-it-works/",
+      "bytes": 11790,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "یہ کیسے کام کرتا ہے — FraudWeave",
+      "title_length": 32,
+      "description": "FraudWeave کا طریقہ کار: فون پر طے شدہ رول انجن، پوائنٹس اور فیصلے کی حدیں، کوئی جنریٹو AI نہیں، نجی مقامی جانچ اور ایماندارانہ حدود۔",
+      "description_length": 133,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/how-it-works/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "یہ کیسے کام کرتا ہے — FraudWeave",
+        "og:description": "FraudWeave کا طریقہ کار: فون پر طے شدہ رول انجن، پوائنٹس اور فیصلے کی حدیں، کوئی جنریٹو AI نہیں، نجی مقامی جانچ اور ایماندارانہ حدود۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "یہ کیسے کام کرتا ہے — FraudWeave",
+        "twitter:description": "FraudWeave کا طریقہ کار: فون پر طے شدہ رول انجن، پوائنٹس اور فیصلے کی حدیں، کوئی جنریٹو AI نہیں، نجی مقامی جانچ اور ایماندارانہ حدود۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "یہ کیسے کام کرتا ہے"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/index.html",
+      "url_path": "/ur/",
+      "bytes": 17989,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "FraudWeave — رکیں۔ سوچیں۔ تصدیق کریں۔",
+      "title_length": 37,
+      "description": "آف لائن اینڈرائیڈ اسکیم شیلڈ: مشتبہ پیغامات، لنکس اور اسکرین شاٹ کیپشن فون پر جانچیں، خطرے کی علامات دیکھیں اور پیسے یا کوڈ دینے سے پہلے رکیں۔",
+      "description_length": 142,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "FraudWeave — رکیں۔ سوچیں۔ تصدیق کریں۔",
+        "og:description": "آف لائن اینڈرائیڈ اسکیم شیلڈ: مشتبہ پیغامات، لنکس اور اسکرین شاٹ کیپشن فون پر جانچیں، خطرے کی علامات دیکھیں اور پیسے یا کوڈ دینے سے پہلے رکیں۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "FraudWeave — رکیں۔ سوچیں۔ تصدیق کریں۔",
+        "twitter:description": "آف لائن اینڈرائیڈ اسکیم شیلڈ: مشتبہ پیغامات، لنکس اور اسکرین شاٹ کیپشن فون پر جانچیں، خطرے کی علامات دیکھیں اور پیسے یا کوڈ دینے سے پہلے رکیں۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "رکیں۔ سوچیں۔ تصدیق کریں۔"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "heading_issues": [],
+      "images": {
+        "count": 4,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg",
+        "../assets/screenshots/message-check.webp",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/message-checker/index.html",
+      "url_path": "/ur/message-checker/",
+      "bytes": 11225,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "پیغام کی جانچ — FraudWeave",
+      "title_length": 26,
+      "description": "مشتبہ پیغام کا متن پیسٹ کریں۔ رول انجن انگریزی، رومن اردو اور اردو میں خطرے کی علامات جانچ کر ہائی، مشتبہ، کم یا غیر فیصلہ کن فیصلہ دیتا ہے۔",
+      "description_length": 140,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/message-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "پیغام کی جانچ — FraudWeave",
+        "og:description": "مشتبہ پیغام کا متن پیسٹ کریں۔ رول انجن انگریزی، رومن اردو اور اردو میں خطرے کی علامات جانچ کر ہائی، مشتبہ، کم یا غیر فیصلہ کن فیصلہ دیتا ہے۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "پیغام کی جانچ — FraudWeave",
+        "twitter:description": "مشتبہ پیغام کا متن پیسٹ کریں۔ رول انجن انگریزی، رومن اردو اور اردو میں خطرے کی علامات جانچ کر ہائی، مشتبہ، کم یا غیر فیصلہ کن فیصلہ دیتا ہے۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "مشتبہ پیغام کو اسکور کریں"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/screenshots/message-check.webp",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/phishing-link-checker/index.html",
+      "url_path": "/ur/phishing-link-checker/",
+      "bytes": 10397,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "لنک کی جانچ — FraudWeave",
+      "title_length": 24,
+      "description": "URL کا ڈھانچہ آف لائن جانچیں: غیر محفوظ http، چھپا userinfo، خام IP، ملتا جلتا punycode ڈومین اور مختصر لنک۔ کوئی لائیو براؤزنگ یا شہرت کی جانچ نہیں۔",
+      "description_length": 149,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "لنک کی جانچ — FraudWeave",
+        "og:description": "URL کا ڈھانچہ آف لائن جانچیں: غیر محفوظ http، چھپا userinfo، خام IP، ملتا جلتا punycode ڈومین اور مختصر لنک۔ کوئی لائیو براؤزنگ یا شہرت کی جانچ نہیں۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "لنک کی جانچ — FraudWeave",
+        "twitter:description": "URL کا ڈھانچہ آف لائن جانچیں: غیر محفوظ http، چھپا userinfo، خام IP، ملتا جلتا punycode ڈومین اور مختصر لنک۔ کوئی لائیو براؤزنگ یا شہرت کی جانچ نہیں۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "لنک میں دھوکے کی علامات دیکھیں"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/screenshots/link-check.webp",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/privacy.html",
+      "url_path": "/ur/privacy.html",
+      "bytes": 11827,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "پرائیویسی پالیسی — FraudWeave",
+      "title_length": 29,
+      "description": "FraudWeave پرائیویسی پالیسی: مقامی جانچ اور تاریخ، اسکرین شاٹس نجی سٹوریج میں، کوئی اکاؤنٹ، اینالیٹکس یا ٹیلی میٹری نہیں، اختیاری GitHub اپ ڈیٹ جانچ۔",
+      "description_length": 149,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/privacy.html"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "پرائیویسی پالیسی — FraudWeave",
+        "og:description": "FraudWeave پرائیویسی پالیسی: مقامی جانچ اور تاریخ، اسکرین شاٹس نجی سٹوریج میں، کوئی اکاؤنٹ، اینالیٹکس یا ٹیلی میٹری نہیں، اختیاری GitHub اپ ڈیٹ جانچ۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "پرائیویسی پالیسی — FraudWeave",
+        "twitter:description": "FraudWeave پرائیویسی پالیسی: مقامی جانچ اور تاریخ، اسکرین شاٹس نجی سٹوریج میں، کوئی اکاؤنٹ، اینالیٹکس یا ٹیلی میٹری نہیں، اختیاری GitHub اپ ڈیٹ جانچ۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "FraudWeave پرائیویسی پالیسی"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/research/index.html",
+      "url_path": "/ur/research/",
+      "bytes": 14194,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "جانچ کی رپورٹیں — FraudWeave",
+      "title_length": 28,
+      "description": "FraudWeave کی چھ جانچ رپورٹیں: Android ریلیز، W18 ڈیٹاسیٹس، W22 ویب سائٹ انٹیلی جنس، Phase 3 کوریلیشن اور Phase 4 امیج/پیمنٹ فرانزکس، اپنی حدود کے ساتھ۔",
+      "description_length": 152,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/research/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/research/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "جانچ کی رپورٹیں — FraudWeave",
+        "og:description": "FraudWeave کی چھ جانچ رپورٹیں: Android ریلیز، W18 ڈیٹاسیٹس، W22 ویب سائٹ انٹیلی جنس، Phase 3 کوریلیشن اور Phase 4 امیج/پیمنٹ فرانزکس، اپنی حدود کے ساتھ۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "جانچ کی رپورٹیں — FraudWeave",
+        "twitter:description": "FraudWeave کی چھ جانچ رپورٹیں: Android ریلیز، W18 ڈیٹاسیٹس، W22 ویب سائٹ انٹیلی جنس، Phase 3 کوریلیشن اور Phase 4 امیج/پیمنٹ فرانزکس، اپنی حدود کے ساتھ۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "جانچ کی رپورٹیں"
+      ],
+      "heading_levels": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h1->h3 at '1. Android ریلیز: W3–4 اور W15'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/screenshot-checker/index.html",
+      "url_path": "/ur/screenshot-checker/",
+      "bytes": 9930,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "اسکرین شاٹ کی جانچ — FraudWeave",
+      "title_length": 31,
+      "description": "PNG یا JPEG اسکرین شاٹ (زیادہ سے زیادہ 5 MB) میں نظر آنے والا متن خود ٹائپ کریں اور اسے فون پر جانچیں۔ ایپ خود OCR نہیں کرتی؛ فائل فون پر رہتی ہے۔",
+      "description_length": 146,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "اسکرین شاٹ کی جانچ — FraudWeave",
+        "og:description": "PNG یا JPEG اسکرین شاٹ (زیادہ سے زیادہ 5 MB) میں نظر آنے والا متن خود ٹائپ کریں اور اسے فون پر جانچیں۔ ایپ خود OCR نہیں کرتی؛ فائل فون پر رہتی ہے۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "اسکرین شاٹ کی جانچ — FraudWeave",
+        "twitter:description": "PNG یا JPEG اسکرین شاٹ (زیادہ سے زیادہ 5 MB) میں نظر آنے والا متن خود ٹائپ کریں اور اسے فون پر جانچیں۔ ایپ خود OCR نہیں کرتی؛ فائل فون پر رہتی ہے۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "اسکرین شاٹ کا متن جانچیں"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 3,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../../assets/logo.svg",
+          "../../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../../assets/logo.svg",
+        "../../assets/screenshots/screenshot-check.webp",
+        "../../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../../assets/style.css"
+      ],
+      "feeds": []
+    },
+    {
+      "path": "ur/security.html",
+      "url_path": "/ur/security.html",
+      "bytes": 11825,
+      "lang": "ur",
+      "dir": "rtl",
+      "title": "سیکیورٹی اور اعتماد — FraudWeave",
+      "title_length": 32,
+      "description": "FraudWeave سیکیورٹی: مقامی جانچ، کوئی اینالیٹکس نہیں، ریلیز میں کوئی بیک اینڈ اینڈ پوائنٹ نہیں، کلیئر ٹیکسٹ بلاک، دستخطی سرٹیفکیٹ، تھریٹ ماڈل اور کمزوری کی رپورٹنگ۔",
+      "description_length": 164,
+      "canonical": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+      "hreflang": {
+        "en": "https://0xgf-18.github.io/FraudWeave/security.html",
+        "ur": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+        "x-default": "https://0xgf-18.github.io/FraudWeave/security.html"
+      },
+      "viewport": "width=device-width, initial-scale=1",
+      "robots": null,
+      "og": {
+        "og:type": "website",
+        "og:site_name": "FraudWeave",
+        "og:title": "سیکیورٹی اور اعتماد — FraudWeave",
+        "og:description": "FraudWeave سیکیورٹی: مقامی جانچ، کوئی اینالیٹکس نہیں، ریلیز میں کوئی بیک اینڈ اینڈ پوائنٹ نہیں، کلیئر ٹیکسٹ بلاک، دستخطی سرٹیفکیٹ، تھریٹ ماڈل اور کمزوری کی رپورٹنگ۔",
+        "og:url": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+        "og:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png",
+        "og:image:width": "1200",
+        "og:image:height": "630",
+        "og:image:alt": "FraudWeave — Connect the Signals. Stop the Scam.",
+        "og:locale": "ur_PK",
+        "og:locale:alternate": "en_US"
+      },
+      "twitter": {
+        "twitter:card": "summary_large_image",
+        "twitter:title": "سیکیورٹی اور اعتماد — FraudWeave",
+        "twitter:description": "FraudWeave سیکیورٹی: مقامی جانچ، کوئی اینالیٹکس نہیں، ریلیز میں کوئی بیک اینڈ اینڈ پوائنٹ نہیں، کلیئر ٹیکسٹ بلاک، دستخطی سرٹیفکیٹ، تھریٹ ماڈل اور کمزوری کی رپورٹنگ۔",
+        "twitter:image": "https://0xgf-18.github.io/FraudWeave/assets/og.png"
+      },
+      "jsonld": {
+        "block_count": 1,
+        "valid": true,
+        "errors": [],
+        "types": [
+          "BreadcrumbList",
+          "ListItem",
+          "Offer",
+          "Person",
+          "SoftwareApplication",
+          "WebSite"
+        ]
+      },
+      "h1_count": 1,
+      "h1": [
+        "سیکیورٹی اور اعتماد"
+      ],
+      "heading_levels": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "heading_issues": [
+        "heading level skips h2->h4 at 'دریافت کریں'"
+      ],
+      "images": {
+        "count": 2,
+        "missing_alt": [],
+        "missing_width": [],
+        "missing_height": [],
+        "missing_loading": [
+          "../assets/logo.svg",
+          "../assets/logo.svg"
+        ]
+      },
+      "image_srcs": [
+        "../assets/logo.svg",
+        "../assets/logo.svg"
+      ],
+      "inline_script_count": 2,
+      "inline_script_non_jsonld_count": 1,
+      "inline_style_tag_count": 0,
+      "external_resources": [],
+      "stylesheets": [
+        "../assets/style.css"
+      ],
+      "feeds": []
+    }
+  ],
+  "homepage": {
+    "checks": [
+      {
+        "name": "h1",
+        "ok": true,
+        "detail": "H1 must be 'Stop. Think. Verify.' (found: Stop. Think. Verify.)"
+      },
+      {
+        "name": "tagline",
+        "ok": true,
+        "detail": "tagline 'Connect the Signals. Stop the Scam.' present in homepage text"
+      },
+      {
+        "name": "hero_lead",
+        "ok": true,
+        "detail": "hero lead copy present"
+      },
+      {
+        "name": "feature_cards",
+        "ok": true,
+        "detail": "6 feature cards expected; found 6 cards, titles=6, missing=[]"
+      },
+      {
+        "name": "three_steps",
+        "ok": true,
+        "detail": "#how-it-works with 3 steps expected; found 3 list items"
+      },
+      {
+        "name": "download_sha256",
+        "ok": true,
+        "detail": "#download with version 0.2.2, size 1,582,532 and SHA-256 (sha=present)"
+      },
+      {
+        "name": "about_developer",
+        "ok": true,
+        "detail": "#about contains Fahad and 0xGF18"
+      },
+      {
+        "name": "privacy_points",
+        "ok": true,
+        "detail": "#privacy with 3 points expected; found 3 items: ['privacy-first processing', 'offline-first android functionality', 'transparent detection limitations']"
+      },
+      {
+        "name": "footer_minimal",
+        "ok": true,
+        "detail": "footer present=True, link columns=2, links=12, copyright=True, credit=True, disclaimer=True"
+      }
+    ],
+    "info": {
+      "found": true,
+      "feature_card_count": 6,
+      "feature_titles": [
+        "Message Scam Detection",
+        "Phishing Link Analysis",
+        "Screenshot Caption Checking",
+        "Explainable Risk Results",
+        "Local Check History",
+        "Complaint Evidence Export"
+      ],
+      "how_it_works_steps": 3,
+      "download_sha256": "fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923",
+      "install_steps": 3,
+      "privacy_points": 3,
+      "footer": {
+        "present": true,
+        "columns": 2,
+        "links": 12,
+        "has_copyright": true,
+        "has_credit": true,
+        "has_disclaimer": true
+      },
+      "download_sha256_matches_apk": true
+    }
+  },
+  "navigation": {
+    "expected_labels": {
+      "en": [
+        "Home",
+        "About",
+        "Download"
+      ],
+      "ur": [
+        "ہوم",
+        "تعارف",
+        "ڈاؤن لوڈ"
+      ]
+    },
+    "note": "404.html is intentionally minimal and has no main nav."
+  },
+  "internal_links": {
+    "checked": 412,
+    "broken_targets": [],
+    "broken_anchors": [],
+    "placeholders": []
+  },
+  "language_parity": {
+    "pairs": [
+      {
+        "en": "about/index.html",
+        "ur": "ur/about/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "android-app/index.html",
+        "ur": "ur/android-app/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "faq/index.html",
+        "ur": "ur/faq/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "how-it-works/index.html",
+        "ur": "ur/how-it-works/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "index.html",
+        "ur": "ur/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "message-checker/index.html",
+        "ur": "ur/message-checker/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "phishing-link-checker/index.html",
+        "ur": "ur/phishing-link-checker/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "privacy.html",
+        "ur": "ur/privacy.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "research/index.html",
+        "ur": "ur/research/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "screenshot-checker/index.html",
+        "ur": "ur/screenshot-checker/index.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      },
+      {
+        "en": "security.html",
+        "ur": "ur/security.html",
+        "en_exists": true,
+        "ur_exists": true,
+        "en_hreflang_ok": true,
+        "ur_hreflang_ok": true
+      }
+    ],
+    "mismatches": []
+  },
+  "sitemap": {
+    "exists": true,
+    "url_count": 22,
+    "urls": [
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/",
+        "exists": true,
+        "file": "index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/",
+        "exists": true,
+        "file": "ur/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+        "exists": true,
+        "file": "message-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/message-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+        "exists": true,
+        "file": "ur/message-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/message-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/message-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/message-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+        "exists": true,
+        "file": "phishing-link-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+        "exists": true,
+        "file": "ur/phishing-link-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+        "exists": true,
+        "file": "screenshot-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+        "exists": true,
+        "file": "ur/screenshot-checker/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/screenshot-checker/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/android-app/",
+        "exists": true,
+        "file": "android-app/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/android-app/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/android-app/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+        "exists": true,
+        "file": "ur/android-app/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/android-app/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/android-app/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/android-app/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+        "exists": true,
+        "file": "how-it-works/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/how-it-works/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+        "exists": true,
+        "file": "ur/how-it-works/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/how-it-works/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/how-it-works/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/how-it-works/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/research/",
+        "exists": true,
+        "file": "research/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/research/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/research/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+        "exists": true,
+        "file": "ur/research/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/research/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/research/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/research/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/about/",
+        "exists": true,
+        "file": "about/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/about/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/about/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+        "exists": true,
+        "file": "ur/about/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/about/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/about/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/about/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/faq/",
+        "exists": true,
+        "file": "faq/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/faq/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/faq/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+        "exists": true,
+        "file": "ur/faq/index.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/faq/",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/faq/",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/faq/"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+        "exists": true,
+        "file": "privacy.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/privacy.html"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+        "exists": true,
+        "file": "ur/privacy.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/privacy.html",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/privacy.html",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/privacy.html"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/security.html",
+        "exists": true,
+        "file": "security.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/security.html",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/security.html"
+        },
+        "alternates_ok": true
+      },
+      {
+        "loc": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+        "exists": true,
+        "file": "ur/security.html",
+        "alternates": {
+          "en": "https://0xgf-18.github.io/FraudWeave/security.html",
+          "ur": "https://0xgf-18.github.io/FraudWeave/ur/security.html",
+          "x-default": "https://0xgf-18.github.io/FraudWeave/security.html"
+        },
+        "alternates_ok": true
+      }
+    ],
+    "missing_from_sitemap": [],
+    "extra_in_sitemap": [],
+    "nonexistent_targets": [],
+    "alternate_mismatches": [],
+    "parse_error": null
+  },
+  "robots": {
+    "exists": true,
+    "text": "User-agent: *\nAllow: /\nSitemap: https://0xgf-18.github.io/FraudWeave/sitemap.xml\n",
+    "sitemap_refs": [
+      "https://0xgf-18.github.io/FraudWeave/sitemap.xml"
+    ],
+    "ok": true
+  },
+  "images": {
+    "assets": [
+      {
+        "path": "assets/logo.svg",
+        "bytes": 682,
+        "width": 108,
+        "height": 108,
+        "format": "SVG",
+        "used": true,
+        "used_in": [
+          "404.html",
+          "about/index.html",
+          "android-app/index.html",
+          "faq/index.html",
+          "how-it-works/index.html",
+          "index.html",
+          "message-checker/index.html",
+          "phishing-link-checker/index.html",
+          "privacy.html",
+          "research/index.html",
+          "screenshot-checker/index.html",
+          "security.html",
+          "ur/about/index.html",
+          "ur/android-app/index.html",
+          "ur/faq/index.html",
+          "ur/how-it-works/index.html",
+          "ur/index.html",
+          "ur/message-checker/index.html",
+          "ur/phishing-link-checker/index.html",
+          "ur/privacy.html",
+          "ur/research/index.html",
+          "ur/screenshot-checker/index.html",
+          "ur/security.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/og.png",
+        "bytes": 40357,
+        "width": 1200,
+        "height": 630,
+        "format": "PNG",
+        "used": true,
+        "used_in": [
+          "about/index.html",
+          "android-app/index.html",
+          "faq/index.html",
+          "how-it-works/index.html",
+          "index.html",
+          "message-checker/index.html",
+          "phishing-link-checker/index.html",
+          "privacy.html",
+          "research/index.html",
+          "screenshot-checker/index.html",
+          "security.html",
+          "ur/about/index.html",
+          "ur/android-app/index.html",
+          "ur/faq/index.html",
+          "ur/how-it-works/index.html",
+          "ur/index.html",
+          "ur/message-checker/index.html",
+          "ur/phishing-link-checker/index.html",
+          "ur/privacy.html",
+          "ur/research/index.html",
+          "ur/screenshot-checker/index.html",
+          "ur/security.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/about-developer.webp",
+        "bytes": 60532,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "about/index.html",
+          "ur/about/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/about-fraudweave.webp",
+        "bytes": 67952,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "about/index.html",
+          "ur/about/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/about-updates.webp",
+        "bytes": 52284,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "about/index.html",
+          "ur/about/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/check.png",
+        "bytes": 171483,
+        "width": 720,
+        "height": 1604,
+        "format": "PNG",
+        "used": false,
+        "used_in": [],
+        "flags": [
+          "unused"
+        ]
+      },
+      {
+        "path": "assets/screenshots/history.png",
+        "bytes": 114576,
+        "width": 720,
+        "height": 1604,
+        "format": "PNG",
+        "used": false,
+        "used_in": [],
+        "flags": [
+          "unused"
+        ]
+      },
+      {
+        "path": "assets/screenshots/history.webp",
+        "bytes": 45770,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": false,
+        "used_in": [],
+        "flags": [
+          "unused"
+        ]
+      },
+      {
+        "path": "assets/screenshots/install-walkthrough.webp",
+        "bytes": 31538,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "android-app/index.html",
+          "ur/android-app/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/link-check.webp",
+        "bytes": 42544,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "phishing-link-checker/index.html",
+          "ur/phishing-link-checker/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/message-check.webp",
+        "bytes": 44130,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "index.html",
+          "message-checker/index.html",
+          "ur/index.html",
+          "ur/message-checker/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/screenshot-check.webp",
+        "bytes": 44618,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "screenshot-checker/index.html",
+          "ur/screenshot-checker/index.html"
+        ],
+        "flags": []
+      },
+      {
+        "path": "assets/screenshots/urdu-interface.webp",
+        "bytes": 40466,
+        "width": 540,
+        "height": 1203,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "android-app/index.html",
+          "ur/android-app/index.html"
+        ],
+        "flags": []
+      }
+    ],
+    "screenshots": [
+      {
+        "name": "about-developer.webp",
+        "exists": true,
+        "bytes": 60532,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "about-fraudweave.webp",
+        "exists": true,
+        "bytes": 67952,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "about-updates.webp",
+        "exists": true,
+        "bytes": 52284,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "history.webp",
+        "exists": true,
+        "bytes": 45770,
+        "width": 540,
+        "height": 1203,
+        "used": false,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "install-walkthrough.webp",
+        "exists": true,
+        "bytes": 31538,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "link-check.webp",
+        "exists": true,
+        "bytes": 42544,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "message-check.webp",
+        "exists": true,
+        "bytes": 44130,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "screenshot-check.webp",
+        "exists": true,
+        "bytes": 44618,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      },
+      {
+        "name": "urdu-interface.webp",
+        "exists": true,
+        "bytes": 40466,
+        "width": 540,
+        "height": 1203,
+        "used": true,
+        "expected_dimensions_ok": true
+      }
+    ],
+    "extra_screenshot_files": [
+      "assets/screenshots/check.png",
+      "assets/screenshots/history.png"
+    ],
+    "og_image": {
+      "path": "assets/og.png",
+      "bytes": 40357,
+      "width": 1200,
+      "height": 630,
+      "format": "PNG",
+      "used": true,
+      "used_in": [
+        "about/index.html",
+        "android-app/index.html",
+        "faq/index.html",
+        "how-it-works/index.html",
+        "index.html",
+        "message-checker/index.html",
+        "phishing-link-checker/index.html",
+        "privacy.html",
+        "research/index.html",
+        "screenshot-checker/index.html",
+        "security.html",
+        "ur/about/index.html",
+        "ur/android-app/index.html",
+        "ur/faq/index.html",
+        "ur/how-it-works/index.html",
+        "ur/index.html",
+        "ur/message-checker/index.html",
+        "ur/phishing-link-checker/index.html",
+        "ur/privacy.html",
+        "ur/research/index.html",
+        "ur/screenshot-checker/index.html",
+        "ur/security.html"
+      ],
+      "flags": []
+    }
+  },
+  "duplicate_content": {
+    "method": "5-word shingles over visible <main> text, same language only",
+    "threshold": 0.65,
+    "flagged": [],
+    "top_pairs": [
+      {
+        "a": "ur/android-app/index.html",
+        "b": "ur/security.html",
+        "jaccard": 0.1145,
+        "containment": 0.2204,
+        "shingles": [
+          426,
+          372
+        ],
+        "shared": 82
+      },
+      {
+        "a": "android-app/index.html",
+        "b": "security.html",
+        "jaccard": 0.1082,
+        "containment": 0.211,
+        "shingles": [
+          380,
+          327
+        ],
+        "shared": 69
+      },
+      {
+        "a": "ur/message-checker/index.html",
+        "b": "ur/phishing-link-checker/index.html",
+        "jaccard": 0.055,
+        "containment": 0.1256,
+        "shingles": [
+          292,
+          207
+        ],
+        "shared": 26
+      },
+      {
+        "a": "message-checker/index.html",
+        "b": "phishing-link-checker/index.html",
+        "jaccard": 0.0582,
+        "containment": 0.1167,
+        "shingles": [
+          269,
+          240
+        ],
+        "shared": 28
+      },
+      {
+        "a": "android-app/index.html",
+        "b": "privacy.html",
+        "jaccard": 0.056,
+        "containment": 0.107,
+        "shingles": [
+          380,
+          374
+        ],
+        "shared": 40
+      },
+      {
+        "a": "ur/privacy.html",
+        "b": "ur/security.html",
+        "jaccard": 0.0492,
+        "containment": 0.1022,
+        "shingles": [
+          438,
+          372
+        ],
+        "shared": 38
+      },
+      {
+        "a": "ur/about/index.html",
+        "b": "ur/faq/index.html",
+        "jaccard": 0.0442,
+        "containment": 0.101,
+        "shingles": [
+          287,
+          398
+        ],
+        "shared": 29
+      },
+      {
+        "a": "about/index.html",
+        "b": "faq/index.html",
+        "jaccard": 0.024,
+        "containment": 0.0867,
+        "shingles": [
+          173,
+          468
+        ],
+        "shared": 15
+      },
+      {
+        "a": "how-it-works/index.html",
+        "b": "message-checker/index.html",
+        "jaccard": 0.0409,
+        "containment": 0.0818,
+        "shingles": [
+          291,
+          269
+        ],
+        "shared": 22
+      },
+      {
+        "a": "ur/how-it-works/index.html",
+        "b": "ur/security.html",
+        "jaccard": 0.0398,
+        "containment": 0.0806,
+        "shingles": [
+          412,
+          372
+        ],
+        "shared": 30
+      }
+    ]
+  },
+  "external_links": [
+    {
+      "url": "https://github.com/0xgf-18",
+      "sources": [
+        "about/index.html",
+        "index.html",
+        "ur/about/index.html",
+        "ur/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/AGent",
+      "sources": [
+        "about/index.html",
+        "ur/about/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave",
+      "sources": [
+        "about/index.html",
+        "android-app/index.html",
+        "faq/index.html",
+        "how-it-works/index.html",
+        "index.html",
+        "message-checker/index.html",
+        "phishing-link-checker/index.html",
+        "privacy.html",
+        "research/index.html",
+        "screenshot-checker/index.html",
+        "security.html",
+        "ur/about/index.html",
+        "ur/android-app/index.html",
+        "ur/faq/index.html",
+        "ur/how-it-works/index.html",
+        "ur/index.html",
+        "ur/message-checker/index.html",
+        "ur/phishing-link-checker/index.html",
+        "ur/privacy.html",
+        "ur/research/index.html",
+        "ur/screenshot-checker/index.html",
+        "ur/security.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/blob/main/docs/privacy-policy.md",
+      "sources": [
+        "ur/privacy.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/blob/main/docs/threat-model.md",
+      "sources": [
+        "security.html",
+        "ur/security.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/issues",
+      "sources": [
+        "about/index.html",
+        "android-app/index.html",
+        "faq/index.html",
+        "how-it-works/index.html",
+        "index.html",
+        "message-checker/index.html",
+        "phishing-link-checker/index.html",
+        "privacy.html",
+        "research/index.html",
+        "screenshot-checker/index.html",
+        "security.html",
+        "ur/about/index.html",
+        "ur/android-app/index.html",
+        "ur/faq/index.html",
+        "ur/how-it-works/index.html",
+        "ur/index.html",
+        "ur/message-checker/index.html",
+        "ur/phishing-link-checker/index.html",
+        "ur/privacy.html",
+        "ur/research/index.html",
+        "ur/screenshot-checker/index.html",
+        "ur/security.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/releases",
+      "sources": [
+        "about/index.html",
+        "android-app/index.html",
+        "faq/index.html",
+        "how-it-works/index.html",
+        "index.html",
+        "message-checker/index.html",
+        "phishing-link-checker/index.html",
+        "privacy.html",
+        "research/index.html",
+        "screenshot-checker/index.html",
+        "security.html",
+        "ur/about/index.html",
+        "ur/android-app/index.html",
+        "ur/faq/index.html",
+        "ur/how-it-works/index.html",
+        "ur/index.html",
+        "ur/message-checker/index.html",
+        "ur/phishing-link-checker/index.html",
+        "ur/privacy.html",
+        "ur/research/index.html",
+        "ur/screenshot-checker/index.html",
+        "ur/security.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/releases/latest",
+      "sources": [
+        "android-app/index.html",
+        "ur/android-app/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.2.apk",
+      "sources": [
+        "index.html",
+        "ur/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/FraudWeave/tree/main/docs",
+      "sources": [
+        "research/index.html",
+        "ur/research/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/preston-past-papers",
+      "sources": [
+        "about/index.html",
+        "ur/about/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    },
+    {
+      "url": "https://github.com/0xgf-18/unpacker-by-fahad",
+      "sources": [
+        "about/index.html",
+        "ur/about/index.html"
+      ],
+      "status": null,
+      "classification": "not_checked"
+    }
+  ],
+  "performance": {
+    "page_count": 23,
+    "html_total_bytes": 252681,
+    "html_min_bytes": 1598,
+    "html_max_bytes": 17989,
+    "html_median_bytes": 11055,
+    "page_weights": [
+      {
+        "path": "ur/index.html",
+        "bytes": 17989
+      },
+      {
+        "path": "index.html",
+        "bytes": 14753
+      },
+      {
+        "path": "research/index.html",
+        "bytes": 14249
+      },
+      {
+        "path": "ur/research/index.html",
+        "bytes": 14194
+      },
+      {
+        "path": "ur/android-app/index.html",
+        "bytes": 12872
+      },
+      {
+        "path": "ur/privacy.html",
+        "bytes": 11827
+      },
+      {
+        "path": "ur/security.html",
+        "bytes": 11825
+      },
+      {
+        "path": "ur/how-it-works/index.html",
+        "bytes": 11790
+      },
+      {
+        "path": "ur/about/index.html",
+        "bytes": 11297
+      },
+      {
+        "path": "ur/message-checker/index.html",
+        "bytes": 11225
+      },
+      {
+        "path": "ur/faq/index.html",
+        "bytes": 11125
+      },
+      {
+        "path": "android-app/index.html",
+        "bytes": 11055
+      },
+      {
+        "path": "ur/phishing-link-checker/index.html",
+        "bytes": 10397
+      },
+      {
+        "path": "faq/index.html",
+        "bytes": 10107
+      },
+      {
+        "path": "ur/screenshot-checker/index.html",
+        "bytes": 9930
+      },
+      {
+        "path": "message-checker/index.html",
+        "bytes": 9609
+      },
+      {
+        "path": "about/index.html",
+        "bytes": 9559
+      },
+      {
+        "path": "how-it-works/index.html",
+        "bytes": 9556
+      },
+      {
+        "path": "phishing-link-checker/index.html",
+        "bytes": 9539
+      },
+      {
+        "path": "security.html",
+        "bytes": 9527
+      },
+      {
+        "path": "privacy.html",
+        "bytes": 9435
+      },
+      {
+        "path": "screenshot-checker/index.html",
+        "bytes": 9223
+      },
+      {
+        "path": "404.html",
+        "bytes": 1598
+      }
+    ],
+    "css_files": [
+      {
+        "path": "assets/style.css",
+        "bytes": 23918,
+        "external_urls": [],
+        "imports": [],
+        "font_face_count": 0,
+        "has_focus_visible": true,
+        "has_reduced_motion": true,
+        "media_queries": [
+          "@media (prefers-reduced-motion:reduce)",
+          "@media (max-width:960px)",
+          "@media (max-width:920px)",
+          "@media (max-width:720px)",
+          "@media print"
+        ]
+      }
+    ],
+    "css_total_bytes": 23918,
+    "images_total_bytes": 756932,
+    "asset_file_count": 13,
+    "external_resource_requests": 0,
+    "external_css_refs": [],
+    "inline_script_count_total": 44,
+    "inline_non_jsonld_script_count_total": 22,
+    "no_external_fonts_or_frameworks": true
+  },
+  "apk": {
+    "new": {
+      "path": "D:\\404\\release\\android\\FraudWeave-0.2.2.apk",
+      "exists": true,
+      "bytes": 1582532,
+      "sha256": "fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923",
+      "matches_expected_1582532": true
+    },
+    "old_build": {
+      "path": "D:\\404\\release\\android\\scamstop-0.2.0-release-unsigned.apk",
+      "exists": true,
+      "bytes": 1492972
+    },
+    "old_public_0_2_1": {
+      "bytes": 1569192
+    },
+    "deltas": {
+      "vs_old_build": {
+        "delta_bytes": 89560,
+        "delta_pct": 6.0
+      },
+      "vs_public_0_2_1": {
+        "old_bytes": 1569192,
+        "new_bytes": 1582532,
+        "delta_bytes": 13340,
+        "delta_pct": 0.85,
+        "matches_expected_delta_13340": true
+      }
+    }
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "1 image(s) omit loading attribute (/FraudWeave/assets/logo.svg)",
+      "page": "404.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "about/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "about/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "android-app/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "android-app/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h1->h3 at 'Is FraudWeave available now?'; heading level skips h2->h4 at 'Explore'",
+      "page": "faq/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "faq/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "how-it-works/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "how-it-works/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "3 image(s) omit loading attribute (./assets/logo.svg, ./assets/logo.svg, ./assets/logo.svg)",
+      "page": "index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "message-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "message-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "phishing-link-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "phishing-link-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "privacy.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (./assets/logo.svg, ./assets/logo.svg)",
+      "page": "privacy.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h1->h3 at '1 · Public Android release regression'; heading level skips h2->h4 at 'Explore'",
+      "page": "research/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "research/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "screenshot-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "screenshot-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'Explore'",
+      "page": "security.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (./assets/logo.svg, ./assets/logo.svg)",
+      "page": "security.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/about/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/about/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/android-app/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h1->h3 at 'کیا FraudWeave دستیاب ہے اور کہاں سے ملے گی؟'",
+      "page": "ur/faq/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/faq/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/how-it-works/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/how-it-works/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "3 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg, ../assets/logo.svg)",
+      "page": "ur/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/message-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/message-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/phishing-link-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/phishing-link-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/privacy.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "ur/privacy.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h1->h3 at '1. Android ریلیز: W3–4 اور W15'",
+      "page": "ur/research/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/research/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/screenshot-checker/index.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../../assets/logo.svg, ../../assets/logo.svg)",
+      "page": "ur/screenshot-checker/index.html"
+    },
+    {
+      "severity": "warning",
+      "check": "description_length",
+      "message": "Meta description length 164 outside 50-160",
+      "page": "ur/security.html"
+    },
+    {
+      "severity": "warning",
+      "check": "heading_order",
+      "message": "Heading order: heading level skips h2->h4 at 'دریافت کریں'",
+      "page": "ur/security.html"
+    },
+    {
+      "severity": "info",
+      "check": "image_loading",
+      "message": "2 image(s) omit loading attribute (../assets/logo.svg, ../assets/logo.svg)",
+      "page": "ur/security.html"
+    },
+    {
+      "severity": "warning",
+      "check": "unused_image",
+      "message": "Image is referenced nowhere in site HTML/CSS: assets/screenshots/check.png (171,483 bytes)"
+    },
+    {
+      "severity": "warning",
+      "check": "unused_image",
+      "message": "Image is referenced nowhere in site HTML/CSS: assets/screenshots/history.png (114,576 bytes)"
+    },
+    {
+      "severity": "warning",
+      "check": "unused_image",
+      "message": "Image is referenced nowhere in site HTML/CSS: assets/screenshots/history.webp (45,770 bytes)"
+    },
+    {
+      "severity": "warning",
+      "check": "screenshots",
+      "message": "Screenshot history.webp is not referenced in site HTML"
+    }
+  ]
+}
