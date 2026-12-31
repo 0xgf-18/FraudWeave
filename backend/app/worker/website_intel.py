@@ -27,7 +27,7 @@ BRANDS: dict[str, dict[str, object]] = {
     "mcb": {"names": ["mcb", "mcb bank"], "domains": {"mcb.com.pk"}},
     "paypal": {"names": ["paypal"], "domains": {"paypal.com"}},
     "binance": {"names": ["binance"], "domains": {"binance.com"}},
-    "google": {"names": ["google", "gmail"], "domains": {"google.com", "google.pk", "gmail.com"}},
+    "google": {"names": ["google", "gmail"], "domains": {"google.com", "google.pk", "gmail.com", "2mdn.net", "doubleclick.net", "googleusercontent.com", "googleadservices.com"}},
     "microsoft": {"names": ["microsoft", "outlook", "office 365"], "domains": {"microsoft.com", "live.com", "office.com", "outlook.com"}},
     "apple": {"names": ["apple", "icloud"], "domains": {"apple.com", "icloud.com"}},
     "amazon": {"names": ["amazon", "amazon pay"], "domains": {"amazon.com", "amazon.in", "amazon.ae"}},
@@ -38,28 +38,28 @@ BRANDS: dict[str, dict[str, object]] = {
     "trezor": {"names": ["trezor"], "domains": {"trezor.io"}},
     "phantom": {"names": ["phantom wallet", "phantom"], "domains": {"phantom.app"}},
     "robinhood": {"names": ["robinhood"], "domains": {"robinhood.com"}},
-    "roblox": {"names": ["roblox", "robux"], "domains": {"roblox.com"}},
+    "roblox": {"names": ["roblox"], "domains": {"roblox.com"}},
     "steam": {"names": ["steam"], "domains": {"steampowered.com"}},
     "linkedin": {"names": ["linkedin"], "domains": {"linkedin.com"}},
     "dropbox": {"names": ["dropbox"], "domains": {"dropbox.com"}},
     "adobe": {"names": ["adobe"], "domains": {"adobe.com"}},
     "dhl": {"names": ["dhl"], "domains": {"dhl.com"}},
     "fedex": {"names": ["fedex"], "domains": {"fedex.com"}},
-    "ups": {"names": ["ups"], "domains": {"ups.com"}},
-    "booking": {"names": ["booking.com", "booking"], "domains": {"booking.com"}},
+    "ups": {"names": ["ups.com", "ups shipping"], "domains": {"ups.com"}},
+    "booking": {"names": ["booking.com"], "domains": {"booking.com"}},
     "daraz": {"names": ["daraz"], "domains": {"daraz.pk"}},
     "careem": {"names": ["careem"], "domains": {"careem.com"}},
     "foodpanda": {"names": ["foodpanda"], "domains": {"foodpanda.pk"}},
     "bykea": {"names": ["bykea"], "domains": {"bykea.com"}},
     "ptcl": {"names": ["ptcl"], "domains": {"ptcl.com.pk"}},
-    "jazz": {"names": ["jazz", "jazz world"], "domains": {"jazz.com.pk"}},
+    "jazz": {"names": ["jazz world", "jazz.com.pk"], "domains": {"jazz.com.pk"}},
     "telenor": {"names": ["telenor"], "domains": {"telenor.com.pk"}},
     "zong": {"names": ["zong"], "domains": {"zong.com.pk"}},
     "ufone": {"names": ["ufone"], "domains": {"ufone.com.pk"}},
     "blockfi": {"names": ["blockfi"], "domains": {"blockfi.com"}},
     "wetransfer": {"names": ["wetransfer", "we transfer"], "domains": {"wetransfer.com"}},
-    "kleinanzeigen": {"names": ["kleinanzeigen"], "domains": {"kleinanzeigen.de"}},
-    "ledger": {"names": ["ledger"], "domains": {"ledger.com"}},
+    "kleinanzeigen": {"names": ["kleinanzeigen.com", "kleinanzeigen.de", "kleinanzeigen"], "domains": {"kleinanzeigen.de"}},
+    "ledger": {"names": ["ledger live", "ledger wallet", "ledger.com"], "domains": {"ledger.com"}},
     "nadra": {"names": ["nadra"], "domains": {"nadra.gov.pk"}},
     "fbr": {"names": ["fbr", "federal board of revenue"], "domains": {"fbr.gov.pk"}},
     "sbp": {"names": ["state bank of pakistan", "sbp"], "domains": {"sbp.org.pk"}},
@@ -74,7 +74,15 @@ def _fold(value: str) -> str:
     return "".join(ch for ch in unicodedata.normalize("NFKD", value) if not unicodedata.combining(ch)).casefold()
 
 
-LURE_TEXT_RE = re.compile(r"(?:free robux|robux generator|monopoly go generator|free spins|wallet validation|validate (?:your )?wallet|sync (?:your )?wallet|claim (?:your )?airdrop|claim (?:your )?(?:prize|bonus|reward)|seed phrase|recovery phrase)", re.I)
+LURE_TEXT_RE = re.compile(r"(?:free robux|robux generator|monopoly go generator|free spins|free porn|live\s+\w+\s+cams?|wallet validation|validate (?:your )?wallet|sync (?:your )?wallet|claim (?:your )?airdrop|claim (?:your )?(?:prize|bonus|reward)|seed phrase|recovery phrase|cracked software|keygen|mod apk|\bcrack\b|free download)", re.I)
+STRONG_LURE_RE = re.compile(r"(?:free robux|robux generator|monopoly go generator|free spins|free porn|live\s+\w+\s+cams?|wallet validation|seed phrase|recovery phrase|cracked software|keygen|mod apk|\bcrack\b)", re.I)
+
+
+PAY_SCAM_RE = re.compile(r"\b(?:security fee|advance fee|processing fee|delivery fee|customs fee|clearance fee|release fee|refundable fee|gift card|steam card|itunes card|google play card|wire transfer|send money|send payment|pay now to (?:claim|receive|unlock|release)|wallet address|usdt|trc20|erc20|bitcoin address)\b", re.I)
+PAY_DEST_RE = re.compile(r"(?:paynow|payment|checkout|invoice|billing|donate|wallet|crypto|usdt|btc|giftcard|gift-card|topup|easypaisa|jazzcash|\bgift\b|\bclaim\b|\breward\b|pay now|/pay)", re.I)
+CRYPTO_ADDR_RE = re.compile(r"\b(?:bc1[a-z0-9]{20,}|0x[a-f0-9]{40}|T[A-Za-z0-9]{33}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})\b")
+TRUSTED_PSP = {"paypal.com", "stripe.com", "checkout.com", "square.com", "squareup.com", "adyen.com", "braintreegateway.com",
+               "authorize.net", "2checkout.com", "paddle.com", "shopify.com", "klarna.com", "easypaisa.com.pk", "jazzcash.com.pk"}
 
 
 def host_of(url: str) -> str:
@@ -107,7 +115,7 @@ class SiteParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title: list[str] = []; self.text: list[str] = []; self.alts: list[str] = []
-        self.meta: dict[str, str] = {}; self.base_href = ""; self.forms: list[dict] = []
+        self.meta: dict[str, str] = {}; self.base_href = ""; self.canonical = ""; self.forms: list[dict] = []
         self.scripts: list[dict] = []; self.iframes: list[str] = []; self.resources: list[str] = []
         self.anchors: list[tuple[str, str]] = []; self.tag_count = 0; self._skip = 0
         self._in_title = False; self._form: dict | None = None; self._script: list[str] | None = None
@@ -146,8 +154,12 @@ class SiteParser(HTMLParser):
             self.resources.append(a["src"][:500])
             if a.get("alt"):
                 self.alts.append(a["alt"][:200])
-        elif tag == "link" and a.get("href") and "stylesheet" in a.get("rel", "").lower():
-            self.resources.append(a["href"][:500])
+        elif tag == "link" and a.get("href"):
+            rel = a.get("rel", "").lower()
+            if "canonical" in rel:
+                self.canonical = a["href"][:500]
+            elif "stylesheet" in rel:
+                self.resources.append(a["href"][:500])
         if len(self.text) < MAX_TEXT:
             for attr in ("placeholder", "aria-label"):
                 if a.get(attr):
@@ -192,6 +204,10 @@ HIDDEN_CRED_STYLE_RE = re.compile(r"(display\s*:\s*none|visibility\s*:\s*hidden|
 
 
 def _field_kind(inp: dict) -> str:
+    if inp.get("type") in ("hidden", "submit", "button", "reset", "image", "checkbox", "radio"):
+        return "other"
+    if inp.get("hidden") and inp.get("type") != "password":
+        return "other"
     blob = f"{inp.get('type', '')} {inp.get('name', '')} {inp.get('placeholder', '')}"
     if inp.get("type") == "password":
         return "credential"
@@ -255,14 +271,15 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
             kind = _field_kind(inp)
             if kind == "credential":
                 cred_n += 1
-                if inp.get("hidden") or HIDDEN_CRED_STYLE_RE.search(inp.get("style", "")):
+                if HIDDEN_CRED_STYLE_RE.search(inp.get("style", "")) or (inp.get("hidden") and inp.get("type") == "password"):
                     hidden_cred_fields += 1
             elif kind == "otp":
                 otp_n += 1
             input_rows.append({"tag": inp["tag"], "type": inp["type"], "kind": kind,
                                "name": inp["name"], "hidden": bool(inp.get("hidden"))})
-        external = bool(action_host and action_host != page_host)
-        cross_reg = bool(action_reg and page_reg and action_reg != page_reg)
+        trusted_psp = any(action_host == d or action_host.endswith("." + d) for d in TRUSTED_PSP)
+        external = bool(action_host and action_host != page_host and not trusted_psp)
+        cross_reg = bool(action_reg and page_reg and action_reg != page_reg and not trusted_psp)
         insecure = action.lower().startswith("http://")
         if external:
             external_actions += 1
@@ -278,7 +295,6 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
                           "credential_fields": cred_n, "otp_fields": otp_n, "inputs": input_rows[:40]})
     site_name = p.meta.get("og:site_name", "") or p.meta.get("application-name", "")
     title_hay = _fold(" ".join([title, site_name]))
-    context_hay = _fold(visible[:5000])
     host_path = _fold(page_host + "/" + (urlsplit(base_url).path or ""))
     action_re = r"(?:login|log in|sign in|signin|verify|verification|secure|account|wallet|official|start|bridge|support|update|unlock|recover|password|otp|payment|banking)"
     claimed: list[dict] = []
@@ -289,12 +305,12 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
             pat = r"(?<![a-z0-9])" + re.escape(alias.casefold()) + r"(?![a-z0-9])"
             if re.search(pat, title_hay) and re.search(action_re, title_hay):
                 alias_hit = alias; claim_source = "title_meta"; break
-            if not official and (all_cred_fields or all_otp_fields or external_actions) and re.search(action_re + r"[^.\n]{0,45}" + pat + r"|" + pat + r"[^.\n]{0,45}" + action_re, context_hay):
-                alias_hit = alias; claim_source = "body_credential_context"; break
+            if not official and any(f.get("inputs") for f in p.forms) and re.match(r"^\s*" + re.escape(alias.casefold()) + r"(?![a-z0-9])", title_hay):
+                alias_hit = alias; claim_source = "title_brand_prefix_with_form"; break
             compact_alias = alias.casefold().replace(" ", "")
             tokens = re.findall(r"[a-z0-9]+", host_path)
             host_flat = host_path.replace("-", "").replace("_", "")
-            if not official and ((len(compact_alias) >= 4 and compact_alias in host_flat) or any(t == compact_alias for t in tokens) or any(len(t) >= 5 and _edit_distance_le_one(t, compact_alias) for t in tokens)):
+            if not official and ((len(compact_alias) >= 4 and compact_alias in host_flat) or any(t == compact_alias for t in tokens)):
                 alias_hit = alias; claim_source = "host_or_path"; break
         if alias_hit:
             claimed.append({"brand": brand, "alias_seen": alias_hit, "claim_source": claim_source, "official_host": official,
@@ -337,9 +353,9 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
     otp_text = bool(OTP_TEXT_RE.search(visible[:6000]))
     sensitive_text = bool(SENSITIVE_TEXT_RE.search(visible[:6000]))
     total_form_inputs = sum(len(f["inputs"]) for f in p.forms)
-    cred_harvest = bool((all_cred_fields or all_otp_fields or total_form_inputs) and (
+    cred_harvest = bool(all_cred_fields and (
         credential_action_risk or hidden_cred_fields or brand_mismatch or
-        (not official_any and ((cred_text and sensitive_text) or (all_otp_fields and otp_text)))))
+        (not official_any and cred_text and sensitive_text)))
     otp_harvest = bool(all_otp_fields and (
         credential_action_risk or hidden_cred_fields or brand_mismatch or (not official_any and otp_text)))
     if cred_harvest:
@@ -370,11 +386,13 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
                                  "website:external:" + ",".join(refs[:3]),
                                  f"Page loads resources from external untrusted domains: scripts={suspicious_scripts[:6]}, iframes={suspicious_iframes[:6]}, resources={suspicious_resources[:6]}."))
     behaviors: list[str] = []
-    lure_hits = sorted({m.group(0) for m in LURE_TEXT_RE.finditer(_fold(visible[:8000]))})
+    lure_text = _fold(visible[:8000])
+    lure_hits = sorted({m.group(0) for m in LURE_TEXT_RE.finditer(lure_text)})
+    strong_lure = bool(STRONG_LURE_RE.search(lure_text))
     if lure_hits:
         behaviors.append("lure_language:" + lure_hits[0][:40])
-    if meta_refresh:
-        behaviors.append("meta_refresh_external" if refresh_external else "meta_refresh")
+    if refresh_external:
+        behaviors.append("meta_refresh_external")
     if js_redirect:
         behaviors.append("inline_js_redirect")
     if js_obfuscated:
@@ -385,8 +403,10 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         behaviors.append("hidden_credential_fields")
     if behaviors:
         signals.append("structure_behavior_anomaly")
-        findings.append(_finding("website_structure_behavior_anomaly", 0.72 if js_redirect or js_obfuscated or hidden_cred_fields else 0.58,
+        urgent_behavior = refresh_external or hidden_cred_fields or strong_lure or (js_obfuscated and not (suspicious_scripts or suspicious_iframes))
+        findings.append(_finding("website_structure_behavior_anomaly", 0.72 if urgent_behavior else 0.55,
                                  "website:behavior:" + behaviors[0], "Suspicious page behavior indicators: " + ", ".join(behaviors) + "."))
+    downloads = [href for _txt, href in p.anchors if re.search(r"\.(?:exe|apk|msi|scr|bat|cmd|zip|js)(?:[?#]|$)", href, re.I)][:20]
     chain = list(redirect_chain or [])[:16]
     chain_hosts = [host_of(str(h.get("url") or "")) or str(h.get("host") or "").lower() for h in chain]
     chain_regs = [registrable_domain(h) for h in chain_hosts if h]
@@ -398,6 +418,44 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         signals.append("redirect_chain_risk")
         findings.append(_finding("website_redirect_risk", 0.74, "website:redirect_chain",
                                  f"Redirect chain spans registrable domains {chain_regs}; hops={len(chain)}, used_http={redirect_http}, punycode={redirect_puny}."))
+    if refresh_external and host_of(refresh_url) and registrable_domain(host_of(refresh_url)) != page_reg:
+        signals.append("redirect_chain_risk")
+        findings.append(_finding("website_redirect_risk", 0.78, "website:meta_refresh_external",
+                                 f"Meta refresh redirects externally from {page_host or 'unknown'} to {host_of(refresh_url)}."))
+    pay_text = _fold(visible[:8000])
+    pay_cues = sorted({m.group(0) for m in PAY_SCAM_RE.finditer(pay_text)})[:8]
+    crypto_addr = CRYPTO_ADDR_RE.findall(pay_text)[:3]
+    pay_links = []
+    for txt, href in p.anchors[:500]:
+        low = href.casefold()
+        if not href or href.startswith("#"): continue
+        if low.startswith(("mailto:", "tg:", "whatsapp:")) or PAY_DEST_RE.search(href) or PAY_DEST_RE.search(txt):
+            h = host_of(urljoin(base_url, href))
+            trusted_psp = any(h == d or h.endswith("." + d) for d in TRUSTED_PSP)
+            if h and h != page_host and not trusted_psp:
+                pay_links.append({"href": href[:180], "host": h, "text": txt[:60]})
+            elif not h and low.startswith(("mailto:", "tg:", "whatsapp:")):
+                pay_links.append({"href": href[:180], "host": "", "text": txt[:60]})
+    pay_external_forms = []
+    for fobj in forms_out:
+        ah = fobj["action_host"]
+        if ah and ah != page_host and (fobj["credential_fields"] or fobj["otp_fields"] or PAY_DEST_RE.search(fobj["action"])):
+            trusted_psp = any(ah == d or ah.endswith("." + d) for d in TRUSTED_PSP)
+            if not trusted_psp: pay_external_forms.append(fobj["index"])
+    pay_risk = bool((pay_cues and (pay_links or crypto_addr or pay_external_forms)) or
+                    (all_cred_fields and brand_mismatch and (pay_cues or pay_external_forms)) or
+                    (refresh_external and pay_cues and host_of(refresh_url) != page_host))
+    if pay_risk:
+        signals.append("payment_destination_risk")
+        conf = 0.86 if (pay_cues or brand_mismatch or crypto_addr) else 0.76
+        findings.append(_finding("website_payment_destination_risk", conf, "website:payment_destination",
+                                 f"Payment collection context on {page_host or 'unknown'}: cues={pay_cues[:4]}, links={pay_links[:3]}, external payment forms={pay_external_forms}, crypto_address={bool(crypto_addr)}, brand_mismatch={bool(brand_mismatch)}."))
+    canonical_host = host_of(urljoin(base_url, p.canonical)) if p.canonical else ""
+    canonical_mismatch = bool(canonical_host and page_reg and registrable_domain(canonical_host) != page_reg)
+    if canonical_mismatch and (all_cred_fields or all_otp_fields or brand_mismatch or pay_risk):
+        signals.append("content_inconsistency")
+        findings.append(_finding("website_content_inconsistency", 0.76, "website:canonical_mismatch",
+                                 f"Canonical URL host {canonical_host} conflicts with page registered domain {page_reg} alongside sensitive collection or brand mismatch."))
     return {
         "version": RULESET_VERSION,
         "url": final_url or url, "page_host": page_host, "page_registrable_domain": page_reg,
@@ -411,6 +469,8 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         "external_resources": {"script_domains": sorted(ext_scripts), "iframe_domains": sorted(ext_iframes),
                                "resource_domains": sorted(ext_resources), "suspicious_scripts": suspicious_scripts,
                                "suspicious_iframes": suspicious_iframes, "suspicious_resources": suspicious_resources},
+        "downloads": downloads,
+        "payment": {"cues": pay_cues, "links": pay_links[:8], "crypto_address": bool(crypto_addr)},
         "behaviors": {"meta_refresh": meta_refresh, "refresh_external": refresh_external,
                       "js_redirect": js_redirect, "js_obfuscated": js_obfuscated, "base_external": base_external,
                       "indicators": behaviors},

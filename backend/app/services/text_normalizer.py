@@ -101,6 +101,7 @@ def compact_text(text: str) -> str:
 
 
 _SAFE_PATTERNS = [
+    re.compile(r"(?:او\s*ٹی\s*پی|اوٹیپی|کوڈ|پن|پاس\s*ورڈ)[^۔.!?\n]{0,40}(?:شیئر|بتا|بھیج)\s*(?:نہ|مت)\s*کریں?"),
     re.compile(
         r"\bi\s+(?:have\s+)?(?:sent|shared|showed|gave|forwarded|told)\b[^.!?]{0,40}"
         r"\b(?:otp|code|pin|password)\b",

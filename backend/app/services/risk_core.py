@@ -15,6 +15,7 @@ from app.domain.decisions import (
     RiskBand,
 )
 from app.services.message_intel import analyze_message
+from app.services.threat_taxonomy import classify_decision
 from app.services.reputation import DomainReputationAdapter, apply_reputation
 from app.services.url_intel import analyze_url
 from app.security.identifiers import HmacIdentifierService, IdentifierKind
@@ -236,7 +237,7 @@ def evaluate_risk_core(
                 "The screenshot alone is not enough for a rule verdict. Add the message text "
                 "or verify the sender independently."
             )
-        return DecisionRecord(
+        record = DecisionRecord(
             artifact_hash=digest,
             status=DecisionStatus.INCONCLUSIVE,
             risk_band=RiskBand.UNKNOWN,
@@ -249,6 +250,7 @@ def evaluate_risk_core(
             model_version=MODEL_VERSION,
             policy_version=POLICY_VERSION,
         )
+        return record.model_copy(update={"threat_classifications": classify_decision(record, text=payload)})
     if score >= _HIGH:
         band, step = (
             RiskBand.HIGH,
@@ -264,7 +266,7 @@ def evaluate_risk_core(
             RiskBand.LOW,
             "No indicators matched. This is not a guarantee; verify money in your own app.",
         )
-    return DecisionRecord(
+    record = DecisionRecord(
         artifact_hash=digest,
         status=DecisionStatus.PROVISIONAL,
         risk_band=band,
@@ -277,3 +279,4 @@ def evaluate_risk_core(
         model_version=MODEL_VERSION,
         policy_version=POLICY_VERSION,
     )
+    return record.model_copy(update={"threat_classifications": classify_decision(record, text=payload)})

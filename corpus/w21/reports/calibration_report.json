@@ -1,0 +1,74 @@
+{
+  "fit_split": "dev_static",
+  "locked_split": "locked_static",
+  "method": "Platt sigmoid(a*logit(confidence)+b), fit by grid-search NLL on dev only",
+  "params": {
+    "a": 0.8,
+    "b": 0.3
+  },
+  "dev_n": 142,
+  "locked_n": 183,
+  "raw": {
+    "ece": 0.1787,
+    "brier": 0.2606,
+    "bins": {
+      "0.0-0.2": {
+        "n": 62,
+        "avg_confidence": 0.08,
+        "positive_rate": 0.4516
+      },
+      "0.2-0.4": {
+        "n": 85,
+        "avg_confidence": 0.3745,
+        "positive_rate": 0.3059
+      },
+      "0.4-0.6": {
+        "n": 4,
+        "avg_confidence": 0.45,
+        "positive_rate": 0.75
+      },
+      "0.6-0.8": {
+        "n": 10,
+        "avg_confidence": 0.714,
+        "positive_rate": 0.9
+      },
+      "0.8-1.0": {
+        "n": 22,
+        "avg_confidence": 0.8282,
+        "positive_rate": 0.8636
+      }
+    }
+  },
+  "calibrated": {
+    "ece": 0.1979,
+    "brier": 0.2515,
+    "bins": {
+      "0.0-0.2": {
+        "n": 62,
+        "avg_confidence": 0.1606,
+        "positive_rate": 0.4516
+      },
+      "0.2-0.4": {
+        "n": 2,
+        "avg_confidence": 0.388,
+        "positive_rate": 1.0
+      },
+      "0.4-0.6": {
+        "n": 87,
+        "avg_confidence": 0.4771,
+        "positive_rate": 0.3103
+      },
+      "0.6-0.8": {
+        "n": 10,
+        "avg_confidence": 0.7374,
+        "positive_rate": 0.9
+      },
+      "0.8-1.0": {
+        "n": 22,
+        "avg_confidence": 0.8262,
+        "positive_rate": 0.8636
+      }
+    }
+  },
+  "note": "Locked labels were not used to fit calibration."
+}

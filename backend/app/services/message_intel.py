@@ -76,9 +76,9 @@ def analyze_message(raw: str) -> MessageIntel:
         add(ReasonCode.INTENT_CHAIN_SOCIAL_ENGINEERING, 30, 0.82, f"Intent chain: authority/pressure plus sensitive request ({stages}).", f"text:intent_chain:{stages}")
     suppressed: list[str] = []
     if benign and not chain:
-        suppressed.extend([
-            ReasonCode.IMPERSONATION_LANGUAGE.value,
-            ReasonCode.OTP_REQUESTED.value,
-            ReasonCode.CREDENTIAL_REQUEST.value,
-        ])
+        suppressed.append(ReasonCode.IMPERSONATION_LANGUAGE.value)
+        if otp_match is None:
+            suppressed.append(ReasonCode.OTP_REQUESTED.value)
+        if cred_match is None:
+            suppressed.append(ReasonCode.CREDENTIAL_REQUEST.value)
     return MessageIntel(tuple(hits), tuple(findings), tuple(suppressed), tuple(dict.fromkeys(actions)), tuple(signals))

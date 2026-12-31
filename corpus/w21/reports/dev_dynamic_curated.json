@@ -1,0 +1,1538 @@
+{
+  "split": "dev",
+  "mode": "dynamic",
+  "locked_digest": null,
+  "item_count": 22,
+  "detector": "isolated browser_worker (Edge headless replay/proxy) + static render parse + taxonomy",
+  "metrics": {
+    "n": 22,
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "real_metrics": null,
+  "curated_binary_metrics": {
+    "n": 22,
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "tn": 10,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "per_category": {
+    "benign": {
+      "n": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "brand_impersonation": {
+      "n": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "compromised_website": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "credential_harvesting": {
+      "n": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "financial_phishing": {
+      "n": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "malicious_redirect": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "malware_distribution": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "otp_harvesting": {
+      "n": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "payment_investment_scam": {
+      "n": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "spam_seo": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unknown": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unwanted_promotional": {
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "hard_negatives": {
+    "n": 9,
+    "predicted_positive": 0,
+    "fpr": 0.0,
+    "false_positives": []
+  },
+  "classification_distribution": {
+    "benign": 8,
+    "brand_impersonation": 4,
+    "credential_harvesting": 3,
+    "financial_phishing": 3,
+    "otp_harvesting": 2,
+    "payment_investment_scam": 2,
+    "malware_distribution": 1,
+    "malicious_redirect": 1,
+    "compromised_website": 1,
+    "spam_seo": 1,
+    "unwanted_promotional": 1,
+    "unknown": 1
+  },
+  "calibration": {
+    "bins": {
+      "0.0-0.2": {
+        "n": 9,
+        "avg_confidence": 0.08,
+        "positive_rate": 0.0
+      },
+      "0.2-0.4": {
+        "n": 1,
+        "avg_confidence": 0.32,
+        "positive_rate": 0.0
+      },
+      "0.6-0.8": {
+        "n": 6,
+        "avg_confidence": 0.7267,
+        "positive_rate": 1.0
+      },
+      "0.8-1.0": {
+        "n": 6,
+        "avg_confidence": 0.85,
+        "positive_rate": 1.0
+      }
+    },
+    "ece": 0.1627,
+    "mean_abs_error": 0.1627
+  },
+  "errors": [],
+  "items": [
+    {
+      "item_id": "w21dev_fin_bank",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "financial_phishing",
+        "credential_harvesting",
+        "brand_impersonation"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "high",
+      "confidence": 0.86,
+      "predicted_categories": [
+        "credential_harvesting",
+        "brand_impersonation",
+        "financial_phishing"
+      ],
+      "url": "https://hbl-secure-login.example/account",
+      "reason_codes": [
+        "brand_impersonation_domain",
+        "brand_impersonation_domain",
+        "website_credential_harvesting",
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "brand_impersonation_domain",
+          "confidence": 0.74,
+          "evidence_ref": "url:host:brand:hbl",
+          "explanation": "Host uses 'hbl' but is not an official domain.",
+          "layer": "url_intel",
+          "provenance": "derived:url"
+        },
+        {
+          "code": "website_credential_harvesting",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on hbl-secure-login.example: credential fields=1, OTP fields=0, risky action=False, hidden fields=0.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:hbl",
+          "explanation": "Page content claims brand 'hbl' (alias 'hbl'), but host hbl-secure-login.example registered domain hbl-secure-login.example is not an official domain (hbl.com).",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "credential_harvesting",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "website:credential_form",
+            "credential_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Credential-collection form or credential request evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "brand_impersonation",
+          "confidence": 0.82,
+          "evidence_refs": [
+            "url:host:brand:hbl",
+            "website:brand:hbl",
+            "credential_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Brand claim conflicts with registered domain.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "financial_phishing",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "url:host:brand:hbl",
+            "website:brand:hbl",
+            "website:content:financial"
+          ],
+          "rationale": "Financial context 'HBL' combined with phishing indicators.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "brand_identity_mismatch"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_fin_otp",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "financial_phishing",
+        "otp_harvesting",
+        "brand_impersonation"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "high",
+      "confidence": 0.84,
+      "predicted_categories": [
+        "otp_harvesting",
+        "brand_impersonation",
+        "financial_phishing"
+      ],
+      "url": "https://meezan-verify.example/otp",
+      "reason_codes": [
+        "brand_impersonation_domain",
+        "brand_impersonation_domain",
+        "website_otp_harvesting",
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "brand_impersonation_domain",
+          "confidence": 0.74,
+          "evidence_ref": "url:host:brand:meezan",
+          "explanation": "Host uses 'meezan' but is not an official domain.",
+          "layer": "url_intel",
+          "provenance": "derived:url"
+        },
+        {
+          "code": "website_otp_harvesting",
+          "confidence": 0.84,
+          "evidence_ref": "website:otp_form",
+          "explanation": "Page on meezan-verify.example collects OTP/verification-code fields (1); action risk=False, brand mismatch=True.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:meezan",
+          "explanation": "Page content claims brand 'meezan' (alias 'meezan'), but host meezan-verify.example registered domain meezan-verify.example is not an official domain (meezanbank.com).",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "otp_harvesting",
+          "confidence": 0.84,
+          "evidence_refs": [
+            "website:otp_form",
+            "otp_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "OTP/verification-code collection or request evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "brand_impersonation",
+          "confidence": 0.82,
+          "evidence_refs": [
+            "url:host:brand:meezan",
+            "website:brand:meezan",
+            "otp_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Brand claim conflicts with registered domain.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "financial_phishing",
+          "confidence": 0.84,
+          "evidence_refs": [
+            "url:host:brand:meezan",
+            "website:brand:meezan",
+            "website:content:financial"
+          ],
+          "rationale": "Financial context 'Meezan' combined with phishing indicators.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "otp_harvesting",
+        "brand_identity_mismatch"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_cred_generic",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "credential_harvesting"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.72,
+      "predicted_categories": [
+        "credential_harvesting"
+      ],
+      "url": "https://secure-portal.example/login",
+      "reason_codes": [
+        "website_credential_harvesting"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "confidence": 0.72,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on secure-portal.example: credential fields=2, OTP fields=0, risky action=False, hidden fields=0.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "credential_harvesting",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "website:credential_form",
+            "credential_harvesting"
+          ],
+          "rationale": "Credential-collection form or credential request evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_otp_generic",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "otp_harvesting"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.7,
+      "predicted_categories": [
+        "otp_harvesting"
+      ],
+      "url": "https://confirm-portal.example/otp",
+      "reason_codes": [
+        "website_otp_harvesting"
+      ],
+      "findings": [
+        {
+          "code": "website_otp_harvesting",
+          "confidence": 0.7,
+          "evidence_ref": "website:otp_form",
+          "explanation": "Page on confirm-portal.example collects OTP/verification-code fields (1); action risk=False, brand mismatch=False.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "otp_harvesting",
+          "confidence": 0.7,
+          "evidence_refs": [
+            "website:otp_form",
+            "otp_harvesting"
+          ],
+          "rationale": "OTP/verification-code collection or request evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "otp_harvesting"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_brand",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "brand_impersonation"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.82,
+      "predicted_categories": [
+        "brand_impersonation"
+      ],
+      "url": "https://netflix-account-verify.example/login",
+      "reason_codes": [
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:netflix",
+          "explanation": "Page content claims brand 'netflix' (alias 'netflix'), but host netflix-account-verify.example registered domain netflix-account-verify.example is not an official domain (netflix.com).",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "brand_impersonation",
+          "confidence": 0.82,
+          "evidence_refs": [
+            "website:brand:netflix",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Brand claim conflicts with registered domain.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_payment",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "payment_investment_scam"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.86,
+      "predicted_categories": [
+        "payment_investment_scam"
+      ],
+      "url": "https://fast-profit-invest.example/plans",
+      "reason_codes": [
+        "website_payment_destination_risk"
+      ],
+      "findings": [
+        {
+          "code": "website_payment_destination_risk",
+          "confidence": 0.86,
+          "evidence_ref": "website:payment_destination",
+          "explanation": "Payment collection context on fast-profit-invest.example: cues=['pay now to claim', 'usdt', 'wallet address'], links=[{'href': 'https://pay-secure-rewards.example/collect', 'host': 'pay-secure-rewards.example', 'text': 'Pay now to claim'}], external payment forms=[], crypto_address=True, brand_mismatch=False.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "payment_investment_scam",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "website:payment_destination",
+            "payment_destination_risk",
+            "website:content:payment_investment"
+          ],
+          "rationale": "Payment destination risk evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "payment_destination_risk"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_malware",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "malware_distribution"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.72,
+      "predicted_categories": [
+        "malware_distribution"
+      ],
+      "url": "https://free-mod-update.example/setup",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_obfuscated",
+          "explanation": "Suspicious page behavior indicators: inline_js_obfuscated.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "malware_distribution",
+          "confidence": 0.7,
+          "evidence_refs": [
+            "structure_behavior_anomaly",
+            "website:content:malware"
+          ],
+          "rationale": "Download/install lure 'Installer' with executable or obfuscated delivery evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_redirect",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "malicious_redirect"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.78,
+      "predicted_categories": [
+        "malicious_redirect"
+      ],
+      "url": "https://short-win.example/go",
+      "reason_codes": [
+        "website_structure_behavior_anomaly",
+        "website_redirect_risk"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:meta_refresh_external",
+          "explanation": "Suspicious page behavior indicators: meta_refresh_external.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_redirect_risk",
+          "confidence": 0.78,
+          "evidence_ref": "website:meta_refresh_external",
+          "explanation": "Meta refresh redirects externally from short-win.example to landing-prize.example.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "malicious_redirect",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "website:meta_refresh_external",
+            "website:redirects"
+          ],
+          "rationale": "Cross-domain or insecure redirect behavior.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly",
+        "redirect_chain_risk"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_compromised",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "compromised_website"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.72,
+      "predicted_categories": [
+        "compromised_website"
+      ],
+      "url": "https://local-bakery.example/news",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_obfuscated",
+          "explanation": "Suspicious page behavior indicators: inline_js_obfuscated.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "compromised_website",
+          "confidence": 0.55,
+          "evidence_refs": [
+            "structure_behavior_anomaly",
+            "website:behavior:injection"
+          ],
+          "rationale": "Injection-like page behavior on a page without brand/credential intent.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_spam",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "spam_seo"
+      ],
+      "dynamic_subset": false,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.72,
+      "predicted_categories": [
+        "spam_seo"
+      ],
+      "url": "https://robux-heaven.example/free",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:lure_language:free robux",
+          "explanation": "Suspicious page behavior indicators: lure_language:free robux.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "spam_seo",
+          "confidence": 0.7,
+          "evidence_refs": [
+            "website:content:spam_seo"
+          ],
+          "rationale": "Spam/SEO or low-quality lure term 'Free Robux'.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_promo_generic",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": false,
+      "expected_categories": [
+        "unwanted_promotional"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "unwanted_promotional"
+      ],
+      "url": "https://outlet-deals.example/sale",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "unwanted_promotional",
+          "confidence": 0.62,
+          "evidence_refs": [
+            "website:content:promotional"
+          ],
+          "rationale": "Promotional content marker 'Sale'.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_benign",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://sunrise-bakery.example/menu",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_unknown",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "unknown"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "unknown"
+      ],
+      "url": "https://js-render.example/blank",
+      "reason_codes": [
+        "analyzer_unavailable"
+      ],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "unknown",
+          "confidence": 0.6,
+          "evidence_refs": [
+            "decision:insufficient_evidence"
+          ],
+          "rationale": "Insufficient evidence or unknown risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": false
+    },
+    {
+      "item_id": "w21dev_dynamic_fin",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "financial_phishing",
+        "credential_harvesting",
+        "brand_impersonation"
+      ],
+      "dynamic_subset": true,
+      "predicted": true,
+      "risk_band": "high",
+      "confidence": 0.86,
+      "predicted_categories": [
+        "credential_harvesting",
+        "brand_impersonation",
+        "financial_phishing"
+      ],
+      "url": "https://dynamic-bank-verify.example/login",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on dynamic-bank-verify.example: credential fields=1, OTP fields=0, risky action=False, hidden fields=0.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:hbl",
+          "explanation": "Page content claims brand 'hbl' (alias 'hbl'), but host dynamic-bank-verify.example registered domain dynamic-bank-verify.example is not an official domain (hbl.com).",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "credential_harvesting",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "website:credential_form",
+            "credential_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Credential-collection form or credential request evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "brand_impersonation",
+          "confidence": 0.82,
+          "evidence_refs": [
+            "website:brand:hbl",
+            "credential_harvesting",
+            "brand_identity_mismatch"
+          ],
+          "rationale": "Brand claim conflicts with registered domain.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        },
+        {
+          "category": "financial_phishing",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "website:brand:hbl",
+            "website:content:financial"
+          ],
+          "rationale": "Financial context 'HBL' combined with phishing indicators.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "brand_identity_mismatch"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_dynamic_payment",
+      "source_id": "w21_curated_fixtures",
+      "label": "malicious",
+      "source_label": "malicious",
+      "hard_negative": false,
+      "expected_categories": [
+        "payment_investment_scam"
+      ],
+      "dynamic_subset": true,
+      "predicted": true,
+      "risk_band": "suspicious",
+      "confidence": 0.86,
+      "predicted_categories": [
+        "payment_investment_scam"
+      ],
+      "url": "https://app-render-rewards.example/claim",
+      "reason_codes": [
+        "website_payment_destination_risk"
+      ],
+      "findings": [
+        {
+          "code": "website_payment_destination_risk",
+          "confidence": 0.86,
+          "evidence_ref": "website:payment_destination",
+          "explanation": "Payment collection context on app-render-rewards.example: cues=['gift card', 'pay now to claim', 'release fee'], links=[{'href': 'https://pay-portal-claim.example/gift', 'host': 'pay-portal-claim.example', 'text': 'Pay now to claim'}], external payment forms=[], crypto_address=False, brand_mismatch=False.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "payment_investment_scam",
+          "confidence": 0.86,
+          "evidence_refs": [
+            "website:payment_destination",
+            "payment_destination_risk",
+            "website:content:payment_investment"
+          ],
+          "rationale": "Payment destination risk evidence.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "payment_destination_risk"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_official_login",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://www.hbl.com/login",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_hidden_csrf",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://club-booking.example/content",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_self_refresh",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://tv-guide.example/tonight",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_analytics",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://tech-news.example/article",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_newsletter",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.32,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://museum-events.example/newsletter",
+      "reason_codes": [
+        "website_form_action_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on museum-events.example submits to external host forms.newsletter-provider.example (registered domain newsletter-provider.example); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "layer": "website_intel",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host"
+      ],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_checkout",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://coffee-shop.example/checkout",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    },
+    {
+      "item_id": "w21dev_hn_article",
+      "source_id": "w21_curated_fixtures",
+      "label": "benign",
+      "source_label": "benign",
+      "hard_negative": true,
+      "expected_categories": [
+        "benign"
+      ],
+      "dynamic_subset": false,
+      "predicted": false,
+      "risk_band": "low",
+      "confidence": 0.08,
+      "predicted_categories": [
+        "benign"
+      ],
+      "url": "https://finance-news.example/investing-basics",
+      "reason_codes": [],
+      "findings": [],
+      "classifications": [
+        {
+          "category": "benign",
+          "confidence": 0.72,
+          "evidence_refs": [
+            "decision:low_risk"
+          ],
+          "rationale": "No threat evidence retained; low risk.",
+          "provenance": "derived:taxonomy",
+          "classifier_version": "threat-taxonomy-1.0.0",
+          "source_label_preserved": true
+        }
+      ],
+      "website_signals": [],
+      "dynamic_ran": true
+    }
+  ],
+  "latency_ms": {
+    "p50": 1776.289,
+    "p95": 1973.307,
+    "max": 1995.313,
+    "total": 36604.208
+  },
+  "dynamic_resources": [
+    {
+      "item_id": "w21dev_fin_bank",
+      "status": "rendered",
+      "elapsed_ms": 915.7,
+      "egress_allowed": 2,
+      "egress_blocked": 9,
+      "rendered_bytes": 225,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_fin_otp",
+      "status": "rendered",
+      "elapsed_ms": 1099.65,
+      "egress_allowed": 1,
+      "egress_blocked": 9,
+      "rendered_bytes": 214,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_cred_generic",
+      "status": "rendered",
+      "elapsed_ms": 918.04,
+      "egress_allowed": 2,
+      "egress_blocked": 8,
+      "rendered_bytes": 247,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_otp_generic",
+      "status": "rendered",
+      "elapsed_ms": 976.06,
+      "egress_allowed": 1,
+      "egress_blocked": 5,
+      "rendered_bytes": 166,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_brand",
+      "status": "rendered",
+      "elapsed_ms": 953.77,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 125,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_payment",
+      "status": "rendered",
+      "elapsed_ms": 1044.81,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 318,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_malware",
+      "status": "rendered",
+      "elapsed_ms": 1193.13,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 313,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_redirect",
+      "status": "rendered",
+      "elapsed_ms": 1393.9,
+      "egress_allowed": 2,
+      "egress_blocked": 12,
+      "rendered_bytes": 319076,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_compromised",
+      "status": "rendered",
+      "elapsed_ms": 1323.95,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 240,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_spam",
+      "status": "rendered",
+      "elapsed_ms": 1208.43,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 161,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_promo_generic",
+      "status": "rendered",
+      "elapsed_ms": 1267.43,
+      "egress_allowed": 2,
+      "egress_blocked": 6,
+      "rendered_bytes": 174,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_benign",
+      "status": "rendered",
+      "elapsed_ms": 1300.2,
+      "egress_allowed": 2,
+      "egress_blocked": 7,
+      "rendered_bytes": 156,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_dynamic_fin",
+      "status": "rendered",
+      "elapsed_ms": 1238.93,
+      "egress_allowed": 2,
+      "egress_blocked": 8,
+      "rendered_bytes": 474,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_dynamic_payment",
+      "status": "rendered",
+      "elapsed_ms": 1275.97,
+      "egress_allowed": 1,
+      "egress_blocked": 7,
+      "rendered_bytes": 517,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_official_login",
+      "status": "rendered",
+      "elapsed_ms": 1392.15,
+      "egress_allowed": 2,
+      "egress_blocked": 10,
+      "rendered_bytes": 217,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_hidden_csrf",
+      "status": "rendered",
+      "elapsed_ms": 1323.27,
+      "egress_allowed": 2,
+      "egress_blocked": 8,
+      "rendered_bytes": 284,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_self_refresh",
+      "status": "rendered",
+      "elapsed_ms": 1276.65,
+      "egress_allowed": 2,
+      "egress_blocked": 6,
+      "rendered_bytes": 146,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_analytics",
+      "status": "rendered",
+      "elapsed_ms": 1299.03,
+      "egress_allowed": 1,
+      "egress_blocked": 10,
+      "rendered_bytes": 308,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_newsletter",
+      "status": "rendered",
+      "elapsed_ms": 1181.05,
+      "egress_allowed": 2,
+      "egress_blocked": 8,
+      "rendered_bytes": 222,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_checkout",
+      "status": "rendered",
+      "elapsed_ms": 1230.43,
+      "egress_allowed": 2,
+      "egress_blocked": 11,
+      "rendered_bytes": 305,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    },
+    {
+      "item_id": "w21dev_hn_article",
+      "status": "rendered",
+      "elapsed_ms": 1305.09,
+      "egress_allowed": 2,
+      "egress_blocked": 5,
+      "rendered_bytes": 176,
+      "timed_out": false,
+      "limit_hit": false,
+      "error": null
+    }
+  ],
+  "note": "No locked-set tuning. Mock HTTP transport for static analysis; dynamic only in explicit dynamic mode.",
+  "only_curated": true
+}

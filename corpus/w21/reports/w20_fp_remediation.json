@@ -1,0 +1,85 @@
+{
+  "note": "Diagnostic re-score only; W20 lock and W21 thresholds untouched.",
+  "items": [
+    {
+      "item_id": "w20web_174c1a7496f59e",
+      "url": "https://singleinthevillages.com/content.aspx",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_8ab48aeb180b15",
+      "url": "https://www.i-menzies.com/account/signin",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": []
+    },
+    {
+      "item_id": "w20web_dd4993d7584029",
+      "url": "https://skyline.my.workfront.com/qstile",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_12e49b7ca73a5e",
+      "url": "https://www.howtogeek.com/820498/how-to-block-your-number-caller-id/",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_ec471ec219b29b",
+      "url": "https://www.tvgids.nl/primetime/rtl4-rtl5-sbs6",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_ac5429df489d11",
+      "url": "https://www.worksafebc.com/en/resources/insurance/forms/clearance-letter",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_54a21450055923",
+      "url": "https://meetings.hubspot.com/arnell-bell/website-booking-",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_08e70451dbae9d",
+      "url": "https://extranet.secure.aegon.co.uk/gupd/gupdcontrollerservlet",
+      "w20_false_positive": true,
+      "w21_risk_band": "low",
+      "w21_predicted_positive": false,
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ]
+    }
+  ]
+}

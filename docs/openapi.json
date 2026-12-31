@@ -1742,6 +1742,13 @@
             "type": "array",
             "title": "Findings"
           },
+          "threat_classifications": {
+            "items": {
+              "$ref": "#/components/schemas/ThreatClassification"
+            },
+            "type": "array",
+            "title": "Threat Classifications"
+          },
           "evidence_refs": {
             "items": {
               "type": "string"
@@ -2311,7 +2318,9 @@
           "website_brand_identity_mismatch",
           "website_suspicious_external_resource",
           "website_structure_behavior_anomaly",
-          "website_redirect_risk"
+          "website_redirect_risk",
+          "website_payment_destination_risk",
+          "website_content_inconsistency"
         ],
         "title": "ReasonCode"
       },
@@ -2510,6 +2519,70 @@
           "created_at"
         ],
         "title": "SecurityEventRead"
+      },
+      "ThreatCategory": {
+        "type": "string",
+        "enum": [
+          "financial_phishing",
+          "credential_harvesting",
+          "otp_harvesting",
+          "brand_impersonation",
+          "payment_investment_scam",
+          "malware_distribution",
+          "malicious_redirect",
+          "compromised_website",
+          "spam_seo",
+          "unwanted_promotional",
+          "benign",
+          "unknown"
+        ],
+        "title": "ThreatCategory"
+      },
+      "ThreatClassification": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/ThreatCategory"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Refs"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance",
+            "default": "derived:taxonomy"
+          },
+          "classifier_version": {
+            "type": "string",
+            "title": "Classifier Version",
+            "default": "threat-taxonomy-1.0.0"
+          },
+          "source_label_preserved": {
+            "type": "boolean",
+            "title": "Source Label Preserved",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "confidence",
+          "rationale"
+        ],
+        "title": "ThreatClassification"
       },
       "TokenResponse": {
         "properties": {

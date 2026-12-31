@@ -14,6 +14,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from app.domain.taxonomy import ThreatClassification
+
 
 class DecisionStatus(StrEnum):
     PENDING = "pending"
@@ -69,6 +71,8 @@ class ReasonCode(StrEnum):
     WEBSITE_SUSPICIOUS_EXTERNAL_RESOURCE = "website_suspicious_external_resource"
     WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY = "website_structure_behavior_anomaly"
     WEBSITE_REDIRECT_RISK = "website_redirect_risk"
+    WEBSITE_PAYMENT_DESTINATION_RISK = "website_payment_destination_risk"
+    WEBSITE_CONTENT_INCONSISTENCY = "website_content_inconsistency"
 
 
 TERMINAL_STATUSES = frozenset(
@@ -119,6 +123,7 @@ class DecisionRecord(BaseModel):
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     reasons: list[Reason] = Field(default_factory=list)
     findings: list[Finding] = Field(default_factory=list)
+    threat_classifications: list[ThreatClassification] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     recommended_next_step: str | None = None
     limits: list[str] = Field(default_factory=list)

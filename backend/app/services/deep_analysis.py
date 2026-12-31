@@ -19,6 +19,7 @@ from app.domain.decisions import (
 )
 from app.services.evidence_vault import BACKEND_ROOT, worker_env
 from app.services.url_intel import assess_redirect_chain
+from app.services.threat_taxonomy import classify_decision
 
 _BAND_RANK = {RiskBand.LOW: 0, RiskBand.SUSPICIOUS: 1, RiskBand.HIGH: 2, RiskBand.UNKNOWN: 0}
 _DEEP_WEIGHTS = {
@@ -30,12 +31,14 @@ _DEEP_WEIGHTS = {
 }
 _WEBSITE_WEIGHTS = {
     ReasonCode.WEBSITE_CREDENTIAL_HARVESTING: 35,
-    ReasonCode.WEBSITE_OTP_HARVESTING: 25,
-    ReasonCode.WEBSITE_FORM_ACTION_MISMATCH: 25,
+    ReasonCode.WEBSITE_OTP_HARVESTING: 35,
+    ReasonCode.WEBSITE_FORM_ACTION_MISMATCH: 30,
     ReasonCode.WEBSITE_BRAND_IDENTITY_MISMATCH: 30,
     ReasonCode.WEBSITE_SUSPICIOUS_EXTERNAL_RESOURCE: 10,
     ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY: 20,
     ReasonCode.WEBSITE_REDIRECT_RISK: 10,
+    ReasonCode.WEBSITE_PAYMENT_DESTINATION_RISK: 30,
+    ReasonCode.WEBSITE_CONTENT_INCONSISTENCY: 15,
 }
 
 
@@ -107,7 +110,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
                     ),
                 }
             )
-        return transition(
+        failed = transition(
             record,
             DecisionStatus.INCONCLUSIVE,
             reasons=reasons,
@@ -118,10 +121,13 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
                 "independently."
             ),
         )
+        return failed.model_copy(update={"threat_classifications": classify_decision(failed)})
     reasons = list(record.reasons)
     findings = list(record.findings)
     seen_findings = {(f.code, f.evidence_ref) for f in findings}
     deep_score = 0
+    website_weight = 0
+    website_anchor = False
     chain_score, chain_hits, chain_findings = assess_redirect_chain(
         list(result.get("redirect_chain") or [])
     )
@@ -146,9 +152,21 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
             conf = max(0.0, min(1.0, float(raw.get("confidence", 0.5))))
             if code is ReasonCode.WEBSITE_FORM_ACTION_MISMATCH and conf < 0.8:
                 weight = 15
+            if code is ReasonCode.WEBSITE_PAYMENT_DESTINATION_RISK and conf < 0.8:
+                weight = 20
+            if code is ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY:
+                weight = 30 if conf >= 0.72 else 10
             if weight:
                 reasons = _with_reason(reasons, code, ref)
-                deep_score += weight
+                website_weight += weight
+                if code in {ReasonCode.WEBSITE_CREDENTIAL_HARVESTING, ReasonCode.WEBSITE_OTP_HARVESTING,
+                            ReasonCode.WEBSITE_BRAND_IDENTITY_MISMATCH} or (
+                            code is ReasonCode.WEBSITE_FORM_ACTION_MISMATCH and conf >= 0.8) or (
+                            code is ReasonCode.WEBSITE_PAYMENT_DESTINATION_RISK and conf >= 0.8) or (
+                            code is ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY and conf >= 0.72) or (
+                            code is ReasonCode.WEBSITE_REDIRECT_RISK and (
+                                chain_score > 0 or ref == "website:meta_refresh_external")):
+                    website_anchor = True
             key = (code, ref)
             if key in seen_findings:
                 continue
@@ -164,6 +182,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
             except (TypeError, ValueError):
                 continue
             findings.append(finding); seen_findings.add(key)
+        deep_score += website_weight if website_anchor else min(website_weight, 20)
     elif bool(result.get("has_password_form")):
         reasons = _with_reason(reasons, ReasonCode.CREDENTIAL_REQUEST, "deep:link:form")
         deep_score += _DEEP_WEIGHTS[ReasonCode.CREDENTIAL_REQUEST]
@@ -194,7 +213,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
         f"deep:link status={result.get('status_code')} redirects={result.get('redirect_count')}"
     )
     if combined in {RiskBand.SUSPICIOUS, RiskBand.HIGH}:
-        return transition(
+        updated = transition(
             record,
             DecisionStatus.CONFIRMED,
             risk_band=combined,
@@ -207,16 +226,18 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
                 "through its official app or number."
             ),
         ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})
-    return transition(
-        record,
-        DecisionStatus.REJECTED,
-        risk_band=RiskBand.LOW,
-        reasons=reasons,
-        findings=findings,
-        pending_jobs=[],
-        limits=limits,
-        recommended_next_step=(
-            "Deep link analysis did not substantiate a risk signal. This is not a guarantee; "
-            "verify independently before sharing money or data."
-        ),
-    ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})
+    else:
+        updated = transition(
+            record,
+            DecisionStatus.REJECTED,
+            risk_band=RiskBand.LOW,
+            reasons=reasons,
+            findings=findings,
+            pending_jobs=[],
+            limits=limits,
+            recommended_next_step=(
+                "Deep link analysis did not substantiate a risk signal. This is not a guarantee; "
+                "verify independently before sharing money or data."
+            ),
+        ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})
+    return updated.model_copy(update={"threat_classifications": classify_decision(updated, site=site)})
