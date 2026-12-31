@@ -1,0 +1,3791 @@
+{
+  "split": "locked_eval",
+  "locked_digest": "d31cc0ea0353396e7fc72c7180e0b40dd3cd44ae928275cf6cea594cda018230",
+  "manifest_sha256": null,
+  "item_count": 160,
+  "detector": "isolated link/website worker + apply_job_result (mock HTTP transport)",
+  "metrics": {
+    "n": 160,
+    "tp": 20,
+    "fn": 47,
+    "fp": 8,
+    "tn": 85,
+    "precision": 0.7143,
+    "recall": 0.2985,
+    "f1": 0.4211,
+    "fpr": 0.086
+  },
+  "separate_class_report": {
+    "malicious": {
+      "n": 67,
+      "predicted_positive": 20,
+      "missed": 47,
+      "false_positives": null
+    },
+    "benign": {
+      "n": 93,
+      "predicted_positive": 8,
+      "missed": null,
+      "false_positives": 8
+    }
+  },
+  "reason_counts": {
+    "website_suspicious_external_resource": 114,
+    "website_structure_behavior_anomaly": 19,
+    "website_brand_identity_mismatch": 16,
+    "url_uses_http": 13,
+    "website_credential_harvesting": 10,
+    "deceptive_url_structure": 10,
+    "website_form_action_mismatch": 9,
+    "analyzer_unavailable": 1
+  },
+  "website_signal_counts": {
+    "suspicious_external_resource": 114,
+    "structure_behavior_anomaly": 19,
+    "brand_identity_mismatch": 16,
+    "credential_harvesting": 10,
+    "form_action_submission_host": 9
+  },
+  "errors": [],
+  "items": [
+    {
+      "item_id": "w20web_d2e0833547f705",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.toals.bet/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:arklestoragebiztech.blob.core.windows.net,assets.silks.spotlightsportsgroup.com,js.monitor.azure.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['js.monitor.azure.com'], iframes=[], resources=['arklestoragebiztech.blob.core.windows.net', 'assets.silks.spotlightsportsgroup.com', 'tommyfrenchwebstorage.blob.core.windows.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_21f93f94962871",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://produtos.sensebike.com.br/.libre/auth/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:www.onlinebanking.bdo.com.ph",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.onlinebanking.bdo.com.ph'], iframes=[], resources=['www.onlinebanking.bdo.com.ph'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_5875309881d6c6",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/Kyoto",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_174c1a7496f59e",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://singleinthevillages.com/content.aspx",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on singleinthevillages.com: credential fields=1, OTP fields=0, risky action=False, hidden fields=1.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:images.clubexpress.com,s3.us-east-1.amazonaws.com,static.addtoany.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['s3.us-east-1.amazonaws.com', 'static.addtoany.com', 'static.zdassets.com'], iframes=['static.addtoany.com'], resources=['images.clubexpress.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:hidden_credential_fields",
+          "explanation": "Suspicious page behavior indicators: hidden_credential_fields.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_847c307d25a375",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://vbux2025new.blogspot.sn/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:d13pxqgp3ixdbh.cloudfront.net,d224zw8q39rk4h.cloudfront.net,d266key948fg17.cloudfront.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['d224zw8q39rk4h.cloudfront.net', 'dbj3fg9om9jaj.cloudfront.net', 's10.histats.com'], iframes=[], resources=['d13pxqgp3ixdbh.cloudfront.net', 'd266key948fg17.cloudfront.net', 'dbj3fg9om9jaj.cloudfront.net', 'fortnite.gg', 'sstatic1.histats.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_5cc8d02aed1fb0",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.kanoplay.com/la_cosa_nostra/rewards/collect/713",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.kanoapps.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.kanoapps.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f7f1b0627b2181",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://nice-tits-boobs.blogspot.ch/?m=1",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['blogger.googleusercontent.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_a42aa18b7d4a0a",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://e7rmtin3r4b.com/3oqpydn572gzqnrzozqymljxez1gvw",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_d9f06b2d56af9a",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.imdb.com/title/tt2016303/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ats-wrapper.privacymanager.io,cdn-ima.33across.com,cdn.hadronid.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ats-wrapper.privacymanager.io', 'cdn-ima.33across.com', 'cdn.hadronid.net', 'cdn.id5-sync.com', 'config.aps.amazon-adsystem.com', 'db187550c7dkf.cloudfront.net'], iframes=['s.amazon-adsystem.com'], resources=['dqpnq362acqdi.cloudfront.net', 'fls-na.amazon.com', 'm.media-amazon.com', 'sb.scorecardresearch.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_1b24cc3b5e0b28",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://tity-apaleo.com/account/login",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on tity-apaleo.com: credential fields=2, OTP fields=0, risky action=False, hidden fields=1.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:hidden_credential_fields",
+          "explanation": "Suspicious page behavior indicators: hidden_credential_fields.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_40ab3aa040062c",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.xakjybd.com/rok1nkuten",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ops.conoha.jp,www.clarity.ms",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.clarity.ms'], iframes=[], resources=['ops.conoha.jp'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_930008dddd2343",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://www.ledgercom-start.blogspot.com.br/",
+      "reason_codes": [
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:ledger",
+          "explanation": "Page content claims brand 'ledger' (alias 'ledger'), but host www.ledgercom-start.blogspot.com.br registered domain blogspot.com.br is not an official domain (ledger.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:i.ibb.co,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=[], iframes=['www.blogger.com'], resources=['i.ibb.co'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:lure_language:recovery phrase",
+          "explanation": "Suspicious page behavior indicators: lure_language:recovery phrase.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_15d5de328b330a",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://kgm-sorl.blogspot.be/?m=1",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_673ee9264035f4",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.ewtn.com/catholicism/devotions/act-of-spiritual-communion-339",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,buttons-config.sharethis.com,cdn.flexformz.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'buttons-config.sharethis.com', 'cdn.flexformz.com', 'cdn.iubenda.com', 'cdn.virtuoussoftware.com', 'cs.iubenda.com'], iframes=['t.sharethis.com'], resources=['bat.bing.com', 'cdn.flexformz.com', 'cdn.iubenda.com', 'platform-cdn.sharethis.com', 'px.adentifi.com', 'tags.srv.stackadapt.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_8a174e49992a9e",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://epicureanusa.com/collections/cutting-boards",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bundle.9gtb.com,cdn.cookielaw.org,cdn.shopify.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bundle.9gtb.com', 'cdn.cookielaw.org', 'cdn.shopify.com', 'config.gorgias.chat', 'config.gorgias.help', 'd3hw6dc1ow8pp2.cloudfront.net'], iframes=[], resources=['d3hw6dc1ow8pp2.cloudfront.net', 'epicurean-us.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_a2b81a93f15963",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://docs-upholdlogin.blogspot.pt/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:i.ibb.co,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=[], iframes=['www.blogger.com'], resources=['i.ibb.co'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_94c971f8574423",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://mobilewebservices.kleinanzegien.de/",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:files.de.kleinanzeigen.com,googleads.g.doubleclick.net,pagead2.googlesyndication.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.google-analytics.com'], iframes=['googleads.g.doubleclick.net'], resources=['files.de.kleinanzeigen.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_8ab48aeb180b15",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://www.i-menzies.com/account/signin",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on www.i-menzies.com: credential fields=2, OTP fields=0, risky action=False, hidden fields=1.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:hidden_credential_fields",
+          "explanation": "Suspicious page behavior indicators: hidden_credential_fields.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_1d64961f725284",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.teenvogue.com/story/tell-me-lies-hulu-everything-you-need-to-know",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ads-static.conde.digital,analytics.tiktok.com,assets.teenvogue.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ads-static.conde.digital', 'analytics.tiktok.com', 'cdn-magiclinks.trackonomics.net', 'cdn.parsely.com', 'cdn.permutive.app', 'client.aps.amazon-adsystem.com'], iframes=[], resources=['assets.teenvogue.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_dd4993d7584029",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://skyline.my.workfront.com/qstile",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on skyline.my.workfront.com: credential fields=1, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:google",
+          "explanation": "Page content claims brand 'google' (alias 'google'), but host skyline.my.workfront.com registered domain workfront.com is not an official domain (gmail.com, google.com, google.pk).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:adobe",
+          "explanation": "Page content claims brand 'adobe' (alias 'adobe'), but host skyline.my.workfront.com registered domain workfront.com is not an official domain (adobe.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:use.typekit.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['use.typekit.net'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_bf7cc5af9e3c11",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://largely-helpful-swift.global.ssl.fastly.net/oti0mmiynwm0yzc5odi2zdm2n2ezmg==/f-en-wb.php",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:googleads.g.doubleclick.net,ortho-dz.com,pagead2.googlesyndication.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ortho-dz.com', 'pagead2.googlesyndication.com', 'partner.googleadservices.com'], iframes=['googleads.g.doubleclick.net'], resources=['ortho-dz.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_obfuscated",
+          "explanation": "Suspicious page behavior indicators: inline_js_obfuscated.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_bafeb542942cb6",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.quora.com/How-do-I-make-my-laptop-PC-run-faster-without-any-software",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:btloader.com,qph.cf2.quoracdn.net,qsbr.cf2.quoracdn.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['btloader.com', 'qsbr.cf2.quoracdn.net'], iframes=[], resources=['qph.cf2.quoracdn.net', 'qsbr.cf2.quoracdn.net', 'qsf.cf2.quoracdn.net', 'qsf.fs.quoracdn.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_635fc1d9d5ebae",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.disneyplus.com/play/d0e8b255-4829-40c5-afb8-a6ba931ed4f3",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cnbl-cdn.bamgrid.com,disney.images.edge.bamgrid.com,prod-static.disney-plus.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['prod-static.disney-plus.net'], iframes=[], resources=['cnbl-cdn.bamgrid.com', 'disney.images.edge.bamgrid.com', 'prod-static.disney-plus.net', 'static-assets.bamgrid.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_50b77e0f3655d3",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.kent.co.in/blog/why-hard-boiled-eggs-are-a-healthy-breakfast-option/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_c5a8a2f2172985",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.optum.com/en/library/health-finances/covid-19-questions/optumrx-member-faq.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets.adobedtm.com,assets.sitescdn.net,cdn.gbqofs.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['assets.adobedtm.com', 'assets.sitescdn.net', 'cdn.gbqofs.com', 'cdn.optum.com', 'munchkin.marketo.net', 'nav.optum.com'], iframes=['unitedhealthcareserv.demdex.net'], resources=['siteintercept.qualtrics.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_169a05fe5bb84a",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.scispot.com/blog/the-top-pathology-labs-in-the-u-s",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:app.factors.ai,app.poper.ai,assets.apollo.io",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['app.factors.ai', 'app.poper.ai', 'assets.apollo.io', 'cdn.prod.website-files.com', 'googleads.g.doubleclick.net', 's3-us-west-2.amazonaws.com'], iframes=[], resources=['app.poper.ai', 'cdn.prod.website-files.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_b38047d50b68c1",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://fundraisinglnc.com/multiauthentication",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_obfuscated",
+          "explanation": "Suspicious page behavior indicators: inline_js_obfuscated.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_c70b4aa7b8cede",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.khaliqharrison.shop/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_3a6cbae6c16e44",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.dhladfe.click/es",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_2f225677f755af",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/Early_history_of_video_games",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_c221d663296037",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://xx6852.com:51606/scss/bootstrap/mixins",
+      "reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "analyzer_unavailable"
+      ],
+      "findings": [
+        {
+          "code": "deceptive_url_structure",
+          "layer": "url_intel",
+          "confidence": 0.65,
+          "evidence_ref": "url:port",
+          "explanation": "Non-standard port 51606.",
+          "provenance": "derived:url"
+        }
+      ],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_c0b8e856cbde5c",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://111twittertools.blogspot.com.br/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['blogger.googleusercontent.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_be2d537b4412a1",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.insurancebusinessmag.com/au/news/breaking-news/youi-announces-review-of-blue-zebra-partnership-528685.aspx",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:031c7483a523e6fd04dd4d3a3125b31e.safeframe.googlesyndication.com,13875300.fls.doubleclick.net,a.usbrowserspeed.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['a.usbrowserspeed.com', 'app.termly.io', 'applepay.cdn-apple.com', 'buttons-config.sharethis.com', 'c.lytics.io', 'googleads.g.doubleclick.net'], iframes=['031c7483a523e6fd04dd4d3a3125b31e.safeframe.googlesyndication.com', '13875300.fls.doubleclick.net', 'insight.adsrvr.org', 't.sharethis.com'], resources=['aorta.clickagy.com', 'c.lytics.io', 'cdn-res.keymedia.com', 'clipcentric-a.akamaihd.net', 'platform-cdn.sharethis.com', 's3.us-west-2.amazonaws.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_dc321053305ecb",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.rogerebert.com/reviews/no-other-land-documentary-review",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:1:action",
+          "explanation": "Form on www.rogerebert.com submits to external host rogerebert.us6.list-manage.com (registered domain list-manage.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:c.amazon-adsystem.com,cdn-ima.33across.com,cdn.adligature.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['c.amazon-adsystem.com', 'cdn-ima.33across.com', 'cdn.adligature.com', 'cdn.id5-sync.com', 'cdn.prod.uidapi.com', 'config.aps.amazon-adsystem.com'], iframes=['widget.justwatch.com'], resources=['cdn.adligature.com', 'use.typekit.net', 'widget.justwatch.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f8b8bf28a4728b",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://luce-gas.it/guida/contatore/luce/codice-pod",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.iubenda.com,cs.iubenda.com,googleads.g.doubleclick.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.iubenda.com', 'cs.iubenda.com', 'googleads.g.doubleclick.net'], iframes=[], resources=['i.ytimg.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_502b23bb2a60f5",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.heartlandtoyota.com/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:1d2a5b96-9203-4e76-af7c-9c64fd392ca1.rlets.com,cdn.complyauto.com,cdn.ravm.tv",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.complyauto.com', 'cdn.ravm.tv', 'cdn.trialfire.com', 'eventflow.buyerbridge.io', 'exo.autogenius.io', 'rw1.marchex.io'], iframes=['1d2a5b96-9203-4e76-af7c-9c64fd392ca1.rlets.com'], resources=['pictures.dealer.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_8f0097f3f14f7e",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.generaltire-tyres.com/about/the-brand/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:analytics.clic2buy.com,b.delivery.consentmanager.net,cdn.consentmanager.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.clic2buy.com', 'b.delivery.consentmanager.net', 'cdn.consentmanager.net', 'widget.clic2buy.com'], iframes=['cdn.consentmanager.net'], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_2fd13f1607d221",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.spid.gov.it/cittadini/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ingestion.webanalytics.italia.it,matomo.agid.gov.it",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ingestion.webanalytics.italia.it', 'matomo.agid.gov.it'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_14be68d1f6f571",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://accounts.hedgeye.com/promo/1mof_2017",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:a.omappapi.com,bat.bing.com,cdn.aggle.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['a.omappapi.com', 'bat.bing.com', 'cdn.aggle.net', 'cdn.livechatinc.com', 'd.adroll.com', 'd2ses4ob8tvxl4.cloudfront.net'], iframes=['insight.adsrvr.org', 'secure.livechatinc.com'], resources=['a.omappapi.com', 'bat.bing.com', 'd.adroll.com', 'd2ses4ob8tvxl4.cloudfront.net', 't.co'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_ea5cf7d72bd64f",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://grassrootstechnology.thefa.com/support/solutions/articles/48001167261-how-to-sign-into-fa-full-time",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets3.freshdesk.com,assets5.freshdesk.com,assets7.freshdesk.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['assets3.freshdesk.com', 'assets5.freshdesk.com', 'assets7.freshdesk.com', 'assets9.freshdesk.com', 'cdn.freshstatus.io', 'wchat.freshchat.com'], iframes=[], resources=['assets8.freshdesk.com', 'cdn.englandfootball.com', 'live.staticflickr.com', 's3.amazonaws.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c7e8e2d563415c",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.lulus.com/categories/26081/formal-outfits.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:analytics.tiktok.com,assets.pinterest.com,bat.bing.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.tiktok.com', 'assets.pinterest.com', 'bat.bing.com', 'c.albss.com', 'cdn.pbbl.co', 'cdn.pdst.fm'], iframes=[], resources=['gepi.global-e.com', 'static-tracking.klaviyo.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_33c367cc93bcc0",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://hellofishshop.store/",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets.printify.me,beacon.riskified.com,cdn.us.heap-api.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['assets.printify.me', 'beacon.riskified.com', 'cdn.us.heap-api.com', 'edge.fullstory.com', 'fast.appcues.com'], iframes=[], resources=['assets.printify.me', 'fast.appcues.com', 'images-api.printify.com', 'pfy-prod-image-storage.s3.us-east-2.amazonaws.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_09899948e39a4a",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://robuxx466.blogspot.gr/?fbclid=pazxh0bgnhzw0cmteaaacbg0jy608y6jynjc_mrc7g3c3m4kujn2yangt6lafcmvjtphxjljijgarqqa_aem_jqrtd5hrcguum3pxiu8cmq",
+      "reason_codes": [
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:roblox",
+          "explanation": "Page content claims brand 'roblox' (alias 'robux'), but host robuxx466.blogspot.gr registered domain blogspot.gr is not an official domain (roblox.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:d2xohqmdyl2cj3.cloudfront.net,dlk457skl57zp.cloudfront.net,fgddmllnllkalaagkghckoinaemmogpe",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['d2xohqmdyl2cj3.cloudfront.net', 'dlk457skl57zp.cloudfront.net', 'fgddmllnllkalaagkghckoinaemmogpe'], iframes=[], resources=['d2xohqmdyl2cj3.cloudfront.net', 'i.postimg.cc'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_826619ed4631b2",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.ti.com/isolation/isolated-interfaces/usb-isolators/overview.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.decibelinsight.net,collector-dl82i3ui.perimeterx.net,googleads.g.doubleclick.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.decibelinsight.net', 'googleads.g.doubleclick.net', 'img.en25.com', 'scripts.demandbase.com', 'snap.licdn.com', 'static.ads-twitter.com'], iframes=['s.company-target.com', 'www.ti.com.cn'], resources=['collector-dl82i3ui.perimeterx.net', 'id.rlcdn.com', 't.co'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_e993ecddf645eb",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://apps.apple.com/us/app/the-password-game/id6455685163",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:js-cdn.music.apple.com,www.apple.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['js-cdn.music.apple.com'], iframes=[], resources=['www.apple.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d2a6417066e0ab",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/Tealight",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_5eb19d0fab636e",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://exploresetoyota.com/tacoma/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.optimizely.com,pageview.activengage.com,scripts.clarity.ms",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.optimizely.com', 'pageview.activengage.com', 'scripts.clarity.ms', 'tags.srv.stackadapt.com', 'tags.tiqcdn.com', 'www.clarity.ms'], iframes=[], resources=['tags.srv.stackadapt.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f38d37cd5285f4",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "http://www.bk8casinovn.click/l0/https:%2f%2fgamingwallpaper.s3.amazonaws.com%2f1275013c-f.html/1",
+      "reason_codes": [
+        "deceptive_url_structure",
+        "url_uses_http",
+        "deceptive_url_structure",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "deceptive_url_structure",
+          "layer": "url_intel",
+          "confidence": 0.72,
+          "evidence_ref": "url:encoded_delimiters",
+          "explanation": "Percent-encoded delimiters/host separators decoded for inspection.",
+          "provenance": "derived:url"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:amazon",
+          "explanation": "Page content claims brand 'amazon' (alias 'amazon'), but host www.bk8casinovn.click registered domain bk8casinovn.click is not an official domain (amazon.ae, amazon.com, amazon.in).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn-a914bb88.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn-a914bb88.com'], iframes=[], resources=['cdn-a914bb88.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:lure_language:free spins",
+          "explanation": "Suspicious page behavior indicators: lure_language:free spins.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_b598d466c857bf",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://746ealy8.5mgfuk4294.com/",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:kf.bigo.h5.gellube.com,sdk.51.la,slyi.oss-accelerate.aliyuncs.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['kf.bigo.h5.gellube.com', 'sdk.51.la', 'slyi.oss-accelerate.aliyuncs.com'], iframes=[], resources=['slyi.oss-accelerate.aliyuncs.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:external_base_href",
+          "explanation": "Suspicious page behavior indicators: external_base_href.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_d8474c1edf1e47",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://hzp6d2xrf.com/9q3l5dzwymo1l97z5exq01keg8xpno",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_12e49b7ca73a5e",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://www.howtogeek.com/820498/how-to-block-your-number-caller-id/",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:a.ad.gt,ads.pubmatic.com,c.amazon-adsystem.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['a.ad.gt', 'ads.pubmatic.com', 'c.amazon-adsystem.com', 'cdn-ima.33across.com', 'cdn.adsninja.ca', 'cdn.hadronid.net'], iframes=[], resources=['cdn.adsninja.ca', 'sb.scorecardresearch.com', 'static0.howtogeekimages.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_fd5268e52b21ab",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://alemanhahb.digital/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,cdn.tailwindcss.com,upload.wikimedia.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.tailwindcss.com'], iframes=[], resources=['blogger.googleusercontent.com', 'upload.wikimedia.org', 'www.habbo.de'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d1f589fee2b1fa",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://labelmastersoftware.zendesk.com/hc/en-us/community/posts/45075043794323-Does-Robinhood-have-an-office-in-Canada",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on labelmastersoftware.zendesk.com: credential fields=0, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:robinhood",
+          "explanation": "Page content claims brand 'robinhood' (alias 'robinhood'), but host labelmastersoftware.zendesk.com registered domain zendesk.com is not an official domain (robinhood.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:secure.gravatar.com,static.zdassets.com,www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['static.zdassets.com', 'www.google-analytics.com'], iframes=[], resources=['secure.gravatar.com', 'static.zdassets.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c217a21bc0bfe9",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.ruhlhomes.com/latest-davenport-ia-real-estate-listings.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn02.deltamediagroup.com,www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.google-analytics.com'], iframes=[], resources=['cdn02.deltamediagroup.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_0455a6e2638dd4",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://s0.2mdn.net/sadbundle/3952438569771463337/index.html",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_1dab00df684aef",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://www.se16.info/hgb/triangle.htm",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:c14.statcounter.com,www.statcounter.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.statcounter.com'], iframes=[], resources=['c14.statcounter.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c98656696675df",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://printify.com/blog/how-to-sell-digital-art/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:a17192180865.cdn.optimizely.com,analytics.ahrefs.com,cdn.heapanalytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.ahrefs.com', 'cdn.heapanalytics.com', 'cdn.optimizely.com', 'cdn.segment.com', 'consent.cookiefirst.com', 'edge.fullstory.com'], iframes=['a17192180865.cdn.optimizely.com', 'printify-gen.ada.support'], resources=['consent.cookiefirst.com', 'ct.pinterest.com', 'fast.appcues.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_62d74f0ed2f234",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://casibom.sitesi4.com/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_af932f22cdc2c8",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://wienerdogclaim.pages.dev/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_9b4add9a02f93f",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://ydz5jr7mtkc.com/krdz69vnj2lwq9p7lqkx05og41pe78",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_9df51d303af3b8",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://sweetiegeminidays.blogspot.it/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_80380b1c41a426",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://ncc.abcb.gov.au/editions/2019-a1/ncc-2019-volume-one-amendment-1/section-c-fire-resistance/specification-c11-fire",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:s.go-mpulse.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['s.go-mpulse.net'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_9245699a5a8a6b",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://tv.gaiaservice.fr/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_48d7bd1114ffae",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://colitco.com/",
+      "reason_codes": [
+        "url_uses_http"
+      ],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_dfd7691ebb7298",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://monodizo.blogspot.co.id/",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:browser.sentry-cdn.com,d266key948fg17.cloudfront.net,d2xohqmdyl2cj3.cloudfront.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['browser.sentry-cdn.com', 'd2xohqmdyl2cj3.cloudfront.net', 'd3nxbjuv18k2dn.cloudfront.net', 'pagead2.googlesyndication.com', 'www.google-analytics.com'], iframes=['googleads.g.doubleclick.net'], resources=['d266key948fg17.cloudfront.net', 'd2xohqmdyl2cj3.cloudfront.net', 'static.vecteezy.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:lure_language:monopoly go generator",
+          "explanation": "Suspicious page behavior indicators: lure_language:monopoly go generator.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_014e3e30703c1f",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.liberty.edu/academics/masters/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:c.amazon-adsystem.com,dcfwfuaf91uza.cloudfront.net,dev.visualwebsiteoptimizer.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['c.amazon-adsystem.com', 'dcfwfuaf91uza.cloudfront.net', 'dev.visualwebsiteoptimizer.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_57a43b91b35cbc",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.airbus.com/en/products-services/defence/military-aircraft/eurofighter",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:airbus.containers.piwik.pro,cdn.cookielaw.org,eu-assets.i.posthog.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['airbus.containers.piwik.pro', 'cdn.cookielaw.org', 'eu-assets.i.posthog.com', 'eu.posthog.com', 'script.hotjar.com', 'static.hotjar.com'], iframes=['airbus.containers.piwik.pro'], resources=['mediarenditions.airbus.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_8e18d0d184996d",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "http://nokiaz.info/google.php",
+      "reason_codes": [
+        "url_uses_http",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:google",
+          "explanation": "Page content claims brand 'google' (alias 'google'), but host nokiaz.info registered domain nokiaz.info is not an official domain (gmail.com, google.com, google.pk).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn-a914bb88.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn-a914bb88.com'], iframes=[], resources=['cdn-a914bb88.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:lure_language:free spins",
+          "explanation": "Suspicious page behavior indicators: lure_language:free spins.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_d72f1b6342be04",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://open.spotify.com/track/58eq1csoygPppaeE6QnWlZ",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.cookielaw.org,i.scdn.co,open-exp.spotifycdn.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.cookielaw.org', 'open-exp.spotifycdn.com', 'sb.scorecardresearch.com', 'static.ads-twitter.com', 'www.google-analytics.com', 'www.googleoptimize.com'], iframes=[], resources=['i.scdn.co', 'open-exp.spotifycdn.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_7ab08032d5b93f",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.pattineer.shop/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_426b1973669890",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.ebay.com/itm/235775306537",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ir.ebaystatic.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ir.ebaystatic.com'], iframes=[], resources=['ir.ebaystatic.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_40bca06ff42bc6",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://trezr-io--en-login.pages.dev/",
+      "reason_codes": [
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:trezor",
+          "explanation": "Page content claims brand 'trezor' (alias 'trezor'), but host trezr-io--en-login.pages.dev registered domain pages.dev is not an official domain (trezor.io).",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch"
+      ]
+    },
+    {
+      "item_id": "w20web_50c19ec4e776a9",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://trackingservice.monday.com/tracker/link?token=eyjhbgcioijiuzi1niisinr5cci6ikpxvcj9.eyjvcmlnaw5hbfvybci6imh0dhbzoi8vczewntu3mjuuagewmtcudc5tewrvbwfpbi56b25ll1rlbgvrb20_awq9z3f6cmluyzz5m2kilcjlbwfpbelkijoinda1mgu1ztitzjbhnc00yji0ltg4m2itmzzkmzgyyzqxnzm4iiwiawf0ijoxnzyxmda0mzqwfq.pvabkovc9qs4frftb4zzbkm27biztdqho8g0asrhras&amp;r=euc1?49979503352943488589135832216164355536740312655867904697469504327846562485270150669202089542596586141880537918716232646900235728562995720625731272816136768182887907809745933831406205904359102066317515760741327015892172850411917061993080117693872641349364388605429808617302100319015887720033293988922914482443884442238858108224107156586990884969357295864205861770605487591436156647395066903693696180190844817482142798002493803893369800606860813915702412917754302721813877569708321576354697964020710801",
+      "reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "findings": [
+        {
+          "code": "deceptive_url_structure",
+          "layer": "url_intel",
+          "confidence": 0.62,
+          "evidence_ref": "url:nested_or_long",
+          "explanation": "Nested URL or unusually long URL structure.",
+          "provenance": "derived:url"
+        }
+      ],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_d76f163ec773b1",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.themediterraneandish.com/white-beans-recipe/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ads.adthrive.com,assets.pinterest.com,geniuslinkcdn.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ads.adthrive.com', 'assets.pinterest.com', 'geniuslinkcdn.com', 'sb.scorecardresearch.com', 'static-tracking.klaviyo.com', 'static.hotjar.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_162bdd1d0329c9",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.vikingfence.com/2024/05/06/driveway-gate-size/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,cdn.callrail.com,embed.tawk.to",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'cdn.callrail.com', 'embed.tawk.to', 'googleads.g.doubleclick.net', 'js.callrail.com', 'www.clickcease.com'], iframes=[], resources=['monitor.clickcease.com', 'use.typekit.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_cdfa7c8652bb5c",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "http://facebookvideos-f.blogspot.ru/",
+      "reason_codes": [
+        "url_uses_http",
+        "website_credential_harvesting",
+        "website_form_action_mismatch",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on facebookvideos-f.blogspot.ru: credential fields=0, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on facebookvideos-f.blogspot.ru submits to external host facebookvideos-f.blogspot.com (registered domain blogspot.com); cross-registrable-domain=True, insecure_http=True, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:meta",
+          "explanation": "Page content claims brand 'meta' (alias 'facebook'), but host facebookvideos-f.blogspot.ru registered domain blogspot.ru is not an official domain (facebook.com, instagram.com, whatsapp.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,resources.blogblog.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['resources.blogblog.com', 'www.blogger.com'], iframes=[], resources=['blogger.googleusercontent.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "form_action_submission_host",
+        "brand_identity_mismatch",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_f62ab6e6ea3895",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://y2mate.lol/es85/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_ba56103d671158",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://portal.doctorgenius.com/admin/dashboard",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.livechatinc.com,secure.livechatinc.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.livechatinc.com'], iframes=['secure.livechatinc.com'], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_7681e47bffec08",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://claimsitthisweek.sbs/l/AACpG69doeSKPBx8x5xry/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_ec93c5f4b67df6",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/Kings_County_California",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_0156fede80f0ef",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://littlethingsbymirandac.blogspot.co.ke/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['blogger.googleusercontent.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d4d4a52cfa8abf",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.chevelles.com/forums/bench-racing.11/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:aim-tag.hcn.health,client.aps.amazon-adsystem.com,config.aps.amazon-adsystem.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['aim-tag.hcn.health', 'client.aps.amazon-adsystem.com', 'config.aps.amazon-adsystem.com', 'config.htplayground.com', 'dmp.tapnative.com', 'edge.atmtd.com'], iframes=[], resources=['images.platforum.cloud', 'static.cheftoondiligord.site'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_ec471ec219b29b",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://www.tvgids.nl/primetime/rtl4-rtl5-sbs6",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:advertising-cdn.dpgmedia.cloud,applets.ebxcdn.com,cdn.optoutadvertising.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['advertising-cdn.dpgmedia.cloud', 'applets.ebxcdn.com', 'cdn.optoutadvertising.com', 'sb.scorecardresearch.com', 'tvgidsassets.nl', 'voorkeuren.tvgids.nl'], iframes=[], resources=['tvgidsassets.nl'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.58,
+          "evidence_ref": "website:behavior:meta_refresh",
+          "explanation": "Suspicious page behavior indicators: meta_refresh.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_8306898a753b4e",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://view-suitrezor-app.pages.dev/",
+      "reason_codes": [
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:trezor",
+          "explanation": "Page content claims brand 'trezor' (alias 'trezor'), but host view-suitrezor-app.pages.dev registered domain pages.dev is not an official domain (trezor.io).",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch"
+      ]
+    },
+    {
+      "item_id": "w20web_ac5429df489d11",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://www.worksafebc.com/en/resources/insurance/forms/clearance-letter",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on www.worksafebc.com: credential fields=1, OTP fields=0, risky action=False, hidden fields=1.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:11265910.fls.doubleclick.net,12030071.fls.doubleclick.net,12036199.fls.doubleclick.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['s.pinimg.com', 's.yimg.com', 's7.addthis.com', 'siteimproveanalytics.com', 'snap.licdn.com', 'tags.srv.stackadapt.com'], iframes=['11265910.fls.doubleclick.net', '12030071.fls.doubleclick.net', '12036199.fls.doubleclick.net'], resources=['sp.analytics.yahoo.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:hidden_credential_fields",
+          "explanation": "Suspicious page behavior indicators: hidden_credential_fields.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_572c96eec25090",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://marc-o-poloshop.com/",
+      "reason_codes": [
+        "url_uses_http"
+      ],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_f6d6737cf1663d",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://senses.mazrica.com/r/campaigns",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:widget.intercom.io",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['widget.intercom.io'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d77ab9d0544a66",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://n-7244.7668a9.com/home/game",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_obfuscated",
+          "explanation": "Suspicious page behavior indicators: inline_js_obfuscated.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_028af12a3cae24",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://bafybeib7qftc7bgvhkdew2purmpqalnn2knkwefxjdgeuskqd5spht4jym.ipfs.w3s.link/",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.52,
+          "evidence_ref": "website:external:bafybeibusvqm3e73ahgyhttqud3p3vhxaqh5fbtftjgibzsjegsprsulx4.ipfs.w3s.link,bafybeicvuk4mb6tdtpe7yxnckrewbgyimqr5hbp67dhzjjg5mkgo2t2eey.ipfs.w3s.link,bafybeidf5fw6gmcl7xh3ytqn53u7vmg2cf",
+          "explanation": "Page loads resources from external untrusted domains: scripts=[], iframes=[], resources=['bafybeibusvqm3e73ahgyhttqud3p3vhxaqh5fbtftjgibzsjegsprsulx4.ipfs.w3s.link', 'bafybeicvuk4mb6tdtpe7yxnckrewbgyimqr5hbp67dhzjjg5mkgo2t2eey.ipfs.w3s.link', 'bafybeidf5fw6gmcl7xh3ytqn53u7vmg2cfhynrbmhkwhxvcizz5rtdbyxq.ipfs.w3s.link', 'bafybeig5evukk2lmpa2bdjinbdd6bgqonnqhx7xvqbkbrlqiy4v3vv5n5u.ipfs.w3s.link', 'bafybeihbjgeaixczn7cx54jxs55tothzeaururwppolrtid7agdsbvhupm.ipfs.w3s.link'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_506d2c843a86ce",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://weather.metoffice.gov.uk/forecast/gcqzyv8sf",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cc.cdn.civiccomputing.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cc.cdn.civiccomputing.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d9554aa1acb8df",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www-sbisec-co-jp.nmgymx.com/etgate",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_15145295f2e413",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://pines.georgialibraries.org/",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on pines.georgialibraries.org submits to external host gapines.org (registered domain gapines.org); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:img1.wsimg.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['img1.wsimg.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_11c0139b708f41",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://neetcoins-nav-io.pages.dev/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_b01b32f9457c8f",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.briggsandstratton.com/eu/en_gb/support/maintenance-how-to/browse/changing-air-filter.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets.adobedtm.com,cdn.cookielaw.org,cdn.userway.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['assets.adobedtm.com', 'cdn.cookielaw.org', 'cdn.userway.org', 'gateway.foresee.com', 'platform-api.sharethis.com', 'rum.hlx.page'], iframes=['t.sharethis.com'], resources=['cdn.cookielaw.org', 'cdn.userway.org', 'secure.venture-365-inspired.com', 'ws.sharethis.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f8d00587de509a",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.grnconnect.com/v4/gadgets/donut-chart-widget.aspx",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.google-analytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_4a0cd219d612e9",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.amazon.com/Carbone-Marinara-Arrabbiata-All-Natural-Ingredients/dp/B091D98J32",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:d1nruqhae353qc.cloudfront.net,fls-na.amazon.com,images-na.ssl-images-amazon.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['d1nruqhae353qc.cloudfront.net', 'images-na.ssl-images-amazon.com', 'm.media-amazon.com'], iframes=[], resources=['fls-na.amazon.com', 'images-na.ssl-images-amazon.com', 'm.media-amazon.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_af661c8e7847d1",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.rba.gov.au/monetary-policy/about.html",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:scripts.clarity.ms,snap.licdn.com,www.clarity.ms",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['scripts.clarity.ms', 'snap.licdn.com', 'www.clarity.ms'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_5b1b8c688fdf8b",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.uwmedicine.org/about/contact-us",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:perfalytics.com,s.go-mpulse.net,siteimproveanalytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['perfalytics.com', 's.go-mpulse.net', 'siteimproveanalytics.com', 'snap.licdn.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_ebe30e5c9c859e",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.hemes180.xyz/it",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_93aa966cb6aec7",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.productplan.com/glossary/user-story/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cta-service-cms2.hubspot.com,j.6sc.co,js.hs-analytics.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cta-service-cms2.hubspot.com', 'j.6sc.co', 'js.hs-analytics.net', 'js.hs-banner.com', 'js.hs-scripts.com', 'js.hsadspixel.net'], iframes=[], resources=['px.ads.linkedin.com', 'use.typekit.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_48a1ca40ded742",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.channel4.com/devices/faq/android.html",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_c0bcd8ebcee9ec",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.cbsnews.com/detroit/tag/ann-arbor/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets1.cbsnewsstatic.com,assets2.cbsnewsstatic.com,assets3.cbsnewsstatic.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['aswpsdkus.com', 'at.cbsi.com', 'b-code.liadm.com', 'c.amazon-adsystem.com', 'cdn.confiant-integrations.net', 'cdn.ketchjs.com'], iframes=[], resources=['assets1.cbsnewsstatic.com', 'assets2.cbsnewsstatic.com', 'assets3.cbsnewsstatic.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_05772f25102054",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://bstock.com/all-auctions/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,cdn.cookielaw.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'cdn.cookielaw.org'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_4a737fd21ae313",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.betashares.com.au/fund/global-uranium-etf/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn-ilecbab.nitrocdn.com,nitroscripts.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['nitroscripts.com'], iframes=[], resources=['cdn-ilecbab.nitrocdn.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_b65fcc1bf3e525",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://bsweh.org/locations/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:freshpaint-cdn.com,perfalytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['freshpaint-cdn.com', 'perfalytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_4f54e80def069b",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://web-gis.pref.shimane.lg.jp/shimane/agreement",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_5f2bde65629a3e",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://mygarage.honda.com/s/manuals-search",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:assets.adobedtm.com,crmshonda.my.site.com,tkprodpublic.blob.core.windows.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['assets.adobedtm.com', 'crmshonda.my.site.com', 'tkprodpublic.blob.core.windows.net'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_54a21450055923",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://meetings.hubspot.com/arnell-bell/website-booking-",
+      "reason_codes": [
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:booking",
+          "explanation": "Page content claims brand 'booking' (alias 'booking'), but host meetings.hubspot.com registered domain hubspot.com is not an official domain (booking.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:f.hubspotusercontent30.net,js-na2.hs-analytics.net,js-na2.hs-banner.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['js-na2.hs-analytics.net', 'js-na2.hs-banner.com', 'js-na2.hs-scripts.com', 'js-na2.hsadspixel.net', 'js-na2.hubspot.com', 'snap.licdn.com'], iframes=[], resources=['f.hubspotusercontent30.net', 'na1.hubspot-logos.com', 'static.hsappstatic.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_0b8c9b62440eb8",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.ziprecruiter.com/co/Indeed/Jobs/--in-Georgia",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.ketchjs.com,global.ketchcdn.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.ketchjs.com', 'global.ketchcdn.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_47f20499919b85",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.cbsnews.com/chicago/weather/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:aswpsdkus.com,cdn.ketchjs.com,cdn.privacy.paramount.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['aswpsdkus.com', 'cdn.ketchjs.com', 'cdn.privacy.paramount.com', 'climbingright.com', 'global.ketchcdn.com'], iframes=[], resources=['radar.cbslocal.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_248ce74197b981",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://developer.nvidia.com/performance-rendering-tools/reflex",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:app.hushly.com,assets.adobedtm.com,cdn.bizible.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['app.hushly.com', 'assets.adobedtm.com', 'cdn.bizible.com', 'cdn.cookielaw.org', 'developer.download.nvidia.com', 'dirms4qsy6412.cloudfront.net'], iframes=[], resources=['dirms4qsy6412.cloudfront.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_fed3c93cba3671",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.tiktok.com/@yilin.goh",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:lf16-cdn-tos.tiktokcdn-us.com,lf16-tiktok-web.tiktokcdn-us.com,p16-common-sign.tiktokcdn-us.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['lf16-cdn-tos.tiktokcdn-us.com', 'lf16-tiktok-web.tiktokcdn-us.com'], iframes=[], resources=['lf16-tiktok-web.tiktokcdn-us.com', 'p16-common-sign.tiktokcdn-us.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_e248b75a971677",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://24compass.bond/",
+      "reason_codes": [
+        "url_uses_http"
+      ],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_20887370fadc5d",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://trezor-wallet-io.blogspot.pt/?m=1",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_form_action_mismatch",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on trezor-wallet-io.blogspot.pt: credential fields=0, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on trezor-wallet-io.blogspot.pt submits to external host trezor-wallet-io.blogspot.com (registered domain blogspot.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:trezor",
+          "explanation": "Page content claims brand 'trezor' (alias 'trezor'), but host trezor-wallet-io.blogspot.pt registered domain blogspot.pt is not an official domain (trezor.io).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:resources.blogblog.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['resources.blogblog.com', 'www.blogger.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "form_action_submission_host",
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_a3d824146ad9eb",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://merchant.airpayment.jp/rpycl/client/info/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,cdn.airregi.jp,cdn.connect.airregi.jp",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'cdn.airregi.jp', 'cdn.connect.airregi.jp', 's.yimg.jp', 'scripts.clarity.ms', 'www.clarity.ms'], iframes=[], resources=['bat.bing.com', 'cdn.connect.airregi.jp'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_5ca836c904e4d7",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.chrysler.ca/en/grandcaravan",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,cdn.cookielaw.org,cdn.mouseflow.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'cdn.cookielaw.org', 'cdn.mouseflow.com', 'googleads.g.doubleclick.net', 'rules.quantcount.com', 'secure.quantserve.com'], iframes=[], resources=['medias.fcacanada.ca'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_687564da0ac51d",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://praylikethesaints.blogspot.ie/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_692d7ae1916d5c",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/The_Running_Man_(1987_film)",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:meta.wikimedia.org,upload.wikimedia.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['meta.wikimedia.org'], iframes=[], resources=['upload.wikimedia.org'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_9e7e80aa3592a8",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://downloadyoutubevideos.blogspot.jp/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_ab82e0142476ce",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://ccsd.net/district/policies-regulations/",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:1:action",
+          "explanation": "Form on ccsd.net submits to external host translate.googleapis.com (registered domain googleapis.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:a.omappapi.com,cdn.datatables.net,cdn.userway.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['a.omappapi.com', 'cdn.datatables.net', 'cdn.userway.org', 'rum-static.pingdom.net', 'script.hotjar.com', 'static.hotjar.com'], iframes=[], resources=['a.omappapi.com', 'cdn.datatables.net', 'cdn.userway.org'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c77ef1abd040ab",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.lightweight-guard-advanced-fast.autos/1j8e0841s/l?btd=dhjrlnn0b21hy2gtbwv0ag9klw9wzw4tyxj0lnj1bg&exptoken=mtc2mtqwnju0mtkxnw%3d%3d&lang=es&lid=de4fefff-f0da-48e6-8da7-860ede31b596&ltd=dhjrlmh1bnrlci1wywxhy2utymfzzwjhbgwtywlylnj1bg&pd2q=yte9zgu0zmvmzmytzjbkys00ogu2lthkytctodywzwrlmzfintk2jmeyptdhzjy2zmfjlte1zgutndhmyy05y2exlwi5ntvkntdjmjiznyzhmz00oq&r_countrycode=mx&r_lang=es&td=dhjrlnbyb21pc2vklwzvcndhcmqtc2lsay1wawxllnj1bi9zbndkyxj0zg&lvc=f0f84bd4",
+      "reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "findings": [
+        {
+          "code": "deceptive_url_structure",
+          "layer": "url_intel",
+          "confidence": 0.62,
+          "evidence_ref": "url:nested_or_long",
+          "explanation": "Nested URL or unusually long URL structure.",
+          "provenance": "derived:url"
+        }
+      ],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_5872074621c8c8",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://in.gov-keu.vip/bmv/?var=qdrjxuxqwe",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:1:action",
+          "explanation": "Form on in.gov-keu.vip submits to external host translate.googleapis.com (registered domain googleapis.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:acsbapp.com,siteimproveanalytics.com,static.zdassets.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['acsbapp.com', 'siteimproveanalytics.com', 'static.zdassets.com', 'www.browsealoud.com', 'www.google-analytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_645c69fff8b282",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://videvsidevide.blogspot.com.ee/?m=1",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on videvsidevide.blogspot.com.ee submits to external host videvsidevide.blogspot.com (registered domain blogspot.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,resources.blogblog.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['resources.blogblog.com', 'www.blogger.com'], iframes=[], resources=['blogger.googleusercontent.com'].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_a8d4756522b70d",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.housingwire.com/articles/mr-cooper-settles-servicing-lawsuit-for-millions/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ads.pubmatic.com,api-v3.tinypass.com,api.cxense.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ads.pubmatic.com', 'api-v3.tinypass.com', 'api.cxense.com', 'api.dmcdn.net', 'bat.bing.com', 'c.amazon-adsystem.com'], iframes=['buy.tinypass.com', 'cdn.cxense.com', 'ep2.adtrafficquality.google', 's.amazon-adsystem.com'], resources=['bat.bing.com', 'content-thumbnail.cxpublic.com', 'pixel.wp.com', 'px.ads.linkedin.com', 't.co'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d06ddf554afbec",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.bls.gov/iif/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:dap.digitalgov.gov,siteimproveanalytics.com,www.dol.gov",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['dap.digitalgov.gov', 'siteimproveanalytics.com'], iframes=[], resources=['www.dol.gov'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_a4a39923c95371",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://mangorxvb.top/",
+      "reason_codes": [
+        "url_uses_http"
+      ],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_6e9be47947d741",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://factura-08726.blogspot.com.uy/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:sst.transip.nl,www.transip.nl",
+          "explanation": "Page loads resources from external untrusted domains: scripts=[], iframes=['sst.transip.nl'], resources=['www.transip.nl'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_b399d96d770a45",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://msdprojectclear.org/_resources/_MF/data/form_16480/files/element_6_620cb1b8f5e16097b31aaf53322592c1-talk-to-a-live-person-at-robinhood-customer-service.pdf.tmp",
+      "reason_codes": [
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:robinhood",
+          "explanation": "Page content claims brand 'robinhood' (alias 'robinhood'), but host msdprojectclear.org registered domain msdprojectclear.org is not an official domain (robinhood.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:pdf.js",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pdf.js'], iframes=[], resources=['pdf.js'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_3f6dd81fd2b977",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://whopassedon.com/obituaries/local/stevens-point/wisconsin/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.batesvilletechnology.com,d1q40j6jx1d8h6.cloudfront.net,googleads.g.doubleclick.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.statcounter.com'], iframes=['googleads.g.doubleclick.net'], resources=['cdn.batesvilletechnology.com', 'd1q40j6jx1d8h6.cloudfront.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_b1903d6dc189ff",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://secur92932.blogspot.lt/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:draft.blogger.com,pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com'], iframes=[], resources=['draft.blogger.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_26e8a4e0943a62",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://en.wikipedia.org/wiki/Todd_Young",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_e058e0670b6e7b",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://cryptoquant.com/community/dashboard/68dfb42d49ecef5897759460",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:pagead2.googlesyndication.com,www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.google-analytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_181546512d22a0",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.stithfuneralhome.com/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:d32hwlnfiv2gyn.cloudfront.net,dd-cdn.multiscreensite.com,irp.cdn-website.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['d32hwlnfiv2gyn.cloudfront.net', 'static.cdn-website.com'], iframes=[], resources=['dd-cdn.multiscreensite.com', 'irp.cdn-website.com', 'lirp.cdn-website.com', 'obituaries.frontrunnerpro.com', 'static.cdn-website.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f6c4f448f953b1",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://es-dhl-com.click/",
+      "reason_codes": [
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:dhl",
+          "explanation": "Page content claims brand 'dhl' (alias 'dhl'), but host es-dhl-com.click registered domain es-dhl-com.click is not an official domain (dhl.com).",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch"
+      ]
+    },
+    {
+      "item_id": "w20web_67b3f17e373615",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.parashospitals.com/blogs/food-items-that-are-good-in-iodine",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:bat.bing.com,googleads.g.doubleclick.net,www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['bat.bing.com', 'googleads.g.doubleclick.net', 'www.google-analytics.com'], iframes=[], resources=['bat.bing.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_08e70451dbae9d",
+      "label": "benign",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://extranet.secure.aegon.co.uk/gupd/gupdcontrollerservlet",
+      "reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ssl.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ssl.google-analytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_34634b3faaae36",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://s0.2mdn.net/sadbundle/2323854656646039389/index.html",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_b00d74aff45ac1",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.worldhistory.org/timeline/Roman_Emperor/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:3f2eaa736ef7cbc9a10f2b8d7891d458.safeframe.googlesyndication.com,ads.adthrive.com,ads.pubmatic.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ads.adthrive.com', 'ads.pubmatic.com', 'analytics.ahrefs.com', 'ats-wrapper.privacymanager.io', 'c.aps.amazon-adsystem.com', 'cdn.brandmetrics.com'], iframes=['3f2eaa736ef7cbc9a10f2b8d7891d458.safeframe.googlesyndication.com', 'ads.adthrive.com', 'eb2.3lift.com', 'feed.pghub.io', 'ms-cookie-sync.presage.io', 's.amazon-adsystem.com'], resources=['ads.adthrive.com', 'pixel.rubiconproject.com', 'tracker.metricool.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_601355236a1958",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "suspicious",
+      "url": "https://www.cumatoo.xyz/l0/https:%2f%2fs3-kuuu.s3.amazonaws.com%2f3797963.html",
+      "reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "deceptive_url_structure",
+          "layer": "url_intel",
+          "confidence": 0.72,
+          "evidence_ref": "url:encoded_delimiters",
+          "explanation": "Percent-encoded delimiters/host separators decoded for inspection.",
+          "provenance": "derived:url"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:amazon",
+          "explanation": "Page content claims brand 'amazon' (alias 'amazon'), but host www.cumatoo.xyz registered domain cumatoo.xyz is not an official domain (amazon.ae, amazon.com, amazon.in).",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "brand_identity_mismatch"
+      ]
+    },
+    {
+      "item_id": "w20web_af1e6e2529f60b",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://mynavi-ms.jp/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:analytics.tiktok.com,assets.gunosy.com,b99.yahoo.co.jp",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.tiktok.com', 'assets.gunosy.com', 'b99.yahoo.co.jp', 'bat.bing.com', 'cd.ladsp.com', 'cd.valis-cpx.jp'], iframes=['gum.criteo.com', 'js.fout.jp'], resources=['bat.bing.com', 'conts1.mynv.jp', 'cv.gunosy.com', 'i.smartnews-ads.com', 't.co', 'tr.line.me'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_94a7477c273304",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://schoolcafek12.com/",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_278abcc1ddfa6c",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://lilbedwordweave.blogspot.li/2025/10/the-struggle-sweat.html",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_form_action_mismatch",
+        "website_brand_identity_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on lilbedwordweave.blogspot.li: credential fields=1, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:0:action",
+          "explanation": "Form on lilbedwordweave.blogspot.li submits to external host lilbedwordweave.blogspot.com (registered domain blogspot.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:meta",
+          "explanation": "Page content claims brand 'meta' (alias 'facebook'), but host lilbedwordweave.blogspot.li registered domain blogspot.li is not an official domain (facebook.com, instagram.com, whatsapp.com).",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:3.bp.blogspot.com,4.bp.blogspot.com,blogger.googleusercontent.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['lilbedwordweave.blogspot.com', 'pagead2.googlesyndication.com', 'www.blogger.com'], iframes=['googleads.g.doubleclick.net', 'www.blogger.com'], resources=['3.bp.blogspot.com', '4.bp.blogspot.com', 'blogger.googleusercontent.com', 'img1.blogblog.com', 'resources.blogblog.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "form_action_submission_host",
+        "brand_identity_mismatch",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_7c25ba37255649",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://quizlet.com/24746425/florida-dmv-learners-permit-test-flash-cards/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:analytics.tiktok.com,assets.quizlet.com,ats-wrapper.privacymanager.io",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.tiktok.com', 'assets.quizlet.com', 'ats-wrapper.privacymanager.io', 'btloader.com', 'c.amazon-adsystem.com', 'cdn-ima.33across.com'], iframes=[], resources=['assets.quizlet.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f480ce665e5bcc",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.beckershospitalreview.com/supply-chain/trump-confirms-tariffs-on-canada-mexico-and-china-to-take-effect-6-things-to-know.html",
+      "reason_codes": [
+        "website_form_action_mismatch",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_form_action_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.68,
+          "evidence_ref": "website:form:2:action",
+          "explanation": "Form on www.beckershospitalreview.com submits to external host forms.hsforms.com (registered domain hsforms.com); cross-registrable-domain=True, insecure_http=False, credential_fields=0, otp_fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:cdn.parsely.com,js-na1.hs-scripts.com,js.datadome.co",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['cdn.parsely.com', 'js-na1.hs-scripts.com', 'js.datadome.co', 'js.hs-analytics.net', 'js.hs-banner.com', 'js.hs-scripts.com'], iframes=[], resources=['match.adsrvr.org', 'olytics.omeda.com', 'pixel.wp.com', 'wec-assets.terminus.services'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "form_action_submission_host",
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c7c851e72caa54",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.mapquest.com/us/indiana/best-buy-22696369",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:ats-wrapper.privacymanager.io,axis.pfed.dev,bat.bing.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['ats-wrapper.privacymanager.io', 'axis.pfed.dev', 'bat.bing.com', 'btloader.com', 'c.amazon-adsystem.com', 'cdn.confiant-integrations.net'], iframes=['btloader.com'], resources=['img.p.mapq.st', 'pl.yext.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_c0b2bdad0d029c",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://ir.redwirespace.com/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:d1io3yog0oux5.cloudfront.net,qmod.quotemedia.com,redwirespace.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['d1io3yog0oux5.cloudfront.net', 'qmod.quotemedia.com', 'redwirespace.com'], iframes=[], resources=['d1io3yog0oux5.cloudfront.net'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_27ce68b24370f8",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.cromwell.co.uk/shop/measuring-and-test-equipment/dial-test-indicators/2902s-dial-indicator-metric/p/MIT3253981G",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:664883d76156.edge.sdk.awswaf.com,bat.bing.com,cdn.cookielaw.org",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['664883d76156.edge.sdk.awswaf.com', 'bat.bing.com', 'cdn.cookielaw.org', 'register.feefo.com', 'scripts.clarity.ms', 'secure.365syndicate-smart.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_f798a26980da48",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.provintel.com/wp-admin/css/colors/ocean",
+      "reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "findings": [
+        {
+          "code": "website_structure_behavior_anomaly",
+          "layer": "website_intel",
+          "confidence": 0.72,
+          "evidence_ref": "website:behavior:inline_js_redirect",
+          "explanation": "Suspicious page behavior indicators: inline_js_redirect.",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "structure_behavior_anomaly"
+      ]
+    },
+    {
+      "item_id": "w20web_85ccc0b9b43830",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://vrbo.luxurylairs.net/",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:expedia-api.arkoselabs.com,www.vrbo.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['expedia-api.arkoselabs.com'], iframes=['expedia-api.arkoselabs.com'], resources=['www.vrbo.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_efea9f68e3f6cf",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://courses.lumenlearning.com/suny-ap2/chapter/overview-of-metabolic-reactions/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:s3-us-west-2.amazonaws.com,use.typekit.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['use.typekit.net'], iframes=[], resources=['s3-us-west-2.amazonaws.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_5ed3d4c9dcd753",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://order.brownesdairy.com.au/login/index/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:www.google-analytics.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['www.google-analytics.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_115a3787e8433c",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.semsportal.com/agreementhtml/solar%20analytics-semsportal.htm",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_2a7dea86ded232",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "http://logontest.kleinanzegien.de/",
+      "reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:files.de.kleinanzeigen.com,googleads.g.doubleclick.net,pagead2.googlesyndication.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.google-analytics.com'], iframes=['googleads.g.doubleclick.net'], resources=['files.de.kleinanzeigen.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_86347b60e546aa",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.innoaesthetics.com/spf-testing-how-is-a-sunscreen-tested-and-how-to-choose-the-right-one-for-you/",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:tracker.metricool.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['tracker.metricool.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_1b93dd736b8af6",
+      "label": "malicious",
+      "predicted": true,
+      "risk_band": "high",
+      "url": "https://onlinejob.vercel.app/",
+      "reason_codes": [
+        "website_credential_harvesting",
+        "website_brand_identity_mismatch"
+      ],
+      "findings": [
+        {
+          "code": "website_credential_harvesting",
+          "layer": "website_intel",
+          "confidence": 0.86,
+          "evidence_ref": "website:credential_form",
+          "explanation": "Credential-collection form on onlinejob.vercel.app: credential fields=1, OTP fields=0, risky action=False, hidden fields=0.",
+          "provenance": "derived:worker:website"
+        },
+        {
+          "code": "website_brand_identity_mismatch",
+          "layer": "website_intel",
+          "confidence": 0.82,
+          "evidence_ref": "website:brand:google",
+          "explanation": "Page content claims brand 'google' (alias 'google'), but host onlinejob.vercel.app registered domain vercel.app is not an official domain (gmail.com, google.com, google.pk).",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "credential_harvesting",
+        "brand_identity_mismatch"
+      ]
+    },
+    {
+      "item_id": "w20web_9dc389a5e1a040",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://robiux50kizi.blogspot.it/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:browser.sentry-cdn.com,d266key948fg17.cloudfront.net,d3k0q5ez56odtk.cloudfront.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['browser.sentry-cdn.com', 'd266key948fg17.cloudfront.net', 'd3k0q5ez56odtk.cloudfront.net', 'duw03nk63ml3f.cloudfront.net', 's10.histats.com', 's4.histats.com'], iframes=[], resources=['d266key948fg17.cloudfront.net', 'd3k0q5ez56odtk.cloudfront.net', 'sstatic1.histats.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_d22541dfc8c6a3",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://1303928672349867239846283946234.blogspot.is/2025/10/7.html?m=1",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    },
+    {
+      "item_id": "w20web_da446228514962",
+      "label": "benign",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://www.justwatch.com/in",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:analytics.tiktok.com,c.amazon-adsystem.com,sc-static.net",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['analytics.tiktok.com', 'c.amazon-adsystem.com', 'sc-static.net', 'static.ads-twitter.com', 'www.redditstatic.com'], iframes=[], resources=[].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_78ea93f611fcd9",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://technicalstuffbyme.blogspot.mk/?m=1",
+      "reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "findings": [
+        {
+          "code": "website_suspicious_external_resource",
+          "layer": "website_intel",
+          "confidence": 0.62,
+          "evidence_ref": "website:external:blogger.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com",
+          "explanation": "Page loads resources from external untrusted domains: scripts=['pagead2.googlesyndication.com', 'www.blogger.com', 'www.google-analytics.com'], iframes=[], resources=['blogger.googleusercontent.com', 'www.blogger.com'].",
+          "provenance": "derived:worker:website"
+        }
+      ],
+      "website_signals": [
+        "suspicious_external_resource"
+      ]
+    },
+    {
+      "item_id": "w20web_35d3ccf5b92bd6",
+      "label": "malicious",
+      "predicted": false,
+      "risk_band": "low",
+      "url": "https://telceller.shop/za",
+      "reason_codes": [],
+      "findings": [],
+      "website_signals": []
+    }
+  ],
+  "latency_ms": {
+    "p50": 22.988,
+    "max": 1180.322
+  },
+  "note": "W20 locked set frozen before running this evaluator; no live network."
+}

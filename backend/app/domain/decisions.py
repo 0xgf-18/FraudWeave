@@ -62,6 +62,13 @@ class ReasonCode(StrEnum):
     REDIRECT_CHAIN_EXCESSIVE = "redirect_chain_excessive"
     DOMAIN_REPUTATION_MATCH = "domain_reputation_match"
     BRAND_IMPERSONATION_DOMAIN = "brand_impersonation_domain"
+    WEBSITE_CREDENTIAL_HARVESTING = "website_credential_harvesting"
+    WEBSITE_OTP_HARVESTING = "website_otp_harvesting"
+    WEBSITE_FORM_ACTION_MISMATCH = "website_form_action_mismatch"
+    WEBSITE_BRAND_IDENTITY_MISMATCH = "website_brand_identity_mismatch"
+    WEBSITE_SUSPICIOUS_EXTERNAL_RESOURCE = "website_suspicious_external_resource"
+    WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY = "website_structure_behavior_anomaly"
+    WEBSITE_REDIRECT_RISK = "website_redirect_risk"
 
 
 TERMINAL_STATUSES = frozenset(

@@ -2304,7 +2304,14 @@
           "redirect_cross_domain",
           "redirect_chain_excessive",
           "domain_reputation_match",
-          "brand_impersonation_domain"
+          "brand_impersonation_domain",
+          "website_credential_harvesting",
+          "website_otp_harvesting",
+          "website_form_action_mismatch",
+          "website_brand_identity_mismatch",
+          "website_suspicious_external_resource",
+          "website_structure_behavior_anomaly",
+          "website_redirect_risk"
         ],
         "title": "ReasonCode"
       },

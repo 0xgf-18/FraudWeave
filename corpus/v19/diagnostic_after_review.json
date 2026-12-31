@@ -1,0 +1,101 @@
+{
+  "adapter_audit": {
+    "adapter_message_metrics": {
+      "f1": 0.0,
+      "fn": 90,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 774,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 684,
+      "tp": 0
+    },
+    "adapter_url_metrics": {
+      "f1": 0.0,
+      "fn": 30,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 228,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 198,
+      "tp": 0
+    },
+    "independent_message_metrics": {
+      "f1": 0.0,
+      "fn": 90,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 774,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 684,
+      "tp": 0
+    },
+    "independent_scoring_matches_adapter": true,
+    "independent_url_metrics": {
+      "f1": 0.0,
+      "fn": 30,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 228,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tn": 198,
+      "tp": 0
+    },
+    "label_map_messages": "W19 GT builds label=scam from UCI imported label=scam (category=spam); label=benign from UCI ham (4827); note: 747 UCI 'spam' messages are mostly promotional SMS, not phishing.",
+    "label_map_urls": "OpenPhish label=malicious (category=openphish_threat); Tranco label=benign (category=tranco_legit).",
+    "message_adapter": "evaluate_corpus.eval_messages -> CheckKind.MESSAGE -> evaluate_risk_core; positive iff risk_band in {suspicious,high}",
+    "url_adapter": "evaluate_corpus.eval_urls -> CheckKind.LINK -> evaluate_risk_core; positive iff risk_band in {suspicious,high}"
+  },
+  "all_uci_spam_747_lexical_categories": {
+    "adult": 60,
+    "bank_or_wallet": 28,
+    "loan_or_credit": 12,
+    "other_promotional_or_greeting": 182,
+    "otp_or_credential": 38,
+    "prize_or_claim": 227,
+    "promo_or_telecom": 418
+  },
+  "locked_digest": "ead377134d40b530ba58936a928ab1bd74c1bb52fc7daa3cc5e59ba75b4ed71a",
+  "missed_malicious_messages": {
+    "lexical_categories_overlapping": {
+      "adult": 11,
+      "bank_or_wallet": 4,
+      "loan_or_credit": 1,
+      "other_promotional_or_greeting": 27,
+      "otp_or_credential": 3,
+      "prize_or_claim": 21,
+      "promo_or_telecom": 45
+    },
+    "n": 90,
+    "reason_counts": {
+      "impersonation_language": 1,
+      "prize_or_investment_lure": 7,
+      "urgency_language": 8,
+      "url_uses_http": 7
+    },
+    "risk_bands": {
+      "low": 771,
+      "unknown": 3
+    }
+  },
+  "missed_malicious_urls": {
+    "http_only": 26,
+    "n": 30,
+    "path_has_common_phish_keyword": 7,
+    "reason_counts": {
+      "url_uses_http": 26
+    },
+    "risk_bands": {
+      "low": 228
+    }
+  },
+  "pipeline_findings": [
+    "All 90 W19 locked malicious messages returned low band: UCI 'spam' is mostly advertising/spam, mapped wholesale to scam; existing scam rules target urgency/OTP/financial-fraud/impersonation, not generic promotions.",
+    "All 30 OpenPhish locked URLs returned low band: 26 are http-only (score 10, below suspicious threshold), URLs are generic phish hosts without configured brand tokens/page content; no active reputation adapter in offline Risk Core.",
+    "W19 locked split was not used to tune rules; fixes in Phase 2 target website intelligence, not retroactive label tuning."
+  ]
+}

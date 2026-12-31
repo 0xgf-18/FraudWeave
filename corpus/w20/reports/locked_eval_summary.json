@@ -1,0 +1,41 @@
+{
+  "split": "locked_eval",
+  "locked_digest": "d31cc0ea0353396e7fc72c7180e0b40dd3cd44ae928275cf6cea594cda018230",
+  "item_count": 160,
+  "metrics": {
+    "n": 160,
+    "tp": 20,
+    "fn": 47,
+    "fp": 8,
+    "tn": 85,
+    "precision": 0.7143,
+    "recall": 0.2985,
+    "f1": 0.4211,
+    "fpr": 0.086
+  },
+  "separate_class_report": {
+    "malicious": {
+      "n": 67,
+      "predicted_positive": 20,
+      "missed": 47,
+      "false_positives": null
+    },
+    "benign": {
+      "n": 93,
+      "predicted_positive": 8,
+      "missed": null,
+      "false_positives": 8
+    }
+  },
+  "reason_counts": {
+    "website_suspicious_external_resource": 114,
+    "website_structure_behavior_anomaly": 19,
+    "website_brand_identity_mismatch": 16,
+    "url_uses_http": 13,
+    "website_credential_harvesting": 10,
+    "deceptive_url_structure": 10,
+    "website_form_action_mismatch": 9,
+    "analyzer_unavailable": 1
+  },
+  "errors": []
+}

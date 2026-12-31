@@ -1,0 +1,25 @@
+{
+  "purpose": "Retired W18.1 challenge fixtures preserved as read-only diagnostic regression cases, not active locked evaluation sets.",
+  "retired_v1": {
+    "path": "corpus/w181/ground_truth/messages.jsonl",
+    "sha256": "34ddddb3edd832f70dc63f907953ee5d470fd1c5e3cf001ebea50be7e48a4ed0",
+    "items": 66,
+    "diagnostic_metrics_at_freeze": {"tp": 21, "fn": 3, "fp": 0, "tn": 42, "precision": 1.0, "recall": 0.875, "f1": 0.9333, "fpr": 0.0}
+  },
+  "retired_extra_v2": {
+    "path": "corpus/w181_extra/ground_truth/messages.jsonl",
+    "sha256": "3823ac567ae330344d5bc43072cdf2342bad03e9b702af40d439d63dd7ae797e",
+    "items": 22,
+    "diagnostic_metrics_at_freeze": {"tp": 7, "fn": 1, "fp": 1, "tn": 13, "precision": 0.875, "recall": 0.875, "f1": 0.875, "fpr": 0.0714},
+    "known_false_positive_id": "w181b_messages_b9ded8907e76",
+    "known_missed_id": "w181b_messages_eb01d269ab8c",
+    "known_fp_category": "hard_negative_service_billing (Urdu safe never-ask advice still triggers legacy OTP/pin pattern)",
+    "known_missed_category": "control_coercion (legacy coercion wording in retired v2 fixture below threshold)"
+  },
+  "preserved_locks": {
+    "w18": "68b9918390202a870b5650494863e8563071f28d371df05612573c6142d0f07e",
+    "w181_final": "220a0bed7ab0d4d83b06636475e85bccb00455a27392a2d813717d3b69d5bc1b",
+    "w19": "ead377134d40b530ba58936a928ab1bd74c1bb52fc7daa3cc5e59ba75b4ed71a",
+    "w20": "d31cc0ea0353396e7fc72c7180e0b40dd3cd44ae928275cf6cea594cda018230"
+  }
+}

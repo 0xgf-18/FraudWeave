@@ -28,6 +28,15 @@ _DEEP_WEIGHTS = {
     ReasonCode.IP_LITERAL_URL: 25,
     ReasonCode.PUNYCODE_DOMAIN: 20,
 }
+_WEBSITE_WEIGHTS = {
+    ReasonCode.WEBSITE_CREDENTIAL_HARVESTING: 35,
+    ReasonCode.WEBSITE_OTP_HARVESTING: 25,
+    ReasonCode.WEBSITE_FORM_ACTION_MISMATCH: 25,
+    ReasonCode.WEBSITE_BRAND_IDENTITY_MISMATCH: 30,
+    ReasonCode.WEBSITE_SUSPICIOUS_EXTERNAL_RESOURCE: 10,
+    ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY: 20,
+    ReasonCode.WEBSITE_REDIRECT_RISK: 10,
+}
 
 
 async def run_isolated_link_worker(
@@ -111,6 +120,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
         )
     reasons = list(record.reasons)
     findings = list(record.findings)
+    seen_findings = {(f.code, f.evidence_ref) for f in findings}
     deep_score = 0
     chain_score, chain_hits, chain_findings = assess_redirect_chain(
         list(result.get("redirect_chain") or [])
@@ -118,8 +128,43 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
     for code, weight, _conf, _why, ref in chain_hits:
         reasons = _with_reason(reasons, code, ref)
         deep_score += weight
-    findings.extend(chain_findings)
-    if bool(result.get("has_password_form")):
+    for finding in chain_findings:
+        key = (finding.code, finding.evidence_ref)
+        if key not in seen_findings:
+            findings.append(finding); seen_findings.add(key)
+    site = result.get("website_intel") if isinstance(result.get("website_intel"), dict) else None
+    if site is not None:
+        for raw in list(site.get("findings") or [])[:40]:
+            if not isinstance(raw, dict):
+                continue
+            try:
+                code = ReasonCode(str(raw.get("code")))
+            except ValueError:
+                continue
+            ref = str(raw.get("evidence_ref") or "website:unknown")[:200]
+            weight = _WEBSITE_WEIGHTS.get(code, 0)
+            conf = max(0.0, min(1.0, float(raw.get("confidence", 0.5))))
+            if code is ReasonCode.WEBSITE_FORM_ACTION_MISMATCH and conf < 0.8:
+                weight = 15
+            if weight:
+                reasons = _with_reason(reasons, code, ref)
+                deep_score += weight
+            key = (code, ref)
+            if key in seen_findings:
+                continue
+            try:
+                finding = Finding(
+                    code=code, layer=str(raw.get("layer") or "website_intel")[:40],
+                    severity=str(raw.get("severity") or "suspicious")[:24],
+                    confidence=max(0.0, min(1.0, float(raw.get("confidence", 0.5)))),
+                    evidence_ref=ref, explanation=str(raw.get("explanation") or "Website evidence signal.")[:1000],
+                    provenance=str(raw.get("provenance") or "derived:worker:website")[:80],
+                    rule_version=str(raw.get("rule_version") or "")[:40] or None,
+                )
+            except (TypeError, ValueError):
+                continue
+            findings.append(finding); seen_findings.add(key)
+    elif bool(result.get("has_password_form")):
         reasons = _with_reason(reasons, ReasonCode.CREDENTIAL_REQUEST, "deep:link:form")
         deep_score += _DEEP_WEIGHTS[ReasonCode.CREDENTIAL_REQUEST]
     if int(result.get("redirect_count") or 0) > 0:

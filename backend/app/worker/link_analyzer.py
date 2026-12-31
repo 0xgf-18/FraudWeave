@@ -21,6 +21,8 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
+from app.worker.website_intel import analyze_website
+
 MAX_URL_LEN = 2048
 MAX_REDIRECTS = 5
 MAX_BYTES = 256 * 1024
@@ -263,6 +265,8 @@ def analyze_url(
             final = urlsplit(current)
             final_url = f"{final.scheme}://{final.netloc}{final.path or '/'}"
             host = (final.hostname or "").lower()
+            site_intel = analyze_website(current, final_url, text, redirect_chain,
+                                         status_code=response.status, content_type=content_type)
             return {
                 "valid": True,
                 "ok": True,
@@ -281,6 +285,7 @@ def analyze_url(
                 "ip_literal": bool(first and first.is_ip_literal),
                 "punycode": bool(first and first.is_punycode),
                 "bytes_read": len(body),
+                "website_intel": site_intel,
             }
     except LinkError as exc:
         return {
