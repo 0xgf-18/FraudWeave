@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.scamstop.app.BuildConfig
 import com.scamstop.app.R
 import com.scamstop.app.core.CheckKind
 import com.scamstop.app.data.AppLanguage
@@ -84,9 +85,11 @@ fun ScamStopRoot(
                         updateState = updateState,
                         onLanguageSelected = mainViewModel::onLanguageSelected,
                         onCheckUpdates = mainViewModel::checkForUpdates,
-                        onOpenRelease = { url ->
+                        onOpenUrl = { url ->
                             runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE),
+                                )
                             }
                         },
                         onKindSelected = checkViewModel::onKindSelected,
@@ -115,7 +118,7 @@ private fun MainScaffold(
     updateState: UpdateUiState,
     onLanguageSelected: (AppLanguage) -> Unit,
     onCheckUpdates: () -> Unit,
-    onOpenRelease: (String) -> Unit,
+    onOpenUrl: (String) -> Unit,
     onKindSelected: (CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
     onScreenshotPicked: (String) -> Unit,
@@ -142,22 +145,24 @@ private fun MainScaffold(
             },
             label = "screenTransition",
         ) { tab ->
-            if (tab == 0) {
-                CheckScreen(
+            when (tab) {
+                0 -> CheckScreen(
                     state = checkState,
                     onKindSelected = onKindSelected,
                     onInputChanged = onInputChanged,
                     onScreenshotPicked = onScreenshotPicked,
                     onSubmit = onSubmit,
                 )
-            } else {
-                HistoryScreen(
+                1 -> HistoryScreen(
                     history = checkState.history,
                     onClear = onClearHistory,
                     onExportComplaint = onExportComplaint,
+                )
+                else -> AboutScreen(
+                    versionName = BuildConfig.VERSION_NAME,
                     updateState = updateState,
                     onCheckUpdates = onCheckUpdates,
-                    onOpenRelease = onOpenRelease,
+                    onOpenUrl = onOpenUrl,
                 )
             }
         }

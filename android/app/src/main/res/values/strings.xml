@@ -106,4 +106,26 @@
     <string name="update_failed">Could not check for updates. Check your connection and try again.</string>
     <string name="update_note">Updates open on GitHub; Android asks you to confirm before installing.</string>
     <string name="update_open">Open release page</string>
+    <string name="nav_about">About</string>
+    <string name="about_title">About FraudWeave</string>
+    <string name="about_subtitle">Local-first scam checks, built by an independent developer.</string>
+    <string name="about_mission_title">Mission</string>
+    <string name="about_mission_body">Make digital fraud detection and prevention more accessible by helping people identify suspicious messages, deceptive links and fraudulent activity before they act.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_release_title">In this release</string>
+    <string name="about_release_body">On-device message, link and screenshot-caption checks; local history; complaint export; English and Urdu; optional update check.</string>
+    <string name="about_developer_title">About the Developer</string>
+    <string name="about_developer_name">Fahad</string>
+    <string name="about_developer_handle">0xGF18</string>
+    <string name="about_developer_role">Creator and Developer of FraudWeave</string>
+    <string name="about_developer_bio">FraudWeave is developed by Fahad, an independent developer known as 0xGF18. His goal is to make digital fraud detection and prevention more accessible by building technology that helps people identify suspicious messages, deceptive links and fraudulent activity.</string>
+    <string name="about_developer_mission">FraudWeave is an independently developed project focused on digital safety, privacy-conscious detection and evidence-based fraud prevention.</string>
+    <string name="about_developer_monogram_desc">0xGF18 monogram</string>
+    <string name="about_link_github">GitHub profile</string>
+    <string name="about_link_repo">FraudWeave repository</string>
+    <string name="about_link_issues">Report an issue</string>
+    <string name="about_link_privacy">Privacy policy</string>
+    <string name="about_licensing_title">Source and licensing</string>
+    <string name="about_licensing_body">FraudWeave source code is publicly available on GitHub. No open-source license has been published yet; all rights reserved by the developer. Built with open-source Android libraries including AndroidX, Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit and WorkManager.</string>
+    <string name="about_privacy_note">Local checks stay on this device. No accounts, no analytics, no telemetry.</string>
 </resources>

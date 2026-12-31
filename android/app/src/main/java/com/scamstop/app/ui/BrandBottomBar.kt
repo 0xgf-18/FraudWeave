@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,9 +56,9 @@ fun BrandBottomBar(selectedTab: Int, onTabSelected: (Int) -> Unit) {
                 .padding(5.dp),
         ) {
             val gap = 4.dp
-            val tabWidth = (maxWidth - gap) / 2
+            val tabWidth = (maxWidth - gap * 2) / 3
             val indicatorOffset by animateDpAsState(
-                targetValue = if (selectedTab == 0) 0.dp else tabWidth + gap,
+                targetValue = (tabWidth + gap) * selectedTab.coerceIn(0, 2),
                 animationSpec = spring(dampingRatio = 0.78f, stiffness = 420f),
                 label = "navIndicator",
             )
@@ -86,6 +87,7 @@ fun BrandBottomBar(selectedTab: Int, onTabSelected: (Int) -> Unit) {
             Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(gap)) {
                 BrandTab(Modifier.weight(1f), selectedTab == 0, Icons.Rounded.CheckCircle, stringResource(R.string.nav_check)) { onTabSelected(0) }
                 BrandTab(Modifier.weight(1f), selectedTab == 1, Icons.Rounded.History, stringResource(R.string.nav_history)) { onTabSelected(1) }
+                BrandTab(Modifier.weight(1f), selectedTab == 2, Icons.Rounded.Info, stringResource(R.string.nav_about)) { onTabSelected(2) }
             }
         }
     }

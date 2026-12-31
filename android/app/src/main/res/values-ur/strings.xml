@@ -106,4 +106,26 @@
     <string name="update_failed">اپ ڈیٹ چیک نہیں ہو سکا۔ کنکشن دیکھیں اور دوبارہ کوشش کریں۔</string>
     <string name="update_note">اپ ڈیٹس GitHub پر کھلتے ہیں؛ انسٹال سے پہلے Android تصدیق مانگتا ہے۔</string>
     <string name="update_open">ریلیز صفحہ کھولیں</string>
+    <string name="nav_about">تعارف</string>
+    <string name="about_title">FraudWeave کے بارے میں</string>
+    <string name="about_subtitle">مقامی اسکیم جانچ، ایک آزاد ڈویلپر کی جانب سے۔</string>
+    <string name="about_mission_title">مشن</string>
+    <string name="about_mission_body">ڈیجیٹل فراڈ کی شناخت اور بچاؤ کو زیادہ قابلِ رسائی بنانا تاکہ لوگ کارروائی سے پہلے مشکوک پیغامات، دھوکہ دہی والے لنکس اور فراڈی سرگرمی کی پہچان کر سکیں۔</string>
+    <string name="about_version">ورژن %1$s</string>
+    <string name="about_release_title">اس ریلیز میں</string>
+    <string name="about_release_body">فون پر پیغام، لنک اور اسکرین شاٹ کیپشن کی جانچ؛ مقامی تاریخ؛ شکایت برآمد؛ انگریزی اور اردو؛ اختیاری اپ ڈیٹ جانچ۔</string>
+    <string name="about_developer_title">ڈویلپر کے بارے میں</string>
+    <string name="about_developer_name">فہد</string>
+    <string name="about_developer_handle">0xGF18</string>
+    <string name="about_developer_role">FraudWeave کے خالق اور ڈویلپر</string>
+    <string name="about_developer_bio">FraudWeave فہد نے بنایا ہے، جو 0xGF18 کے نام سے ایک آزاد ڈویلپر ہیں۔ ان کا مقصد ڈیجیٹل فراڈ کی شناخت اور بچاؤ کو زیادہ قابلِ رسائی بنانا ہے تاکہ لوگ مشکوک پیغامات، دھوکہ دہی والے لنکس اور فراڈی سرگرمی کی پہچان کر سکیں۔</string>
+    <string name="about_developer_mission">FraudWeave ایک آزادانہ طور پر تیار کردہ منصوبہ ہے جو ڈیجیٹل تحفظ، پرائیویسی کے لحاظ سے محتاط جانچ اور ثبوت پر مبنی فراڈ بچاؤ پر مرکوز ہے۔</string>
+    <string name="about_developer_monogram_desc">0xGF18 مونوگرام</string>
+    <string name="about_link_github">GitHub پروفائل</string>
+    <string name="about_link_repo">FraudWeave ریپوزٹری</string>
+    <string name="about_link_issues">مسئلہ رپورٹ کریں</string>
+    <string name="about_link_privacy">پرائیویسی پالیسی</string>
+    <string name="about_licensing_title">سورس اور لائسنسنگ</string>
+    <string name="about_licensing_body">FraudWeave کا سورس کوڈ GitHub پر عوامی طور پر دستیاب ہے۔ ابھی کوئی اوپن سورس لائسنس شائع نہیں ہوا؛ تمام حقوق ڈویلپر کے محفوظ ہیں۔ AndroidX، Kotlin، Jetpack Compose، Material 3، Hilt، Room، Retrofit اور WorkManager سمیت اوپن سورس اینڈرائیڈ لائبریریوں سے تعمیر کیا گیا۔</string>
+    <string name="about_privacy_note">مقامی جانچ اسی فون پر رہتی ہے۔ کوئی اکاؤنٹ، اینالیٹکس یا ٹیلی میٹری نہیں۔</string>
 </resources>

@@ -10,12 +10,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -32,7 +29,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.scamstop.app.BuildConfig
 import com.scamstop.app.R
 import com.scamstop.app.data.local.CheckHistoryEntity
 import com.scamstop.app.ui.theme.ScamStopColors
@@ -45,9 +41,6 @@ fun HistoryScreen(
     history: List<CheckHistoryEntity>,
     onClear: () -> Unit,
     onExportComplaint: (CheckHistoryEntity) -> Unit,
-    updateState: UpdateUiState,
-    onCheckUpdates: () -> Unit,
-    onOpenRelease: (String) -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize().padding(start = 20.dp, end = 20.dp, top = 6.dp)) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -111,8 +104,6 @@ fun HistoryScreen(
                     Text(stringResource(R.string.history_empty_body), style = MaterialTheme.typography.bodyMedium, color = ScamStopColors.InkMuted, textAlign = TextAlign.Center)
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            UpdateCard(updateState, onCheckUpdates, onOpenRelease)
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -121,73 +112,6 @@ fun HistoryScreen(
             ) {
                 items(history, key = { it.id }) { item ->
                     HistoryCard(item = item, onExportComplaint = { onExportComplaint(item) })
-                }
-                item { UpdateCard(updateState, onCheckUpdates, onOpenRelease) }
-            }
-        }
-    }
-}
-
-@Composable
-private fun UpdateCard(
-    updateState: UpdateUiState,
-    onCheckUpdates: () -> Unit,
-    onOpenRelease: (String) -> Unit,
-) {
-    CreamCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp)) {
-        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.SystemUpdate, null, tint = ScamStopColors.EmeraldDark, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(R.string.update_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = ScamStopColors.Ink,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f),
-                )
-                Text(
-                    stringResource(R.string.update_current_version, BuildConfig.VERSION_NAME),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = ScamStopColors.InkMuted,
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            val status = when {
-                updateState.checking -> stringResource(R.string.update_checking)
-                updateState.availableVersion != null -> stringResource(R.string.update_available, updateState.availableVersion)
-                updateState.upToDate -> stringResource(R.string.update_up_to_date, BuildConfig.VERSION_NAME)
-                updateState.failed -> stringResource(R.string.update_failed)
-                else -> stringResource(R.string.update_note)
-            }
-            Text(status, style = MaterialTheme.typography.bodySmall, color = ScamStopColors.InkMuted)
-            Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (updateState.releaseUrl != null) {
-                    Surface(
-                        onClick = { onOpenRelease(updateState.releaseUrl) },
-                        shape = RoundedCornerShape(13.dp),
-                        color = ScamStopColors.EmeraldDark,
-                    ) {
-                        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = ScamStopColors.Cream, modifier = Modifier.size(15.dp))
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.update_open), style = MaterialTheme.typography.labelMedium, color = ScamStopColors.Cream, fontWeight = FontWeight.SemiBold)
-                        }
-                    }
-                }
-                Surface(
-                    onClick = onCheckUpdates,
-                    enabled = !updateState.checking,
-                    shape = RoundedCornerShape(13.dp),
-                    color = ScamStopColors.EmeraldWash,
-                    border = BorderStroke(1.dp, ScamStopColors.Emerald.copy(alpha = 0.18f)),
-                ) {
-                    Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Refresh, null, tint = ScamStopColors.EmeraldDark, modifier = Modifier.size(15.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.update_check), style = MaterialTheme.typography.labelMedium, color = ScamStopColors.EmeraldDark, fontWeight = FontWeight.SemiBold)
-                    }
                 }
             }
         }

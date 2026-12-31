@@ -381,6 +381,7 @@ private fun ScreenshotInput(state: CheckUiState, onInputChanged: (String) -> Uni
         animationSpec = tween(220),
         label = "screenshotBorder",
     )
+    Column(modifier = Modifier.fillMaxWidth()) {
     Surface(
         onClick = onPick,
         enabled = enabled,
@@ -470,4 +471,5 @@ private fun ScreenshotInput(state: CheckUiState, onInputChanged: (String) -> Uni
         shape = RoundedCornerShape(18.dp),
         colors = fieldColors(),
     )
+    }
 }
