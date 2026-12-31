@@ -4,6 +4,8 @@
     <loc>https://0xgf-18.github.io/FraudWeave/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,21 +13,189 @@
     <loc>https://0xgf-18.github.io/FraudWeave/ur/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/message-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/message-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/message-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/message-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/message-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/message-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/message-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/message-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/phishing-link-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/phishing-link-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/phishing-link-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/screenshot-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/screenshot-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/screenshot-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/screenshot-checker/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/screenshot-checker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/screenshot-checker/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/android-app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/android-app/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/android-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/android-app/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/android-app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/android-app/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/android-app/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/android-app/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/how-it-works/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/how-it-works/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/how-it-works/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/how-it-works/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/research/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/research/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/research/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/research/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/research/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/about/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/about/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/about/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/about/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/faq/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/faq/"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://0xgf-18.github.io/FraudWeave/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/privacy.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://0xgf-18.github.io/FraudWeave/ur/privacy.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/privacy.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/security.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/security.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/security.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/security.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://0xgf-18.github.io/FraudWeave/ur/security.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/security.html"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/security.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/security.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

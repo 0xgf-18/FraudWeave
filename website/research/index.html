@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research &amp; Evaluation — FraudWeave</title>
+  <meta name="description" content="Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.">
+  <link rel="canonical" href="https://0xgf-18.github.io/FraudWeave/research/">
+  <link rel="alternate" hreflang="en" href="https://0xgf-18.github.io/FraudWeave/research/">
+  <link rel="alternate" hreflang="ur" href="https://0xgf-18.github.io/FraudWeave/ur/research/">
+  <link rel="alternate" hreflang="x-default" href="https://0xgf-18.github.io/FraudWeave/research/">
+  <meta name="theme-color" content="#042f2b">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FraudWeave">
+  <meta property="og:title" content="Research &amp; Evaluation — FraudWeave">
+  <meta property="og:description" content="Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.">
+  <meta property="og:url" content="https://0xgf-18.github.io/FraudWeave/research/">
+  <meta property="og:image" content="https://0xgf-18.github.io/FraudWeave/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FraudWeave — Connect the Signals. Stop the Scam.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ur_PK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research &amp; Evaluation — FraudWeave">
+  <meta name="twitter:description" content="Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.">
+  <meta name="twitter:image" content="https://0xgf-18.github.io/FraudWeave/assets/og.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"FraudWeave","description":"Six evaluation reports with datasets, sample sizes, precision, recall, F1, FPR and honest limitations. Small locked sets, read as a floor, not a promise.","operatingSystem":"Android 8.0+","applicationCategory":"SecurityApplication","softwareVersion":"0.2.2","downloadUrl":"https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.2.apk","url":"https://0xgf-18.github.io/FraudWeave/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Fahad","alternateName":"0xGF18","url":"https://github.com/0xgf-18"}},{"@type":"WebSite","name":"FraudWeave","url":"https://0xgf-18.github.io/FraudWeave/","inLanguage":"en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://0xgf-18.github.io/FraudWeave/"},{"@type":"ListItem","position":2,"name":"Research & Evaluation","item":"https://0xgf-18.github.io/FraudWeave/research/"}]}]}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="38" height="38"><span>FraudWeave<small>Connect the Signals. Stop the Scam.</small></span></a>
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="../">Home</a>
+        <a href="../#about">About</a>
+        <a class="btn btn-primary nav-cta" href="../#download">Download</a>
+        <a class="lang-pill" href="../ur/research/" lang="ur" hreflang="ur" aria-label="Switch to Urdu">اردو</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Evidence</p>
+      <h1>Research & Evaluation</h1>
+      <p class="lead">Every number below comes from a frozen evaluation set. Sample sizes are small and confidence intervals are wide; treat results as a floor, not a promise. Full reports, digests and limitations live in the repository's docs/ directory.</p>
+    </div>
+  </section><section class="section"><div class="wrap"><div class="grid g2"><article class="card report"><div class="report-head"><h3>1 · Public Android release regression</h3><span class="badge ok">Locked sets</span></div><div class="meta-grid"><span><strong>Version</strong> rules-core-0.3.0</span><span><strong>Date</strong> 2026-12-31</span><span><strong>Dataset</strong> scamstop_eval_v1.jsonl (W3–4) + scamstop_external_w15.jsonl (W15 external)</span><span><strong>n</strong> 70 regression + 53 external</span></div><p><strong>W3–4 regression (n=70):</strong> precision 1.0000 · recall 1.0000 · F1 1.0000 · FPR 0.0000 (TP 35, FP 0, FN 0; 2 abstentions). <strong>W15 external (n=53):</strong> precision 0.9688 · recall 1.0000 · F1 0.9841 · FPR 0.0455 (TP 31, FP 1, FN 0).</p><p class="muted"><strong>Limitations:</strong> small sets with wide Wilson intervals (W3–4 recall 90.11–100%, FPR 0–9.89%; W15 recall 88.97–100%, FPR 0.81–21.8%). W3–4 had 2 abstentions. ECE is not applicable (rule scores are not probabilities). Messages and links only; not proof.</p></article><article class="card report"><div class="report-head"><h3>2 · W18 seed locked split</h3><span class="badge ok">Locked split</span></div><div class="meta-grid"><span><strong>Version</strong> Risk Core (W18 seed run; exact ruleset version not stated)</span><span><strong>Date</strong> 2026-12-31</span><span><strong>Dataset</strong> Seed corpus locked split, schema scamstop-corpus-v1</span><span><strong>n</strong> 56 locked (22 scored: 13 messages, 9 URLs)</span></div><p><strong>Messages (n=13):</strong> precision 0.8571 · recall 1.0000 · F1 0.9231 · FPR 0.1429 (1 FP, 0 FN). <strong>URLs (n=9):</strong> precision 1.0000 · recall 1.0000 · F1 1.0000 · FPR 0.0000.</p><p class="muted"><strong>Limitations:</strong> the regression gate (recall ≥ 0.97, FPR ≤ 0.02) was not met on messages because of one locked false positive; the lock was not used for tuning. Websites (6), images (14) and payment screenshots (14) had no detector at this stage and claim no accuracy.</p></article><article class="card report"><div class="report-head"><h3>3 · W18 external licensed datasets</h3><span class="badge ok">Locked external split</span></div><div class="meta-grid"><span><strong>Version</strong> Risk Core (W18 external run)</span><span><strong>Date</strong> 2026-12-31</span><span><strong>Dataset</strong> UCI SMS Spam, Zenodo 21810885 Roman Urdu, OpenPhish, Tranco WNVV9</span><span><strong>n</strong> 1,157 locked external (885 messages, 238 URLs)</span></div><p><strong>Messages (n=885):</strong> precision 0.5918 · recall 0.1959 · F1 0.2944 · FPR 0.0271. <strong>URLs (n=238):</strong> precision 1.0000 · recall 0.1176 · F1 0.2105 · FPR 0.0000.</p><p class="muted"><strong>Limitations:</strong> low recall is an honest baseline. UCI spam is mostly promotional, not all financial fraud. Recall by message language: English 0.0444 (n=757), Roman Urdu 0.4107 (n=124), Urdu 1.0000 (n=3). OpenPhish threat URLs recall 0.0000 (n=30). Feeds lack timestamps, so temporal evaluation waits on dated exports. Image, payment and website detectors were pending.</p></article><article class="card report"><div class="report-head"><h3>4 · Website intelligence (W22)</h3><span class="badge ok">Locked set</span></div><div class="meta-grid"><span><strong>Version</strong> website-intel-1.0.0 (W22 detector build)</span><span><strong>Date</strong> 2026 (W22)</span><span><strong>Dataset</strong> 160 fresh PhreshPhish rows + 30 curated controlled-replay fixtures; dynamic subset 70</span><span><strong>n</strong> 190 static · 70 dynamic</span></div><p><strong>Static (n=190):</strong> precision 0.8400 · recall 0.4615 · F1 0.5957 · FPR 0.0808. <strong>Dynamic (n=70):</strong> precision 0.9333 · recall 0.7778 · F1 0.8485 · FPR 0.0588. <strong>Hard negatives:</strong> 0/11 false positives in both modes.</p><p class="muted"><strong>Limitations:</strong> 3 curated static misses are JS-rendered; dynamic replay recovers them. Real-web results are weaker: static fresh-real precision 0.7714, recall 0.3699, F1 0.5000, FPR 0.0920; dynamic fresh-real subset (n=40) precision 0.8333, recall 0.5556, F1 0.6667, FPR 0.0909. Dynamic was not run on all 160 real rows. Confidence is ordinal, not calibrated (ECE 0.1975 static, 0.2066 dynamic). Broad spam, storefront clones, crypto lures and error shells are not counted as confirmed phishing. Earlier W20 and W21 are superseded.</p></article><article class="card report"><div class="report-head"><h3>5 · Evidence Correlation Graph (Phase 3)</h3><span class="badge warn">Synthetic only</span></div><div class="meta-grid"><span><strong>Version</strong> Phase 3 ECG, migration 0007_ecg_graph</span><span><strong>Date</strong> 2026 (W23)</span><span><strong>Dataset</strong> corpus/phase3_ecg/locked.jsonl synthetic graph scenarios</span><span><strong>n</strong> 10 locked scenarios (dev 6)</span></div><p><strong>Accuracy</strong> 1.000 · <strong>relationship precision / recall / F1</strong> 1.000 / 1.000 / 1.000 · <strong>false relationship rate</strong> 0.000 · <strong>mean ARI</strong> 1.000 · <strong>dedup accuracy</strong> 1.000.</p><p class="muted"><strong>Limitations:</strong> explicitly synthetic scenarios, not production precision claims; no separate FPR is reported, the false relationship rate is 0.000. Structural rule-based correlation with no operator attribution and no IP/hosting entity, so shared hosting alone yields no link. Ordinal confidence is not calibrated. Graph capped at 500 nodes; PostgreSQL timings unmeasured. Not in the Android release.</p></article><article class="card report"><div class="report-head"><h3>6 · Image &amp; payment forensics (Phase 4)</h3><span class="badge warn">Research only</span></div><div class="meta-grid"><span><strong>Version</strong> image-1.0.0</span><span><strong>Date</strong> 2026 (Phase 4)</span><span><strong>Dataset</strong> corpus/phase4_image/manifest.json, hashes locked</span><span><strong>n</strong> 30 locked items (14 receipt analyses)</span></div><p><strong>Classical forensics:</strong> precision 0.00% · recall 0.00% · F1 0.00% · FPR 0.00% · accuracy 76.67% (TP 0, FN 7, FP 0, TN 23). <strong>AI-image detector:</strong> precision 14.29% · recall 20.00% · accuracy 33.33% · ROC AUC 0.24 (F1 not reported). <strong>Payment adapter:</strong> 14/14 not_verified. <strong>OCR field accuracy:</strong> amount 50.00%, date 100.00%, transaction ID 100.00%.</p><p class="muted"><strong>Limitations:</strong> classical forensics missed all 7 tampered items and all localized regions; clean same-render PNG edits can leave no trace, and compression indicators on 11/23 clean items are informational only. The AI detector performed below chance and flagged receipts as AI-generated. C2PA was missing in 30/30; 70% decoded validly. Receipt appearance or OCR is never proof of payment; OCR amount is unreliable. Backend research only, not in the Android app.</p></article></div><p class="muted">Reports, digests and exact methodology: <a href="https://github.com/0xgf-18/FraudWeave/tree/main/docs">FraudWeave docs on GitHub</a>.</p></div></section><section class="section section-alt"><div class="wrap"><div class="callout"><h2>Numbers are a floor, not a promise.</h2><div class="actions"><a class="btn btn-primary" href="../android-app/">Download for Android</a><a class="btn btn-ghost" href="../faq/">Read the FAQ</a></div></div></div></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30"><strong>FraudWeave</strong></a>
+        <p>Connect the Signals. Stop the Scam.</p>
+        <p class="footer-credit">Built by Fahad (0xGF18)</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../#download">Download</a></li>
+          <li><a href="../how-it-works/">How it works</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../research/">Research and evaluations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/0xgf-18/FraudWeave">GitHub source</a></li>
+          <li><a href="https://github.com/0xgf-18/FraudWeave/releases">Release history</a></li>
+          <li><a href="https://github.com/0xgf-18/FraudWeave/issues">Support</a></li>
+          <li><a href="../privacy.html">Privacy Policy</a></li>
+          <li><a href="../security.html">Security information</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 FraudWeave · Built by Fahad (0xGF18)</p>
+      <p><a href="../ur/research/" lang="ur" hreflang="ur">اردو</a> · FraudWeave is an independent project and is not affiliated with any bank, government body, or payment provider.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
+  toggle.addEventListener('click', function () {
+    var open = nav.getAttribute('data-open') === 'true';
+    if (open) {
+      nav.removeAttribute('data-open');
+    } else {
+      nav.setAttribute('data-open', 'true');
+    }
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+  nav.addEventListener('click', function (event) {
+    var target = event.target;
+    if (target && target.closest && target.closest('a')) {
+      nav.removeAttribute('data-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+</body>
+</html>
