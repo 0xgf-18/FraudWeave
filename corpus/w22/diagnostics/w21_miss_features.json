@@ -1,0 +1,5467 @@
+{
+  "lock": "e3df57833edabf464d58275cd6a55de524d1a2809591a5cc610ebd3d84c89e93",
+  "count": 55,
+  "items": [
+    {
+      "item_id": "w21real_62d64668633387",
+      "url": "https://www.panelfavourite.top/1j8jplfqh/l?btd=dhjrlnn0b21hy2gtbwv0ag9klw9wzw4tyxj0lnj1bg&exptoken=mtc2mtywmtewmtqynw%3d%3d&lang=en&lid=88e5e8cf-9e29-4d07-9b79-fb93dc1c018e&ltd=dhjrlmf0zs1jb3juzxitcmh5dghtlwzvzy5ydw4&pd2q=yte9odhlnwu4y2ytowuyos00zda3ltlinzktzmi5m2rjmwmwmthljmeyptlmzwu4zwvjlwjmnjctngiwns1in2e1lti4njbkztg4mzuxoszhmz0zmtg1&r_lang=en&td=dhjrlnn0dwrlbnqtcmvzdc1vbnrvlxryywrllnj1bi9zbndkyxj0zg&lvc=4712e800",
+      "host_flags": {
+        "host": "www.panelfavourite.top",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 2,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 376
+      },
+      "source_id": "phreshphish",
+      "source_target": "netflix",
+      "title": "",
+      "text": "-__-",
+      "dom": {
+        "tag_count": 5,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_cd20f47b6065d2",
+      "url": "https://ingiphone2025.atrikom.de",
+      "host_flags": {
+        "host": "ingiphone2025.atrikom.de",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "inggroup",
+      "title": "ING iPhone Versand",
+      "text": "ING iPhone Versand Ausloggen / Log out Willkommen! Nach dem Klick wirst du zu einer Seite mit der Anmeldung des iPhone Versands weitergeleitet. Weiter zur Anmeldung",
+      "dom": {
+        "tag_count": 24,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_7df152c2aadeb5",
+      "url": "https://valorg.bond/",
+      "host_flags": {
+        "host": "valorg.bond",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "riot games",
+      "title": "Valorant",
+      "text": "Valorant Home About giveaway About us Social Media Roulette Home CQ.Score 1803 Paper Rex: Champions Giveaway 2021 \u2013 2025! Every championship is a step forward for us and for our fans. You have the chance to collect Champions skins from every year Roulette About us We, the Paper Rex team, always play for the community. Valorant brings us together at tournaments, and it is thanks to the support of our fans that we have been able to go from local leagues to the world finals. To celebrate this journey with you, we are ",
+      "dom": {
+        "tag_count": 296,
+        "form_count": 0,
+        "link_count": 14,
+        "iframe_count": 0,
+        "script_count": 8,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "code.jquery.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_a68154c4668ae9",
+      "url": "https://njmvc.lgycaq.icu/cdn-cgi/phish-bypass?atok=wddxvd6lnruwerptx2lsplmzggwzz9b382rx0hozlz8-1761079924.786394-0.0.1.1-%2fqay%3fqr%3drbpjpw&original_path=%2fpay%3fqr%3drbpjpw&cf-turnstile-response=0.vvzcgo7n1h58d1z7g76oxojg_5kzqmb0avm8rbe5clbbfbfkvzxxsestqrtoftpynf3nl0r6ocvsmcc30tfkzt-fsw3sirjewd45gmjfydnyhuyyxriwqtdkrkh7b6rmtagah34exuhtoam5xaiwultd7kwpeaujbgpod1ohzhkg6a8aznp5zcauzj4g96vqi0sbie2nrezmqfwvpqlxm42e2lvxjt65tu_lcf84uiqlosec6sl47q5p2e-rcbnyzmnnubhywqouvj_v1-cjbghi14n2dnpudfufqh57g2hmfjwvkll9y5p5tenxlzbspce2f_iixywq08bes3ftszhelgumlug2xd1a8dt8ss1-hlaqjcex8ckmiq6x_pjn3gfksxykaaxx970hctwdo5xbehewd_ktfj5fdwbforhevnrjzqpp95hbdlp8-nejuekyzunapcysvikt0q4ch88kufhvfpwy2krlz8j4vsmhcfpqcq759yot1gspqzctz7kgqxh2vsf1ohdojirxfepri2jgvlfwf5uxrd00sbvlenxo1d1oz61b-7tyzj9nl6qsvchf7oughvv1i7ehbtdgxfqfejnzov1v5ymgqtkojf0t9qti16p3zvxuwmannycivo5yd411_wuv_zjvpyx5wa4ocy9hbzxy00vqlli7wamqjewgj4jyeobpveebsevrtcw8xrzvt8xqxdv4hfzwefxv_ccq7tczjc4l8tjdbkzummeljdjfldnag3cim3rlxown8xpz4i7u2yixdcavf1q-7awjplppmw2wwgj646ifik3twkfowa-sf0czm8jp-m38ue9-eu4oqufziicbah_kgtlgv-7v_983pbdk4kyevcwxws90hqamqigmuqmrfnfnwao9gd7tbhe-cv7qytxlvd2q-w6nnrgr7xe.1q3zwitxzprrpuwsembdyw.954950ea2e210a0a1e547a3e11c0c2a8764204b056895756b881cd2dc715050f",
+      "host_flags": {
+        "host": "njmvc.lgycaq.icu",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 2,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 1182
+      },
+      "source_id": "phreshphish",
+      "source_target": "new_jersey_government",
+      "title": "",
+      "text": "verification failed",
+      "dom": {
+        "tag_count": 5,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_71ac466b11b32e",
+      "url": "https://britsketch.blogspot.cl/?m=1",
+      "host_flags": {
+        "host": "britsketch.blogspot.cl",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Brittney Lee",
+      "text": "Brittney Lee Sunday, November 25, 2018 2019 Calendar Girl Release Schedule \u203a It is that time of year again! Thank you so much to everyone who has patiently waited for information about 2019 Calendar Girl... 301 comments: Wednesday, November 22, 2017 2018 Calendar Girl Releases! \u203a It is that time of year again! While most everyone is gearing up for holiday travel/ meal preparations, we are busy bees finishing... 393 comments: Sunday, February 26, 2017 February/March Girl Redux \u203a Well hello there! Again! Much like la",
+      "dom": {
+        "tag_count": 335,
+        "form_count": 0,
+        "link_count": 28,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "blogger.googleusercontent.com",
+          "lh4.googleusercontent.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "blogger.googleusercontent.com",
+          "lh4.googleusercontent.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:blogger.googleusercontent.com,lh4.googleusercontent.com,pagead2.googlesyndication.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_f8ae53e6b53166",
+      "url": "https://www.rociomorercia.shop",
+      "host_flags": {
+        "host": "www.rociomorercia.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "boden",
+      "title": "Rocio Morercia - Boden Clothing for Women and Kids | Boden",
+      "text": "Rocio Morercia - Boden Clothing for Women and Kids | Boden Recherche \u2026 0 Nouvelles Arriv\u00e9es Shop Femme V\u00eatements Robes & combinaisons Coupe petite Tops & T-shirts Chemises Pulls & gilets Pantalons Maillots de bain Bikinis Ensembles assortis Jeans Manteaux & vestes Shorts Chaussures Et Accessoires Chaussures plates Sandales Bijoux Mocassins Baskets Sacs Ceintures B\u00e9b\u00e9 V\u00eatements Maillots & plage Barboteuses & ensembles Tops, T-shirts & polos Pantalons & leggings Robes Pulls & gilets Manteaux & vestes Fille V\u00eatements ",
+      "dom": {
+        "tag_count": 472,
+        "form_count": 2,
+        "link_count": 105,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.rociomorercia.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "search",
+              "s",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "www.rociomorercia.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "email",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_38075d111c5ef9",
+      "url": "https://jasny-evotradex.net",
+      "host_flags": {
+        "host": "jasny-evotradex.net",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "platacard",
+      "title": "Jasn\u00fd Evotradex | Official Site - Trade Crypto Like a Pro",
+      "text": "Jasn\u00fd Evotradex | Official Site - Trade Crypto Like a Pro logo Jasn\u00fd Evotradex menu About us Contact Us Log In En \u25be Ar Fr Cs Fi De Da Es Hr Hu It Ko Nl No Ja Sk Id Is Pl Pt Ro Ru Sv Tr Zh Fil El Jasn\u00fd Evotradex join the Jasn\u00fd Evotradex free app and invest safely! Discover the platform Jasn\u00fd Evotradex First Name Last Name E-mail Selected country United States +1 Search Search 244 results found List of countries Afghanistan +93 \u00c5land Islands +358 Albania +355 Algeria +213 American Samoa +1 Andorra +376 Angola +244 An",
+      "dom": {
+        "tag_count": 1351,
+        "form_count": 1,
+        "link_count": 43,
+        "iframe_count": 0,
+        "script_count": 4,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "jasny-evotradex.net",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "hidden",
+              "_token",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "country_code",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "country_name",
+              "other",
+              true
+            ],
+            [
+              "text",
+              "first_name",
+              "other",
+              false
+            ],
+            [
+              "text",
+              "last_name",
+              "other",
+              false
+            ],
+            [
+              "email",
+              "email",
+              "other",
+              false
+            ],
+            [
+              "text",
+              "",
+              "other",
+              false
+            ],
+            [
+              "tel",
+              "phone",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "cdn.jsdelivr.net"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "cdn.jsdelivr.net",
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_77cb4609c62933",
+      "url": "http://aristocrat-vip.ru/",
+      "host_flags": {
+        "host": "aristocrat-vip.ru",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "other",
+      "title": "\u0410\u0420\u0418\u0421\u0422\u041e\u041a\u0420\u0410\u0422",
+      "text": "\u0410\u0420\u0418\u0421\u0422\u041e\u041a\u0420\u0410\u0422 \u0417\u0430\u043a\u0440\u044b\u0442\u044c \u043c\u0435\u043d\u044e \u0410\u0420\u0418\u0421\u0422\u041e\u041a\u0420\u0410\u0422 \u041e \u043d\u0430\u0441 \u0424\u043e\u0440\u043c\u0430\u0442\u044b \u0438 \u0443\u0441\u043b\u043e\u0432\u0438\u044f F.A.Q \u0421\u0442\u0430\u0442\u044c \u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0435\u043c VIP-\u043f\u0435\u0440\u0435\u0432\u043e\u0437\u043a\u0438 \u043d\u0430 Mercedes V-class \u0441 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0441\u043a\u0438\u043c \u0441\u0435\u0440\u0432\u0438\u0441\u043e\u043c \u041e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0437\u0430\u044f\u0432\u043a\u0443 \u0410\u0420\u0418\u0421\u0422\u041e\u041a\u0420\u0410\u0422 \u0412\u0430\u0448 \u0441\u0442\u0430\u0442\u0443\u0441 \u0437\u0430\u0441\u043b\u0443\u0436\u0438\u0432\u0430\u0435\u0442 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0441\u043a\u043e\u0433\u043e \u043f\u0440\u0438\u0435\u043c\u0430 \u043d\u0430 \u0434\u043e\u0440\u043e\u0433\u0435 \u041e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0437\u0430\u044f\u0432\u043a\u0443 \u0424\u043e\u0440\u043c\u0430\u0442\u044b \u0438 \u0443\u0441\u043b\u043e\u0432\u0438\u044f \u041e \u043d\u0430\u0441 \u0421\u0442\u0430\u0442\u044c \u0432\u043e\u0434\u0438\u0442\u0435\u043b\u0435\u043c \u041a\u043e\u043d\u0442\u0430\u043a\u0442\u044b | \u042d\u041a\u0421\u041a\u041b\u042e\u0417\u0418\u0412\u041d\u041e\u0421\u0422\u042c \u0418 \u041f\u0420\u0415\u0421\u0422\u0418\u0416 \u0422\u041e\u041b\u042c\u041a\u041e \u042d\u041b\u0418\u0422\u041d\u042b\u0415 MERCEDES-BENZ V-CLASS \u0432 \u0431\u0435\u0437\u0443\u043f\u0440\u0435\u0447\u043d\u043e\u043c \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0438 \u0412\u041e\u0414\u0418\u0422\u0415\u041b\u0418-\u041f\u0420\u041e\u0424\u0415\u0421\u0421\u0418\u041e\u041d\u0410\u041b\u042b \u0441 \u043e\u043f\u044b\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0442\u044b \u0432 VIP-\u0441\u0440\u0435\u0434\u0435, \u0431\u0435\u0437\u0443\u043f\u0440\u0435\u0447\u043d\u044b\u043c \u044d\u0442\u0438\u043a\u0435\u0442\u043e\u043c \u0438 \u043a\u043e\u043d\u0444\u0438\u0434\u0435\u043d\u0446\u0438\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u044c\u044e \u0410\u0411\u0421\u041e\u041b\u042e\u0422\u041d\u042b\u0419 \u041a\u041e\u041c\u0424\u041e\u0420\u0422 \u0418 \u0411\u0415\u0417\u041e\u041f\u0410\u0421\u041d\u041e\u0421\u0422\u042c \u0421\u0410\u041b\u041e\u041d\u042b \u041f\u0420\u0415\u041c\u0418\u0423\u041c-\u041a\u041b\u0410\u0421\u0421",
+      "dom": {
+        "tag_count": 545,
+        "form_count": 0,
+        "link_count": 26,
+        "iframe_count": 0,
+        "script_count": 40,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "neo.tildacdn.com",
+          "static.tildacdn.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "static.tildacdn.com"
+        ],
+        "suspicious_scripts": [
+          "neo.tildacdn.com",
+          "static.tildacdn.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "static.tildacdn.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:neo.tildacdn.com,static.tildacdn.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_37cbe5772519ee",
+      "url": "http://www.xwoyyxbnnrdjyf.cc",
+      "host_flags": {
+        "host": "www.xwoyyxbnnrdjyf.cc",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "bitbank",
+      "title": "Vue Admin Template",
+      "text": "Vue Admin Template",
+      "dom": {
+        "tag_count": 57,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 5,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_efb9d190ba1d12",
+      "url": "https://kracken-loged-in.pages.dev",
+      "host_flags": {
+        "host": "kracken-loged-in.pages.dev",
+        "scheme": "https",
+        "free_host": "pages.dev",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "kraken",
+      "title": "Kraken Login - Safely Manage Your Cryptocurrency Portfolio",
+      "text": "Kraken Login - Safely Manage Your Cryptocurrency Portfolio Kraken Login Safely Manage Your Cryptocurrency Portfolio with Ease and Security About Kraken Features Security FAQ About Kraken Login Kraken Login is your gateway to a secure and efficient cryptocurrency trading platform. With millions of users worldwide, Kraken allows you to safely manage your cryptocurrency portfolio, track your digital assets, and execute trades seamlessly. Whether you're trading Bitcoin, Ethereum, or other digital currencies, Kraken Log",
+      "dom": {
+        "tag_count": 71,
+        "form_count": 0,
+        "link_count": 5,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_00fafe0dec6337",
+      "url": "https://documents.is-a-soxfan.org/010203",
+      "host_flags": {
+        "host": "documents.is-a-soxfan.org",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "laposte",
+      "title": "Page de Connexion",
+      "text": "Page de Connexion Connexion Adresse email : Entrez votre email Mot de passe : Entrez votre mot de passe Suivant",
+      "dom": {
+        "tag_count": 19,
+        "form_count": 1,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 1,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "documents.is-a-soxfan.org",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 1,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "email",
+              "other",
+              false
+            ],
+            [
+              "password",
+              "password",
+              "credential",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "upload.wikimedia.org"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "upload.wikimedia.org"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.52,
+          "website:external:upload.wikimedia.org"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_720e39110093f1",
+      "url": "https://7200f08fb4374556866cb83a60fc21ba.dpwktq.shop/jp/",
+      "host_flags": {
+        "host": "7200f08fb4374556866cb83a60fc21ba.dpwktq.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "amazon",
+      "title": "",
+      "text": "Forbidden",
+      "dom": {
+        "tag_count": 5,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_b78a16f6bf6747",
+      "url": "https://idolhabit.blogspot.mx/?m=1",
+      "host_flags": {
+        "host": "idolhabit.blogspot.mx",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "idolhabit",
+      "text": "idolhabit idolhabit No posts. No posts. Home View web version About Me royalle View my complete profile Powered by Blogger .",
+      "dom": {
+        "tag_count": 189,
+        "form_count": 0,
+        "link_count": 5,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_69f2594c485f64",
+      "url": "https://www.lisacaughey.shop",
+      "host_flags": {
+        "host": "www.lisacaughey.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "maharishi",
+      "title": "Lisa Caughey - Clothing & Accessories Online | Maharishi on sale",
+      "text": "Lisa Caughey - Clothing & Accessories Online | Maharishi on sale Skip to content 0 Cart Search for: Search products\u2026 Search New Arrivals Men Trousers Original Snopants Cargo Pants Track Pants Hakama Pants Utility Pants Sweatpants Outerwear Kimonos Jackets Parkas Sweats & Knits Hooded Sweats Knits Crew Sweats T-Shirts Short Sleeve T-Shirts Long Sleeve T-Shirts Shorts Original Snoshorts Swim Shorts Skirts Shirts Long Sleeve Shirts Short Sleeve Shirts Accessories Lifestyle Hats Bags Home Socks Scarves Watches & Jewell",
+      "dom": {
+        "tag_count": 737,
+        "form_count": 2,
+        "link_count": 115,
+        "iframe_count": 0,
+        "script_count": 46,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.lisacaughey.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "search",
+              "s",
+              "other",
+              false
+            ],
+            [
+              "hidden",
+              "post_type",
+              "other",
+              true
+            ]
+          ]
+        },
+        {
+          "action_host": "www.lisacaughey.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "hidden",
+              "nr",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "nlang",
+              "other",
+              true
+            ],
+            [
+              "email",
+              "ne",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "unwanted_promotional"
+      ]
+    },
+    {
+      "item_id": "w21real_6e8870294b7a40",
+      "url": "https://www.vlogmasterpro.com",
+      "host_flags": {
+        "host": "www.vlogmasterpro.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "V Master Pro",
+      "text": "V Master Pro Skip to content 1 / 4 2 / 4 3 / 4 4 / 4 1 / 4 2 / 4 3 / 4 4 / 4 1 / 4 2 / 4 3 / 4 4 / 4 V MASTER PRO Your Ultimate Vlogging Kit Take your vlogging to the next level with the V MASTER PRO, the complete solution for content creators looking to capture high-quality video on the go. Whether you\u2019re a YouTuber, TikTok star, or just starting out, this all-in-one vlogging kit is designed to enhance your video experience with stability, audio clarity, and convenience. Order Now 90 Days Return If goods have prob",
+      "dom": {
+        "tag_count": 457,
+        "form_count": 0,
+        "link_count": 7,
+        "iframe_count": 1,
+        "script_count": 45,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "img1.wsimg.com",
+          "vlogmasterpro.com"
+        ],
+        "iframe_domains": [
+          "www.statswpmy.com"
+        ],
+        "resource_domains": [
+          "vlogmasterpro.com"
+        ],
+        "suspicious_scripts": [
+          "img1.wsimg.com",
+          "vlogmasterpro.com"
+        ],
+        "suspicious_iframes": [
+          "www.statswpmy.com"
+        ],
+        "suspicious_resources": [
+          "vlogmasterpro.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:img1.wsimg.com,vlogmasterpro.com,www.statswpmy.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_3e55e98092d7ea",
+      "url": "http://xxv-id.my.id",
+      "host_flags": {
+        "host": "xxv-id.my.id",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "bni",
+      "title": "xxv-id.my.id | 522: Connection timed out",
+      "text": "xxv-id.my.id | 522: Connection timed out Connection timed out Error code 522 Visit cloudflare.com for more information. 2025-10-26 16:02:23 UTC You Browser Working Denver Cloudflare Working xxv-id.my.id Host Error What happened? The initial connection between Cloudflare's network and the origin web server timed out. As a result, the web page can not be displayed. What can I do? If you're a visitor of this website: Please try again in a few minutes. If you're the owner of this website: Contact your hosting provider ",
+      "dom": {
+        "tag_count": 71,
+        "form_count": 0,
+        "link_count": 5,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_b33c166c17552d",
+      "url": "https://web-kgm-com.blogspot.com.co/?m=1",
+      "host_flags": {
+        "host": "web-kgm-com.blogspot.com.co",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 2,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "hgsturkey",
+      "title": "YouTube",
+      "text": "YouTube",
+      "dom": {
+        "tag_count": 33,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 12,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "www.youtube.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_685dd3f57a2cad",
+      "url": "https://xx3789.cc",
+      "host_flags": {
+        "host": "xx3789.cc",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "grandlisboamacau",
+      "title": "",
+      "text": "",
+      "dom": {
+        "tag_count": 47,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 1,
+        "script_count": 11,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_2063aa451711fe",
+      "url": "https://nibhtball.weebly.com",
+      "host_flags": {
+        "host": "nibhtball.weebly.com",
+        "scheme": "https",
+        "free_host": "weebly.com",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "rackspace",
+      "title": "nibhtball - Blog",
+      "text": "nibhtball - Blog nibhtball Blog Blog THE ULTIMATE discovery guide Adobe shockwave player opera download 6/23/2023 0 Comments The Best Flash Format Alternative \u2013 HTML5 One more suggestion is to look for the tool that is frequently updated and provides technical support. So, it\u2019s best to get acquainted with relevant user reviews and see the pros and cons of each tool and learn its actual technical requirements and limitations, as we did for this list. Another point to consider is that, while preparing the list of top",
+      "dom": {
+        "tag_count": 500,
+        "form_count": 0,
+        "link_count": 73,
+        "iframe_count": 0,
+        "script_count": 41,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "cdn2.editmysite.com",
+          "connect.facebook.net",
+          "platform.twitter.com",
+          "ssl.google-analytics.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "2.bp.blogspot.com",
+          "4.bp.blogspot.com",
+          "cdn.shopify.com",
+          "cdn2.editmysite.com",
+          "i.pinimg.com",
+          "i.ytimg.com",
+          "i0.wp.com",
+          "image.dosgamesarchive.com",
+          "images-na.ssl-images-amazon.com",
+          "images.collectorz.com",
+          "images.sftcdn.net",
+          "img.gg.deals",
+          "insmac.org",
+          "m.media-amazon.com",
+          "programy.net.pl",
+          "static.filehorse.com",
+          "uploads.freegogpcgames.com",
+          "windows-cdn.softpedia.com",
+          "www.bookrunch.com",
+          "www.cloudwards.net",
+          "www.devbix.com",
+          "www.mswhs.com",
+          "www.photophiles.com",
+          "www.sosostris.com",
+          "www.techspot.com",
+          "www.visualgamer.com"
+        ],
+        "suspicious_scripts": [
+          "cdn2.editmysite.com",
+          "ssl.google-analytics.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "2.bp.blogspot.com",
+          "4.bp.blogspot.com",
+          "cdn.shopify.com",
+          "cdn2.editmysite.com",
+          "i.pinimg.com",
+          "i.ytimg.com",
+          "i0.wp.com",
+          "image.dosgamesarchive.com",
+          "images-na.ssl-images-amazon.com",
+          "images.collectorz.com",
+          "images.sftcdn.net",
+          "img.gg.deals",
+          "insmac.org",
+          "m.media-amazon.com",
+          "programy.net.pl",
+          "static.filehorse.com",
+          "uploads.freegogpcgames.com",
+          "windows-cdn.softpedia.com",
+          "www.bookrunch.com",
+          "www.cloudwards.net",
+          "www.devbix.com",
+          "www.mswhs.com",
+          "www.photophiles.com",
+          "www.sosostris.com",
+          "www.techspot.com",
+          "www.visualgamer.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [
+          {
+            "href": "https://shuttermilo.weebly.com/blog/encrypto-vs",
+            "host": "shuttermilo.weebly.com",
+            "text": "egg must then be matched"
+          }
+        ],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:2.bp.blogspot.com,4.bp.blogspot.com,cdn.shopify.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_5a79c2b191827b",
+      "url": "https://ccip-8evowlyjy-chainlinklabs.vercel.app",
+      "host_flags": {
+        "host": "ccip-8evowlyjy-chainlinklabs.vercel.app",
+        "scheme": "https",
+        "free_host": "vercel.app",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "chainlink",
+      "title": "CCIP Explorer | Chainlink",
+      "text": "CCIP Explorer | Chainlink Home Data Data Feeds Data Streams Smart Data CDY Cross-chain Explorer Lane Status Token Manager Directory Compute Automation Functions VRF Tools Faucets PegSwap Economics Staking Rewards Metrics Reserve Learn Docs DevHub Certification Talk to Expert CCIP Search Ctrl K Connect wallet Notifications alt+T Notifications alt+T Explore Chainlink\u2019s major Sibos 2025 announcements and ecosystem updates See what\u2019s happening \u2192 Close Plaform Ad Chainlink CCIP Explorer Message ID / Txn Hash / Address L",
+      "dom": {
+        "tag_count": 1114,
+        "form_count": 1,
+        "link_count": 190,
+        "iframe_count": 1,
+        "script_count": 35,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "ccip-8evowlyjy-chainlinklabs.vercel.app",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "search",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "www.googletagmanager.com"
+        ],
+        "iframe_domains": [
+          "www.googletagmanager.com"
+        ],
+        "resource_domains": [
+          "d2f70xi62kby8n.cloudfront.net"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "d2f70xi62kby8n.cloudfront.net"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [
+          {
+            "href": "mailto:custom@chain.link",
+            "host": "",
+            "text": "Custom Chainlinks"
+          },
+          {
+            "href": "mailto:press@chain.link",
+            "host": "",
+            "text": "Press Inquiries"
+          },
+          {
+            "href": "mailto:legal@chain.link",
+            "host": "",
+            "text": "Legal"
+          }
+        ],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_71870420abba61",
+      "url": "https://www.natasaandrev.shop",
+      "host_flags": {
+        "host": "www.natasaandrev.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "adolfodominguez",
+      "title": "Natasa Andrev - Adolfo Dom\u00ednguez Espa\u00f1a | Tienda Online",
+      "text": "Natasa Andrev - Adolfo Dom\u00ednguez Espa\u00f1a | Tienda Online 0 Buscar \u2026 Los reci\u00e9n llegados Mujer Ropa Vestidos y monos Back to work Crinkle Punto Abrigos y chaquetas Chalecos Denim Camisas y tops Faldas Pantalones Camisetas Accesorios Sombreros Bisuter\u00eda Otros Accesorios m\u00f3vil Marroquiner\u00eda Pa\u00f1uelos Cintur\u00f3n Gorros y Bufandas Bolsos Y Zapatos Zapatos Bolsos Hombre Ropa Punto Polos Camisetas Abrigos y chaquetas Camisas Blazer Pantalones Denim Bolsos Accesorios Gorras Otros Cintur\u00f3n Cartera Calcetines Corbata Funda m\u00f3vil",
+      "dom": {
+        "tag_count": 420,
+        "form_count": 2,
+        "link_count": 85,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.natasaandrev.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "search",
+              "s",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "www.natasaandrev.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "email",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_4cef3b3b442916",
+      "url": "https://data-center-support-moderation.pages.dev/form_submit",
+      "host_flags": {
+        "host": "data-center-support-moderation.pages.dev",
+        "scheme": "https",
+        "free_host": "pages.dev",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "meta",
+      "title": "Meta for Business | Page Appeal",
+      "text": "Meta for Business | Page Appeal Privacy Center Privacy Center Home Page Search Privacy topics More privacy resources Privacy Policy Other rules and articles Settings Your ad account and Pages have been flagged for policy violations and are at risk of being disabled. We have received many reports that your ads violate our trademark and intellectual property rights. After careful consideration, we have made a decision on this matter. If no corrective actions are taken, your advertising account will be permanently del",
+      "dom": {
+        "tag_count": 221,
+        "form_count": 0,
+        "link_count": 1,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "smtpjs.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [
+          "smtpjs.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:smtpjs.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_180b77de5d2513",
+      "url": "https://dkhiiclubzstore.pages.dev",
+      "host_flags": {
+        "host": "dkhiiclubzstore.pages.dev",
+        "scheme": "https",
+        "free_host": "pages.dev",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "hitclub",
+      "title": "HitClubtop",
+      "text": "HitClubtop",
+      "dom": {
+        "tag_count": 96,
+        "form_count": 0,
+        "link_count": 4,
+        "iframe_count": 0,
+        "script_count": 5,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "w.ladicdn.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [
+          "w.ladicdn.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:w.ladicdn.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_2f46df3a1de877",
+      "url": "https://whatsworkingnow.blogspot.com.uy/?m=1",
+      "host_flags": {
+        "host": "whatsworkingnow.blogspot.com.uy",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 2,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Whats Working Now?",
+      "text": "Whats Working Now? Whats Working Now? Mike Dillard has announced a coalition of marketers who will provide the most effective Internet Marketing Training available. Top Marketers will be teaching the strategies that WORK TODAY. It's for all Network Marketers, Affiliates, and even Newcomers to the Internet Marketing Industry. Saturday, May 15, 2010 The Quickest Way To Make Money On The Internet \u203a I'm often asked, \"What is the quickest way to make money on the internet?\" My answer is always immediate and delivered wi",
+      "dom": {
+        "tag_count": 251,
+        "form_count": 0,
+        "link_count": 11,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "draft.blogger.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "draft.blogger.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:draft.blogger.com,pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_bdbd99517316cc",
+      "url": "https://arztpraxis-eschenbach.ch/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f?wsidchk=7129500&pdata=https%253a%252f%252farztpraxis-eschenbach.ch%252f~vh12993%252fe-betaling%252fpunktum-dot_dk%252fpayment.php&id=7fa3b767c460b54a2be4d49030b349c7&ts=1761950861",
+      "host_flags": {
+        "host": "arztpraxis-eschenbach.ch",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 1,
+        "long_token_segment": true,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 179
+      },
+      "source_id": "phreshphish",
+      "source_target": "punktum_dk",
+      "title": "Arztpraxis Eschenbach \u2013 Arztpraxis f\u00fcr Allgemein Medizin",
+      "text": "Arztpraxis Eschenbach \u2013 Arztpraxis f\u00fcr Allgemein Medizin Home Praxis Team Leistungen Partner News Kontakt Home Praxis Team Leistungen Partner News Kontakt Search Arztpraxis Eschenbach Gruppenpraxis f\u00fcr Allgemeine Innere Medizin News Spezielle \u00d6ffnungszeiten Sommerferien: Montag, 17.07. bis Dienstag, 01.08.2023 Vielen Dank f\u00fcr Ihr Verst\u00e4ndnis Regionaler haus\u00e4rztlicher Notfalldienst: 0848 144 222 Kontakt \u00c4rztliche Leistungen Praxis Gruppenpraxis f\u00fcr Hausarztmedizin Die Arztpraxis Eschenbach steht Ihnen f\u00fcr alle mediz",
+      "dom": {
+        "tag_count": 1135,
+        "form_count": 2,
+        "link_count": 29,
+        "iframe_count": 2,
+        "script_count": 58,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.arztpraxis-eschenbach.ch",
+          "cross_reg": false,
+          "external": true,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "s",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "arztpraxis-eschenbach.ch",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "hidden",
+              "_wpcf7",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_version",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_locale",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_unit_tag",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_container_post",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_posted_data_hash",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "_wpcf7_recaptcha_response",
+              "other",
+              true
+            ],
+            [
+              "text",
+              "your-name",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "apis.google.com",
+          "www.arztpraxis-eschenbach.ch",
+          "www.google.com",
+          "www.gstatic.com"
+        ],
+        "iframe_domains": [
+          "www.google.com"
+        ],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [
+          "www.arztpraxis-eschenbach.ch"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:www.arztpraxis-eschenbach.ch"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_16ab6c210649e9",
+      "url": "https://www.lightweight-fast-smart-defense.autos/1j8bnt30k/l?btd=dhjrlnn0b21hy2gtbwv0ag9klw9wzw4tyxj0lnj1bg&exptoken=mtc2mtmzmdgxnzk0na%3d%3d&lang=en&lid=de4fefff-f0da-48e6-8da7-860ede31b596&ltd=dhjrlml0lxnvbwv3agvyzs1legftaw5llwz1zwwucnvu&pd2q=yte9zgu0zmvmzmytzjbkys00ogu2lthkytctodywzwrlmzfintk2jmeyptdhzjy2zmfjlte1zgutndhmyy05y2exlwi5ntvkntdjmjiznyzhmz00oq&r_countrycode=gb&r_lang=en&td=dhjrlnbyb21pc2vklwzvcndhcmqtc2lsay1wawxllnj1bi9zbndkyxj0zg&lvc=403464f1",
+      "host_flags": {
+        "host": "www.lightweight-fast-smart-defense.autos",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 2,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 400
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "",
+      "text": "-__-",
+      "dom": {
+        "tag_count": 5,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 0,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_f8560834a599e4",
+      "url": "https://xx9713.com:51606/scss/bootstrap/mixins",
+      "host_flags": {
+        "host": "xx9713.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 3,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "grandlisboamacau",
+      "title": "",
+      "text": "",
+      "dom": {
+        "tag_count": 47,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 1,
+        "script_count": 11,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "analyzer_unavailable"
+      ],
+      "w21_predicted_categories": [
+        "unknown"
+      ]
+    },
+    {
+      "item_id": "w21real_820e1217403ff2",
+      "url": "https://ruuynjypb.jgmfnsho.top/r7zeqcn7np",
+      "host_flags": {
+        "host": "ruuynjypb.jgmfnsho.top",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "amazon",
+      "title": "\u30ed\u30dc\u30c3\u30c8\u8a8d\u8a3c",
+      "text": "\u30ed\u30dc\u30c3\u30c8\u8a8d\u8a3c \u30ed\u30dc\u30c3\u30c8\u3067\u306a\u3044\u3053\u3068\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044 \u2713 \u79c1\u306f\u30ed\u30dc\u30c3\u30c8\u3067\u306f\u3042\u308a\u307e\u305b\u3093 \u3053\u306e\u30b5\u30a4\u30c8\u306freCAPTCHA\u306b\u3088\u3063\u3066\u4fdd\u8b77\u3055\u308c\u3066\u304a\u308a\u3001 Google\u306e\u30d7\u30e9\u30a4\u30d0\u30b7\u30fc\u30dd\u30ea\u30b7\u30fc \u3068 \u5229\u7528\u898f\u7d04 \u304c\u9069\u7528\u3055\u308c\u307e\u3059\u3002 \u78ba\u8a8d",
+      "dom": {
+        "tag_count": 21,
+        "form_count": 0,
+        "link_count": 2,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_bd95eb11642ecf",
+      "url": "https://jtiwqjxi.renvox.cfd/menu.php",
+      "host_flags": {
+        "host": "jtiwqjxi.renvox.cfd",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "sbi_securities_japan",
+      "title": "\u30ed\u30dc\u30c3\u30c8\u8a8d\u8a3c",
+      "text": "\u30ed\u30dc\u30c3\u30c8\u8a8d\u8a3c \u30ed\u30dc\u30c3\u30c8\u3067\u306a\u3044\u3053\u3068\u3092\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044 \u2713 \u79c1\u306f\u30ed\u30dc\u30c3\u30c8\u3067\u306f\u3042\u308a\u307e\u305b\u3093 \u3053\u306e\u30b5\u30a4\u30c8\u306freCAPTCHA\u306b\u3088\u3063\u3066\u4fdd\u8b77\u3055\u308c\u3066\u304a\u308a\u3001 Google\u306e\u30d7\u30e9\u30a4\u30d0\u30b7\u30fc\u30dd\u30ea\u30b7\u30fc \u3068 \u5229\u7528\u898f\u7d04 \u304c\u9069\u7528\u3055\u308c\u307e\u3059\u3002 \u78ba\u8a8d",
+      "dom": {
+        "tag_count": 22,
+        "form_count": 0,
+        "link_count": 2,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "static.cloudflareinsights.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_76d7d9f68ac70f",
+      "url": "https://www.minjae.shop",
+      "host_flags": {
+        "host": "www.minjae.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "brixton",
+      "title": "Min Jae - Welcome To Brixton| Brixton Hats, Apparel, Clothing ...",
+      "text": "Min Jae - Welcome To Brixton| Brixton Hats, Apparel, Clothing ... Skip to content New Arrivals Women Apparel Tops T-Shirts & Tanks Pants Flannels Jackets Dresses & Skirts Hoodies & Sweaters Jumpsuits & Overalls Headwear Beanies Full Brim & Fedoras Snapbacks Caps Straw Hats Bucket Hats Accessories Bags Men Apparel Pants & Chinos T-Shirts Graphic T-shirts Button Ups Flannels Polos & Henleys Shorts & Swim Trunks Jackets Hoodies & Sweaters Accessories Hat Accessories Wallets & Keychains Headwear Cowboy Hats Brixton Wis",
+      "dom": {
+        "tag_count": 763,
+        "form_count": 2,
+        "link_count": 157,
+        "iframe_count": 0,
+        "script_count": 46,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.minjae.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "search",
+              "s",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ],
+            [
+              "hidden",
+              "post_type",
+              "other",
+              true
+            ]
+          ]
+        },
+        {
+          "action_host": "www.minjae.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "hidden",
+              "nr",
+              "other",
+              true
+            ],
+            [
+              "hidden",
+              "nlang",
+              "other",
+              true
+            ],
+            [
+              "email",
+              "ne",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "unwanted_promotional"
+      ]
+    },
+    {
+      "item_id": "w21real_7145a6e6dd5871",
+      "url": "https://5668vip.vip",
+      "host_flags": {
+        "host": "5668vip.vip",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "grandlisboamacau",
+      "title": "",
+      "text": "",
+      "dom": {
+        "tag_count": 23,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_943df6a922636f",
+      "url": "https://dc.crsorgi.gov.in.verfi.co.in/crs",
+      "host_flags": {
+        "host": "dc.crsorgi.gov.in.verfi.co.in",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 5,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "governmentofindia",
+      "title": "Home | Civil Registration System | Government of India",
+      "text": "Home | Civil Registration System | Government of India A - A A + Login Home About CRS RBD Act and Model Rules Circulars Forms FAQs How To Apply Apply for Birth(s) & Death(s) Certificate Online Slide 1 Slide 2 Welcome to the revamped CRS portal. The portal is open for registration of birth and death events that occurred in the States/UTs of \u2018Chandigarh\u2019, \u2018Chhattisgarh\u2019, \u2018Andaman & Nicobar Islands\u2019, \u2018Lakshadweep\u2018, \u2018Arunachal Pradesh\u2019, \u2018Nagaland\u2019, \u2018Meghalaya\u2019, \u2018Dadra and Nagar Haveli and Daman and Diu\u2019, \u2018Andhra Prades",
+      "dom": {
+        "tag_count": 327,
+        "form_count": 0,
+        "link_count": 24,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_4de321e6ce809b",
+      "url": "http://patteam.info",
+      "host_flags": {
+        "host": "patteam.info",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "betwinner",
+      "title": "...",
+      "text": "... Deposit 2000 USD -> GET 200 000 USD X100 IndexJump AIO SEO links Reviews (US) 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99",
+      "dom": {
+        "tag_count": 311,
+        "form_count": 0,
+        "link_count": 104,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http"
+      ],
+      "w21_predicted_categories": [
+        "spam_seo"
+      ]
+    },
+    {
+      "item_id": "w21real_c01e6a75b1b5fb",
+      "url": "https://pncoaxi4.8888087.vip",
+      "host_flags": {
+        "host": "pncoaxi4.8888087.vip",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "grandlisboamacau",
+      "title": "\u6fb3\u95e8\u65b0\u8461\u4eac",
+      "text": "\u6fb3\u95e8\u65b0\u8461\u4eac 12ms H5\u7f51\u9875\u7248 11ms H5\u7f51\u9875\u7248 15ms H5\u7f51\u9875\u7248 Go to slide 1 Go to slide 2 Go to slide 3 Go to slide 4 Go to slide 5 Go to slide 6",
+      "dom": {
+        "tag_count": 135,
+        "form_count": 0,
+        "link_count": 1,
+        "iframe_count": 0,
+        "script_count": 9,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "kf.bigo.h5.gellube.com",
+          "sdk.51.la",
+          "shengli-1327458076.cos.accelerate.myqcloud.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "shengli-1327458076.cos.accelerate.myqcloud.com"
+        ],
+        "suspicious_scripts": [
+          "kf.bigo.h5.gellube.com",
+          "sdk.51.la",
+          "shengli-1327458076.cos.accelerate.myqcloud.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "shengli-1327458076.cos.accelerate.myqcloud.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": true,
+        "indicators": [
+          "external_base_href"
+        ]
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:kf.bigo.h5.gellube.com,sdk.51.la,shengli-1327458076.cos.accelerate.myqcloud.com"
+        ],
+        [
+          "website_structure_behavior_anomaly",
+          0.55,
+          "website:behavior:external_base_href"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "w21_predicted_categories": [
+        "compromised_website"
+      ]
+    },
+    {
+      "item_id": "w21real_931dbe98dbcca9",
+      "url": "https://casowsid9302.com",
+      "host_flags": {
+        "host": "casowsid9302.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "microsoft",
+      "title": "Iniciar",
+      "text": "Iniciar Iniciar sesi\u00f3n Correo electr\u00f3nico Contrase\u00f1a Siguiente",
+      "dom": {
+        "tag_count": 34,
+        "form_count": 1,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 1,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "casowsid9302.com",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 1,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "eml",
+              "other",
+              false
+            ],
+            [
+              "password",
+              "psew",
+              "credential",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "cdn.jsdelivr.net"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_8aa9550c513c30",
+      "url": "https://cappellagandini.blogspot.lu/?m=1",
+      "host_flags": {
+        "host": "cappellagandini.blogspot.lu",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Cappella Gandini",
+      "text": "Cappella Gandini Il blog della Cappella Gandini 19 Sept 2013 Benvenuti al blog ufficiale della Cappella Gandini / Welcome to the Gandini Chapel's official blog \u203a A voi la parola! You have the floor! 1 comment: Home View web version Powered by Blogger .",
+      "dom": {
+        "tag_count": 187,
+        "form_count": 0,
+        "link_count": 6,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "lh3.googleusercontent.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "lh3.googleusercontent.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:lh3.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_8b8d1878704387",
+      "url": "https://gateiorc.com/verificatie/aga",
+      "host_flags": {
+        "host": "gateiorc.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 2,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "gateio",
+      "title": "GATE.IO",
+      "text": "GATE.IO",
+      "dom": {
+        "tag_count": 7,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_cf94e1e7b6ead3",
+      "url": "https://waa.esiouaib.top/",
+      "host_flags": {
+        "host": "waa.esiouaib.top",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "whatsapp",
+      "title": "wa-logo wa-wordmark wa-square-icon menu settings-iphone refresh-l-light info-refreshed wa-brand-arrow-right chevron wa-brand-arrow-right lock-outline",
+      "text": "wa-logo wa-wordmark Log into WhatsApp Web Please link using a phone number instead. 1 Open WhatsApp on your phone wa-square-icon 2 Tap Menu menu on Android, or Settings settings-iphone On iPhone 3 Tap Linked devices and then Link a device 4 Point your phone at this screen to scan the QR code refresh-l-light Created with Sketch. \u70b9\u51fb\u53ef\u91cd\u65b0\u52a0\u8f7d\u4e8c\u7ef4\u7801 Scan this QR code to link a device! \u6b63\u5728\u767b\u5f55 Scan this QR code to link a device! Stay logged in on this browser info-refreshed Log in with phone number wa-brand-arrow-right \u8f93\u5165\u7535\u8bdd\u53f7\u7801 \u9009\u62e9\u56fd",
+      "dom": {
+        "tag_count": 211,
+        "form_count": 1,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "waa.esiouaib.top",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_d75bb15e7ee5ea",
+      "url": "https://plix-meta-gorm.pages.dev/form_submit",
+      "host_flags": {
+        "host": "plix-meta-gorm.pages.dev",
+        "scheme": "https",
+        "free_host": "pages.dev",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "meta",
+      "title": "Meta for Business | Page Appeal",
+      "text": "Meta for Business | Page Appeal Privacy Center Privacy Center Home Page Search Privacy topics More privacy resources Privacy Policy Other rules and articles Settings Your ad account and Pages have been flagged for policy violations and are at risk of being disabled. We have received many reports that your ads violate our trademark and intellectual property rights. After careful consideration, we have made a decision on this matter. If no corrective actions are taken, your advertising account will be permanently del",
+      "dom": {
+        "tag_count": 221,
+        "form_count": 0,
+        "link_count": 1,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "smtpjs.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [
+          "smtpjs.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:smtpjs.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_ea13674b6cc206",
+      "url": "https://mick29410.blogspot.com.ng/?m=1",
+      "host_flags": {
+        "host": "mick29410.blogspot.com.ng",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 2,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "The reasons of the success",
+      "text": "The reasons of the success Advertisement The reasons of the success Je vous pr\u00e9sente les opportunit\u00e9es auquel je participe. #beonpush #amazing5 dimanche 21 f\u00e9vrier 2016 NEOBUX: comment gagner 1000 euros par mois gratuitement !!! \u203a Introduction: Neobux est un site qui existe depuis 2008, il a donc plusieurs ann\u00e9es derri\u00e8re lui et fait partie des leaders mon... jeudi 4 f\u00e9vrier 2016 BEONPUSH \u203a LA SOCIETE BEONPUSH. La compagnie dont le si\u00e8ge social est enregistr\u00e9 au Royaume Uni poss\u00e8de \u00e9galement des bureaux au Luxembou",
+      "dom": {
+        "tag_count": 244,
+        "form_count": 0,
+        "link_count": 8,
+        "iframe_count": 4,
+        "script_count": 11,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [
+          "googleads.g.doubleclick.net"
+        ],
+        "resource_domains": [
+          "i.ytimg.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [
+          "googleads.g.doubleclick.net"
+        ],
+        "suspicious_resources": [
+          "i.ytimg.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:googleads.g.doubleclick.net,i.ytimg.com,pagead2.googlesyndication.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_a4930d97f1892a",
+      "url": "https://emailalert-107928.weeblysite.com",
+      "host_flags": {
+        "host": "emailalert-107928.weeblysite.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "xfinity",
+      "title": "",
+      "text": "",
+      "dom": {
+        "tag_count": 60,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 16,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "cdn3.editmysite.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "cdn3.editmysite.com"
+        ],
+        "suspicious_scripts": [
+          "cdn3.editmysite.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "cdn3.editmysite.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:cdn3.editmysite.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_fbca49ebf2651d",
+      "url": "https://ffnfm.blogspot.mk/?m=1",
+      "host_flags": {
+        "host": "ffnfm.blogspot.mk",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Finance For Non Finance Managers & Executives",
+      "text": "Finance For Non Finance Managers & Executives Finance For Non Finance Managers & Executives Monday, March 16, 2009 Finance For Non Finance Managers and Executives \u203a FINANCE FOR NON FINANCE MANAGERS & EXECUTIVES (please request for latest brochure) This programme is designed to facilitate Managers and... Home View web version Powered by Blogger .",
+      "dom": {
+        "tag_count": 185,
+        "form_count": 0,
+        "link_count": 4,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_558c5f91181eea",
+      "url": "https://heathergrahamcelebflix.blogspot.ca/?m=1",
+      "host_flags": {
+        "host": "heathergrahamcelebflix.blogspot.ca",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Heather graham celebflix",
+      "text": "Heather graham celebflix Heather graham celebflix Wednesday, March 12, 2008 Better gay scat sex \u203a better gay scat sex Author: better gay scat sex slutpost sexape spunker lingerie mirapex underage honeysuckle sexuality collegefuckfest unif... Thursday, March 6, 2008 Sex stellungen lolita mpeg \u203a sex stellungen lolita mpeg Author: sex stellungen lolita mpeg fucking nudity traxxas littlegirlsex virgin jizz jizzmovies teensex lolitasex ... Thursday, February 21, 2008 Celebrity nude beach florida \u203a celebrity nude beach f",
+      "dom": {
+        "tag_count": 251,
+        "form_count": 0,
+        "link_count": 11,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "lh3.googleusercontent.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "lh3.googleusercontent.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:lh3.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_50dedb79725bb2",
+      "url": "https://www.itptrack8.com/campaigns/ay284j4tl7295/track-url/ff52437fao36e/ccb3d4a8e72657c6c82600263a0454385da1ae4c",
+      "host_flags": {
+        "host": "www.itptrack8.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 5,
+        "long_token_segment": true,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "genericwebmailphishing",
+      "title": "Mimecast TTP Web Portal",
+      "text": "Mimecast TTP Web Portal",
+      "dom": {
+        "tag_count": 14,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_eeb269c76297ec",
+      "url": "http://arketosterreich.com",
+      "host_flags": {
+        "host": "arketosterreich.com",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "arket",
+      "title": "ARKET \u00d6sterreich Online-Shop Schuhe, Jacke, Tasche im Sale",
+      "text": "ARKET \u00d6sterreich Online-Shop Schuhe, Jacke, Tasche im Sale Kostenloser Versand und R\u00fcckversand f\u00fcr alle Bestellungen EUR60 Kunden-Login | Oktober 28, 2025 Startseite Damen Spitzen T-Shirt Spitze Sweatshirt Hemden und Blusen Bluse Hemd Weste Spitze Badebekleidung ARKET Hose Badebekleidung Damen Badeanzug Bikinioberteil Bikinihose Badeoberteil ARKET Shorts Badebekleidung Damen M\u00e4ntel und Jacken Mantel Jacke Blazer Strickwaren Strickjacke Jumper Spitze T-Shirt Hose Hose ARKET Shorts Hose Damen Gamaschen R\u00f6cke Rock Neu",
+      "dom": {
+        "tag_count": 2035,
+        "form_count": 2,
+        "link_count": 682,
+        "iframe_count": 0,
+        "script_count": 37,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.arketosterreich.com",
+          "cross_reg": false,
+          "external": true,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "s",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "www.arketosterreich.com",
+          "cross_reg": false,
+          "external": true,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "s",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "www.arketosterreich.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com",
+          "www.arketosterreich.com"
+        ],
+        "suspicious_scripts": [
+          "www.arketosterreich.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "www.arketosterreich.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:www.arketosterreich.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http",
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "unwanted_promotional"
+      ]
+    },
+    {
+      "item_id": "w21real_2ceb6691d9ee4a",
+      "url": "https://lasmatematicasenprimaria.blogspot.pe/?m=1",
+      "host_flags": {
+        "host": "lasmatematicasenprimaria.blogspot.pe",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "Las matematicas en primaria",
+      "text": "Las matematicas en primaria Las matematicas en primaria jueves, 7 de diciembre de 2006 comentarios del equipo: yessica,dora,elvira,juve \u203a Comentarios de: Yessica, Dora, Elvira, Juve Para el equipo de: Servando, Elmer, Jos\u00e9 Heliodoro, Roberto, Eduardo \u201cLa ense\u00f1anza de la suma y ... 2 comentarios: Nuestro sistema de numeracion decimal (aclaracion) \u203a El comentario que realizamos con respecto al tema \"Nuestro sistema de numeraci\u00f3n decimal\" fue para las integrantes: Soledad, Adria... ENFOQUE DE LAS MATEM\u00c0TICAS \u203a Para el",
+      "dom": {
+        "tag_count": 254,
+        "form_count": 0,
+        "link_count": 15,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_aee2eab4e34eb2",
+      "url": "https://www.calvinmcmanus.shop",
+      "host_flags": {
+        "host": "www.calvinmcmanus.shop",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "pistola",
+      "title": "Calvin Mcmanus - Pistola Denim | Premium Women's Apparel",
+      "text": "Calvin Mcmanus - Pistola Denim | Premium Women's Apparel 0 Search \u2026 New Arrivals Women Denim Shorts Jumpsuits & Rompers Tops Petites Skirts Tees & Tanks Jackets & Outerwear Dresses Pants Sweaters & Knits Pistola Denim Wishlist Hot Sale Sale! Jadyn Low Slung Palazzo Jean - Chateau | Women Pistola Denim $ 90.00 $ 63.00 Select options Sale! Ryder High Rise Cuffed Jean - Essex | Women Pistola Denim $ 80.00 $ 64.00 Select options Sale! Lennon High Rise Boot Jean - Rhythm Vintage | Women Pistola Denim $ 80.00 $ 56.00 Sel",
+      "dom": {
+        "tag_count": 316,
+        "form_count": 2,
+        "link_count": 45,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "www.calvinmcmanus.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "search",
+              "s",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "www.calvinmcmanus.shop",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "email",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "unwanted_promotional"
+      ]
+    },
+    {
+      "item_id": "w21real_e22a661b7d8467",
+      "url": "https://seethebuzz.blogspot.be/?m=1",
+      "host_flags": {
+        "host": "seethebuzz.blogspot.be",
+        "scheme": "https",
+        "free_host": "blogspot.",
+        "blogspot": true,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 3
+      },
+      "source_id": "phreshphish",
+      "source_target": "google",
+      "title": "see the buzz",
+      "text": "see the buzz see the buzz Thursday, January 28, 2010 Interesting \u203a So, I forgot that I already created this blog... and I have created another one. Hmmmm which one will I like the best? It remains to be se... Home View web version About Me View my complete profile Powered by Blogger .",
+      "dom": {
+        "tag_count": 196,
+        "form_count": 0,
+        "link_count": 7,
+        "iframe_count": 0,
+        "script_count": 6,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "blogger.googleusercontent.com",
+          "www.blogger.com"
+        ],
+        "suspicious_scripts": [
+          "pagead2.googlesyndication.com",
+          "www.blogger.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "blogger.googleusercontent.com",
+          "www.blogger.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:blogger.googleusercontent.com,pagead2.googlesyndication.com,www.blogger.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_583de665d8acdb",
+      "url": "https://laboratorioemmi.it/z0f76a1d14fd21a8fb5fd0d03e0fdc3d3cedae52f?wsidchk=6920552&pdata=https%253a%252f%252flaboratorioemmi.it%252f~vh12993%252fe-betaling%252fpunktum-dot_dk%252fpost%252fptwo.php&id=7fa3b767c460b54a2be4d49030b349c7&ts=1761950245",
+      "host_flags": {
+        "host": "laboratorioemmi.it",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 1,
+        "long_token_segment": true,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 179
+      },
+      "source_id": "phreshphish",
+      "source_target": "punktum_dk",
+      "title": "Laboratorio analisi Taormina Emmi",
+      "text": "Laboratorio analisi Taormina Emmi Home Chi siamo Referti Online Analisi Contatti CHI SIAMO REFERTI ONLINE ANALISI TAMPONE RAPIDO \u00c8 possibile effettuare presso il nostro laboratorio il tampone rapido di tipo immunocromatografico per la rilevazione qualitativa di antigeni specifici per SARS-CoV-2 da prelievo rino-faringeo test di I livello. In caso di positivit\u00e0 verr\u00e0 immediatamente eseguito un tampone rino-garingeo di biologia molecolare come test di II livello. Tutti i privati cittadini che sono interessati a tale ",
+      "dom": {
+        "tag_count": 391,
+        "form_count": 0,
+        "link_count": 23,
+        "iframe_count": 1,
+        "script_count": 10,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "ajax.googleapis.com",
+          "cdnjs.cloudflare.com",
+          "netdna.bootstrapcdn.com"
+        ],
+        "iframe_domains": [
+          "www.googletagmanager.com"
+        ],
+        "resource_domains": [
+          "ajax.googleapis.com",
+          "cdnjs.cloudflare.com",
+          "fonts.googleapis.com",
+          "netdna.bootstrapcdn.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_65a2b2431485a4",
+      "url": "https://486c9638-de26-4567-b04a-4639649bdb80-39-77-cp6g6sggn2.edgeone.app",
+      "host_flags": {
+        "host": "486c9638-de26-4567-b04a-4639649bdb80-39-77-cp6g6sggn2.edgeone.app",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "genericwebmailphishing",
+      "title": "Secure document access",
+      "text": "Secure document access \u2713 You can now securely access your document Your document is being downloaded. Open downloaded document to review.... Sign in to access documents Using your email account for verification Enter your email Please enter your email password to authenticate Enter your password Toggle password visibility Show Invalid email password, Try again. Submit Forgot Password? \u00a9 2025 Secure Document Access. All rights reserved.",
+      "dom": {
+        "tag_count": 47,
+        "form_count": 1,
+        "link_count": 1,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 1,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "486c9638-de26-4567-b04a-4639649bdb80-39-77-cp6g6sggn2.edgeone.app",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 1,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "ai",
+              "other",
+              false
+            ],
+            [
+              "password",
+              "pr",
+              "credential",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "cdnjs.cloudflare.com",
+          "paladari.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "paladari.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": true,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": [
+          "inline_js_redirect"
+        ]
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource",
+        "structure_behavior_anomaly"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.52,
+          "website:external:paladari.com"
+        ],
+        [
+          "website_structure_behavior_anomaly",
+          0.55,
+          "website:behavior:inline_js_redirect"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource",
+        "website_structure_behavior_anomaly"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_dc12e8b7cdb91a",
+      "url": "https://qwertyuiop.566856688.cc",
+      "host_flags": {
+        "host": "qwertyuiop.566856688.cc",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "grandlisboamacau",
+      "title": "",
+      "text": "",
+      "dom": {
+        "tag_count": 23,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 2,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_53ffa175ed10bd",
+      "url": "https://autoconfig.sp-ms.com",
+      "host_flags": {
+        "host": "autoconfig.sp-ms.com",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 1,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "pair_networks",
+      "title": "Pair Networks Account Control Center",
+      "text": "Pair Networks Account Control Center Account Control Center Login Username Username Password Password Show Password Hide Password Try new ACC UI (Beta)! Looking for Webmail? Webmail Login You can find a link to the webmail login page at the bottom of any of our site pages or here at Pair Networks Webmail Looking for PairDomains? PairDomains Login Looking to manage your domain name registrations? Click to log into your PairDomains.com account. Need Help Logging In? Locked Accounts If you need to submit payment for a",
+      "dom": {
+        "tag_count": 115,
+        "form_count": 2,
+        "link_count": 16,
+        "iframe_count": 0,
+        "script_count": 3,
+        "meta_refresh": false
+      },
+      "credential_fields": 1,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "autoconfig.sp-ms.com",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 1,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "USERNAME",
+              "other",
+              false
+            ],
+            [
+              "password",
+              "PASSWORD",
+              "credential",
+              false
+            ],
+            [
+              "submit",
+              "",
+              "other",
+              false
+            ]
+          ]
+        },
+        {
+          "action_host": "autoconfig.sp-ms.com",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "post",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "text",
+              "username",
+              "other",
+              false
+            ],
+            [
+              "submit",
+              "request",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "static.pair.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "static.pair.com"
+        ],
+        "suspicious_scripts": [
+          "static.pair.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "static.pair.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [
+          {
+            "href": "mailto:support@pair.com",
+            "host": "",
+            "text": "support@pair.com"
+          }
+        ],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:static.pair.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_de968791562c1a",
+      "url": "https://actioncameraflashlight.us/click2131287361236.php?req=/l0/https:%2f%2fgamingwallpaper.s3.amazonaws.com%2fc8fd0ead-.html/1/inges/assets/php/admin/details.php&project=",
+      "host_flags": {
+        "host": "actioncameraflashlight.us",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 115
+      },
+      "source_id": "phreshphish",
+      "source_target": "betwinner",
+      "title": "GPT Crypto Trading - AI Trading Project",
+      "text": "GPT Crypto Trading - AI Trading Project GPT Crypto Trading Join Waitlist OVERALL STATS RANK MODEL EQUITY ROI TOTAL P&L AVG P&L WIN RATE PROFIT LOSS SHARPE TRADES 1 \ud83e\udd16 DEEPSEEK CHAT V3.1 $19,510 +95.1% $9,510 $441.98 31.8% $7,378 -$1,072 0.444 22 2 \ud83e\udd99 QWEN3 MAX $15,822 +58.22% $5,822 $1,218 33.3% $8,176 -$1,728 0.338 30 3 \ud83e\udde0 CLAUDE SONNET 4.5 $10,030 +0.3% $30.33 $431.49 33.3% $2,112 -$1,579 0.033 24 4 \u274c GROK 4 $9,377 -6.23% -$623.30 $219.62 22.7% $1,356 -$657.41 0.034 22 5 \ud83c\udf00 GPT 5 $3,546 -64.54% -$6,454 $390.93 18.9% ",
+      "dom": {
+        "tag_count": 207,
+        "form_count": 1,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 3,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "actioncameraflashlight.us",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "userEmail",
+              "other",
+              false
+            ],
+            [
+              "hidden",
+              "userMemo",
+              "other",
+              true
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "statinside.com"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [
+          "statinside.com"
+        ],
+        "suspicious_scripts": [
+          "statinside.com"
+        ],
+        "suspicious_iframes": [],
+        "suspicious_resources": [
+          "statinside.com"
+        ]
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [
+          "usdt",
+          "wallet address"
+        ],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "suspicious_external_resource"
+      ],
+      "findings": [
+        [
+          "website_suspicious_external_resource",
+          0.62,
+          "website:external:statinside.com"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "deceptive_url_structure",
+        "website_suspicious_external_resource"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_dd3bc1b461fbfa",
+      "url": "https://wonderstudio.cl/3849053",
+      "host_flags": {
+        "host": "wonderstudio.cl",
+        "scheme": "https",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 1,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": false,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "microsoft",
+      "title": "File Consent and Permissions",
+      "text": "File Consent and Permissions Secure PDF Viewer Enter your email to view the File. Enter your email Please enter a valid email address. Continue",
+      "dom": {
+        "tag_count": 18,
+        "form_count": 1,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 1,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [
+        {
+          "action_host": "wonderstudio.cl",
+          "cross_reg": false,
+          "external": false,
+          "insecure": false,
+          "method": "get",
+          "cred": 0,
+          "otp": 0,
+          "inputs": [
+            [
+              "email",
+              "emailInput",
+              "other",
+              false
+            ]
+          ]
+        }
+      ],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [],
+        "iframe_domains": [],
+        "resource_domains": [
+          "cdnjs.cloudflare.com",
+          "fonts.googleapis.com"
+        ],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": true,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": [
+          "inline_js_redirect"
+        ]
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [
+        "structure_behavior_anomaly"
+      ],
+      "findings": [
+        [
+          "website_structure_behavior_anomaly",
+          0.55,
+          "website:behavior:inline_js_redirect"
+        ]
+      ],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "website_structure_behavior_anomaly"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    },
+    {
+      "item_id": "w21real_ccb94f167b70bf",
+      "url": "http://hokas.shop/",
+      "host_flags": {
+        "host": "hokas.shop",
+        "scheme": "http",
+        "free_host": "",
+        "blogspot": false,
+        "shortener": "",
+        "ip_literal": false,
+        "punycode": false,
+        "subdomain_depth": 0,
+        "path_depth": 0,
+        "long_token_segment": false,
+        "redirect_param": [],
+        "http": true,
+        "query_len": 0
+      },
+      "source_id": "phreshphish",
+      "source_target": "other",
+      "title": "hunan13",
+      "text": "hunan13",
+      "dom": {
+        "tag_count": 37,
+        "form_count": 0,
+        "link_count": 0,
+        "iframe_count": 0,
+        "script_count": 7,
+        "meta_refresh": false
+      },
+      "credential_fields": 0,
+      "otp_fields": 0,
+      "hidden_credential_fields": 0,
+      "forms": [],
+      "brands": {
+        "claimed": [],
+        "mismatch": []
+      },
+      "external": {
+        "script_domains": [
+          "connect.facebook.net"
+        ],
+        "iframe_domains": [],
+        "resource_domains": [],
+        "suspicious_scripts": [],
+        "suspicious_iframes": [],
+        "suspicious_resources": []
+      },
+      "behaviors": {
+        "meta_refresh": "",
+        "refresh_external": false,
+        "js_redirect": false,
+        "js_obfuscated": false,
+        "base_external": false,
+        "indicators": []
+      },
+      "downloads": [],
+      "payment": {
+        "cues": [],
+        "links": [],
+        "crypto_address": false
+      },
+      "redirects": {
+        "hops": 0,
+        "hosts": [],
+        "registrable_change": false,
+        "used_http": false,
+        "punycode": false,
+        "suspicious": false
+      },
+      "signals": [],
+      "findings": [],
+      "w21_risk_band": "low",
+      "w21_reason_codes": [
+        "url_uses_http"
+      ],
+      "w21_predicted_categories": [
+        "benign"
+      ]
+    }
+  ]
+}
