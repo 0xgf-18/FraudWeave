@@ -124,6 +124,25 @@ _SAFE_PATTERNS = [
         r"(?:او\s*ٹی\s*پی|کوڈ|پن|پاس\s*ورڈ)[^۔.!?]{0,25}(?:کبھی|کسی\s*کو\s*نہ)"
         r"[^۔.!?]{0,15}(?:شیئر\s*نہ|نہ\s*شیئر|نہ\s*بتا)"
     ),
+    re.compile(
+        r"\b(?:share|send|tell|disclose|give|forward|batao|batana|batayein|bhejo|bhejein|bhejna)\b"
+        r"[^.!?\n]{0,25}\b(?:na|mat|nahi|nahin|nhi)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:never|do\s+not|don'?t|kabhi|kisi\s+ko|kisi\s+ke\s+sath|na|mat)\b"
+        r"[^.!?\n]{0,45}\b(?:share|send|tell|disclose|batao|batana|batayein|bhejo|bhejein|bhejna)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"(?:شیئر|بتا|بھیج|فراہم)[^۔.!?\n]{0,18}(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])"),
+    re.compile(r"(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])[^۔.!?\n]{0,18}(?:شیئر|بتا|بھیج|فراہم)"),
+    re.compile(
+        r"\b(?:no|not|never|without)\s+(?:any\s+)?(?:delivery\s+|customs\s+|processing\s+|service\s+|extra\s+)?"
+        r"(?:fee|charge|payment)\b[^.!?\n]{0,30}",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:koi|koyi)\s+(?:fee|charge|payment)\s+(?:nahi|nahin|nhi)\b[^.!?\n]{0,25}", re.IGNORECASE),
+    re.compile(r"(?:کوئی\s+)?(?:فیس|چارجز|ادائیگی)\s+نہیں[^۔.!?\n]{0,25}"),
 ]
 
 

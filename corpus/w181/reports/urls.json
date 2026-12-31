@@ -1,0 +1,229 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "af7846d22df23d8516f1fcf08662fbdb7deb1eb9a500bd72432d651613cffbfa",
+  "locked_digest": "ae125bf62829b57c3d43830a3fb8bbf39b8c2b4cf6e53970ab4f063501c274b9",
+  "item_count": 43,
+  "predictions_supplied": false,
+  "track": "urls",
+  "detector": "risk_core_url_rules",
+  "metrics": {
+    "n": 16,
+    "tp": 3,
+    "fn": 5,
+    "fp": 0,
+    "tn": 8,
+    "precision": 1.0,
+    "recall": 0.375,
+    "f1": 0.5455,
+    "fpr": 0.0
+  },
+  "performance": {
+    "items": 16,
+    "wall_ms": 10.202,
+    "cpu_ms": 15.625,
+    "p50_ms": 0.452,
+    "p95_ms": 2.706,
+    "max_ms": 2.706,
+    "peak_python_alloc_bytes": 52424
+  },
+  "errors": [],
+  "by_category": {
+    "benign_blog": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "brand_impersonation": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "deceptive_subdomain": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "explicit_port": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "free_hosting": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "homograph": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "news_article": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "obfuscated_port": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "official_bank": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "official_service": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "official_wallet": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "open_redirect": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "punycode": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "query_https_word": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "redirect_same_host": {
+      "n": 1,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "userinfo": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    }
+  },
+  "temporal_by_first_seen": {
+    "2026-12": {
+      "n": 16,
+      "tp": 3,
+      "fn": 5,
+      "fp": 0,
+      "tn": 8,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5455,
+      "fpr": 0.0
+    }
+  },
+  "missed_malicious": [
+    "w181_urls_1275ed28ff4a",
+    "w181_urls_195c016d676e",
+    "w181_urls_41054ef7108e",
+    "w181_urls_a8a05440920b",
+    "w181_urls_c3c7893aa27d"
+  ],
+  "false_positives": []
+}

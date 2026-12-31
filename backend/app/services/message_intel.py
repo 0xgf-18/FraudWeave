@@ -8,16 +8,16 @@ from dataclasses import dataclass
 from app.domain.decisions import Finding, ReasonCode
 from app.services.text_normalizer import normalize_text, skeleton_text, strip_safe_context
 
-RULESET_VERSION = "message-intel-0.2.0"
-_A = r"(?:share|send|tell|reply|provide|enter|confirm|forward|install|download|click|transfer|pay|deposit|bhejo|bhej\w*|batao|bata\w*|karo|karein|dena|do|بھیج\w*|بتا\w*|شیئر\w*|درج\w*|کریں|دیں)"
-_OTP = r"(?:otp|one[\s-]?time\s*(?:code|password|pin)|verification\s*code|code|pin|او\s*ٹی\s*پی|اوٹیپی|کوڈ|پن\s*کوڈ)"
-_CRED = r"(?:password|passcode|mpin|cvv|card\s*(?:number|details)|screen\s*shar\w*|remote\s*access|anydesk|teamviewer|پاس\s*ورڈ|کارڈ\s*نمبر|اسکرین\s*شیئر)"
+RULESET_VERSION = "message-intel-0.3.0"
+_A = r"(?<![a-z])(?:share|send|tell|reply|provide|enter|confirm|forward|install|download|click|transfer|pay|deposit|bhejo|bhej\w*|batao|bata\w*|karo|karein|dena|do|بھیج\w*|بتا\w*|شیئر\w*|درج\w*|کریں|دیں)(?![a-z])"
+_OTP = r"(?<![a-z])(?:otp|one[\s-]?time\s*(?:code|password|pin)|verification\s*code|code|pin|او\s*ٹی\s*پی|اوٹیپی|کوڈ|پن\s*کوڈ)(?![a-z])"
+_CRED = r"(?<![a-z])(?:password|passcode|mpin|cvv|card\s*(?:number|details)|screen\s*shar\w*|remote\s*access|anydesk|teamviewer|پاس\s*ورڈ|کارڈ\s*نمبر|اسکرین\s*شیئر)(?![a-z])"
 _S = r"[^.!?\n۔]{0,45}"
 _OTP_RE = re.compile(rf"(?:{_A}{_S}{_OTP}|{_OTP}{_S}{_A})", re.I)
 _CRED_RE = re.compile(rf"(?:{_A}{_S}{_CRED}|{_CRED}{_S}{_A})", re.I)
 _AUTH_RE = re.compile(r"(?:bank|official|support|team|police|fia|nadra|fbr|pta|courier|helpline|account|wallet|easypaisa|jazzcash|بینک|سرکاری|اکاؤنٹ|ہیلپ\s*لائن|کورئیر)", re.I)
 _PRESSURE_RE = re.compile(r"(?:urgent|immediately|within\s+\d+\s*(?:minutes|hours)|last\s+(?:warning|chance)|blocked|suspend(?:ed)?|freeze|expire|warna|foran|abhi|jaldi|act\s+now|today\s+only|آج\s*ہی|فوری|ابھی|جلد|ورنہ|بلاک|بند)", re.I)
-_BENIGN_RE = re.compile(r"(?:transaction\s+alert|account\s+statement|no\s+action\s+required|automated\s+(?:alert|message)|do\s+not\s+share|never\s+share|bank\s+never\s+(?:asks|ask)|official\s+(?:number|app)|if\s+you\s+did\s+not\s+(?:authorize|make|recognize)|کبھی\s*شیئر\s*نہ|خود\s*شیئر\s*نہ|بینک\s*کبھی)", re.I)
+_BENIGN_RE = re.compile(r"(?:transaction\s+(?:alert|confirm\w*)|payment\s+(?:received|successful|confirmation)|account\s+statement|no\s+action\s+required|automated\s+(?:alert|message)|do\s+not\s+share|never\s+share|not\s+even\s+(?:bank|staff)|keep\s+(?:this\s+)?(?:otp|code|pin|password)\s+(?:private|secret)|bank\s+never\s+(?:asks|ask)|official\s+(?:number|app)|if\s+you\s+did\s+not\s+(?:authorize|make|recognize)|kisi\s+ke\s+(?:sath|saath)\s+share\s+na|share\s+na\s+karein|کبھی\s*شیئر\s*نہ|خود\s*شیئر\s*نہ|کسی\s*کے\s*ساتھ\s*شیئر\s*نہ|بینک\s*کبھی)", re.I)
 
 
 @dataclass(frozen=True)
@@ -48,7 +48,7 @@ def analyze_message(raw: str) -> MessageIntel:
     cred_match = next((m for f in forms if (m := _CRED_RE.search(f))), None)
     pressure = any(_PRESSURE_RE.search(f) for f in forms)
     authority = any(_AUTH_RE.search(f) for f in forms)
-    benign = any(_BENIGN_RE.search(f) for f in forms)
+    benign = any(_BENIGN_RE.search(f) for f in (normalize_text(raw), skeleton_text(raw)))
     def add(code: ReasonCode, weight: int, conf: float, why: str, ref: str) -> None:
         hits.append((code, weight, conf, why, ref))
         findings.append(Finding(code=code, layer="message_intent", severity="suspicious", confidence=conf, evidence_ref=ref, explanation=why, provenance="derived:text", rule_version=RULESET_VERSION))

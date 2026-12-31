@@ -1,0 +1,247 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "b1ed452a4354ffbcdef9c9c1a251ff30ac0e94d2217883ca507d5db71b384429",
+  "locked_digest": "220a0bed7ab0d4d83b06636475e85bccb00455a27392a2d813717d3b69d5bc1b",
+  "item_count": 45,
+  "predictions_supplied": false,
+  "track": "messages",
+  "detector": "backend risk_core app.services.risk_core",
+  "metrics": {
+    "n": 24,
+    "tp": 7,
+    "fn": 1,
+    "fp": 0,
+    "tn": 16,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333,
+    "fpr": 0.0
+  },
+  "performance": {
+    "items": 24,
+    "wall_ms": 155.669,
+    "cpu_ms": 156.25,
+    "p50_ms": 6.067,
+    "p95_ms": 9.376,
+    "max_ms": 9.835,
+    "peak_python_alloc_bytes": 18927
+  },
+  "errors": [],
+  "by_language": {
+    "en": {
+      "n": 9,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "mixed": {
+      "n": 8,
+      "tp": 7,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "fpr": 0.0
+    },
+    "roman_urdu": {
+      "n": 4,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "ur": {
+      "n": 3,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    }
+  },
+  "by_category": {
+    "control_bank_impersonation": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_coercion": {
+      "n": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 0,
+      "tn": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "control_credential_phish": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_job_lure": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_otp_theft": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_parcel_fee": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_prize_lure": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "control_remote_access": {
+      "n": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "hard_negative_account_security": {
+      "n": 2,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_genuine_banking": {
+      "n": 3,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_legitimate_otp": {
+      "n": 2,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_parcel_delivery": {
+      "n": 2,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_payment_confirmation": {
+      "n": 3,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_service_billing": {
+      "n": 2,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    },
+    "hard_negative_urdu_roman_legit": {
+      "n": 2,
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "fpr": 0.0
+    }
+  },
+  "missed_scams": [
+    "w181c_messages_eb01d269ab8c"
+  ],
+  "false_positives": []
+}

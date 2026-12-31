@@ -52,7 +52,8 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
             r"[^۔.!?\n]{0,25}(?:بھیج|شیئر|بتا|فراہم|دیں|دے|کریں)|"
             r"(?:بھیج|شیئر|بتا|فراہم|دیں|دے)[^۔.!?\n]{0,25}"
             r"(?:پاس\s*ورڈ|پن\s*کوڈ|کارڈ\s*نمبر|اسکرین\s*شیئر)|"
-            r"mpin|cvv|pin\s*(bhej|bata)|screen\s*(share|sharing)|install\s+(this|any)\s*app)",
+            r"(?<![a-z])(?:mpin|cvv)(?![a-z])|(?<![a-z])pin\s*(bhej|bata)|"
+            r"(?<![a-z])screen\s*(share|sharing)(?![a-z])|install\s+(this|any)\s*app)",
             re.IGNORECASE,
         ),
     ),
@@ -71,8 +72,12 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.PRIZE_OR_INVESTMENT_LURE,
         30,
         re.compile(
-            r"(انعام|قرعہ\s*اندازی|لکی\s*ڈرا|انویسٹمنٹ|منافع|ڈبل|بونس|لٹری|"
-            r"crypto|profit|double\s+your|bonus|lucky\s*draw|"
+            r"(انعام|قرعہ\s*اندازی|لکی\s*ڈرا|انویسٹمنٹ|منافع|ڈبل|لٹری|"
+            r"(?:crypto|investment)[^.!?\n]{0,40}(?:profit|return|double|guaranteed|scheme|plan)|"
+            r"(?:guaranteed|daily|weekly|huge|passive|quick)[^.!?\n]{0,20}profit|"
+            r"(?:claim|receive|get|withdraw)[^.!?\n]{0,20}bonus|"
+            r"bonus[^.!?\n]{0,25}(?:claim|withdraw|deposit|invest|register)|"
+            r"double\s+your|lucky\s*draw|"
             r"(?:claim|won)[^.!?\n]{0,12}prize|prize[^.!?\n]{0,40}(?:claim|bonus|cash))",
             re.IGNORECASE,
         ),
@@ -81,7 +86,9 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         ReasonCode.JOB_OR_LOAN_LURE,
         30,
         re.compile(
-            r"(part[\s-]?time\s*(job|work)|work\s*from\s*home|paid\s*task|daily\s*earning|"
+            r"(?:(?:part[\s-]?time\s*(?:job|work)|work\s*from\s*home)[^.!?\n]{0,60}"
+            r"(?:earning|income|salary|apply|contact|whatsapp|telegram|fee|guaranteed|daily|weekly|hiring|vacancy)|"
+            r"paid\s*task|daily\s*earning|"
             r"naukri|nokri|kamai|easy\s*loan|instant\s*loan|qarz|advance\s*fee|"
             r"security\s*fee|registration\s*fee|ٹائم\s*جاب|نوکری|کمائی|قرض|فیس)",
             re.IGNORECASE,
@@ -93,8 +100,8 @@ _EXTRA_RULES: list[tuple[ReasonCode, int, re.Pattern[str]]] = [
         re.compile(
             r"(delivery\s*fee|customs\s*(duty|fee)|tax\s*refund|fbr\s*refund|e-?challan|"
             r"(?:parcel|courier|shipment|پارسل|کورئیر)[^.!?\n]{0,50}"
-            r"(?:fee|held|stuck|customs|return|office|ruk|فیس|کسٹم|روک|رک)|"
-            r"(?:fee|held|stuck|customs|office|فیس|کسٹم|روک|رک)[^.!?\n]{0,50}"
+            r"(?:fee|held|stuck|customs|return|ruk|فیس|کسٹم|روک|رک)|"
+            r"(?:fee|held|stuck|customs|فیس|کسٹم|روک|رک)[^.!?\n]{0,50}"
             r"(?:parcel|courier|shipment|پارسل|کورئیر)|"
             r"(?:electricity\s*bill|bijli\s*bill|بجلی\s*بل)[^.!?\n]{0,40}"
             r"(?:overdue|last\s*warning|final\s*notice|disconnect|power\s*cut|آخری|بند)|"
@@ -167,11 +174,14 @@ def evaluate_risk_core(
             if any(pattern.search(form) for form in text_forms):
                 weights[code] = max(weights.get(code, 0), weight)
         message_intel = analyze_message(payload)
-        for code in message_intel.suppressed:
+        suppressed_codes = set(message_intel.suppressed)
+        for code in suppressed_codes:
             weights.pop(ReasonCode(code), None)
         for code, weight, _conf, _why, _ref in message_intel.hits:
+            if code.value in suppressed_codes:
+                continue
             weights[code] = max(weights.get(code, 0), weight)
-        findings.extend(message_intel.findings)
+        findings.extend(f for f in message_intel.findings if f.code.value not in suppressed_codes)
     url_target = payload if request.kind.value == "link" else next(iter(extract_urls(payload)), None)
     url_extra_reasons: list[Reason] = []
     extra_score = 0

@@ -20,11 +20,13 @@ def item_hash(item: dict[str, Any]) -> str:
     return sha256_bytes(canonical_item(item).encode("utf-8"))
 
 
-def load_items(include_imported: bool = False) -> list[dict[str, Any]]:
+def load_items(include_imported: bool = False, truth_dirs: list[Path] | None = None) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
-    paths = sorted(TRUTH_DIR.glob("*.jsonl"))
+    paths: list[Path] = []
+    for d in (truth_dirs or [TRUTH_DIR]):
+        paths.extend(sorted(Path(d).glob("*.jsonl")))
     if include_imported:
-        paths += sorted(IMPORTED_DIR.glob("*.jsonl"))
+        paths.extend(sorted(IMPORTED_DIR.glob("*.jsonl")))
     for path in paths:
         for row in read_jsonl(path):
             row.setdefault("license", "see corpus/sources.json")
@@ -181,22 +183,32 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--freeze", action="store_true", help="freeze locked_eval hashes on first build")
     ap.add_argument("--refreeze", action="store_true")
     ap.add_argument("--include-imported", action="store_true", help="merge licensed raw imports; writes gitignored external manifest+lock")
+    ap.add_argument("--truth-dir", type=Path, action="append", default=None)
+    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--lock-file", type=Path, default=None)
+    ap.add_argument("--dataset-kind", default=None)
     args = ap.parse_args(argv)
-    items = load_items(include_imported=args.include_imported)
+    items = load_items(include_imported=args.include_imported, truth_dirs=args.truth_dir)
     kept, report = process(items)
     locked = locked_map(kept)
-    manifest_path = IMPORTED_DIR / "manifest_external.json" if args.include_imported else MANIFEST
-    lock_path = IMPORTED_DIR / "locked_eval_external.sha256.json" if args.include_imported else LOCK_FILE
+    manifest_path = args.out or (IMPORTED_DIR / "manifest_external.json" if args.include_imported else MANIFEST)
+    lock_path = args.lock_file or (IMPORTED_DIR / "locked_eval_external.sha256.json" if args.include_imported else LOCK_FILE)
     IMPORTED_DIR.mkdir(parents=True, exist_ok=True)
     lock_state = verify_or_freeze_lock(locked, args.freeze, args.refreeze, lock_path)
     digest = sha256_bytes("\n".join(canonical_item(i) for i in kept).encode("utf-8"))
     manifest = {"schema_version": "scamstop-corpus-v1", "dataset_sha256": digest, "item_count": len(kept),
                 "splits": ["train", "validation", "locked_eval"], "items": kept}
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     report.update({"manifest_sha256": digest, "item_count": len(kept), "lock_state": lock_state,
                    "locked_eval_items": len(locked), "locked_eval_digest": sha256_bytes(canonical_item(locked).encode()),
                    "include_imported": args.include_imported})
-    report_path = (IMPORTED_DIR / "corpus_build_external.jsonl") if args.include_imported else (REPORTS_DIR / "corpus_build.jsonl")
+    if args.include_imported:
+        report_path = IMPORTED_DIR / "corpus_build_external.jsonl"
+    elif args.out is not None or args.truth_dir:
+        report_path = manifest_path.parent / "corpus_build.jsonl"
+    else:
+        report_path = REPORTS_DIR / "corpus_build.jsonl"
     write_jsonl(report_path, [report])
     print(json.dumps(report, indent=2))
     return 0

@@ -1,0 +1,30 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "6da4ea895319e4754d1e3f93863e66879136de81efd796c29807814477f1b96b",
+  "locked_digest": "5a010372ad2c558552a30276d2391ac8bcf904aeb4751487b2f16437d93e062c",
+  "item_count": 65,
+  "predictions_supplied": false,
+  "track": "websites",
+  "detector_available": false,
+  "status": "corpus_ready_detector_pending_phase2_no_accuracy_claimed",
+  "metrics": null,
+  "mock_network": "resolver+transport injected; zero live HTTP",
+  "mock_analyzer_sanity": {
+    "title_matches": 2,
+    "password_form_matches": 2,
+    "items": 2,
+    "signals_counts": {
+      "password_form": 1
+    }
+  },
+  "performance": {
+    "items": 2,
+    "wall_ms": 27.635,
+    "cpu_ms": 15.625,
+    "p50_ms": 0.577,
+    "p95_ms": 27.054,
+    "max_ms": 27.054,
+    "peak_python_alloc_bytes": 323895
+  },
+  "errors": []
+}
