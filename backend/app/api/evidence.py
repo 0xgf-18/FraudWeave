@@ -252,6 +252,9 @@ async def analyze_evidence(
     item.status = "verified" if verified else "rejected"
     item.analysis = result if intact else {**result, "reason": "quarantine_integrity_mismatch"}
     item.analyzed_at = datetime.now(UTC)
+    from app.api.ecg import tenant_scope
+    from app.services.ecg_ingest import ingest_evidence_analysis
+    await ingest_evidence_analysis(db, tenant_scope(request, ctx.device_id), item)
     await append_audit_event(
         db,
         actor_type="device",

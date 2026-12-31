@@ -47,6 +47,7 @@ async def create_check(
         record = record.model_copy(
             update={"decision_id": str(uuid4()), "created_at": now, "updated_at": now}
         )
+    owned = None
     if body.evidence_id is not None:
         owned = await db.scalar(
             select(EvidenceItem).where(
@@ -60,6 +61,12 @@ async def create_check(
         record = record.model_copy(
             update={"evidence_refs": [*record.evidence_refs, f"evidence:{body.evidence_id}"]}
         )
+    from app.api.ecg import tenant_scope
+    from app.services.ecg_ingest import ingest_check_decision, ingest_evidence_analysis
+    graph_scope = tenant_scope(request, ctx.device_id)
+    if owned is not None:
+        await ingest_evidence_analysis(db, graph_scope, owned)
+    await ingest_check_decision(db, graph_scope, record, body)
     job: AnalysisJob | None = None
     if body.kind is CheckKind.LINK:
         job_id = uuid4()

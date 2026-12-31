@@ -34,7 +34,7 @@ def upgrade() -> None:
         sa.Column("artifact_hash", sa.String(71), nullable=True),
         sa.Column("status", sa.String(16), nullable=False, server_default="pending"),
         sa.Column("risk_band", sa.String(16), nullable=False, server_default="unknown"),
-        sa.Column("payload", postgresql.JSONB(), nullable=False),
+        sa.Column("payload", sa.JSON().with_variant(postgresql.JSONB(), "postgresql"), nullable=False),
         sa.Column(
             "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
         ),
@@ -60,7 +60,7 @@ def upgrade() -> None:
         sa.Column("actor_type", sa.String(24), nullable=False),
         sa.Column("action", sa.String(64), nullable=False),
         sa.Column("resource", sa.String(128), nullable=False),
-        sa.Column("payload", postgresql.JSONB(), nullable=False),
+        sa.Column("payload", sa.JSON().with_variant(postgresql.JSONB(), "postgresql"), nullable=False),
         sa.Column("prev_hash", sa.String(64), nullable=True),
         sa.Column("entry_hash", sa.String(64), nullable=False),
     )
