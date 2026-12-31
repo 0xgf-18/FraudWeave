@@ -1,149 +1,161 @@
 # FraudWeave
 
+![FraudWeave logo](website/assets/logo.svg)
+
 **Connect the Signals. Stop the Scam.**
 
-FraudWeave is a digital fraud intelligence and prevention platform that detects suspicious messages, phishing links, fraudulent websites, manipulated payment evidence and connected scam campaigns.
+## 1. Branding
 
-Backend: FastAPI + PostgreSQL + Redis. Backend, reviewer dashboard, and Android client shipped through W15–16. Accuracy gates pass; device-gated PAC metrics and PostgreSQL staging load run remain open (`docs/w15-16-acceptance.md`).
+The FraudWeave logo and website live in `website/`.
 
-## Public release
+## 2. Name & Tagline
 
-- **Download (Android 8.0+, signed APK):** https://github.com/0xgf-18/FraudWeave/releases/latest
-- **Website (English / اردو):** https://0xgf-18.github.io/FraudWeave/
-- **Privacy policy:** https://0xgf-18.github.io/FraudWeave/privacy.html
-- **Obtainium:** add `https://github.com/0xgf-18/FraudWeave` as a source.
-- The release APK is offline-first: message, link, and screenshot-caption checks, local history, complaint export, English/Urdu UI, and an optional GitHub update check. No backend is deployed, so server-dependent features (Evidence Vault, deep link sandbox, image forensics, reviewer dashboard, Security Center) are **not available** to app users; the app ships with no API endpoint configured.
-- Release engineering: `docs/release-process.md` · Distribution and F-Droid status: `docs/distribution.md` · Rule-pack infrastructure: `docs/detection-rule-packs.md`.
+**FraudWeave** — *Connect the Signals. Stop the Scam.*
 
-## Promise
+## 3. Intro
 
-FraudWeave helps identify suspicious activity, connects the evidence, and gives the user a moment to stop before money leaves. It does not guarantee safety.
+FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious message or link, or type the text shown in a screenshot, and FraudWeave explains the warning signs behind its verdict so you can pause before you pay, share a code, or hand over a password. It is a free Android scam detector and scam prevention application built for online fraud awareness, and it never guarantees that something is safe.
 
-## Brand and compatibility
+## 4. Download & Links
 
-- Public product name: **FraudWeave** (tagline: *Connect the Signals. Stop the Scam.*).
-- The Android package/application ID remains `com.scamstop.app`; release signing identity is unchanged, so FraudWeave APKs install as upgrades over existing builds.
-- Backend `SCAMSTOP_*` environment variables, API routes, JWT/HMAC identifiers, database identity and historical evaluation records are intentionally preserved for compatibility and provenance.
-- Rename audit: `docs/brand/fraudweave-rename-audit.md` · Brand availability: `docs/brand/fraudweave-brand-availability.md` · Privacy policy: `docs/privacy-policy.md` · Release notes: `release/android/README.md`.
-- Brand remains proposed pending formal trademark clearance; no public release is published by this migration.
+| Item | Link |
+|---|---|
+| Download APK (v0.2.2) | [FraudWeave-0.2.2.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.2.apk) |
+| Website | [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/) |
+| Source repository | [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave) |
+| Issues & support | [github.com/0xgf-18/FraudWeave/issues](https://github.com/0xgf-18/FraudWeave/issues) |
+| Releases | [github.com/0xgf-18/FraudWeave/releases](https://github.com/0xgf-18/FraudWeave/releases) |
 
-## Current status: W15–16 shipped (external set, red team, load rig, release packaging)
+**Latest release:** v0.2.2 (versionCode 4), released 2026-12-31.
 
-- External frozen test set + calibration harness: `eval/run_w15_eval.py`
-  → `docs/w15-external-eval.json` (53 rows, recall 1.00, FPR 4.55%, 0
-  contradictions; W5/W3–4 regression gates still pass).
-- Red team: `docs/red-team-w15.md` + `tests/test_w15_redteam.py` (0 open
-  critical/high; MFA TOTP + four-eyes revoke approval closed).
-- Load rig: `infra/load/load_rig.py` (executed, `docs/w15-load-report.json`:
-  cache-hit p95 221.85 ms pass; evidence 100k/50c p95 1592 ms **fail on SQLite**)
-  and k6 script `infra/k6/check_load.js` for PostgreSQL staging.
-- Android: env-driven release signing (verified v2-signed with temp keystore),
-  cold/warm/jank Macrobenchmark module, release APK 1.42 MB
-  (`release/android/`, checksum), 49 unit tests, 0 lint errors.
-- Demo bootstrap: `scripts/setup-demo.ps1` (SQLite demo + fresh local secrets +
-  dashboard URL). Device runbook: `docs/w15-device-runbook.md`.
-- Gate verdict: accuracy PASS, automated security PASS with exceptions, PAC
-  **PARTIAL/FAIL pending device + staging runs** — details in
-  `docs/w15-16-acceptance.md`.
+| Release fact | Value |
+|---|---|
+| Package | `com.scamstop.app` |
+| Size | 1.51 MiB (1,582,532 bytes) |
+| APK SHA-256 | `fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923` |
+| Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
-## W13–14 (complete)
+## 5. Screenshots
 
-Security Center shipped: append-only `security_events` and correlated
-`detections` (8 deterministic rules: auth failure burst, refresh-token reuse,
-rate-limit burst, evidence upload burst, evidence rejection spree, high-risk
-check burst, SSRF-blocked job, audit-chain integrity failure), reviewer-only
-`/api/v1/security/*` API authenticated by `X-Reviewer-Key`
-(`SCAMSTOP_REVIEWER_KEYS`), hash-chained audit entries for detection and
-revocation actions, self-hosted reviewer dashboard at `/dashboard/` with CSP,
-and an executable backup/restore drill (`backend/scripts/restore_drill.py`,
-report in `docs/restore-drill-report.json`, runbook in
-`docs/runbook-backup-restore.md`). Gates: 123 backend tests / 90% coverage,
-authz matrix over all 23 API operations, bandit + pip-audit clean
-(`cryptography` bumped to 50.x), restore drill 5/5 checks. Details:
-`docs/w13-14-acceptance.md`.
+| Screen | Preview |
+|---|---|
+| Message check | ![Message check screen](website/assets/screenshots/message-check.webp) |
+| Link check | ![Link check screen](website/assets/screenshots/link-check.webp) |
+| Screenshot check | ![Screenshot caption check screen](website/assets/screenshots/screenshot-check.webp) |
+| Check history | ![Local history screen](website/assets/screenshots/history.webp) |
+| About the developer | ![About the developer screen](website/assets/screenshots/about-developer.webp) |
+| Urdu interface | ![Urdu interface screen](website/assets/screenshots/urdu-interface.webp) |
+| Install walkthrough | ![First launch walkthrough screen](website/assets/screenshots/install-walkthrough.webp) |
 
-## W11–12 (complete)
+## 6. Main Features
 
-Screenshot/evidence/complaint flows shipped: backend `CheckKind.SCREENSHOT`
-(evidence ownership check, inconclusive without caption, multilingual scoring
-of caption text), OpenAPI snapshot regenerated; Android Room v2 migration,
-Retrofit API v1 client with device registration + rotating tokens,
-WorkManager evidence and check sync (bounded retries, payload cleared after
-sync), system screenshot picker with 5 MB PNG/JPEG validation + SHA-256,
-complaint text export via share sheet, and accessibility semantics
-(liveRegion result card, headings, page indicator labels, RTL preserved).
-Backend 103 tests / 89% coverage, W3–4 + W5 gates pass; Android 49 unit tests,
-debug + release + androidTest + benchmark builds and lint pass. Memory/jank
-budgets remain device-gated. Details: `docs/w11-12-acceptance.md`.
+- Three local checks: message, link, and screenshot caption.
+- Clear verdicts with the exact reasons behind them.
+- Private on-device check history.
+- Plain-text complaint evidence export through Android's share sheet.
+- English and Urdu interface, including right-to-left layout.
+- No account, no ads, no analytics, and no backend endpoint in the release APK.
+- Optional update check against GitHub Releases.
 
-## W9–10 (complete)
+## 7. Message Scanner
 
-Android foundation shipped: Compose + Material 3 app with onboarding,
-message/link local check, decision card, Room history, Hilt DI, offline-first
-`LocalRiskEngine` mirroring backend Risk Core rules (English / Roman Urdu /
-Urdu), RTL Urdu strings, debug + release builds, androidTest APK, and a
-`com.android.test` benchmark module for cold-start Macrobenchmark (device run
-pending). Gate results and limits: `docs/w9-10-acceptance.md`. CI builds and
-tests Android (`android` job in `.github/workflows/ci.yml`).
+Paste an SMS, WhatsApp message, or email into the message checker. The local rule engine scores warning signs in English, Roman Urdu, and Urdu, then lists the reasons it matched. This makes FraudWeave useful as an SMS scam checker that works without a network connection.
 
-## W7–8 (complete)
+## 8. Phishing Link Checker
 
-Deep link analysis + async jobs + provisional flow shipped: link checks enqueue
-an owner-scoped `analysis_jobs` row, an isolated `app.worker.link_analyzer`
-subprocess performs SSRF-hardened fetching (http/https only, ports 80/443,
-public-IP-only DNS check, pinned IP + SNI, validated redirects, 256 KiB cap,
-timeout), and job results move the provisional decision to
-confirmed/rejected/inconclusive without erasing fast-path warnings. SSRF /
-timeout / failure gate: 17 W7-8 tests; full suite 94 passed, 89% coverage.
-W3–4 and W5 gates preserved. Reports: `docs/w7-8-acceptance.md` (plus W5/W6).
+Paste a URL into the link checker. It flags signals such as unencrypted `http`, hidden userinfo in the address, raw IP-address hosts, punycode lookalike domains, and shortened links. It is a local phishing link checker: it inspects the URL's structure rather than fetching a live reputation score.
 
-## W3–4 (complete)
+## 9. Screenshot Caption Checking
 
-Risk Core v1 shipped: multilingual rules (English/Roman Urdu/Urdu), HMAC
-blocklist seed with delta feed, short-message abstain, content-addressed
-decision cache, accuracy harness. Frozen 70-item eval: **recall 1.0000
-(35/35, 95% CI 0.9011–1.0000), FPR 0.0000 (0/35, CI 0–0.0989)**, 47 tests,
-92% coverage, local cache-hit p95 26.83 ms. Report:
-`docs/accuracy-report-w3-4.json`; details `docs/w3-4-acceptance.md`.
+Choose a PNG or JPEG image up to 5 MB, then type the visible text from the screenshot. FraudWeave scores that caption locally. If no caption is entered, the result is Inconclusive instead of a false "safe".
 
-## W1–2 (complete)
+## 10. Risk Explanations & Verdicts
 
-Auth + fast-path checks shipped: device register, 15-min access JWT, rotating
-refresh tokens (reuse revokes family), session revocation, rate limiting,
-`POST /api/v1/checks` rule-based provisional decisions, owner-only check reads,
-migration 0002 device sessions. 36 tests, 93% coverage, local HTTP check p95
-24 ms. Details: `docs/w1-2-acceptance.md`.
+| Verdict | Score |
+|---|---|
+| High | 60 points or more |
+| Suspicious | 30 to 59 points |
+| Low | Below 30 points |
+| Inconclusive | Short or empty input abstains |
 
-## W0 baseline
+Each result shows the matched warning signs and a suggested next step. A provisional status is used by the self-hosted backend when a result still awaits deeper analysis. No verdict proves that something is safe or guarantees safety.
 
-- [x] Git repo + architecture ADR
-- [x] Threat model and trust boundaries
-- [x] Versioned OpenAPI snapshot (`docs/openapi.json`, v0.1.0)
-- [x] `DecisionRecord` schema + lifecycle transitions
-- [x] `/healthz` and `/readyz`
-- [x] Alembic baseline migration (devices, decisions, audit_events)
-- [x] Docker Compose dev stack (Postgres 16, Redis 7, API)
-- [x] Tests: 19 unit/integration/contract tests (76% coverage)
-- [x] CI: ruff format/lint, mypy, bandit, pytest-cov, gitleaks
-- [x] No secrets or evidence committed
+## 11. Local Check History
 
-See `PLAN.md`, `docs/w0-acceptance.md`, and `docs/zero-cost-policy.md`.
+Recent checks stay in the app's private database on your phone. You can review or clear them in the app. History is not synced to a server.
 
-## Local dev (Windows)
+## 12. Complaint Evidence Export
+
+Export builds a plain-text summary of the check you are viewing and opens Android's system share sheet. Nothing is sent until you choose a destination and confirm.
+
+## 13. English & Urdu
+
+The interface supports English and Urdu, with right-to-left layout for Urdu. Message checks score text in English, Roman Urdu, and Urdu.
+
+## 14. Privacy & Offline Operation
+
+- Checks run on the device; message and link input is not uploaded.
+- Screenshot files and their SHA-256 stay in the app's private storage.
+- No accounts, no analytics, no advertising SDKs, no telemetry.
+- The release APK has no backend endpoint configured and contacts no FraudWeave server for detection.
+- The only network request is the optional update check to `api.github.com` when you tap it in About → App updates. GitHub may see your IP address as part of that request.
+
+## 15. Installation
+
+1. Download `FraudWeave-0.2.2.apk` from the release link in section 4.
+2. Open the file. When Android asks, allow installation from that source.
+3. Install and open FraudWeave, choose your language, and run a check.
+4. Optional checksum check on Windows:
 
 ```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -e ".[dev]"
-.\.venv\Scripts\python -m pytest --cov=app
-.\.venv\Scripts\python -m uvicorn app.main:app --reload
+certutil -hashfile FraudWeave-0.2.2.apk SHA256
 ```
 
-Health: http://127.0.0.1:8000/healthz · Readiness: http://127.0.0.1:8000/readyz
+Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.
 
-`/readyz` returns 503 locally until PostgreSQL and Redis are up
-(`docker compose up -d` on a machine with Docker Desktop).
+## 16. Supported Android Versions
 
-## Zero-cost rule
+Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`.
 
-No paid APIs, models, SMS gateways, or hosting. See `docs/zero-cost-policy.md`.
+## 17. Current Limitations
+
+- The APK performs no OCR; you type the text shown in a screenshot.
+- No image forensics, image tampering analysis, or AI-generated image detection in the app.
+- No live phishing reputation lookup and no website scanning.
+- No deployed backend. OCR, image forensics, payment verification, website intelligence, Evidence Vault, correlation graph, and reviewer dashboard exist only as self-hosted backend research code and are not available in the APK.
+- Rule-based checks can miss new scam wording; the rule sets and evaluation sets are small.
+- A Low or Inconclusive result is not proof of safety.
+
+## 18. About the Developer
+
+> FraudWeave is developed by Fahad, known online as 0xGF18. It is an independently developed project focused on making digital fraud detection and prevention more accessible.
+
+- GitHub profile: [github.com/0xgf-18](https://github.com/0xgf-18)
+- Repository: [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave)
+- Website: [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/)
+
+## 19. Technology Stack
+
+**Android app:** Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit, OkHttp, Coroutines, WorkManager, AndroidX.
+
+**Self-hosted backend:** FastAPI, Python 3.12, async SQLAlchemy, PostgreSQL, Redis, Docker Compose.
+
+## 20. Self-Hosted Backend Documentation
+
+The backend and its research features are **not included in the APK** and no public backend is deployed. Self-hosters can read:
+
+- [Documentation index](docs/README.md)
+- [OpenAPI contract](docs/openapi.json)
+- [Threat model](docs/threat-model.md)
+- [Privacy policy](docs/privacy-policy.md)
+
+## 21. Contributing & Support
+
+- Report bugs and suggest improvements through [GitHub Issues](https://github.com/0xgf-18/FraudWeave/issues).
+- Report security concerns through GitHub Issues with minimal public detail, or ask for a private advisory channel in an issue without posting exploit details.
+- No email support channel is provided.
+- Raising Online fraud awareness starts with sharing clear, honest scam warning signs.
+
+## 22. License Status
+
+The source code is public on GitHub, but no open-source license has been published yet. All rights are reserved until a license is selected and added, and redistribution rights are not granted at this time.
