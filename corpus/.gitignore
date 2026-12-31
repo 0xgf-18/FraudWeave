@@ -1,0 +1,4 @@
+raw/
+imported/
+predictions/
+# generated synthetic corpus artifacts are versioned deliberately for reproducibility
