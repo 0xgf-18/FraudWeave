@@ -85,8 +85,11 @@ def analyze_url(raw: str, *, visible_text: str = "") -> UrlIntel:
         host, netloc, port = "", "", None
     if _PCT_RE.search(canonical) and decoded != canonical and any(token in canonical.lower() for token in ("%2e", "%2f", "%40", "%5c")):
         add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 20, 0.72, "Percent-encoded delimiters/host separators decoded for inspection.", "url:encoded_delimiters")
-    if len(canonical) > 200 or (parts.query and "http" in unquote(parts.query).lower()) if host else False:
-        add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.62, "Nested URL or unusually long URL structure.", "url:nested_or_long")
+    dq = unquote(parts.query or "") if host else ""
+    if re.search(r"%25(?:2f|3a|3f|3d)", canonical, re.I):
+        add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 20, 0.72, "Double-encoded URL delimiters detected.", "url:double_encoded")
+    if len(canonical) > 200 or re.search(r"https?://", dq, re.I):
+        add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.64, "Nested URL or unusually long URL structure.", "url:nested_or_long")
     if host and port not in (None, 80, 443):
         add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.65, f"Non-standard port {port}.", "url:port")
     scripts = {s for ch in host for s in [_script(ch)] if s}
@@ -129,4 +132,10 @@ def assess_redirect_chain(chain: list[dict]) -> tuple[int, list[tuple[ReasonCode
         add(ReasonCode.REDIRECT_CHAIN_EXCESSIVE, 15, 0.65, f"Redirect chain has {len(hosts)} hops.", "redirect:hop_count")
     if len(set(hosts)) != len(hosts):
         add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.70, "Redirect chain revisits a host (loop-like structure).", "redirect:loop")
+    urls = [str(h.get("url") or "") for h in chain if h.get("url")]
+    if any(re.search(r"%25(?:2f|3a)|[?&](?:url|redirect|next|to|r|dest|target)=[^&]*(?:%3a|%2f|https?)", u, re.I) for u in urls):
+        add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.68, "Redirect hop carries encoded or nested destination parameters.", "redirect:obfuscated_hop")
+    schemes = [str(h.get("scheme") or urlsplit(str(h.get("url") or "")).scheme).lower() for h in chain]
+    if "https" in schemes and "http" in schemes[schemes.index("https") + 1:]:
+        add(ReasonCode.DECEPTIVE_URL_STRUCTURE, 15, 0.66, "Redirect chain downgrades from HTTPS to HTTP.", "redirect:scheme_downgrade")
     return sum(h[1] for h in hits), hits, findings

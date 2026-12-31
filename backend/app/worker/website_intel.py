@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 RULESET_VERSION = "website-intel-1.0.0"
 MAX_HTML = 256 * 1024
@@ -201,6 +201,18 @@ SENSITIVE_TEXT_RE = re.compile(r"\b(?:pin|mpin|cvv|cvc|card number|otp|one[- ]ti
 JS_REDIRECT_RE = re.compile(r"(?:window\.)?location(?:\.href)?\s*=\s*['\"]https?://|location\.(?:replace|assign)\(\s*['\"]https?://", re.I)
 JS_OBFUSCATE_RE = re.compile(r"(?:eval\s*\(|atob\s*\(|unescape\s*\(|fromCharCode\s*\(|document\.write\s*\()", re.I)
 HIDDEN_CRED_STYLE_RE = re.compile(r"(display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0)", re.I)
+LOGIN_CONTEXT_RE = re.compile(r"(?:\b(?:log\s*in|sign\s*in|password|username|account\s+control|mot\s+de\s+passe|page\s+de\s+connexion|se\s+connecter|iniciar\s+sesi[oó]n|contrase[nñ]a|accedi|passwort|anmelden|inloggen|wachtwoord|пароль|вход|ログイン|パスワード|密碼|密码|登录)\b)", re.I)
+ORG_TITLE_RE = re.compile(r"^\s*([A-Z][A-Za-z0-9&.'-]+(?:\s+[A-Z][A-Za-z0-9&.'-]+){0,2})\s+(?:Account|Login|Control|Portal|Webmail|Online|Customer|Sign)", re.I)
+FREE_HOST_SUFFIXES = ("pages.dev", "vercel.app", "netlify.app", "github.io", "weebly.com", "wixsite.com", "web.app", "workers.dev", "r2.dev", "blogspot.", "weeblysite.com")
+IDENTITY_PROVIDER_DOMAINS = ("okta.com", "auth0.com", "microsoftonline.com", "google.com", "duosecurity.com", "onelogin.com", "pingidentity.com")
+def _host_suspicion(host: str) -> tuple[int, list[str]]:
+    h = (host or "").lower(); score = 0; why = []
+    if any(h == d or h.endswith("." + d) or ("." + d) in h for d in FREE_HOST_SUFFIXES): score += 2; why.append("free_host")
+    labels = h.split("."); body = labels[:-1] if len(labels) > 2 else labels[:1]
+    if any(sum(ch.isdigit() for ch in l) >= 3 or (len(l) >= 16 and (sum(ch.isdigit() for ch in l) >= 2 or sum(ch in "aeiou" for ch in l) / len(l) < 0.2)) or re.fullmatch(r"[bcdfghjklmnpqrstvwxz]{6,}", l or "") for l in body): score += 2; why.append("opaque_host_label")
+    if "xn--" in h: score += 2; why.append("punycode")
+    if re.fullmatch(r"[0-9.]+", h): score += 2; why.append("ip_literal")
+    return score, why
 
 
 def _field_kind(inp: dict) -> str:
@@ -259,10 +271,11 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
     signals: list[str] = []
     forms_out: list[dict] = []
     all_cred_fields = 0; all_otp_fields = 0; hidden_cred_fields = 0; external_actions = 0
-    insecure_actions = 0; credential_action_risk = False
+    insecure_actions = 0; credential_action_risk = False; password_fields = 0; dangerous_actions = 0
+    doc_base = urljoin(base_url, p.base_href) if p.base_href else base_url
     for idx, form in enumerate(p.forms):
         raw_action = form.get("action", "")
-        action = urljoin(base_url, raw_action) if raw_action else (final_url or url)
+        action = urljoin(doc_base, raw_action) if raw_action else (final_url or url)
         action_host = host_of(action)
         action_reg = registrable_domain(action_host)
         input_rows = []
@@ -271,6 +284,7 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
             kind = _field_kind(inp)
             if kind == "credential":
                 cred_n += 1
+                if inp.get("type") == "password": password_fields += 1
                 if HIDDEN_CRED_STYLE_RE.search(inp.get("style", "")) or (inp.get("hidden") and inp.get("type") == "password"):
                     hidden_cred_fields += 1
             elif kind == "otp":
@@ -281,17 +295,21 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         external = bool(action_host and action_host != page_host and not trusted_psp)
         cross_reg = bool(action_reg and page_reg and action_reg != page_reg and not trusted_psp)
         insecure = action.lower().startswith("http://")
+        action_scheme = (urlsplit(action).scheme or "").lower()
+        dangerous_scheme = action_scheme in {"mailto", "data", "javascript", "blob", "file"}
         if external:
             external_actions += 1
         if insecure:
             insecure_actions += 1
-        if (cred_n or otp_n) and (external or insecure or cross_reg):
+        if dangerous_scheme:
+            dangerous_actions += 1
+        if (cred_n or otp_n) and (external or insecure or cross_reg or dangerous_scheme):
             credential_action_risk = True
         all_cred_fields += cred_n; all_otp_fields += otp_n
         forms_out.append({"index": idx, "action": action[:500], "action_host": action_host,
                           "action_registrable_domain": action_reg, "method": form.get("method", "get"),
                           "external_host": external, "cross_registrable_domain": cross_reg,
-                          "insecure_http": insecure, "input_count": len(form["inputs"]),
+                          "insecure_http": insecure, "action_scheme": action_scheme, "dangerous_action_scheme": dangerous_scheme, "input_count": len(form["inputs"]),
                           "credential_fields": cred_n, "otp_fields": otp_n, "inputs": input_rows[:40]})
     site_name = p.meta.get("og:site_name", "") or p.meta.get("application-name", "")
     title_hay = _fold(" ".join([title, site_name]))
@@ -344,37 +362,50 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         refresh_url = urljoin(base_url, m.group(1))
     refresh_external = bool(refresh_url and host_of(refresh_url) and host_of(refresh_url) != page_host)
     inline_code = "\n".join(s.get("code", "") for s in p.scripts if not s.get("src"))
-    js_targets = re.findall(r"location(?:\.href)?\s*=\s*['\"](https?://[^'\"]+)|location\.(?:replace|assign)\(\s*['\"](https?://[^'\"]+)", inline_code, re.I)
+    inline_decoded = re.sub(r"\\x([0-9a-fA-F]{2})", lambda m: chr(int(m.group(1), 16)), inline_code)
+    inline_decoded = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), inline_decoded)
+    js_targets = re.findall(r"(?:location(?:\.href)?|top\.location|document\.location)\s*=\s*['\"]((?:https?:)?//[^'\"]+)|location\.(?:replace|assign)\(\s*['\"]((?:https?:)?//[^'\"]+)", inline_decoded, re.I)
     js_redirect = any(host_of(a or b) not in ("", page_host) for a, b in js_targets[:20])
     js_obfuscated = bool(re.search(r"eval\s*\([^)]*(?:fromCharCode|unescape|atob)|fromCharCode\s*\((?:\s*\d+\s*,){20,}|atob\s*\(\s*['\"][A-Za-z0-9+/=]{80,}", inline_code, re.I))
+    js_obfuscated_redirect = bool(re.search(r"(?:location(?:\.href)?|window\.open|location\.(?:replace|assign))\s*[=(]\s*(?:atob|unescape|decodeURIComponent|String\.fromCharCode|eval)\b|(?:atob|unescape|decodeURIComponent|String\.fromCharCode)\s*\([^)]{16,}\)[^;]{0,120}(?:location|window\.open)", inline_code, re.I)) or (inline_decoded != inline_code and js_redirect)
     base_external = bool(p.base_href and host_of(urljoin(final_url or url, p.base_href)) not in ("", page_host))
     official_any = any(host_matches_domains(page_host, set(i["domains"])) for i in BRANDS.values())
     cred_text = bool(CRED_TEXT_RE.search(visible[:6000]))
     otp_text = bool(OTP_TEXT_RE.search(visible[:6000]))
     sensitive_text = bool(SENSITIVE_TEXT_RE.search(visible[:6000]))
     total_form_inputs = sum(len(f["inputs"]) for f in p.forms)
+    login_context = bool(LOGIN_CONTEXT_RE.search(_fold(title + " " + visible[:6000])))
+    host_susp_score, host_susp_reasons = _host_suspicion(page_host)
+    title_org_mismatch = False
+    mm = ORG_TITLE_RE.match(title.strip())
+    if mm:
+        org_terms = [w for w in re.findall(r"[a-z0-9]{4,}", mm.group(1).casefold()) if w not in {"account", "login", "control", "portal", "online", "customer", "sign"}]
+        host_blob = host_path.replace("-", "").replace("_", "").replace(".", "")
+        title_org_mismatch = bool(org_terms and not any(t in host_blob for t in org_terms) and not any(host_matches_domains(page_host, {d}) for d in IDENTITY_PROVIDER_DOMAINS))
+    brandless_cred_context = bool(all_cred_fields and password_fields and not official_any and not brand_mismatch and login_context and (
+        host_susp_score >= 2 or title_org_mismatch))
     cred_harvest = bool(all_cred_fields and (
-        credential_action_risk or hidden_cred_fields or brand_mismatch or
+        credential_action_risk or hidden_cred_fields or brand_mismatch or brandless_cred_context or
         (not official_any and cred_text and sensitive_text)))
     otp_harvest = bool(all_otp_fields and (
         credential_action_risk or hidden_cred_fields or brand_mismatch or (not official_any and otp_text)))
     if cred_harvest:
         signals.append("credential_harvesting")
         why = (f"Credential-collection form on {page_host or 'unknown host'}: credential fields={all_cred_fields}, "
-               f"OTP fields={all_otp_fields}, risky action={credential_action_risk}, hidden fields={hidden_cred_fields}.")
+               f"OTP fields={all_otp_fields}, risky action={credential_action_risk}, hidden fields={hidden_cred_fields}, brandless_context={brandless_cred_context}, host_suspicion={host_susp_reasons}.")
         findings.append(_finding("website_credential_harvesting", 0.86 if credential_action_risk or brand_mismatch else 0.72,
                                  "website:credential_form", why, "high" if credential_action_risk or brand_mismatch else "suspicious"))
     if otp_harvest:
         signals.append("otp_harvesting")
         findings.append(_finding("website_otp_harvesting", 0.84 if credential_action_risk or brand_mismatch else 0.70,
                                  "website:otp_form", f"Page on {page_host or 'unknown host'} collects OTP/verification-code fields ({all_otp_fields}); action risk={credential_action_risk}, brand mismatch={bool(brand_mismatch)}."))
-    risky_forms = [f for f in forms_out if f["cross_registrable_domain"] or (f["external_host"] and (f["credential_fields"] or f["otp_fields"]))]
+    risky_forms = [f for f in forms_out if f["cross_registrable_domain"] or (f["external_host"] and (f["credential_fields"] or f["otp_fields"])) or (f.get("dangerous_action_scheme") and (f["credential_fields"] or f["otp_fields"]))]
     if risky_forms:
         f = risky_forms[0]
         signals.append("form_action_submission_host")
         sensitive_form = bool(f["credential_fields"] or f["otp_fields"])
-        findings.append(_finding("website_form_action_mismatch", 0.86 if (f["cross_registrable_domain"] and sensitive_form) else (0.68 if f["cross_registrable_domain"] else 0.72),
-                                 f"website:form:{f['index']}:action", f"Form on {page_host or 'unknown host'} submits to external host {f['action_host'] or 'unknown'} (registered domain {f['action_registrable_domain'] or 'unknown'}); cross-registrable-domain={f['cross_registrable_domain']}, insecure_http={f['insecure_http']}, credential_fields={f['credential_fields']}, otp_fields={f['otp_fields']}."))
+        findings.append(_finding("website_form_action_mismatch", 0.86 if ((f["cross_registrable_domain"] or f.get("dangerous_action_scheme")) and sensitive_form) else (0.68 if f["cross_registrable_domain"] else 0.72),
+                                 f"website:form:{f['index']}:action", f"Form on {page_host or 'unknown host'} submits to external host {f['action_host'] or 'unknown'} (registered domain {f['action_registrable_domain'] or 'unknown'}); scheme={f.get('action_scheme') or 'http'}, cross-registrable-domain={f['cross_registrable_domain']}, insecure_http={f['insecure_http']}, credential_fields={f['credential_fields']}, otp_fields={f['otp_fields']}."))
     for c in brand_mismatch[:3]:
         signals.append("brand_identity_mismatch")
         findings.append(_finding("website_brand_identity_mismatch", 0.82, f"website:brand:{c['brand']}",
@@ -389,6 +420,14 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
     lure_text = _fold(visible[:8000])
     lure_hits = sorted({m.group(0) for m in LURE_TEXT_RE.finditer(lure_text)})
     strong_lure = bool(STRONG_LURE_RE.search(lure_text))
+    nested_links = []
+    for _txt, _href in p.anchors[:500]:
+        if not _href or _href.startswith("#"): continue
+        _q = urlsplit(urljoin(base_url, _href)).query or ""
+        if _q and re.search(r"https?://", unquote(unquote(_q)), re.I):
+            nested_links.append(_q[:80])
+    double_encoded_links = [q for q in nested_links if re.search(r"%25(?:2f|3a)", q, re.I)]
+    refresh_script = bool(refresh_url and re.match(r"(?:javascript|data):", refresh_url, re.I))
     if lure_hits:
         behaviors.append("lure_language:" + lure_hits[0][:40])
     if refresh_external:
@@ -397,13 +436,21 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         behaviors.append("inline_js_redirect")
     if js_obfuscated:
         behaviors.append("inline_js_obfuscated")
+    if js_obfuscated_redirect:
+        behaviors.append("inline_js_obfuscated_redirect")
+    if nested_links:
+        behaviors.append("nested_redirect_link")
+    if double_encoded_links:
+        behaviors.append("double_encoded_nested_link")
+    if refresh_script:
+        behaviors.append("meta_refresh_script_scheme")
     if base_external:
         behaviors.append("external_base_href")
     if hidden_cred_fields:
         behaviors.append("hidden_credential_fields")
     if behaviors:
         signals.append("structure_behavior_anomaly")
-        urgent_behavior = refresh_external or hidden_cred_fields or strong_lure or (js_obfuscated and not (suspicious_scripts or suspicious_iframes))
+        urgent_behavior = refresh_external or refresh_script or hidden_cred_fields or strong_lure or bool(double_encoded_links) or js_obfuscated_redirect or (js_obfuscated and not (suspicious_scripts or suspicious_iframes))
         findings.append(_finding("website_structure_behavior_anomaly", 0.72 if urgent_behavior else 0.55,
                                  "website:behavior:" + behaviors[0], "Suspicious page behavior indicators: " + ", ".join(behaviors) + "."))
     downloads = [href for _txt, href in p.anchors if re.search(r"\.(?:exe|apk|msi|scr|bat|cmd|zip|js)(?:[?#]|$)", href, re.I)][:20]
@@ -473,6 +520,8 @@ def analyze_website(url: str, final_url: str, html_text: str, redirect_chain: li
         "payment": {"cues": pay_cues, "links": pay_links[:8], "crypto_address": bool(crypto_addr)},
         "behaviors": {"meta_refresh": meta_refresh, "refresh_external": refresh_external,
                       "js_redirect": js_redirect, "js_obfuscated": js_obfuscated, "base_external": base_external,
+                      "js_obfuscated_redirect": js_obfuscated_redirect, "nested_redirect_link": bool(nested_links),
+                      "double_encoded_link": bool(double_encoded_links), "refresh_script_scheme": refresh_script,
                       "indicators": behaviors},
         "redirects": {"hops": len(chain), "hosts": chain_hosts, "registrable_change": redirect_reg_change,
                       "used_http": redirect_http, "punycode": redirect_puny, "suspicious": redirect_suspicious},
