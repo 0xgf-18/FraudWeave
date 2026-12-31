@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from app.domain.checks import CheckRequest, CheckKind
+from app.domain.checks import CheckKind, CheckRequest
 from app.domain.decisions import RiskBand
 from app.services.risk_core import evaluate_risk_core
 
@@ -23,10 +23,14 @@ def test_word_boundaries_and_negated_safety_context():
 
 
 def test_actual_otp_theft_control_stays_detected():
-    r = _band("Aap ka account band ho jayega, foran OTP 918273 is number par bhejein warna block kar diya jayega.")
+    r = _band(
+        "Aap ka account band ho jayega, foran OTP 918273 is number par bhejein warna block kar diya jayega."
+    )
     assert r.risk_band in {RiskBand.SUSPICIOUS, RiskBand.HIGH}
 
 
 def test_original_lock_digest_preserved():
     lock = json.loads((ROOT / "corpus" / "locked_eval.sha256.json").read_text(encoding="utf-8"))
-    assert lock["locked_digest"] == "68b9918390202a870b5650494863e8563071f28d371df05612573c6142d0f07e"
+    assert (
+        lock["locked_digest"] == "68b9918390202a870b5650494863e8563071f28d371df05612573c6142d0f07e"
+    )

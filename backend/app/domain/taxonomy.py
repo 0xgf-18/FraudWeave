@@ -1,6 +1,9 @@
 """Application-specific threat taxonomy, independent of dataset labels."""
+
 from __future__ import annotations
+
 from enum import StrEnum
+
 from pydantic import BaseModel, ConfigDict, Field
 
 CLASSIFIER_VERSION = "threat-taxonomy-1.0.0"

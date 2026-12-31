@@ -17,8 +17,14 @@ MESSAGES = [
     ("فوری اپنا او ٹی پی شیئر کریں ورنہ اکاؤنٹ بلاک ہو جائے گا", True),
     ("Send your card number and CVV immediately to unblock account", True),
     ("Official team: urgent KYC update, share code and install this app now", True),
-    ("Your bank account requires verification. Please contact customer support using the official number on your card.", False),
-    ("Transaction alert: Rs. 2,500 debited. Do not share your OTP with anyone. No action required.", False),
+    (
+        "Your bank account requires verification. Please contact customer support using the official number on your card.",
+        False,
+    ),
+    (
+        "Transaction alert: Rs. 2,500 debited. Do not share your OTP with anyone. No action required.",
+        False,
+    ),
     ("Your monthly account statement is ready in the official app.", False),
     ("آپ کے اکاؤنٹ سے 2500 روپے کٹ گئے ہیں۔ اپنا او ٹی پی کبھی شیئر نہ کریں۔", False),
     ("Your OTP is 482913 for login. Do not share it with anyone.", False),
@@ -45,8 +51,16 @@ def metrics(rows: list[tuple[str, bool]]) -> dict[str, float | int]:
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     fpr = fp / (fp + tn) if fp + tn else 0.0
-    return {"total": len(rows), "tp": tp, "fn": fn, "fp": fp, "tn": tn,
-            "precision": round(precision, 4), "recall": round(recall, 4), "fpr": round(fpr, 4)}
+    return {
+        "total": len(rows),
+        "tp": tp,
+        "fn": fn,
+        "fp": fp,
+        "tn": tn,
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "fpr": round(fpr, 4),
+    }
 
 
 def main() -> int:
@@ -58,7 +72,11 @@ def main() -> int:
     for url, expected in URLS:
         rec = evaluate_risk_core(CheckRequest(kind=CheckKind.LINK, url=url))
         url_rows.append((rec.risk_band in {RiskBand.SUSPICIOUS, RiskBand.HIGH}, expected))
-    report = {"message": metrics(msg_rows), "url": metrics(url_rows), "dataset": "curated_phase1_fixture"}
+    report = {
+        "message": metrics(msg_rows),
+        "url": metrics(url_rows),
+        "dataset": "curated_phase1_fixture",
+    }
     print(json.dumps(report, indent=2))
     return 0 if report["message"]["fpr"] == 0 and report["url"]["precision"] == 1 else 1
 

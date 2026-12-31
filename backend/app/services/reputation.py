@@ -44,7 +44,9 @@ class DictReputationAdapter:
 class CachedReputationAdapter:
     name = "cached"
 
-    def __init__(self, inner: DomainReputationAdapter, ttl_seconds: float = 600.0, clock=time.monotonic) -> None:
+    def __init__(
+        self, inner: DomainReputationAdapter, ttl_seconds: float = 600.0, clock=time.monotonic
+    ) -> None:
         self._inner = inner
         self._ttl = ttl_seconds
         self._clock = clock
@@ -62,7 +64,9 @@ class CachedReputationAdapter:
         return verdict
 
 
-def apply_reputation(host: str, adapter: DomainReputationAdapter | None) -> tuple[int, Finding | None, str | None]:
+def apply_reputation(
+    host: str, adapter: DomainReputationAdapter | None
+) -> tuple[int, Finding | None, str | None]:
     if adapter is None or not host:
         return 0, None, None
     verdict = adapter.lookup(host)
@@ -70,9 +74,13 @@ def apply_reputation(host: str, adapter: DomainReputationAdapter | None) -> tupl
         return 0, None, None
     detail = verdict.reason or "listed by reputation provider"
     finding = Finding(
-        code=ReasonCode.DOMAIN_REPUTATION_MATCH, layer="domain_reputation",
-        severity="suspicious", confidence=0.85, evidence_ref=f"reputation:{verdict.provider}:{host}",
+        code=ReasonCode.DOMAIN_REPUTATION_MATCH,
+        layer="domain_reputation",
+        severity="suspicious",
+        confidence=0.85,
+        evidence_ref=f"reputation:{verdict.provider}:{host}",
         explanation=f"Domain listed by {verdict.provider}: {detail}",
-        provenance=verdict.provenance, rule_version=getattr(adapter, "name", "adapter"),
+        provenance=verdict.provenance,
+        rule_version=getattr(adapter, "name", "adapter"),
     )
     return 30, finding, detail

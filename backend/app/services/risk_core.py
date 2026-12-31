@@ -14,12 +14,10 @@ from app.domain.decisions import (
     ReasonCode,
     RiskBand,
 )
-from app.services.message_intel import analyze_message
-from app.services.threat_taxonomy import classify_decision
-from app.services.reputation import DomainReputationAdapter, apply_reputation
-from app.services.url_intel import analyze_url
 from app.security.identifiers import HmacIdentifierService, IdentifierKind
 from app.services.blocklist import BlocklistStore
+from app.services.message_intel import analyze_message
+from app.services.reputation import DomainReputationAdapter, apply_reputation
 from app.services.risk_fastpath import (
     MODEL_VERSION,
     POLICY_VERSION,
@@ -28,6 +26,8 @@ from app.services.risk_fastpath import (
     score_components,
 )
 from app.services.text_normalizer import strip_safe_context, variants
+from app.services.threat_taxonomy import classify_decision
+from app.services.url_intel import analyze_url
 from app.services.url_normalizer import extract_urls, normalize_url_for_matching
 
 RULESET_VERSION = "rules-core-0.3.0"
@@ -183,7 +183,9 @@ def evaluate_risk_core(
                 continue
             weights[code] = max(weights.get(code, 0), weight)
         findings.extend(f for f in message_intel.findings if f.code.value not in suppressed_codes)
-    url_target = payload if request.kind.value == "link" else next(iter(extract_urls(payload)), None)
+    url_target = (
+        payload if request.kind.value == "link" else next(iter(extract_urls(payload)), None)
+    )
     url_extra_reasons: list[Reason] = []
     extra_score = 0
     if url_target:
@@ -196,7 +198,9 @@ def evaluate_risk_core(
         if rep_finding is not None:
             extra_score += rep_weight
             findings.append(rep_finding)
-            url_extra_reasons.append(Reason(code=rep_finding.code, evidence_ref=rep_finding.evidence_ref))
+            url_extra_reasons.append(
+                Reason(code=rep_finding.code, evidence_ref=rep_finding.evidence_ref)
+            )
     score = sum(weights.values()) + url_score + extra_score
     reasons = (
         [Reason(code=code, evidence_ref="text:rule") for code in weights]
@@ -250,7 +254,9 @@ def evaluate_risk_core(
             model_version=MODEL_VERSION,
             policy_version=POLICY_VERSION,
         )
-        return record.model_copy(update={"threat_classifications": classify_decision(record, text=payload)})
+        return record.model_copy(
+            update={"threat_classifications": classify_decision(record, text=payload)}
+        )
     if score >= _HIGH:
         band, step = (
             RiskBand.HIGH,
@@ -279,4 +285,6 @@ def evaluate_risk_core(
         model_version=MODEL_VERSION,
         policy_version=POLICY_VERSION,
     )
-    return record.model_copy(update={"threat_classifications": classify_decision(record, text=payload)})
+    return record.model_copy(
+        update={"threat_classifications": classify_decision(record, text=payload)}
+    )

@@ -22,6 +22,13 @@ from app.db.models import AuditEvent, EvidenceItem, ImageAnalysisRun
 from app.services.audit_chain import append_audit_event, verify_audit_chain
 from app.services.auth import AuthContext
 from app.services.evidence_signing import EvidenceSigner
+from app.services.evidence_vault import (
+    ALLOWED_MEDIA_TYPES,
+    build_export_bundle,
+    run_isolated_worker,
+    safe_filename,
+    vault_dir,
+)
 from app.services.image_analysis import (
     RULESET_VERSION,
     build_findings,
@@ -31,15 +38,7 @@ from app.services.image_analysis import (
 )
 from app.services.payment_verification import (
     PaymentClaim,
-    normalize_provider_response,
     verify_payment_claim,
-)
-from app.services.evidence_vault import (
-    ALLOWED_MEDIA_TYPES,
-    build_export_bundle,
-    run_isolated_worker,
-    safe_filename,
-    vault_dir,
 )
 from app.services.security_center import (
     EVIDENCE_ANALYZED,
@@ -115,12 +114,21 @@ class PaymentClaimRequest(BaseModel):
 
 def _analysis_read(run: ImageAnalysisRun) -> ImageAnalysisRead:
     return ImageAnalysisRead(
-        id=str(run.id), evidence_id=str(run.evidence_id), status=run.status,
-        error=run.error, ruleset_version=run.ruleset_version, metadata=run.metadata_json,
-        ocr=run.ocr, forensics=run.forensics, ai_detection=run.ai_detection,
-        payment_verification=run.payment_verification, findings=run.findings,
-        summary=run.summary, derived_artifact_ids=run.derived_artifact_ids,
-        processing_ms=run.processing_ms, created_at=run.created_at,
+        id=str(run.id),
+        evidence_id=str(run.evidence_id),
+        status=run.status,
+        error=run.error,
+        ruleset_version=run.ruleset_version,
+        metadata=run.metadata_json,
+        ocr=run.ocr,
+        forensics=run.forensics,
+        ai_detection=run.ai_detection,
+        payment_verification=run.payment_verification,
+        findings=run.findings,
+        summary=run.summary,
+        derived_artifact_ids=run.derived_artifact_ids,
+        processing_ms=run.processing_ms,
+        created_at=run.created_at,
         completed_at=run.completed_at,
     )
 
@@ -176,7 +184,9 @@ def _artifact_headers(
     orig_sha = (request.headers.get("X-Evidence-Original-Sha256") or default_sha).strip().lower()
     if len(orig_sha) != 64 or any(ch not in "0123456789abcdef" for ch in orig_sha):
         raise AppError("invalid_artifact_metadata", "Invalid original SHA-256", 422)
-    orig_media = (request.headers.get("X-Evidence-Original-Media-Type") or default_media).strip().lower()
+    orig_media = (
+        (request.headers.get("X-Evidence-Original-Media-Type") or default_media).strip().lower()
+    )
     if not orig_media or len(orig_media) > 64:
         raise AppError("invalid_artifact_metadata", "Invalid original media type", 422)
     raw_size = request.headers.get("X-Evidence-Original-Size-Bytes")
@@ -187,7 +197,9 @@ def _artifact_headers(
     if orig_size < 0 or orig_size > settings_evidence_hard_cap():
         raise AppError("invalid_artifact_metadata", "Invalid original size", 422)
     normalization = (request.headers.get("X-Evidence-Normalization") or "").strip().lower() or None
-    if normalization is not None and (len(normalization) > 64 or not normalization.replace("_", "").replace("-", "").isalnum()):
+    if normalization is not None and (
+        len(normalization) > 64 or not normalization.replace("_", "").replace("-", "").isalnum()
+    ):
         raise AppError("invalid_artifact_metadata", "Invalid normalization tag", 422)
     return role, orig_sha, orig_media, orig_size, normalization
 
@@ -247,7 +259,9 @@ async def upload_evidence(
             try:
                 parent_uuid = UUID(raw_parent)
             except ValueError as exc:
-                raise AppError("invalid_artifact_metadata", "Invalid parent artifact id", 422) from exc
+                raise AppError(
+                    "invalid_artifact_metadata", "Invalid parent artifact id", 422
+                ) from exc
             parent = await db.scalar(
                 select(EvidenceItem).where(
                     EvidenceItem.id == parent_uuid, EvidenceItem.device_id == ctx.device_id
@@ -270,17 +284,32 @@ async def upload_evidence(
             "uploaded_at": uploaded_at.isoformat(),
         }
         transformation = (
-            {"headers": {"role": role, "original_sha256": orig_sha,
-                         "original_media_type": orig_media, "original_size_bytes": orig_size,
-                         "normalization": normalization}}
-            if role == "derived" else None
+            {
+                "headers": {
+                    "role": role,
+                    "original_sha256": orig_sha,
+                    "original_media_type": orig_media,
+                    "original_size_bytes": orig_size,
+                    "normalization": normalization,
+                }
+            }
+            if role == "derived"
+            else None
         )
-        history = [{
-            "step": 1, "action": "device_upload", "at": uploaded_at.isoformat(),
-            "actor": f"device:{ctx.device_id}",
-            "detail": {"sha256": hasher.hexdigest(), "size_bytes": size,
-                       "media_type": media_type, "parent_artifact_id": str(parent_id) if parent_id else None},
-        }]
+        history = [
+            {
+                "step": 1,
+                "action": "device_upload",
+                "at": uploaded_at.isoformat(),
+                "actor": f"device:{ctx.device_id}",
+                "detail": {
+                    "sha256": hasher.hexdigest(),
+                    "size_bytes": size,
+                    "media_type": media_type,
+                    "parent_artifact_id": str(parent_id) if parent_id else None,
+                },
+            }
+        ]
         item = EvidenceItem(
             id=new_id,
             device_id=ctx.device_id,
@@ -370,6 +399,7 @@ async def analyze_evidence(
     item.analyzed_at = datetime.now(UTC)
     from app.api.ecg import tenant_scope
     from app.services.ecg_ingest import ingest_evidence_analysis
+
     await ingest_evidence_analysis(db, tenant_scope(request, ctx.device_id), item)
     await append_audit_event(
         db,
@@ -427,17 +457,31 @@ async def analyze_image_evidence(
     normalized_tmp = tmp_dir / f"{run_id}.png"
     try:
         results = await run_image_pipeline(
-            path, item.media_type, normalized_out=normalized_tmp,
-            ocr_languages=opts.ocr_languages, include_ai_tiles=opts.include_ai_tiles,
+            path,
+            item.media_type,
+            normalized_out=normalized_tmp,
+            ocr_languages=opts.ocr_languages,
+            include_ai_tiles=opts.include_ai_tiles,
         )
         meta = results.get("metadata") or {}
-        if meta.get("sha256") not in (None, item.sha256) or meta.get("size_bytes") not in (None, item.size_bytes):
-            raise AppError("evidence_tampered", "Quarantine bytes changed before image analysis", 409)
+        if meta.get("sha256") not in (None, item.sha256) or meta.get("size_bytes") not in (
+            None,
+            item.size_bytes,
+        ):
+            raise AppError(
+                "evidence_tampered", "Quarantine bytes changed before image analysis", 409
+            )
         if results.get("failed"):
             raise AppError("image_analysis_failed", "Image could not be decoded safely", 422)
         derived_ids: list[str] = []
         derived = await register_normalized_artifact(
-            db, item, meta.get("normalized_copy") or {}, normalized_tmp, run_id, ctx.device_id, settings
+            db,
+            item,
+            meta.get("normalized_copy") or {},
+            normalized_tmp,
+            run_id,
+            ctx.device_id,
+            settings,
         )
         if derived is not None:
             derived_ids.append(str(derived.id))
@@ -446,25 +490,42 @@ async def analyze_image_evidence(
         findings = build_findings(str(run_id), results, completed_at.isoformat())
         summary = build_summary(results, findings)
         run = ImageAnalysisRun(
-            id=run_id, evidence_id=item.id, device_id=ctx.device_id, status="completed",
-            ruleset_version=RULESET_VERSION, metadata_json=results.get("metadata"),
-            ocr=results.get("ocr"), forensics=results.get("forensics"),
+            id=run_id,
+            evidence_id=item.id,
+            device_id=ctx.device_id,
+            status="completed",
+            ruleset_version=RULESET_VERSION,
+            metadata_json=results.get("metadata"),
+            ocr=results.get("ocr"),
+            forensics=results.get("forensics"),
             ai_detection=results.get("ai_detection"),
             payment_verification=results.get("payment_verification"),
-            findings=findings, summary=summary, derived_artifact_ids=derived_ids,
-            processing_ms=int((time.perf_counter() - started) * 1000), completed_at=completed_at,
+            findings=findings,
+            summary=summary,
+            derived_artifact_ids=derived_ids,
+            processing_ms=int((time.perf_counter() - started) * 1000),
+            completed_at=completed_at,
         )
         db.add(run)
         await append_audit_event(
-            db, actor_type="device", actor_id=str(ctx.device_id), action="image.analyzed",
+            db,
+            actor_type="device",
+            actor_id=str(ctx.device_id),
+            action="image.analyzed",
             resource=f"evidence:{item.id}",
-            payload={"run_id": str(run_id), "ruleset_version": RULESET_VERSION,
-                     "c2pa_status": (meta.get("c2pa") or {}).get("status"),
-                     "derived_artifact_ids": derived_ids,
-                     "payment_status": (results.get("payment_verification") or {}).get("status")},
+            payload={
+                "run_id": str(run_id),
+                "ruleset_version": RULESET_VERSION,
+                "c2pa_status": (meta.get("c2pa") or {}).get("status"),
+                "derived_artifact_ids": derived_ids,
+                "payment_status": (results.get("payment_verification") or {}).get("status"),
+            },
         )
         await record_security_event(
-            db, event_type=EVIDENCE_ANALYZED, severity="info", source="api",
+            db,
+            event_type=EVIDENCE_ANALYZED,
+            severity="info",
+            source="api",
             device_id=ctx.device_id,
             payload={"stage": "image", "run_id": str(run_id), "ruleset_version": RULESET_VERSION},
         )
@@ -483,9 +544,9 @@ async def get_image_analysis(
 ) -> ImageAnalysisRead:
     item = await _owned_item(db, ctx, evidence_id)
     run = await db.scalar(
-        select(ImageAnalysisRun).where(
-            ImageAnalysisRun.evidence_id == item.id, ImageAnalysisRun.device_id == ctx.device_id
-        ).order_by(ImageAnalysisRun.created_at.desc())
+        select(ImageAnalysisRun)
+        .where(ImageAnalysisRun.evidence_id == item.id, ImageAnalysisRun.device_id == ctx.device_id)
+        .order_by(ImageAnalysisRun.created_at.desc())
     )
     if run is None:
         raise AppError("not_found", "No image analysis exists for this evidence", 404)
@@ -499,11 +560,15 @@ async def get_evidence_artifacts(
     db: AsyncSession = Depends(get_db_session),
 ) -> EvidenceArtifactsRead:
     root = await _owned_item(db, ctx, evidence_id)
-    children = list(await db.scalars(
-        select(EvidenceItem).where(
-            EvidenceItem.device_id == ctx.device_id, EvidenceItem.parent_artifact_id == root.id
-        ).order_by(EvidenceItem.created_at.asc())
-    ))
+    children = list(
+        await db.scalars(
+            select(EvidenceItem)
+            .where(
+                EvidenceItem.device_id == ctx.device_id, EvidenceItem.parent_artifact_id == root.id
+            )
+            .order_by(EvidenceItem.created_at.asc())
+        )
+    )
     return EvidenceArtifactsRead(root=_to_read(root), artifacts=[_to_read(c) for c in children])
 
 
@@ -518,17 +583,27 @@ async def verify_evidence_payment(
     item = await _owned_item(db, ctx, evidence_id)
     claim = PaymentClaim(
         transaction_id=(payload.transaction_id or "")[:128] or None,
-        amount=(payload.amount or "")[:32] or None, currency=(payload.currency or "")[:8] or None,
-        sender=(payload.sender or "")[:160] or None, recipient=(payload.recipient or "")[:160] or None,
-        reference=(payload.reference or "")[:128] or None, provider=(payload.provider or "")[:64] or None,
+        amount=(payload.amount or "")[:32] or None,
+        currency=(payload.currency or "")[:8] or None,
+        sender=(payload.sender or "")[:160] or None,
+        recipient=(payload.recipient or "")[:160] or None,
+        reference=(payload.reference or "")[:128] or None,
+        provider=(payload.provider or "")[:64] or None,
     )
     adapter = getattr(request.app.state, "payment_adapter", None)
     result = (await verify_payment_claim(claim, adapter)).to_dict()
     await append_audit_event(
-        db, actor_type="device", actor_id=str(ctx.device_id), action="payment.verified",
+        db,
+        actor_type="device",
+        actor_id=str(ctx.device_id),
+        action="payment.verified",
         resource=f"evidence:{item.id}",
-        payload={"status": result["status"], "provider": result["provider"],
-                 "requires_authorized_provider": True, "screenshot_appearance_used": False},
+        payload={
+            "status": result["status"],
+            "provider": result["provider"],
+            "requires_authorized_provider": True,
+            "screenshot_appearance_used": False,
+        },
     )
     await db.commit()
     return result

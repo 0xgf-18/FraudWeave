@@ -1,7 +1,5 @@
 # FraudWeave
 
-![FraudWeave logo](website/assets/logo.svg)
-
 **Connect the Signals. Stop the Scam.**
 
 ## 1. Branding
@@ -35,19 +33,7 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 | APK SHA-256 | `23efc31b40c3b2274c571bd6b355e5ead45e57a3908d2197ec2e38b81ac395ef` |
 | Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
-## 5. Screenshots
-
-| Screen | Preview |
-|---|---|
-| Message check | ![Message check screen](website/assets/screenshots/message-check.webp) |
-| Link check | ![Link check screen](website/assets/screenshots/link-check.webp) |
-| Screenshot check | ![Screenshot caption check screen](website/assets/screenshots/screenshot-check.webp) |
-| Check history | ![Local history screen](website/assets/screenshots/history.webp) |
-| About the developer | ![About the developer screen](website/assets/screenshots/about-developer.webp) |
-| Urdu interface | ![Urdu interface screen](website/assets/screenshots/urdu-interface.webp) |
-| Install walkthrough | ![First launch walkthrough screen](website/assets/screenshots/install-walkthrough.webp) |
-
-## 6. Main Features
+## 5. Main Features
 
 - Three local checks: message, link, and screenshot caption.
 - Clear verdicts with the exact reasons behind them.
@@ -57,19 +43,19 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 - No account, no ads, no analytics, and no backend endpoint in the release APK.
 - Optional update check against GitHub Releases.
 
-## 7. Message Scanner
+## 6. Message Scanner
 
 Paste an SMS, WhatsApp message, or email into the message checker. The local rule engine scores warning signs in English, Roman Urdu, and Urdu, then lists the reasons it matched. This makes FraudWeave useful as an SMS scam checker that works without a network connection.
 
-## 8. Phishing Link Checker
+## 7. Phishing Link Checker
 
 Paste a URL into the link checker. It flags signals such as unencrypted `http`, hidden userinfo in the address, raw IP-address hosts, punycode lookalike domains, and shortened links. It is a local phishing link checker: it inspects the URL's structure rather than fetching a live reputation score.
 
-## 9. Screenshot Caption Checking
+## 8. Screenshot Caption Checking
 
 Choose a PNG or JPEG image up to 5 MB, then type the visible text from the screenshot. FraudWeave scores that caption locally. If no caption is entered, the result is Inconclusive instead of a false "safe".
 
-## 10. Risk Explanations & Verdicts
+## 9. Risk Explanations & Verdicts
 
 | Verdict | Score |
 |---|---|
@@ -80,19 +66,19 @@ Choose a PNG or JPEG image up to 5 MB, then type the visible text from the scree
 
 Each result shows the matched warning signs and a suggested next step. A provisional status is used by the self-hosted backend when a result still awaits deeper analysis. No verdict proves that something is safe or guarantees safety.
 
-## 11. Local Check History
+## 10. Local Check History
 
 Recent checks stay in the app's private database on your phone. You can review or clear them in the app. History is not synced to a server.
 
-## 12. Complaint Evidence Export
+## 11. Complaint Evidence Export
 
 Export builds a plain-text summary of the check you are viewing and opens Android's system share sheet. Nothing is sent until you choose a destination and confirm.
 
-## 13. English & Urdu
+## 12. English & Urdu
 
 The interface supports English and Urdu, with right-to-left layout for Urdu. Message checks score text in English, Roman Urdu, and Urdu.
 
-## 14. Privacy & Offline Operation
+## 13. Privacy & Offline Operation
 
 - Checks run on the device; message and link input is not uploaded.
 - Screenshot files and their SHA-256 stay in the app's private storage.
@@ -100,7 +86,7 @@ The interface supports English and Urdu, with right-to-left layout for Urdu. Mes
 - The release APK has no backend endpoint configured and contacts no FraudWeave server for detection.
 - The only network request is the optional update check to `api.github.com` when you tap it in About → App updates. GitHub may see your IP address as part of that request.
 
-## 15. Installation
+## 14. Installation
 
 1. Download `FraudWeave-0.2.4.apk` from the release link in section 4.
 2. Open the file. When Android asks, allow installation from that source.
@@ -113,11 +99,11 @@ certutil -hashfile FraudWeave-0.2.4.apk SHA256
 
 Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.
 
-## 16. Supported Android Versions
+## 15. Supported Android Versions
 
 Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`.
 
-## 17. Current Limitations
+## 16. Current Limitations
 
 - The APK performs no OCR; you type the text shown in a screenshot.
 - No image forensics, image tampering analysis, or AI-generated image detection in the app.
@@ -126,7 +112,7 @@ Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`
 - Rule-based checks can miss new scam wording; the rule sets and evaluation sets are small.
 - A Low or Inconclusive result is not proof of safety.
 
-## 18. About the Developer
+## 17. About the Developer
 
 > FraudWeave is developed by Fahad, known online as 0xGF18. It is an independently developed project focused on making digital fraud detection and prevention more accessible.
 
@@ -134,13 +120,13 @@ Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`
 - Repository: [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave)
 - Website: [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/)
 
-## 19. Technology Stack
+## 18. Technology Stack
 
 **Android app:** Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit, OkHttp, Coroutines, WorkManager, AndroidX.
 
 **Self-hosted backend:** FastAPI, Python 3.12, async SQLAlchemy, PostgreSQL, Redis, Docker Compose.
 
-## 20. Self-Hosted Backend Documentation
+## 19. Self-Hosted Backend Documentation
 
 The backend and its research features are **not included in the APK** and no public backend is deployed. Self-hosters can read:
 
@@ -149,13 +135,13 @@ The backend and its research features are **not included in the APK** and no pub
 - [Threat model](docs/threat-model.md)
 - [Privacy policy](docs/privacy-policy.md)
 
-## 21. Contributing & Support
+## 20. Contributing & Support
 
 - Report bugs and suggest improvements through [GitHub Issues](https://github.com/0xgf-18/FraudWeave/issues).
 - Report security concerns through GitHub Issues with minimal public detail, or ask for a private advisory channel in an issue without posting exploit details.
 - No email support channel is provided.
 - Raising Online fraud awareness starts with sharing clear, honest scam warning signs.
 
-## 22. License Status
+## 21. License Status
 
 The source code is public on GitHub, but no open-source license has been published yet. All rights reserved until a license is selected and added; redistribution rights are not granted at this time.

@@ -3,6 +3,7 @@
 Revision ID: 0006_evidence_artifact_schema
 Revises: 0005_security_center
 """
+
 from __future__ import annotations
 
 import sqlalchemy as sa

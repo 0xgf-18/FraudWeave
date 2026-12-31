@@ -22,11 +22,32 @@ MAX_DIMENSION = 12_000
 MAX_EXIF_TAGS = 64
 MAX_CHUNKS = 256
 EXIF_WHITELIST = {
-    "Make", "Model", "Software", "DateTime", "DateTimeOriginal", "DateTimeDigitized",
-    "CreateDate", "ModifyDate", "ProcessingSoftware", "HostComputer", "Orientation",
-    "XResolution", "YResolution", "ResolutionUnit", "ColorSpace", "ExifImageWidth",
-    "ExifImageHeight", "YCbCrPositioning", "ExposureTime", "FNumber", "ISOSpeedRatings",
-    "FocalLength", "LensModel", "UserComment", "ImageDescription", "SensitivityType",
+    "Make",
+    "Model",
+    "Software",
+    "DateTime",
+    "DateTimeOriginal",
+    "DateTimeDigitized",
+    "CreateDate",
+    "ModifyDate",
+    "ProcessingSoftware",
+    "HostComputer",
+    "Orientation",
+    "XResolution",
+    "YResolution",
+    "ResolutionUnit",
+    "ColorSpace",
+    "ExifImageWidth",
+    "ExifImageHeight",
+    "YCbCrPositioning",
+    "ExposureTime",
+    "FNumber",
+    "ISOSpeedRatings",
+    "FocalLength",
+    "LensModel",
+    "UserComment",
+    "ImageDescription",
+    "SensitivityType",
 }
 ALLOWED_MEDIA = {"image/png", "image/jpeg", "image/webp"}
 
@@ -59,10 +80,18 @@ def _png_structure(data: bytes) -> dict[str, Any]:
         if ctype == "IEND":
             seen_iend = True
             break
-    return {"valid": seen_iend, "reason": None if seen_iend else "png_missing_iend",
-            "width": width, "height": height, "bit_depth": bit_depth, "color_type": color_type,
-            "chunks": chunks, "chunk_count": len(chunks), "trailing_bytes": max(0, len(data) - pos),
-            "has_cabx": "caBX" in chunks}
+    return {
+        "valid": seen_iend,
+        "reason": None if seen_iend else "png_missing_iend",
+        "width": width,
+        "height": height,
+        "bit_depth": bit_depth,
+        "color_type": color_type,
+        "chunks": chunks,
+        "chunk_count": len(chunks),
+        "trailing_bytes": max(0, len(data) - pos),
+        "has_cabx": "caBX" in chunks,
+    }
 
 
 def _jpeg_structure(data: bytes) -> dict[str, Any]:
@@ -100,10 +129,19 @@ def _jpeg_structure(data: bytes) -> dict[str, Any]:
         pos += 2 + seg_len
     if not seen_eoi:
         seen_eoi = b"\xff\xd9" in data[-4:]
-    return {"valid": bool(seen_sof and seen_sos), "reason": None if (seen_sof and seen_sos) else "jpeg_missing_scan",
-            "width": width, "height": height, "markers": markers, "marker_count": len(markers),
-            "has_app11_jumbf": "FFEB" in markers, "has_app1_exif": "FFE1" in markers,
-            "has_eoi": seen_eoi}
+    return {
+        "valid": bool(seen_sof and seen_sos),
+        "reason": None if (seen_sof and seen_sos) else "jpeg_missing_scan",
+        "width": width,
+        "height": height,
+        "markers": markers,
+        "marker_count": len(markers),
+        "has_app11_jumbf": "FFEB" in markers,
+        "has_app1_exif": "FFE1" in markers,
+        "has_eoi": seen_eoi,
+    }
+
+
 def _extract_exif(img: Image.Image) -> dict[str, Any]:
     out: dict[str, Any] = {}
     try:
@@ -132,21 +170,33 @@ def _extract_exif(img: Image.Image) -> dict[str, Any]:
                             out[sub_name] = safe
             except Exception:
                 pass
-    return {"present": True, "tag_count": len(raw), "tags": out,
-            "software": out.get("Software") or out.get("ProcessingSoftware"),
-            "gps_present": 0x8825 in raw}
+    return {
+        "present": True,
+        "tag_count": len(raw),
+        "tags": out,
+        "software": out.get("Software") or out.get("ProcessingSoftware"),
+        "gps_present": 0x8825 in raw,
+    }
 
 
 def _c2pa_verify(path: Path, structure: dict[str, Any]) -> dict[str, Any]:
     present = bool(structure.get("has_cabx") or structure.get("has_app11_jumbf"))
     if not present:
-        return {"status": "missing", "reason": "no_c2pa_jumbf_marker_found",
-                "signature_verified": False, "manifest": None}
+        return {
+            "status": "missing",
+            "reason": "no_c2pa_jumbf_marker_found",
+            "signature_verified": False,
+            "manifest": None,
+        }
     try:
         import c2pa
     except Exception:
-        return {"status": "unsupported", "reason": "c2pa_library_unavailable",
-                "signature_verified": False, "manifest": None}
+        return {
+            "status": "unsupported",
+            "reason": "c2pa_library_unavailable",
+            "signature_verified": False,
+            "manifest": None,
+        }
     try:
         with c2pa.Reader(str(path)) as reader:
             raw_json = reader.json()
@@ -161,19 +211,36 @@ def _c2pa_verify(path: Path, structure: dict[str, Any]) -> dict[str, Any]:
         name = type(exc).__name__
         msg = str(exc)[:200]
         if "ManifestNotFound" in name:
-            return {"status": "inconclusive", "reason": "jumbf_present_but_manifest_not_parsed",
-                    "detail": msg, "signature_verified": False, "manifest": None}
+            return {
+                "status": "inconclusive",
+                "reason": "jumbf_present_but_manifest_not_parsed",
+                "detail": msg,
+                "signature_verified": False,
+                "manifest": None,
+            }
         if "Unsupported" in name or "unsupported" in msg.lower():
-            return {"status": "unsupported", "reason": "c2pa_format_unsupported",
-                    "detail": msg, "signature_verified": False, "manifest": None}
-        return {"status": "inconclusive", "reason": "c2pa_reader_error", "detail": msg,
-                "signature_verified": False, "manifest": None}
+            return {
+                "status": "unsupported",
+                "reason": "c2pa_format_unsupported",
+                "detail": msg,
+                "signature_verified": False,
+                "manifest": None,
+            }
+        return {
+            "status": "inconclusive",
+            "reason": "c2pa_reader_error",
+            "detail": msg,
+            "signature_verified": False,
+            "manifest": None,
+        }
     state_l = str(state or "").lower()
     errs = []
     if isinstance(results, dict):
-        for item in (results.get("validation_results") or {}).get("activeManifest", {}).get(
-            "failure", []
-        )[:10]:
+        for item in (
+            (results.get("validation_results") or {})
+            .get("activeManifest", {})
+            .get("failure", [])[:10]
+        ):
             errs.append(str(item)[:160])
     active = manifest_store.get("active_manifest") if isinstance(manifest_store, dict) else None
     manifests = manifest_store.get("manifests") if isinstance(manifest_store, dict) else {}
@@ -189,30 +256,60 @@ def _c2pa_verify(path: Path, structure: dict[str, Any]) -> dict[str, Any]:
         "validation_errors": errs,
     }
     if "invalid" in state_l or errs:
-        return {"status": "invalid", "reason": "c2pa_validation_failed",
-                "validation_state": _safe_text(state, 80), "signature_verified": False,
-                "manifest": summary}
+        return {
+            "status": "invalid",
+            "reason": "c2pa_validation_failed",
+            "validation_state": _safe_text(state, 80),
+            "signature_verified": False,
+            "manifest": summary,
+        }
     if valid or "valid" in state_l or "trusted" in state_l:
-        return {"status": "verified", "reason": "c2pa_signature_verified",
-                "validation_state": _safe_text(state, 80), "signature_verified": True,
-                "manifest": summary}
-    return {"status": "inconclusive", "reason": "c2pa_state_not_conclusive",
-            "validation_state": _safe_text(state, 80), "signature_verified": False,
-            "manifest": summary}
+        return {
+            "status": "verified",
+            "reason": "c2pa_signature_verified",
+            "validation_state": _safe_text(state, 80),
+            "signature_verified": True,
+            "manifest": summary,
+        }
+    return {
+        "status": "inconclusive",
+        "reason": "c2pa_state_not_conclusive",
+        "validation_state": _safe_text(state, 80),
+        "signature_verified": False,
+        "manifest": summary,
+    }
+
+
 def analyze_image(path: Path, declared_media_type: str | None = None) -> dict[str, Any]:
     if not path.is_file():
         return {"schema": "image-metadata-1", "valid": False, "reason": "file_missing"}
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
-    base: dict[str, Any] = {"schema": "image-metadata-1", "valid": False, "reason": None,
-                            "sha256": digest, "size_bytes": len(data),
-                            "declared_media_type": declared_media_type, "format": None,
-                            "width": None, "height": None, "mode": None, "frames": 1,
-                            "exif": {"present": False, "tags": {}}, "structure": {},
-                            "software": None, "editing_metadata": {}, "encoding": {},
-                            "c2pa": {"status": "missing", "reason": "not_checked",
-                                     "signature_verified": False, "manifest": None},
-                            "metadata_absence_is_not_fraud": True}
+    base: dict[str, Any] = {
+        "schema": "image-metadata-1",
+        "valid": False,
+        "reason": None,
+        "sha256": digest,
+        "size_bytes": len(data),
+        "declared_media_type": declared_media_type,
+        "format": None,
+        "width": None,
+        "height": None,
+        "mode": None,
+        "frames": 1,
+        "exif": {"present": False, "tags": {}},
+        "structure": {},
+        "software": None,
+        "editing_metadata": {},
+        "encoding": {},
+        "c2pa": {
+            "status": "missing",
+            "reason": "not_checked",
+            "signature_verified": False,
+            "manifest": None,
+        },
+        "metadata_absence_is_not_fraud": True,
+    }
     if len(data) > MAX_BYTES:
         base["reason"] = "file_too_large"
         return base
@@ -252,28 +349,42 @@ def analyze_image(path: Path, declared_media_type: str | None = None) -> dict[st
                 return base
             img.load()
             exif = _extract_exif(img)
-            info = {k: _safe_text(v, 120) for k, v in list(img.info.items())[:40]
-                    if isinstance(v, (str, int, float, tuple)) and k.lower() not in {"icc_profile", "exif"}}
-            base.update({
-                "valid": True, "format": fmt, "width": width, "height": height,
-                "mode": img.mode, "frames": frames, "exif": exif,
-                "software": exif["tags"].get("Software") or exif["tags"].get("ProcessingSoftware"),
-                "encoding": {
-                    "mode": img.mode, "bits": 8, "progressive": bool(img.info.get("progressive")),
-                    "icc_profile_present": bool(img.info.get("icc_profile")),
-                    "dpi": _safe_text(img.info.get("dpi"), 40),
-                    "safe_info_keys": sorted(info.keys())[:24],
-                },
-                "editing_metadata": {
-                    "software": exif["tags"].get("Software"),
-                    "processing_software": exif["tags"].get("ProcessingSoftware"),
-                    "host_computer": exif["tags"].get("HostComputer"),
-                    "has_editing_software_tag": any(
-                        k in exif["tags"] for k in ("Software", "ProcessingSoftware")
-                    ),
-                    "metadata_absence_is_not_fraud": not exif["present"],
-                },
-            })
+            info = {
+                k: _safe_text(v, 120)
+                for k, v in list(img.info.items())[:40]
+                if isinstance(v, (str, int, float, tuple))
+                and k.lower() not in {"icc_profile", "exif"}
+            }
+            base.update(
+                {
+                    "valid": True,
+                    "format": fmt,
+                    "width": width,
+                    "height": height,
+                    "mode": img.mode,
+                    "frames": frames,
+                    "exif": exif,
+                    "software": exif["tags"].get("Software")
+                    or exif["tags"].get("ProcessingSoftware"),
+                    "encoding": {
+                        "mode": img.mode,
+                        "bits": 8,
+                        "progressive": bool(img.info.get("progressive")),
+                        "icc_profile_present": bool(img.info.get("icc_profile")),
+                        "dpi": _safe_text(img.info.get("dpi"), 40),
+                        "safe_info_keys": sorted(info.keys())[:24],
+                    },
+                    "editing_metadata": {
+                        "software": exif["tags"].get("Software"),
+                        "processing_software": exif["tags"].get("ProcessingSoftware"),
+                        "host_computer": exif["tags"].get("HostComputer"),
+                        "has_editing_software_tag": any(
+                            k in exif["tags"] for k in ("Software", "ProcessingSoftware")
+                        ),
+                        "metadata_absence_is_not_fraud": not exif["present"],
+                    },
+                }
+            )
         base["c2pa"] = _c2pa_verify(path, structure)
     except (Image.DecompressionBombError, Image.DecompressionBombWarning):
         base["reason"] = "decompression_bomb"
@@ -290,8 +401,14 @@ def write_normalized_copy(path: Path, out_path: Path, max_side: int = 2048) -> d
             return {"written": False, "reason": "image_dimensions_exceed_limit"}
         fixed = ImageOps.exif_transpose(src).convert("RGB")
         scale = min(1.0, max_side / max(fixed.size))
-        out = fixed.resize((max(1, int(fixed.width * scale)), max(1, int(fixed.height * scale))),
-                           Image.Resampling.LANCZOS) if scale < 1.0 else fixed
+        out = (
+            fixed.resize(
+                (max(1, int(fixed.width * scale)), max(1, int(fixed.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+            if scale < 1.0
+            else fixed
+        )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         tmp = out_path.with_suffix(out_path.suffix + ".tmp")
         info = PngImagePlugin.PngInfo()
@@ -300,10 +417,18 @@ def write_normalized_copy(path: Path, out_path: Path, max_side: int = 2048) -> d
         out.save(tmp, format="PNG", optimize=True, pnginfo=info)
         tmp.replace(out_path)
         data = out_path.read_bytes()
-    return {"written": True, "path": str(out_path), "sha256": hashlib.sha256(data).hexdigest(),
-            "size_bytes": len(data), "width": out.width, "height": out.height,
-            "source_width": w, "source_height": h, "max_side": max_side,
-            "transformations": ["exif_orientation_transposed", "convert_rgb", "max_side_2048_png"]}
+    return {
+        "written": True,
+        "path": str(out_path),
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "size_bytes": len(data),
+        "width": out.width,
+        "height": out.height,
+        "source_width": w,
+        "source_height": h,
+        "max_side": max_side,
+        "transformations": ["exif_orientation_transposed", "convert_rgb", "max_side_2048_png"],
+    }
 
 
 def main(argv: list[str] | None = None) -> int:

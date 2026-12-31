@@ -31,7 +31,12 @@ def upgrade() -> None:
             nullable=True,
         ),
         sa.Column("subject_hash", sa.String(96), nullable=True),
-        sa.Column("payload", sa.JSON().with_variant(postgresql.JSONB(), "postgresql"), nullable=False, server_default="{}"),
+        sa.Column(
+            "payload",
+            sa.JSON().with_variant(postgresql.JSONB(), "postgresql"),
+            nullable=False,
+            server_default="{}",
+        ),
         sa.Column(
             "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
         ),
@@ -61,7 +66,12 @@ def upgrade() -> None:
             sa.ForeignKey("devices.id", ondelete="SET NULL"),
             nullable=True,
         ),
-        sa.Column("summary", sa.JSON().with_variant(postgresql.JSONB(), "postgresql"), nullable=False, server_default="{}"),
+        sa.Column(
+            "summary",
+            sa.JSON().with_variant(postgresql.JSONB(), "postgresql"),
+            nullable=False,
+            server_default="{}",
+        ),
         sa.Column("occurrence_count", sa.Integer(), nullable=False, server_default="1"),
         sa.Column("first_seen_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("last_seen_at", sa.DateTime(timezone=True), nullable=False),

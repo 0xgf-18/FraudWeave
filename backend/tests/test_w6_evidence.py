@@ -349,7 +349,10 @@ def test_phase0_artifact_provenance_backward_compatible(client: TestClient) -> N
     assert body["original_media_type"] == "image/webp"
     assert body["original_size_bytes"] == len(original)
     assert body["normalization"] == "jpeg_transcode_2048"
-    assert client.get(f"/api/v1/evidence/{body['id']}", headers=headers).json()["artifact_role"] == "derived"
+    assert (
+        client.get(f"/api/v1/evidence/{body['id']}", headers=headers).json()["artifact_role"]
+        == "derived"
+    )
 
     bad = client.post(
         "/api/v1/evidence",
@@ -365,7 +368,11 @@ def test_phase0_artifact_provenance_backward_compatible(client: TestClient) -> N
     assert bad.json()["error"]["code"] == "invalid_artifact_metadata"
     invalid_role = client.post(
         "/api/v1/evidence",
-        headers={**headers, "X-Evidence-Media-Type": "text/plain", "X-Evidence-Artifact-Role": "proxy"},
+        headers={
+            **headers,
+            "X-Evidence-Media-Type": "text/plain",
+            "X-Evidence-Artifact-Role": "proxy",
+        },
         content=b"x",
     )
     assert invalid_role.status_code == 422

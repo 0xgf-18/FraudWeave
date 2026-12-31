@@ -290,11 +290,17 @@ class ECGNode(Base):
     label: Mapped[str] = mapped_column(String(200), nullable=False)
     trust_level: Mapped[str] = mapped_column(String(24), nullable=False, default="system_derived")
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
-    metadata_json: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
+    metadata_json: Mapped[dict[str, object]] = mapped_column(
+        JSON_TYPE, nullable=False, default=dict
+    )
     first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
 
 
 class ECGEvidence(Base):
@@ -319,23 +325,41 @@ class ECGEvidence(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
     payload: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
 
 
 class ECGEdge(Base):
     __tablename__ = "ecg_edges"
     __table_args__ = (
-        UniqueConstraint("scope_key", "src_node_id", "dst_node_id", "edge_type", "evidence_id", "independence_group", name="uq_ecg_edge_fingerprint"),
+        UniqueConstraint(
+            "scope_key",
+            "src_node_id",
+            "dst_node_id",
+            "edge_type",
+            "evidence_id",
+            "independence_group",
+            name="uq_ecg_edge_fingerprint",
+        ),
         Index("ix_ecg_edges_scope_src", "scope_key", "src_node_id"),
         Index("ix_ecg_edges_scope_dst", "scope_key", "dst_node_id"),
         Index("ix_ecg_edges_scope_type", "scope_key", "edge_type", "observed_at"),
     )
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
     scope_key: Mapped[str] = mapped_column(String(80), nullable=False)
-    src_node_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("ecg_nodes.id", ondelete="CASCADE"), nullable=False)
-    dst_node_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("ecg_nodes.id", ondelete="CASCADE"), nullable=False)
-    evidence_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("ecg_evidence.id", ondelete="CASCADE"), nullable=False)
+    src_node_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("ecg_nodes.id", ondelete="CASCADE"), nullable=False
+    )
+    dst_node_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("ecg_nodes.id", ondelete="CASCADE"), nullable=False
+    )
+    evidence_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("ecg_evidence.id", ondelete="CASCADE"), nullable=False
+    )
     edge_type: Mapped[str] = mapped_column(String(48), nullable=False)
     evidence_ref: Mapped[str] = mapped_column(String(160), nullable=False)
     provenance: Mapped[str] = mapped_column(String(128), nullable=False)
@@ -349,7 +373,9 @@ class ECGEdge(Base):
     valid_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
     attributes: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
 
 
 class ECGSubmission(Base):
@@ -362,11 +388,17 @@ class ECGSubmission(Base):
     scope_key: Mapped[str] = mapped_column(String(80), nullable=False)
     report_kind: Mapped[str] = mapped_column(String(32), nullable=False, default="scam_report")
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="unverified")
-    indicators: Mapped[list[dict[str, object]]] = mapped_column(JSON_TYPE, nullable=False, default=list)
+    indicators: Mapped[list[dict[str, object]]] = mapped_column(
+        JSON_TYPE, nullable=False, default=list
+    )
     message_fingerprint: Mapped[str | None] = mapped_column(String(128))
-    payload_summary: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
+    payload_summary: Mapped[dict[str, object]] = mapped_column(
+        JSON_TYPE, nullable=False, default=dict
+    )
     verification_notes: Mapped[str | None] = mapped_column(String(300))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
     verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     verified_by: Mapped[str | None] = mapped_column(String(120))
 
@@ -392,8 +424,12 @@ class ECGCampaign(Base):
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
     version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     report_json: Mapped[dict[str, object]] = mapped_column(JSON_TYPE, nullable=False, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
 
 
 class ECGCampaignEvidence(Base):
@@ -403,7 +439,11 @@ class ECGCampaignEvidence(Base):
         Index("ix_ecg_campaign_evidence_campaign", "campaign_id"),
     )
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
-    campaign_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("ecg_campaigns.id", ondelete="CASCADE"), nullable=False)
-    evidence_id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), ForeignKey("ecg_evidence.id", ondelete="CASCADE"), nullable=False)
+    campaign_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("ecg_campaigns.id", ondelete="CASCADE"), nullable=False
+    )
+    evidence_id: Mapped[UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("ecg_evidence.id", ondelete="CASCADE"), nullable=False
+    )
     role: Mapped[str] = mapped_column(String(24), nullable=False, default="related")
     is_independent: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)

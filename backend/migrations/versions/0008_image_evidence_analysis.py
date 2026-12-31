@@ -25,7 +25,9 @@ def upgrade() -> None:
         sa.Column("processing_history", JSON_TYPE, nullable=True),
     ):
         op.add_column("evidence_items", column)
-    op.create_index("ix_evidence_items_parent_artifact_id", "evidence_items", ["parent_artifact_id"])
+    op.create_index(
+        "ix_evidence_items_parent_artifact_id", "evidence_items", ["parent_artifact_id"]
+    )
     op.create_table(
         "image_analysis_runs",
         sa.Column("id", sa.Uuid(), primary_key=True),
@@ -53,7 +55,9 @@ def upgrade() -> None:
         sa.Column("summary", JSON_TYPE, nullable=True),
         sa.Column("derived_artifact_ids", JSON_TYPE, nullable=True),
         sa.Column("processing_ms", sa.Integer(), nullable=False, server_default="0"),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
         sa.Column("completed_at", sa.DateTime(timezone=True), nullable=True),
         sa.CheckConstraint("status IN ('completed','failed')", name="ck_image_analysis_status"),
     )

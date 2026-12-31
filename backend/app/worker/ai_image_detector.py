@@ -40,6 +40,8 @@ MODEL_META = {
 }
 _SESSION: Any = None
 _SESSION_KEY: str | None = None
+
+
 def _models_root(models_dir: str | None) -> Path:
     if models_dir:
         return Path(models_dir)
@@ -69,16 +71,18 @@ def _session(models_dir: str | None) -> tuple[Any | None, str | None]:
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = 1
     opts.inter_op_num_threads = 1
-    session = ort.InferenceSession(str(path), sess_options=opts,
-                                   providers=["CPUExecutionProvider"])
+    session = ort.InferenceSession(str(path), sess_options=opts, providers=["CPUExecutionProvider"])
     _SESSION, _SESSION_KEY = session, key
     return session, None
+
 
 def _preprocess(img: Image.Image) -> np.ndarray:
     rgb = img.convert("RGB").resize((224, 224), Image.Resampling.BILINEAR)
     arr = np.asarray(rgb, dtype=np.float32) / 255.0
     arr = (arr - 0.5) / 0.5
     return np.ascontiguousarray(arr.transpose(2, 0, 1)[None, ...])
+
+
 def _predict_batch(session: Any, images: list[Image.Image]) -> list[float]:
     batch = np.concatenate([_preprocess(im) for im in images], axis=0)
     input_name = session.get_inputs()[0].name
@@ -90,14 +94,24 @@ def _predict_batch(session: Any, images: list[Image.Image]) -> list[float]:
         probs.append(float(soft[0]))
     return probs
 
-def analyze_ai_image(path: Path, models_dir: str | None = None, include_tiles: bool = True) -> dict[str, Any]:
+
+def analyze_ai_image(
+    path: Path, models_dir: str | None = None, include_tiles: bool = True
+) -> dict[str, Any]:
     started = time.perf_counter()
     result: dict[str, Any] = {
-        "schema": "ai-image-detection-1", "status": "unavailable", "available": False,
-        "ai_generated_probability": None, "classification": "not_available",
+        "schema": "ai-image-detection-1",
+        "status": "unavailable",
+        "available": False,
+        "ai_generated_probability": None,
+        "classification": "not_available",
         "thresholds": {"ai_generated": 0.65, "human": 0.35},
-        "model": MODEL_META, "runtime": None, "tiles": None,
-        "not_fraud_by_itself": True, "reason": None, "elapsed_ms": None,
+        "model": MODEL_META,
+        "runtime": None,
+        "tiles": None,
+        "not_fraud_by_itself": True,
+        "reason": None,
+        "elapsed_ms": None,
     }
     if not path.is_file() or path.stat().st_size > MAX_BYTES:
         result["reason"] = "file_missing_or_too_large"
@@ -115,13 +129,19 @@ def analyze_ai_image(path: Path, models_dir: str | None = None, include_tiles: b
         return result
     session, err = _session(models_dir)
     if session is None:
-        result["status"] = "unavailable" if err == "model_weights_not_installed" else "integrity_failed"
+        result["status"] = (
+            "unavailable" if err == "model_weights_not_installed" else "integrity_failed"
+        )
         result["reason"] = err
         return result
     try:
         import onnxruntime as ort
-        result["runtime"] = {"name": "onnxruntime", "version": ort.__version__,
-                             "provider": "CPUExecutionProvider"}
+
+        result["runtime"] = {
+            "name": "onnxruntime",
+            "version": ort.__version__,
+            "provider": "CPUExecutionProvider",
+        }
         images = [img]
         tiles_meta = []
         if include_tiles and img.width >= 96 and img.height >= 96:
@@ -133,20 +153,35 @@ def analyze_ai_image(path: Path, models_dir: str | None = None, include_tiles: b
                     tiles_meta.append({"grid": [gx, gy], "bbox": box})
         probs = _predict_batch(session, images)
         prob = probs[0]
-        result.update({
-            "status": "ok", "available": True,
-            "ai_generated_probability": round(prob, 6),
-            "classification": ("ai_generated_likely" if prob >= 0.65 else
-                               "human_or_non_ai_likely" if prob <= 0.35 else "inconclusive"),
-            "analysis_scope": "full_image_primary",
-        })
+        result.update(
+            {
+                "status": "ok",
+                "available": True,
+                "ai_generated_probability": round(prob, 6),
+                "classification": (
+                    "ai_generated_likely"
+                    if prob >= 0.65
+                    else "human_or_non_ai_likely"
+                    if prob <= 0.35
+                    else "inconclusive"
+                ),
+                "analysis_scope": "full_image_primary",
+            }
+        )
         if tiles_meta:
-            tile_rows = [{"grid": meta["grid"], "bbox": meta["bbox"],
-                          "ai_generated_probability": round(p, 6)}
-                         for meta, p in zip(tiles_meta, probs[1:], strict=True)]
+            tile_rows = [
+                {
+                    "grid": meta["grid"],
+                    "bbox": meta["bbox"],
+                    "ai_generated_probability": round(p, 6),
+                }
+                for meta, p in zip(tiles_meta, probs[1:], strict=True)
+            ]
             high = [t for t in tile_rows if t["ai_generated_probability"] >= 0.8]
             result["tiles"] = {
-                "enabled": True, "grid_shape": [3, 3], "predictions": tile_rows,
+                "enabled": True,
+                "grid_shape": [3, 3],
+                "predictions": tile_rows,
                 "high_ai_like_tiles": high,
                 "localized_ai_like_signal": bool(high and prob < 0.5),
                 "interpretation": (
@@ -161,6 +196,7 @@ def analyze_ai_image(path: Path, models_dir: str | None = None, include_tiles: b
     result["elapsed_ms"] = int((time.perf_counter() - started) * 1000)
     return result
 
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     no_tiles = "--no-tiles" in args
@@ -168,11 +204,18 @@ def main(argv: list[str] | None = None) -> int:
     if len(positional) not in (1, 2):
         print(json.dumps({"status": "error", "reason": "usage_path_models_dir"}))
         return 2
-    print(json.dumps(analyze_ai_image(
-        Path(positional[0]), positional[1] if len(positional) > 1 else None,
-        include_tiles=not no_tiles,
-    ), sort_keys=True))
+    print(
+        json.dumps(
+            analyze_ai_image(
+                Path(positional[0]),
+                positional[1] if len(positional) > 1 else None,
+                include_tiles=not no_tiles,
+            ),
+            sort_keys=True,
+        )
+    )
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

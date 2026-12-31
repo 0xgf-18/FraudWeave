@@ -46,7 +46,9 @@ def _setup() -> tuple[Ed25519PrivateKey, bytes, dict[str, Any]]:
 
 def test_valid_pack_verifies() -> None:
     private, pack_bytes, manifest = _setup()
-    result = vr.verify(manifest, pack_bytes, private.public_key(), active_version=1, app_version="0.2.1")
+    result = vr.verify(
+        manifest, pack_bytes, private.public_key(), active_version=1, app_version="0.2.1"
+    )
     assert result["pack_version"] == 2
 
 

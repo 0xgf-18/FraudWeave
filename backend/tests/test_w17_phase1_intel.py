@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from app.domain.checks import CheckKind, CheckRequest
 from app.domain.decisions import ReasonCode, RiskBand
-from app.services.reputation import CachedReputationAdapter, DictReputationAdapter, ReputationVerdict
+from app.services.reputation import (
+    CachedReputationAdapter,
+    DictReputationAdapter,
+    ReputationVerdict,
+)
 from app.services.risk_core import evaluate_risk_core
 from app.services.url_intel import analyze_url, assess_redirect_chain
 
@@ -18,8 +22,12 @@ def link(url: str):
 
 
 def test_legitimate_bank_notifications_stay_low() -> None:
-    a = msg("Your bank account requires verification. Please contact customer support using the official number on your card.")
-    b = msg("Transaction alert: Rs. 2,500 debited. Do not share your OTP with anyone. No action required.")
+    a = msg(
+        "Your bank account requires verification. Please contact customer support using the official number on your card."
+    )
+    b = msg(
+        "Transaction alert: Rs. 2,500 debited. Do not share your OTP with anyone. No action required."
+    )
     c = msg("Your account will be blocked in 10 minutes. Send your OTP to this number immediately.")
     assert a.risk_band is RiskBand.LOW
     assert b.risk_band is RiskBand.LOW
@@ -50,6 +58,8 @@ def test_credential_request_and_obfuscation() -> None:
     assert cred.risk_band is RiskBand.HIGH
     assert ReasonCode.CREDENTIAL_REQUEST in {r.code for r in cred.reasons}
     assert all(0.0 <= f.confidence <= 1.0 for f in cred.findings)
+
+
 def test_url_homograph_brand_and_deceptive_structures() -> None:
     brand = link("http://hbl-secure-login.verify-account.example/")
     assert brand.risk_band is RiskBand.SUSPICIOUS
@@ -62,8 +72,12 @@ def test_url_homograph_brand_and_deceptive_structures() -> None:
     encoded = link("https://evil.example%2f@login-check.example/")
     assert ReasonCode.DECEPTIVE_URL_STRUCTURE in {r.code for r in encoded.reasons}
 
-    visible = analyze_url("https://evil.example/login", visible_text="[https://hbl.com](https://evil.example/login)")
+    visible = analyze_url(
+        "https://evil.example/login", visible_text="[https://hbl.com](https://evil.example/login)"
+    )
     assert ReasonCode.DECEPTIVE_URL_STRUCTURE in {h[0] for h in visible.hits}
+
+
 def test_redirect_chain_assessment_records_cross_domain_and_length() -> None:
     chain = [
         {"url": "https://bit.ly/x", "host": "bit.ly", "status": 302},
@@ -83,6 +97,7 @@ def test_redirect_chain_assessment_records_cross_domain_and_length() -> None:
 def test_domain_reputation_adapters_and_cache() -> None:
     class CountingAdapter(DictReputationAdapter):
         calls = 0
+
         def lookup(self, host: str):
             CountingAdapter.calls += 1
             return super().lookup(host)

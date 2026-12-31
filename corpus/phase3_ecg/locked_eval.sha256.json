@@ -3,7 +3,7 @@
   "dev_file_sha256": "874b8de9e6e0a4d5beafc1c056f7d93738c0ec733248642ef7629b3e74261925",
   "frozen_before_scoring": true,
   "locked_count": 10,
-  "locked_file_sha256": "1e0ea4dbc9252f6585986cd7f68ca4b337449cfc999fa367be5b871afc894296",
+  "locked_file_sha256": "c1283e5b4a9ebc0bb9556bc2a329a67991788551bc306c0fae8c97ad5d7c7a59",
   "locked_rows_sha256": "902d7852ae46ade91a660529dfeb4c20943a3b324417efcc860c75f21aed8274",
   "schema": "phase3-ecg-eval-lock-1",
   "unrelated_to": [

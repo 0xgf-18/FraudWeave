@@ -5,8 +5,10 @@ Revises: 0006_evidence_artifact_schema
 """
 
 from __future__ import annotations
+
 import sqlalchemy as sa
 from alembic import op
+
 from app.db.models import (
     ECGCampaign,
     ECGCampaignEvidence,

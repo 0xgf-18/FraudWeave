@@ -18,8 +18,8 @@ from app.domain.decisions import (
     transition,
 )
 from app.services.evidence_vault import BACKEND_ROOT, worker_env
-from app.services.url_intel import assess_redirect_chain
 from app.services.threat_taxonomy import classify_decision
+from app.services.url_intel import assess_redirect_chain
 
 _BAND_RANK = {RiskBand.LOW: 0, RiskBand.SUSPICIOUS: 1, RiskBand.HIGH: 2, RiskBand.UNKNOWN: 0}
 _DEEP_WEIGHTS = {
@@ -137,7 +137,8 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
     for finding in chain_findings:
         key = (finding.code, finding.evidence_ref)
         if key not in seen_findings:
-            findings.append(finding); seen_findings.add(key)
+            findings.append(finding)
+            seen_findings.add(key)
     site = result.get("website_intel") if isinstance(result.get("website_intel"), dict) else None
     if site is not None:
         for raw in list(site.get("findings") or [])[:40]:
@@ -159,29 +160,40 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
             if weight:
                 reasons = _with_reason(reasons, code, ref)
                 website_weight += weight
-                if code in {ReasonCode.WEBSITE_CREDENTIAL_HARVESTING, ReasonCode.WEBSITE_OTP_HARVESTING,
-                            ReasonCode.WEBSITE_BRAND_IDENTITY_MISMATCH} or (
-                            code is ReasonCode.WEBSITE_FORM_ACTION_MISMATCH and conf >= 0.8) or (
-                            code is ReasonCode.WEBSITE_PAYMENT_DESTINATION_RISK and conf >= 0.8) or (
-                            code is ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY and conf >= 0.72) or (
-                            code is ReasonCode.WEBSITE_REDIRECT_RISK and (
-                                chain_score > 0 or ref == "website:meta_refresh_external")):
+                if (
+                    code
+                    in {
+                        ReasonCode.WEBSITE_CREDENTIAL_HARVESTING,
+                        ReasonCode.WEBSITE_OTP_HARVESTING,
+                        ReasonCode.WEBSITE_BRAND_IDENTITY_MISMATCH,
+                    }
+                    or (code is ReasonCode.WEBSITE_FORM_ACTION_MISMATCH and conf >= 0.8)
+                    or (code is ReasonCode.WEBSITE_PAYMENT_DESTINATION_RISK and conf >= 0.8)
+                    or (code is ReasonCode.WEBSITE_STRUCTURE_BEHAVIOR_ANOMALY and conf >= 0.72)
+                    or (
+                        code is ReasonCode.WEBSITE_REDIRECT_RISK
+                        and (chain_score > 0 or ref == "website:meta_refresh_external")
+                    )
+                ):
                     website_anchor = True
             key = (code, ref)
             if key in seen_findings:
                 continue
             try:
                 finding = Finding(
-                    code=code, layer=str(raw.get("layer") or "website_intel")[:40],
+                    code=code,
+                    layer=str(raw.get("layer") or "website_intel")[:40],
                     severity=str(raw.get("severity") or "suspicious")[:24],
                     confidence=max(0.0, min(1.0, float(raw.get("confidence", 0.5)))),
-                    evidence_ref=ref, explanation=str(raw.get("explanation") or "Website evidence signal.")[:1000],
+                    evidence_ref=ref,
+                    explanation=str(raw.get("explanation") or "Website evidence signal.")[:1000],
                     provenance=str(raw.get("provenance") or "derived:worker:website")[:80],
                     rule_version=str(raw.get("rule_version") or "")[:40] or None,
                 )
             except (TypeError, ValueError):
                 continue
-            findings.append(finding); seen_findings.add(key)
+            findings.append(finding)
+            seen_findings.add(key)
         deep_score += website_weight if website_anchor else min(website_weight, 20)
     elif bool(result.get("has_password_form")):
         reasons = _with_reason(reasons, ReasonCode.CREDENTIAL_REQUEST, "deep:link:form")
@@ -240,4 +252,6 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
                 "verify independently before sharing money or data."
             ),
         ).model_copy(update={"updated_at": now, "evidence_refs": [*record.evidence_refs, summary]})
-    return updated.model_copy(update={"threat_classifications": classify_decision(updated, site=site)})
+    return updated.model_copy(
+        update={"threat_classifications": classify_decision(updated, site=site)}
+    )

@@ -101,7 +101,9 @@ def compact_text(text: str) -> str:
 
 
 _SAFE_PATTERNS = [
-    re.compile(r"(?:او\s*ٹی\s*پی|اوٹیپی|کوڈ|پن|پاس\s*ورڈ)[^۔.!?\n]{0,40}(?:شیئر|بتا|بھیج)\s*(?:نہ|مت)\s*کریں?"),
+    re.compile(
+        r"(?:او\s*ٹی\s*پی|اوٹیپی|کوڈ|پن|پاس\s*ورڈ)[^۔.!?\n]{0,40}(?:شیئر|بتا|بھیج)\s*(?:نہ|مت)\s*کریں?"
+    ),
     re.compile(
         r"\bi\s+(?:have\s+)?(?:sent|shared|showed|gave|forwarded|told)\b[^.!?]{0,40}"
         r"\b(?:otp|code|pin|password)\b",
@@ -135,14 +137,21 @@ _SAFE_PATTERNS = [
         r"[^.!?\n]{0,45}\b(?:share|send|tell|disclose|batao|batana|batayein|bhejo|bhejein|bhejna)\b",
         re.IGNORECASE,
     ),
-    re.compile(r"(?:شیئر|بتا|بھیج|فراہم)[^۔.!?\n]{0,18}(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])"),
-    re.compile(r"(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])[^۔.!?\n]{0,18}(?:شیئر|بتا|بھیج|فراہم)"),
+    re.compile(
+        r"(?:شیئر|بتا|بھیج|فراہم)[^۔.!?\n]{0,18}(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])"
+    ),
+    re.compile(
+        r"(?<![\u0600-\u06FF])(?:نہ|مت)(?![\u0600-\u06FF])[^۔.!?\n]{0,18}(?:شیئر|بتا|بھیج|فراہم)"
+    ),
     re.compile(
         r"\b(?:no|not|never|without)\s+(?:any\s+)?(?:delivery\s+|customs\s+|processing\s+|service\s+|extra\s+)?"
         r"(?:fee|charge|payment)\b[^.!?\n]{0,30}",
         re.IGNORECASE,
     ),
-    re.compile(r"\b(?:koi|koyi)\s+(?:fee|charge|payment)\s+(?:nahi|nahin|nhi)\b[^.!?\n]{0,25}", re.IGNORECASE),
+    re.compile(
+        r"\b(?:koi|koyi)\s+(?:fee|charge|payment)\s+(?:nahi|nahin|nhi)\b[^.!?\n]{0,25}",
+        re.IGNORECASE,
+    ),
     re.compile(r"(?:کوئی\s+)?(?:فیس|چارجز|ادائیگی)\s+نہیں[^۔.!?\n]{0,25}"),
 ]
 

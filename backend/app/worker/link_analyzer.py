@@ -265,8 +265,14 @@ def analyze_url(
             final = urlsplit(current)
             final_url = f"{final.scheme}://{final.netloc}{final.path or '/'}"
             host = (final.hostname or "").lower()
-            site_intel = analyze_website(current, final_url, text, redirect_chain,
-                                         status_code=response.status, content_type=content_type)
+            site_intel = analyze_website(
+                current,
+                final_url,
+                text,
+                redirect_chain,
+                status_code=response.status,
+                content_type=content_type,
+            )
             return {
                 "valid": True,
                 "ok": True,

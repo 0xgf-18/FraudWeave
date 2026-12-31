@@ -45,14 +45,23 @@ def _map_image_findings(run: ImageAnalysisRun) -> list[Finding]:
         if key in seen:
             continue
         seen.add(key)
-        severity = "suspicious" if code is ReasonCode.IMAGE_FORENSIC_SIGNAL and raw.get("corroborated") else "info"
-        mapped.append(Finding(
-            code=code, layer="image_analysis", severity=severity,
-            confidence=float(raw.get("confidence") or 0.0), evidence_ref=ev_ref,
-            explanation=str(raw.get("explanation") or "")[:500],
-            provenance=f"image_service:{run.ruleset_version}:{raw.get('detector_version', 'unknown')}",
-            rule_version=run.ruleset_version,
-        ))
+        severity = (
+            "suspicious"
+            if code is ReasonCode.IMAGE_FORENSIC_SIGNAL and raw.get("corroborated")
+            else "info"
+        )
+        mapped.append(
+            Finding(
+                code=code,
+                layer="image_analysis",
+                severity=severity,
+                confidence=float(raw.get("confidence") or 0.0),
+                evidence_ref=ev_ref,
+                explanation=str(raw.get("explanation") or "")[:500],
+                provenance=f"image_service:{run.ruleset_version}:{raw.get('detector_version', 'unknown')}",
+                rule_version=run.ruleset_version,
+            )
+        )
     return mapped
 
 
@@ -94,27 +103,34 @@ async def create_check(
         extra_refs: list[str] = []
         if body.kind is CheckKind.SCREENSHOT:
             image_run = await db.scalar(
-                select(ImageAnalysisRun).where(
+                select(ImageAnalysisRun)
+                .where(
                     ImageAnalysisRun.evidence_id == owned.id,
                     ImageAnalysisRun.device_id == ctx.device_id,
                     ImageAnalysisRun.status == "completed",
-                ).order_by(ImageAnalysisRun.created_at.desc())
+                )
+                .order_by(ImageAnalysisRun.created_at.desc())
             )
             if image_run is not None:
                 mapped = _map_image_findings(image_run)
                 extra_refs = [f"image:{image_run.id}"] + [
-                    f.evidence_ref for f in mapped if f.evidence_ref and f.evidence_ref not in extra_refs
+                    f.evidence_ref
+                    for f in mapped
+                    if f.evidence_ref and f.evidence_ref not in extra_refs
                 ]
                 record = record.model_copy(update={"findings": [*record.findings, *mapped]})
         record = record.model_copy(
             update={
                 "evidence_refs": [
-                    *record.evidence_refs, f"evidence:{body.evidence_id}", *extra_refs
+                    *record.evidence_refs,
+                    f"evidence:{body.evidence_id}",
+                    *extra_refs,
                 ]
             }
         )
     from app.api.ecg import tenant_scope
     from app.services.ecg_ingest import ingest_check_decision, ingest_evidence_analysis
+
     graph_scope = tenant_scope(request, ctx.device_id)
     if owned is not None:
         await ingest_evidence_analysis(db, graph_scope, owned)

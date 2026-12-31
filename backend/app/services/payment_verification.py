@@ -120,15 +120,26 @@ def normalize_provider_response(
         PaymentVerificationStatus.UNAVAILABLE: "Authorized provider is unavailable.",
         PaymentVerificationStatus.NOT_VERIFIED: "Payment verification was not established.",
     }
-    confidence = "high" if status in {
-        PaymentVerificationStatus.VERIFIED, PaymentVerificationStatus.MISMATCH,
-        PaymentVerificationStatus.NOT_FOUND,
-    } else "low"
+    confidence = (
+        "high"
+        if status
+        in {
+            PaymentVerificationStatus.VERIFIED,
+            PaymentVerificationStatus.MISMATCH,
+            PaymentVerificationStatus.NOT_FOUND,
+        }
+        else "low"
+    )
     return PaymentVerificationResult(
-        status=status, provider=provider, explanation=explanation or default_text[status],
-        checked_at=datetime.now(UTC).isoformat(), transaction_id=claim.transaction_id,
-        evidence_ref=f"payment:{status.value}:{provider}", confidence=confidence,
-        provider_reference=provider_reference, details=details or {},
+        status=status,
+        provider=provider,
+        explanation=explanation or default_text[status],
+        checked_at=datetime.now(UTC).isoformat(),
+        transaction_id=claim.transaction_id,
+        evidence_ref=f"payment:{status.value}:{provider}",
+        confidence=confidence,
+        provider_reference=provider_reference,
+        details=details or {},
     )
 
 
@@ -140,8 +151,10 @@ async def verify_payment_claim(
         result = await active.verify(claim)
     except Exception:
         return normalize_provider_response(
-            getattr(active, "name", "unknown"), PaymentVerificationStatus.UNAVAILABLE.value,
-            claim, explanation="Payment provider adapter failed; payment remains unverified.",
+            getattr(active, "name", "unknown"),
+            PaymentVerificationStatus.UNAVAILABLE.value,
+            claim,
+            explanation="Payment provider adapter failed; payment remains unverified.",
         )
     return result
 
@@ -149,4 +162,6 @@ async def verify_payment_claim(
 async def baseline_payment_result(claim: PaymentClaim | None = None) -> dict[str, Any]:
     """Image pipeline default: appearance/OCR never raises payment authenticity."""
     return (await verify_payment_claim(claim or PaymentClaim())).to_dict()
+
+
 # END_PAY1
