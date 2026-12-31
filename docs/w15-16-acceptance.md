@@ -17,7 +17,7 @@ or OWASP ZAP were available locally; those gates are runnable via
 | Backend load rig (`docs/w15-load-report.json`) | 4 uvicorn workers + SQLite WAL, 100k evidence rows; `check_cache_hit` c10: p50 30.3 / **p95 221.85 ms** (<250 PASS); `evidence_query_n100k` c50: p50 379.66 / **p95 1592.49 ms** (<200 FAIL) | **FAIL** (SQLite stand-in; Postgres/Redis run pending) |
 | Android build/lint/tests | `:app:testDebugUnitTest` 49/49 pass (8 suites); `:app:lintRelease` 0 errors / 18 warnings; `:app:assembleRelease` 1.42 MB unsigned; `:benchmark:assembleBenchmark` 34.97 MB with cold+warm+jank tests; androidTest APK 0.92 MB | PASS (build gate) |
 | Android signing path | Temporary keystore + env vars → signed APK 1.44 MB, apksigner: v2 scheme **true** | PASS |
-| Android cold start / jank / memory / ANR / crash-free | Not run: no adb/emulator/device | **NOT MEASURED** (device-gated) |
+| Android cold start / jank / memory / ANR / crash-free | Real phone `NEW 26` Android 14: debug APK installed via USB + `adb reverse`, onboarding → Check flow produced High-risk result (`Provisional`) synced to backend (1 device, 1 decision); connectedDebugAndroidTest 2/2 pass; cold launch `am start -W` TotalTime 2035 ms first run, then **1719 / 1686 ms** (<1800 target, debug build). Macrobenchmark jank/memory/ANR 24h not run | PARTIAL |
 | Staging `docker compose` + `/readyz` | Not run: no Docker/PostgreSQL/Redis locally | **NOT MEASURED** |
 | Scans | bandit, pip-audit, ruff `S` clean; gitleaks/MobSF/ZAP not run locally | PARTIAL |
 | Demo setup | `scripts/setup-demo.ps1 -NoStart` generated env secrets, created 8-table SQLite demo DB, printed dashboard/reviewer info | PASS |
@@ -63,6 +63,25 @@ prompts. Remaining open: RT-03 staging/scanner runs, RT-04 device run.
   concurrency 50 misses badly (1592 ms p95) on SQLite. This is a genuine load
   risk until measured on PostgreSQL/Redis staging; do not ship the evidence
   query target claim without that run.
+
+## Real-device smoke (2026-12-31, USB debugging)
+
+- Device: `NEW 26`, Android 14. Debug APK built with
+  `-Pscamstop.apiBaseUrl=http://127.0.0.1:8000/api/v1/`, installed over USB,
+  `adb reverse tcp:8000 tcp:8000` to local uvicorn SQLite backend.
+- **Crash found and fixed:** first launch died with
+  `No ActivityResultRegistryOwner was provided via LocalActivityResultRegistryOwner`
+  at `CheckScreen` because `ProvideAppLocale` replaced `LocalContext` with a
+  configuration context. `Localization.kt` now re-provides
+  `LocalActivityResultRegistryOwner` (commit `89ead5c`).
+- After fix: fresh install → 3-page onboarding → Check screen; scam message
+  (`URGENT your bank account blocked share OTP now`) returned High-risk signs
+  (asks one-time code, impersonation, urgency; status Provisional); backend
+  recorded 1 device and 1 decision. No crash in crash buffer.
+- `:app:connectedDebugAndroidTest`: 2 tests passed on the phone.
+- Cold start (`adb shell am start -W`, debug build): 2035 ms immediately
+  after install, then 1719 ms and 1686 ms after warm dex — under the 1.8 s
+  target after first run; release + Macrobenchmark still preferred for PAC.
 
 ## Android release + packaging
 
