@@ -198,6 +198,7 @@ details>p,details>div{margin:0.7rem 0 0;color:var(--ink-2)}
 .download-links{margin:.9rem 0 0}
 .dev-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,2.5vw,1.6rem);align-items:start}
 .dev-monogram{display:grid;place-items:center;width:104px;height:104px;border-radius:24px;background:var(--deep-teal);color:var(--mint);font-weight:800;font-size:1.15rem;border:1px solid rgba(74,214,179,.35)}
+.dev-avatar{width:104px;height:104px;border-radius:24px;object-fit:cover;display:block;border:1px solid rgba(74,214,179,.35);box-shadow:0 6px 18px rgba(4,47,43,.14)}
 .dev-role{font-size:.85rem;font-weight:700;color:var(--emerald-dark);margin:0 0 .7rem}
 .dev-card p{max-width:68ch}
 .dev-links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.92rem;margin-top:.7rem}
@@ -229,6 +230,7 @@ details>p,details>div{margin:0.7rem 0 0;color:var(--ink-2)}
 .g2,.g3,.g4,.feature-grid,.steps-3,.trust-list{grid-template-columns:1fr}
 .dev-card{grid-template-columns:1fr}
 .dev-monogram{width:84px;height:84px;border-radius:20px;font-size:1rem}
+  .dev-avatar{width:84px;height:84px;border-radius:20px}
 .grid,.split{gap:1rem}
 .footer-grid{grid-template-columns:1fr;gap:1.6rem}
 .hero{padding-block:2.8rem 3.4rem}

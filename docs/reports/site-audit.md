@@ -1,6 +1,6 @@
 # FraudWeave Website Audit
 
-Generated: 2026-12-31T13:46:07Z by `scripts/audit_website.py`.
+Generated: 2026-12-31T14:51:21Z by `scripts/audit_website.py`.
 Scope: `website/` (23 HTML pages), static audit; external links listed only (not requested).
 
 ## Summary
@@ -24,9 +24,9 @@ Scope: `website/` (23 HTML pages), static audit; external links listed only (not
 | robots.txt sitemap reference | ok |
 | External links found | 12 |
 | Screenshot checks passed | 9/9 |
-| HTML total bytes | 252,681 |
-| CSS total bytes | 23,918 |
-| Image assets total bytes | 756,932 |
+| HTML total bytes | 252,872 |
+| CSS total bytes | 24,141 |
+| Image assets total bytes | 760,834 |
 | APK new bytes | 1,582,532 |
 
 ## Homepage and navigation
@@ -113,9 +113,9 @@ Main nav is checked on every page except 404: only Home, About and Download link
 
 ## Performance observations
 
-- Pages: 23. HTML total: 252,681 bytes; min 1,598, median 11,055, max 17,989.
-- CSS: 23,918 bytes across 1 file(s) (assets/style.css 23,918 B).
-- Images/assets inventory: 13 files, 756,932 bytes.
+- Pages: 23. HTML total: 252,872 bytes; min 1,598, median 11,055, max 18,093.
+- CSS: 24,141 bytes across 1 file(s) (assets/style.css 24,141 B).
+- Images/assets inventory: 14 files, 760,834 bytes.
 - External resource requests in pages: 0; external CSS URLs: 0; external fonts or JS frameworks: none found.
 - Inline `<script>` blocks: 44 total (22 non-JSON-LD); JSON-LD blocks are data, not executable JS.
 
@@ -123,8 +123,8 @@ Heaviest pages by HTML bytes:
 
 | Page | Bytes |
 |---|---|
-| ur/index.html | 17,989 |
-| index.html | 14,753 |
+| ur/index.html | 18,093 |
+| index.html | 14,840 |
 | research/index.html | 14,249 |
 | ur/research/index.html | 14,194 |
 | ur/android-app/index.html | 12,872 |
@@ -134,6 +134,7 @@ Heaviest pages by HTML bytes:
 
 | Asset | Bytes | Dimensions | Used | Flags |
 |---|---|---|---|---|
+| assets/developer-avatar.webp | 3,902 | 240x240 | yes | - |
 | assets/logo.svg | 682 | 108x108 | yes | - |
 | assets/og.png | 40,357 | 1200x630 | yes | - |
 | assets/screenshots/about-developer.webp | 60,532 | 540x1203 | yes | - |

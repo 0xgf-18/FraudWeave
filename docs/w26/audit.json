@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:46:07Z",
+  "generated_at": "2026-12-31T14:51:21Z",
   "site_root": "D:\\404\\website",
   "domain": "https://0xgf-18.github.io/FraudWeave/",
   "options": {
@@ -43,9 +43,9 @@
     "external_links_count": 12,
     "external_links_checked": false,
     "screenshot_checks_passed": 9,
-    "css_bytes": 23918,
-    "html_total_bytes": 252681,
-    "images_total_bytes": 756932,
+    "css_bytes": 24141,
+    "html_total_bytes": 252872,
+    "images_total_bytes": 760834,
     "apk_new_bytes": 1582532,
     "apk_delta_vs_0_2_1": 13340,
     "apk_delta_pct_vs_0_2_1": 0.85
@@ -488,7 +488,7 @@
     {
       "path": "index.html",
       "url_path": "/",
-      "bytes": 14753,
+      "bytes": 14840,
       "lang": "en",
       "dir": null,
       "title": "FraudWeave — Stop. Think. Verify. Before You Pay",
@@ -566,7 +566,7 @@
       ],
       "heading_issues": [],
       "images": {
-        "count": 4,
+        "count": 5,
         "missing_alt": [],
         "missing_width": [],
         "missing_height": [],
@@ -580,6 +580,7 @@
         "./assets/logo.svg",
         "./assets/logo.svg",
         "./assets/screenshots/message-check.webp",
+        "./assets/developer-avatar.webp",
         "./assets/logo.svg"
       ],
       "inline_script_count": 2,
@@ -1520,7 +1521,7 @@
     {
       "path": "ur/index.html",
       "url_path": "/ur/",
-      "bytes": 17989,
+      "bytes": 18093,
       "lang": "ur",
       "dir": "rtl",
       "title": "FraudWeave — رکیں۔ سوچیں۔ تصدیق کریں۔",
@@ -1598,7 +1599,7 @@
       ],
       "heading_issues": [],
       "images": {
-        "count": 4,
+        "count": 5,
         "missing_alt": [],
         "missing_width": [],
         "missing_height": [],
@@ -1612,6 +1613,7 @@
         "../assets/logo.svg",
         "../assets/logo.svg",
         "../assets/screenshots/message-check.webp",
+        "../assets/developer-avatar.webp",
         "../assets/logo.svg"
       ],
       "inline_script_count": 2,
@@ -2624,6 +2626,19 @@
   "images": {
     "assets": [
       {
+        "path": "assets/developer-avatar.webp",
+        "bytes": 3902,
+        "width": 240,
+        "height": 240,
+        "format": "WEBP",
+        "used": true,
+        "used_in": [
+          "index.html",
+          "ur/index.html"
+        ],
+        "flags": []
+      },
+      {
         "path": "assets/logo.svg",
         "bytes": 682,
         "width": 108,
@@ -3244,18 +3259,18 @@
   ],
   "performance": {
     "page_count": 23,
-    "html_total_bytes": 252681,
+    "html_total_bytes": 252872,
     "html_min_bytes": 1598,
-    "html_max_bytes": 17989,
+    "html_max_bytes": 18093,
     "html_median_bytes": 11055,
     "page_weights": [
       {
         "path": "ur/index.html",
-        "bytes": 17989
+        "bytes": 18093
       },
       {
         "path": "index.html",
-        "bytes": 14753
+        "bytes": 14840
       },
       {
         "path": "research/index.html",
@@ -3345,7 +3360,7 @@
     "css_files": [
       {
         "path": "assets/style.css",
-        "bytes": 23918,
+        "bytes": 24141,
         "external_urls": [],
         "imports": [],
         "font_face_count": 0,
@@ -3360,9 +3375,9 @@
         ]
       }
     ],
-    "css_total_bytes": 23918,
-    "images_total_bytes": 756932,
-    "asset_file_count": 13,
+    "css_total_bytes": 24141,
+    "images_total_bytes": 760834,
+    "asset_file_count": 14,
     "external_resource_requests": 0,
     "external_css_refs": [],
     "inline_script_count_total": 44,
