@@ -117,6 +117,7 @@
     <string name="about_developer_title">About the Developer</string>
     <string name="about_developer_name">Fahad</string>
     <string name="about_developer_handle">0xGF18</string>
+    <string name="about_developer_avatar">Fahad (0xGF18) GitHub profile avatar</string>
     <string name="about_developer_role">Creator and Developer of FraudWeave</string>
     <string name="about_developer_bio">FraudWeave is developed by Fahad, an independent developer known as 0xGF18. His goal is to make digital fraud detection and prevention more accessible by building technology that helps people identify suspicious messages, deceptive links and fraudulent activity.</string>
     <string name="about_developer_mission">FraudWeave is an independently developed project focused on digital safety, privacy-conscious detection and evidence-based fraud prevention.</string>

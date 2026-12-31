@@ -17,8 +17,8 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # Config constants
 # ---------------------------------------------------------------------------
-VERSION = "0.2.2"
-VERSION_CODE = 4
+VERSION = "0.2.3"
+VERSION_CODE = 5
 APK_NAME = f"FraudWeave-{VERSION}.apk"
 REPO_URL = "https://github.com/0xgf-18/FraudWeave"
 PROFILE_URL = "https://github.com/0xgf-18"
@@ -27,10 +27,10 @@ RELEASES_URL = f"{REPO_URL}/releases"
 APK_URL = f"{REPO_URL}/releases/latest/download/{APK_NAME}"
 DOWNLOAD_URL = APK_URL
 
-# Release artifact facts for v0.2.2 (versionCode 4).
+# Release artifact facts for v0.2.3 (versionCode 5).
 # Source: android/app/build/outputs/apk/release/app-release.apk (built 2026-12-31).
-APK_BYTES = 1_582_532
-APK_SHA256 = "fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923"
+APK_BYTES = 1_587_241
+APK_SHA256 = "9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23"
 APK_SIZE_LABEL = "1.51 MiB"
 RELEASE_DATE = "2026-12-31"
 SIGNING_CERT = (
@@ -96,6 +96,7 @@ TAGLINES = {
 
 PLACEHOLDERS = {
     "{{VERSION}}": VERSION,
+    "{{VERSION_CODE}}": str(VERSION_CODE),
     "{{APK_BYTES}}": f"{APK_BYTES:,}",
     "{{APK_SIZE}}": APK_SIZE_LABEL,
     "{{APK_SHA256}}": APK_SHA256,

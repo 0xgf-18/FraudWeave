@@ -1,6 +1,6 @@
 # FraudWeave Website Audit
 
-Generated: 2026-12-31T14:51:21Z by `scripts/audit_website.py`.
+Generated: 2026-12-31T15:00:37Z by `scripts/audit_website.py`.
 Scope: `website/` (23 HTML pages), static audit; external links listed only (not requested).
 
 ## Summary
@@ -24,10 +24,10 @@ Scope: `website/` (23 HTML pages), static audit; external links listed only (not
 | robots.txt sitemap reference | ok |
 | External links found | 12 |
 | Screenshot checks passed | 9/9 |
-| HTML total bytes | 252,872 |
+| HTML total bytes | 253,176 |
 | CSS total bytes | 24,141 |
 | Image assets total bytes | 760,834 |
-| APK new bytes | 1,582,532 |
+| APK new bytes | 1,587,241 |
 
 ## Homepage and navigation
 
@@ -38,7 +38,7 @@ Scope: `website/` (23 HTML pages), static audit; external links listed only (not
 | hero_lead | PASS | hero lead copy present |
 | feature_cards | PASS | 6 feature cards expected; found 6 cards, titles=6, missing=[] |
 | three_steps | PASS | #how-it-works with 3 steps expected; found 3 list items |
-| download_sha256 | PASS | #download with version 0.2.2, size 1,582,532 and SHA-256 (sha=present) |
+| download_sha256 | PASS | #download with version 0.2.3, size 1,587,241 and SHA-256 (sha=present) |
 | about_developer | PASS | #about contains Fahad and 0xGF18 |
 | privacy_points | PASS | #privacy with 3 points expected; found 3 items: ['privacy-first processing', 'offline-first android functionality', 'transparent detection limitations'] |
 | footer_minimal | PASS | footer present=True, link columns=2, links=12, copyright=True, credit=True, disclaimer=True |
@@ -93,7 +93,7 @@ Main nav is checked on every page except 404: only Home, About and Download link
 
 - Internal links checked: 412; broken targets: 0; broken anchors: 0; placeholder leftovers: 0.
 - Duplicate content: 0 pair(s) above threshold 0.65 (5-word shingles over visible `<main>` text, same language).
-  - Highest pair: `ur/android-app/index.html` vs `ur/security.html`: jaccard 0.1145, containment 0.2204.
+  - Highest pair: `ur/android-app/index.html` vs `ur/security.html`: jaccard 0.1116, containment 0.2204.
 - External links listed: 12.
 
 | External URL | Sources | Status | Classification |
@@ -106,14 +106,14 @@ Main nav is checked on every page except 404: only Home, About and Download link
 | https://github.com/0xgf-18/FraudWeave/issues | about/index.html, android-app/index.html, faq/index.html, how-it-works/index.html... | - | not_checked |
 | https://github.com/0xgf-18/FraudWeave/releases | about/index.html, android-app/index.html, faq/index.html, how-it-works/index.html... | - | not_checked |
 | https://github.com/0xgf-18/FraudWeave/releases/latest | android-app/index.html, ur/android-app/index.html | - | not_checked |
-| https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.2.apk | index.html, ur/index.html | - | not_checked |
+| https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.3.apk | index.html, ur/index.html | - | not_checked |
 | https://github.com/0xgf-18/FraudWeave/tree/main/docs | research/index.html, ur/research/index.html | - | not_checked |
 | https://github.com/0xgf-18/preston-past-papers | about/index.html, ur/about/index.html | - | not_checked |
 | https://github.com/0xgf-18/unpacker-by-fahad | about/index.html, ur/about/index.html | - | not_checked |
 
 ## Performance observations
 
-- Pages: 23. HTML total: 252,872 bytes; min 1,598, median 11,055, max 18,093.
+- Pages: 23. HTML total: 253,176 bytes; min 1,598, median 11,125, max 18,093.
 - CSS: 24,141 bytes across 1 file(s) (assets/style.css 24,141 B).
 - Images/assets inventory: 14 files, 760,834 bytes.
 - External resource requests in pages: 0; external CSS URLs: 0; external fonts or JS frameworks: none found.
@@ -127,7 +127,7 @@ Heaviest pages by HTML bytes:
 | index.html | 14,840 |
 | research/index.html | 14,249 |
 | ur/research/index.html | 14,194 |
-| ur/android-app/index.html | 12,872 |
+| ur/android-app/index.html | 13,061 |
 | ur/privacy.html | 11,827 |
 
 ## Images
@@ -159,9 +159,9 @@ Heaviest pages by HTML bytes:
 
 ## APK size comparison
 
-- Release APK `FraudWeave-0.2.2.apk`: 1,582,532 bytes; SHA-256 `fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923`.
-- Previous in-repo build scamstop-0.2.0-release-unsigned.apk: 1,492,972 bytes; new vs old build: +89,560 bytes (+6.00%).
-- Public v0.2.1 constant: 1,569,192 bytes; v0.2.2 new: 1,582,532 bytes; delta: +13,340 bytes (+0.85%).
+- Release APK `FraudWeave-0.2.3.apk`: 1,587,241 bytes; SHA-256 `9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23`.
+- Previous in-repo build scamstop-0.2.0-release-unsigned.apk: 1,492,972 bytes; new vs old build: +94,269 bytes (+6.31%).
+- Public v0.2.1 constant: 1,569,192 bytes; v0.2.3 new: 1,587,241 bytes; delta: +18,049 bytes (+1.15%).
 
 ## Issues
 

@@ -229,7 +229,7 @@ PAGES = {
 <div class="grid g2">
 <div class="card"><h2>ڈاؤن لوڈ کی تفصیلات</h2><table class="kv">
 <tr><th>پیکج</th><td><code>com.scamstop.app</code> (اپ گریڈ مطابقت کے لیے تبدیل نہیں)</td></tr>
-<tr><th>ورژن</th><td>{{VERSION}} (versionCode 4)</td></tr>
+<tr><th>ورژن</th><td>{{VERSION}} (versionCode {{VERSION_CODE}})</td></tr>
 <tr><th>ریلیز کی تاریخ</th><td>{{RELEASE_DATE}}</td></tr>
 <tr><th>اینڈرائیڈ</th><td>8.0+ (API 26)، ٹارگٹ API 35</td></tr>
 <tr><th>APK سائز</th><td>{{APK_SIZE}} ({{APK_BYTES}} bytes)</td></tr>
@@ -251,7 +251,8 @@ PAGES = {
 <div class="table-wrap"><table class="data">
 <thead><tr><th>ورژن</th><th>تفصیل</th></tr></thead>
 <tbody>
-<tr><td><strong>v0.2.2</strong> · {{RELEASE_DATE}}</td><td>«About the Developer» سیکشن، ایپ اپ ڈیٹس کو About میں منتقل کیا گیا، اور لے آؤٹ کی درستی۔</td></tr>
+<tr><td><strong>v0.2.3</strong> · {{RELEASE_DATE}}</td><td>«About the Developer» کارڈ میں Fahad کا GitHub پروفائل اوتار؛ ورژن کی تازہ کاری۔</td></tr>
+<tr><td><strong>v0.2.2</strong> · دسمبر 2026</td><td>«About the Developer» سیکشن، ایپ اپ ڈیٹس کو About میں منتقل کیا گیا، اور لے آؤٹ کی درستی۔</td></tr>
 <tr><td><strong>v0.2.1</strong> · دسمبر 2026</td><td>پہلی عوامی ریلیز: آف لائن پیغام، لنک اور اسکرین شاٹ کیپشن جانچ؛ تاریخ؛ شکایت برآمد؛ انگریزی/اردو؛ ایپ میں اپ ڈیٹ جانچ؛ دستخط شدہ ریلیز APK۔</td></tr>
 </tbody></table></div>
 </div></section>

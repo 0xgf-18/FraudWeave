@@ -1,7 +1,7 @@
 package com.scamstop.app.ui
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -20,12 +20,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -137,16 +136,14 @@ private fun DeveloperCard(onOpenUrl: (String) -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier.size(60.dp).clip(RoundedCornerShape(18.dp))
-                        .background(Brush.verticalGradient(listOf(ScamStopColors.DeepTealSoft, ScamStopColors.DeepTeal)))
-                        .border(1.dp, ScamStopColors.EmeraldBright.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
-                        .semantics { contentDescription = "0xGF18" },
+                        .border(1.dp, ScamStopColors.EmeraldBright.copy(alpha = 0.45f), RoundedCornerShape(18.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        "0x",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = ScamStopColors.Peach,
-                        fontWeight = FontWeight.Bold,
+                    Image(
+                        painter = painterResource(R.drawable.developer_avatar),
+                        contentDescription = stringResource(R.string.about_developer_avatar),
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
                 Spacer(Modifier.width(12.dp))

@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-31T14:51:21Z",
+  "generated_at": "2026-12-31T15:00:37Z",
   "site_root": "D:\\404\\website",
   "domain": "https://0xgf-18.github.io/FraudWeave/",
   "options": {
     "check_external": false,
-    "apk": "D:\\404\\release\\android\\FraudWeave-0.2.2.apk",
+    "apk": "D:\\404\\release\\android\\FraudWeave-0.2.3.apk",
     "old_apk": "D:\\404\\release\\android\\scamstop-0.2.0-release-unsigned.apk",
     "old_public_size": 1569192
   },
@@ -44,11 +44,11 @@
     "external_links_checked": false,
     "screenshot_checks_passed": 9,
     "css_bytes": 24141,
-    "html_total_bytes": 252872,
+    "html_total_bytes": 253176,
     "images_total_bytes": 760834,
-    "apk_new_bytes": 1582532,
-    "apk_delta_vs_0_2_1": 13340,
-    "apk_delta_pct_vs_0_2_1": 0.85
+    "apk_new_bytes": 1587241,
+    "apk_delta_vs_0_2_1": 18049,
+    "apk_delta_pct_vs_0_2_1": 1.15
   },
   "pages": [
     {
@@ -200,7 +200,7 @@
     {
       "path": "android-app/index.html",
       "url_path": "/android-app/",
-      "bytes": 11055,
+      "bytes": 11170,
       "lang": "en",
       "dir": null,
       "title": "Download FraudWeave for Android",
@@ -1237,7 +1237,7 @@
     {
       "path": "ur/android-app/index.html",
       "url_path": "/ur/android-app/",
-      "bytes": 12872,
+      "bytes": 13061,
       "lang": "ur",
       "dir": "rtl",
       "title": "اینڈرائیڈ ایپ اور APK — FraudWeave",
@@ -2204,7 +2204,7 @@
       {
         "name": "download_sha256",
         "ok": true,
-        "detail": "#download with version 0.2.2, size 1,582,532 and SHA-256 (sha=present)"
+        "detail": "#download with version 0.2.3, size 1,587,241 and SHA-256 (sha=present)"
       },
       {
         "name": "about_developer",
@@ -2234,7 +2234,7 @@
         "Complaint Evidence Export"
       ],
       "how_it_works_steps": 3,
-      "download_sha256": "fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923",
+      "download_sha256": "9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23",
       "install_steps": 3,
       "privacy_points": 3,
       "footer": {
@@ -2977,10 +2977,10 @@
       {
         "a": "ur/android-app/index.html",
         "b": "ur/security.html",
-        "jaccard": 0.1145,
+        "jaccard": 0.1116,
         "containment": 0.2204,
         "shingles": [
-          426,
+          445,
           372
         ],
         "shared": 82
@@ -2988,10 +2988,10 @@
       {
         "a": "android-app/index.html",
         "b": "security.html",
-        "jaccard": 0.1082,
+        "jaccard": 0.1055,
         "containment": 0.211,
         "shingles": [
-          380,
+          396,
           327
         ],
         "shared": 69
@@ -3021,10 +3021,10 @@
       {
         "a": "android-app/index.html",
         "b": "privacy.html",
-        "jaccard": 0.056,
+        "jaccard": 0.0548,
         "containment": 0.107,
         "shingles": [
-          380,
+          396,
           374
         ],
         "shared": 40
@@ -3221,7 +3221,7 @@
       "classification": "not_checked"
     },
     {
-      "url": "https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.2.apk",
+      "url": "https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.3.apk",
       "sources": [
         "index.html",
         "ur/index.html"
@@ -3259,10 +3259,10 @@
   ],
   "performance": {
     "page_count": 23,
-    "html_total_bytes": 252872,
+    "html_total_bytes": 253176,
     "html_min_bytes": 1598,
     "html_max_bytes": 18093,
-    "html_median_bytes": 11055,
+    "html_median_bytes": 11125,
     "page_weights": [
       {
         "path": "ur/index.html",
@@ -3282,7 +3282,7 @@
       },
       {
         "path": "ur/android-app/index.html",
-        "bytes": 12872
+        "bytes": 13061
       },
       {
         "path": "ur/privacy.html",
@@ -3305,12 +3305,12 @@
         "bytes": 11225
       },
       {
-        "path": "ur/faq/index.html",
-        "bytes": 11125
+        "path": "android-app/index.html",
+        "bytes": 11170
       },
       {
-        "path": "android-app/index.html",
-        "bytes": 11055
+        "path": "ur/faq/index.html",
+        "bytes": 11125
       },
       {
         "path": "ur/phishing-link-checker/index.html",
@@ -3386,10 +3386,10 @@
   },
   "apk": {
     "new": {
-      "path": "D:\\404\\release\\android\\FraudWeave-0.2.2.apk",
+      "path": "D:\\404\\release\\android\\FraudWeave-0.2.3.apk",
       "exists": true,
-      "bytes": 1582532,
-      "sha256": "fe0f74b1e8c1d67c8cdf81e0f4e3ea90047b4fc46818c5971dcf5b3bf50de923",
+      "bytes": 1587241,
+      "sha256": "9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23",
       "matches_expected_1582532": true
     },
     "old_build": {
@@ -3402,15 +3402,15 @@
     },
     "deltas": {
       "vs_old_build": {
-        "delta_bytes": 89560,
-        "delta_pct": 6.0
+        "delta_bytes": 94269,
+        "delta_pct": 6.31
       },
       "vs_public_0_2_1": {
         "old_bytes": 1569192,
-        "new_bytes": 1582532,
-        "delta_bytes": 13340,
-        "delta_pct": 0.85,
-        "matches_expected_delta_13340": true
+        "new_bytes": 1587241,
+        "delta_bytes": 18049,
+        "delta_pct": 1.15,
+        "matches_expected_delta_13340": false
       }
     }
   },

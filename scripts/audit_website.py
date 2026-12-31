@@ -26,7 +26,7 @@ BASE = "https://0xgf-18.github.io/FraudWeave"
 DOMAIN = BASE + "/"
 PREFIX = "/FraudWeave"
 OLD_PUBLIC_SIZE = 1569192
-EXPECTED_NEW_APK_SIZE = 1582532
+EXPECTED_NEW_APK_SIZE = 1587241
 
 EXPECTED_PAGES = sorted([
     "404.html", "index.html", "privacy.html", "security.html",
@@ -941,8 +941,8 @@ def run_audit(args) -> dict:
         install_steps = len(list(dl.find_all("li"))) if dl is not None else 0
         hc("download_sha256",
            dl is not None and ("sha-256" in dl_text.lower()) and bool(dl_sha) and
-           ("0.2.2" in dl_text) and ("1,582,532" in dl_text),
-           f"#download with version 0.2.2, size 1,582,532 and SHA-256 (sha={'present' if dl_sha else 'missing'})")
+           ("0.2.3" in dl_text) and ("1,587,241" in dl_text),
+           f"#download with version 0.2.3, size 1,587,241 and SHA-256 (sha={'present' if dl_sha else 'missing'})")
         home_info["download_sha256"] = dl_sha
         home_info["install_steps"] = install_steps
 
@@ -1321,7 +1321,7 @@ def run_audit(args) -> dict:
     # ------------------------------------------------------------------
     # APK comparison
     # ------------------------------------------------------------------
-    new_apk_path = Path(args.apk) if args.apk else ROOT / "release" / "android" / "FraudWeave-0.2.2.apk"
+    new_apk_path = Path(args.apk) if args.apk else ROOT / "release" / "android" / "FraudWeave-0.2.3.apk"
     old_apk_path = Path(args.old_apk) if args.old_apk else ROOT / "release" / "android" / "scamstop-0.2.0-release-unsigned.apk"
     apk = {
         "new": {"path": str(new_apk_path), "exists": new_apk_path.is_file(),
@@ -1625,7 +1625,7 @@ def render_markdown(data: dict) -> str:
                      f"{d.get('delta_bytes', 0):+,} bytes ({d.get('delta_pct', 0):+.2f}%).")
     pub = apk["deltas"].get("vs_public_0_2_1")
     if pub:
-        lines.append(f"- Public v0.2.1 constant: {pub['old_bytes']:,} bytes; v0.2.2 new: "
+        lines.append(f"- Public v0.2.1 constant: {pub['old_bytes']:,} bytes; v0.2.3 new: "
                      f"{pub['new_bytes']:,} bytes; delta: {pub['delta_bytes']:+,} bytes "
                      f"({pub['delta_pct']:+.2f}%).")
     lines.append("")
