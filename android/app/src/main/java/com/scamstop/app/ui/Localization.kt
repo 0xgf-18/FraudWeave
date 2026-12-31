@@ -1,6 +1,7 @@
 package com.scamstop.app.ui
 
 import android.content.res.Configuration
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,6 +18,11 @@ import java.util.Locale
 @Composable
 fun ProvideAppLocale(language: AppLanguage, content: @Composable () -> Unit) {
     val baseContext = LocalContext.current
+    // Replacing LocalContext with a configuration context detaches the activity
+    // owner; keep the activity-result registry reachable for screenshot pickers.
+    val activityResultOwner = requireNotNull(LocalActivityResultRegistryOwner.current) {
+        "Host activity must provide an ActivityResultRegistryOwner"
+    }
     val locale = remember(language) { Locale.forLanguageTag(language.tag) }
     val configuration = remember(language, baseContext) {
         Configuration(baseContext.resources.configuration).apply { setLocale(locale) }
@@ -27,6 +33,7 @@ fun ProvideAppLocale(language: AppLanguage, content: @Composable () -> Unit) {
     val direction = if (language == AppLanguage.URDU) LayoutDirection.Rtl else LayoutDirection.Ltr
     CompositionLocalProvider(
         LocalContext provides localizedContext,
+        LocalActivityResultRegistryOwner provides activityResultOwner,
         LocalConfiguration provides configuration,
         LocalLayoutDirection provides direction,
         content = content,
