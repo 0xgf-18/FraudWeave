@@ -13,6 +13,12 @@ val apiBaseUrlOverride: String? = (project.findProperty("scamstop.apiBaseUrl") a
     ?.takeIf { it.isNotBlank() }
 val debugApiBaseUrl: String = apiBaseUrlOverride ?: "http://10.0.2.2:8000/api/v1/"
 val releaseApiBaseUrl: String = apiBaseUrlOverride ?: ""
+// Optional remote image-forensics Space; empty by default in release.
+// Pass -Pfraudweave.forensicsBaseUrl=https://<owner>-<space>.hf.space/
+val forensicsBaseUrlOverride: String? =
+    (project.findProperty("fraudweave.forensicsBaseUrl") as String?)?.takeIf { it.isNotBlank() }
+val debugForensicsBaseUrl: String = forensicsBaseUrlOverride ?: "http://10.0.2.2:7860/"
+val releaseForensicsBaseUrl: String = forensicsBaseUrlOverride ?: ""
 // Release signing stays out of the repo (zero-cost/secret policy): set these env vars
 // on the release machine, otherwise assembleRelease emits an unsigned APK.
 val releaseStoreFile: String? =
@@ -48,6 +54,8 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
             buildConfigField("Boolean", "BACKEND_CONFIGURED", (apiBaseUrlOverride != null).toString())
+            buildConfigField("String", "IMAGE_FORENSICS_BASE_URL", "\"$releaseForensicsBaseUrl\"")
+            buildConfigField("Boolean", "IMAGE_FORENSICS_CONFIGURED", (forensicsBaseUrlOverride != null).toString())
             if (releaseStoreFile != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -56,6 +64,8 @@ android {
             isMinifyEnabled = false
             buildConfigField("String", "API_BASE_URL", "\"$debugApiBaseUrl\"")
             buildConfigField("Boolean", "BACKEND_CONFIGURED", "true")
+            buildConfigField("String", "IMAGE_FORENSICS_BASE_URL", "\"$debugForensicsBaseUrl\"")
+            buildConfigField("Boolean", "IMAGE_FORENSICS_CONFIGURED", "true")
         }
     }
     compileOptions {

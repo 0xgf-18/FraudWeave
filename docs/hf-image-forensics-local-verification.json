@@ -1,0 +1,181 @@
+{
+  "local_http": {
+    "health": {
+      "status": "ok",
+      "service": "FraudWeave Image Forensics",
+      "version": "1.0.0",
+      "api_version": "v1",
+      "started_at": "2026-12-31T17:46:12.516970+00:00",
+      "models": {
+        "ai_image_detector": {
+          "loaded": true,
+          "reason": null,
+          "model": "Tamarillo/ai-image-forensics-guard-small",
+          "detector_version": "tamarillo-guard-small-v4-onnx-fp32",
+          "load_ms": 3199
+        },
+        "ocr": {
+          "loaded": false,
+          "reason": "lazy_load"
+        },
+        "forensics": {
+          "loaded": true,
+          "reason": null
+        },
+        "metadata": {
+          "loaded": true,
+          "reason": null
+        }
+      },
+      "modules": [
+        "ai_generated_image_detection",
+        "manipulation_forensics",
+        "metadata_provenance",
+        "ocr_payment_fields",
+        "payment_verification"
+      ],
+      "runtime": {
+        "device": "cpu",
+        "python": "3.14.11",
+        "onnxruntime": "1.32.0"
+      }
+    },
+    "version": {
+      "service": "FraudWeave Image Forensics",
+      "version": "1.0.0",
+      "api_version": "v1",
+      "ruleset_version": "image-1.0.0",
+      "assessment_categories": [
+        "likely_authentic",
+        "potentially_manipulated",
+        "potentially_ai_generated",
+        "inconclusive",
+        "analysis_failed"
+      ],
+      "ai_detector_version": "tamarillo-guard-small-v4-onnx-fp32"
+    },
+    "models": {
+      "api_version": "v1",
+      "models": [
+        {
+          "id": "ai_image_detector",
+          "name": "Tamarillo/ai-image-forensics-guard-small",
+          "version": "tamarillo-guard-small-v4-onnx-fp32",
+          "architecture": "SigLIP2 base patch16-224 image classifier (ONNX fp32, 224x224 RGB)",
+          "license": "Apache-2.0",
+          "capabilities": [
+            "ai_generated_probability",
+            "localized_tile_triage"
+          ],
+          "loading_status": {
+            "loaded": true,
+            "reason": null,
+            "model": "Tamarillo/ai-image-forensics-guard-small",
+            "detector_version": "tamarillo-guard-small-v4-onnx-fp32",
+            "load_ms": 3199
+          },
+          "limitations": [
+            "Classifier trained for full images; 3x3 tile results are weak triage only.",
+            "AI-generation probability is not fraud probability and may be wrong.",
+            "No calibrated probability claim beyond the model's raw score."
+          ]
+        },
+        {
+          "id": "rapidocr_ppocr_onnx",
+          "name": "RapidOCR PP-OCR ONNX",
+          "version": "1.2.3",
+          "architecture": "PP-OCR detection/recognition ONNX (CPU)",
+          "license": "Apache-2.0 (toolkit); model licenses per upstream",
+          "capabilities": [
+            "ocr_regions",
+            "receipt_field_extraction"
+          ],
+          "loading_status": {
+            "loaded": false,
+            "reason": "lazy_load"
+          },
+          "limitations": [
+            "OCR confidence is text-extraction confidence, never fraud probability.",
+            "Urdu/Arabic EasyOCR engine is not bundled in this Space unless weights are mounted."
+          ]
+        },
+        {
+          "id": "classical_forensics",
+          "name": "FraudWeave classical image forensics",
+          "version": "image-1.0.0",
+          "architecture": "ELA, residual-noise, copy-move, resampling, compression heuristics",
+          "license": "Project code",
+          "capabilities": [
+            "manipulation_indicators",
+            "region_hypotheses"
+          ],
+          "loading_status": {
+            "loaded": true,
+            "reason": null
+          },
+          "limitations": [
+            "Heuristic signals are probabilistic and can miss localized edits.",
+            "Absence of artifacts is not proof of authenticity."
+          ]
+        },
+        {
+          "id": "payment_verification",
+          "name": "NotConfiguredPaymentAdapter",
+          "version": "1.0.0",
+          "architecture": "Provider adapter boundary (no provider configured)",
+          "license": "Project code",
+          "capabilities": [
+            "payment_claim_status"
+          ],
+          "loading_status": {
+            "loaded": true,
+            "reason": "no_provider_configured"
+          },
+          "limitations": [
+            "Always returns not_verified until an authorized payment provider is integrated.",
+            "Receipt appearance and OCR fields are never proof of payment."
+          ]
+        }
+      ]
+    }
+  },
+  "analyze": {
+    "status_code": 200,
+    "wall_seconds": 8.24,
+    "request_id": "972c86554ae64f43aede3071036eceb2",
+    "assessment": {
+      "category": "potentially_ai_generated",
+      "label": "Potentially AI-generated",
+      "basis": [
+        "AI-image detector classified the full image as ai_generated_likely (score=0.891898, threshold=0.65)."
+      ],
+      "is_fraud_conclusion": false,
+      "composite_fraud_score": null
+    },
+    "ai_generated_image": {
+      "supported": true,
+      "score": 0.891898,
+      "classification": "ai_generated_likely",
+      "is_fraud_probability": false,
+      "note": "AI-generation probability only; not fraud."
+    },
+    "manipulation_suspected": false,
+    "ocr_fields": [
+      "amounts",
+      "banks_wallets"
+    ],
+    "payment_status": "not_verified",
+    "finding_count": 6,
+    "processing_ms": 8208,
+    "limitations": [
+      "Image-only analysis cannot determine fraud or prove payment.",
+      "AI-generation score is a model probability, not a fraud probability.",
+      "Classical manipulation signals are heuristic and may miss clean edits.",
+      "Missing metadata or C2PA provenance is not evidence of manipulation.",
+      "Payment verification is not_verified until an authorized provider is configured."
+    ],
+    "warnings": [
+      "Receipt/OCR fields are not proof of payment."
+    ]
+  }
+}

@@ -48,3 +48,5 @@ backend/data/evidence/
 # Large local model binaries and third-party image datasets (never redistributed)
 /models/
 /corpus/phase4b_image/
+
+hf_space/models/

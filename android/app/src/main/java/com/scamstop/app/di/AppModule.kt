@@ -18,6 +18,7 @@ import com.scamstop.app.data.local.EvidenceDao
 import com.scamstop.app.data.remote.AuthRepository
 import com.scamstop.app.data.remote.CheckRemoteGateway
 import com.scamstop.app.data.remote.EvidenceRemoteGateway
+import com.scamstop.app.data.remote.ImageForensicsApi
 import com.scamstop.app.data.remote.RemoteAuthRepository
 import com.scamstop.app.data.remote.RetrofitRemoteGateway
 import com.scamstop.app.data.remote.ScamStopApi
@@ -32,6 +33,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.util.concurrent.TimeUnit
+import javax.inject.Named
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -122,6 +124,36 @@ object AppModule {
     @Provides
     @Singleton
     fun provideApi(retrofit: Retrofit): ScamStopApi = retrofit.create(ScamStopApi::class.java)
+
+    @Provides
+    @Singleton
+    @Named("imageForensics")
+    fun provideImageForensicsRetrofit(gson: Gson): Retrofit {
+        val configured = BuildConfig.IMAGE_FORENSICS_BASE_URL
+            .takeIf { it.isNotBlank() } ?: "https://backend.invalid/"
+        val baseUrl = if (configured.endsWith("/")) configured else "$configured/"
+        val builder = OkHttpClient.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(120, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .callTimeout(130, TimeUnit.SECONDS)
+        if (BuildConfig.DEBUG) {
+            builder.addInterceptor(
+                HttpLoggingInterceptor().apply { level = HttpLoggingInterceptor.Level.BASIC },
+            )
+        }
+        return Retrofit.Builder()
+            .baseUrl(baseUrl)
+            .client(builder.build())
+            .addConverterFactory(GsonConverterFactory.create(gson))
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideImageForensicsApi(
+        @Named("imageForensics") retrofit: Retrofit,
+    ): ImageForensicsApi = retrofit.create(ImageForensicsApi::class.java)
 
     @Provides
     @Singleton
