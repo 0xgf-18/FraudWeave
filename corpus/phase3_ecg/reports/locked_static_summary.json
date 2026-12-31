@@ -1,0 +1,17 @@
+{
+  "activity_accuracy": 1.0,
+  "assessment_accuracy": 1.0,
+  "calibration_note": "Ordinal bands only; no numeric probability calibration claim.",
+  "confidence_assessment_alignment": 1.0,
+  "confidence_levels_are_ordinal": true,
+  "dedup_accuracy": 1.0,
+  "false_relationship_rate": 0.0,
+  "latency_p50_ms": 169.753,
+  "latency_p95_ms": 205.098,
+  "mean_ari": 1.0,
+  "relationship_f1": 1.0,
+  "relationship_precision": 1.0,
+  "relationship_recall": 1.0,
+  "scenarios": 10,
+  "tracemalloc_peak_bytes": 2867821
+}

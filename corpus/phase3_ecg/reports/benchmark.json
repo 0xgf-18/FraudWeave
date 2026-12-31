@@ -1,0 +1,33 @@
+{
+  "bounded_limits": {
+    "graph_query_depth_max": 4,
+    "graph_query_limit_max": 500,
+    "max_edges_scanned": 5000,
+    "max_nodes_default": 500
+  },
+  "campaigns_returned_within_node_cap": 55,
+  "database": "sqlite+aiosqlite (file)",
+  "fixture": {
+    "campaigns": 55,
+    "edges": 495,
+    "nodes": 330,
+    "observations_per_campaign": 3
+  },
+  "fusion_persist_update_ms": {
+    "p50": 1098.201
+  },
+  "fusion_read_only_ms": {
+    "p50": 355.14,
+    "p95": 369.729
+  },
+  "indexed_graph_query_ms": {
+    "p50": 132.322,
+    "p95": 189.584
+  },
+  "notes": [
+    "SQLite file benchmark is a lower-bound sanity check; PostgreSQL timings must be measured on target deployment hardware.",
+    "Node cap 500 applies to correlation; higher node counts are intentionally truncated rather than unbounded."
+  ],
+  "peak_traced_bytes": 6662835,
+  "schema": "phase3-ecg-benchmark-1"
+}

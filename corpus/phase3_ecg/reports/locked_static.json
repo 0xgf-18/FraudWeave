@@ -1,0 +1,422 @@
+{
+  "lock_manifest": {
+    "dev_count": 6,
+    "dev_file_sha256": "874b8de9e6e0a4d5beafc1c056f7d93738c0ec733248642ef7629b3e74261925",
+    "frozen_before_scoring": true,
+    "locked_count": 10,
+    "locked_file_sha256": "1e0ea4dbc9252f6585986cd7f68ca4b337449cfc999fa367be5b871afc894296",
+    "locked_rows_sha256": "902d7852ae46ade91a660529dfeb4c20943a3b324417efcc860c75f21aed8274",
+    "schema": "phase3-ecg-eval-lock-1",
+    "unrelated_to": [
+      "corpus/w18",
+      "corpus/w20",
+      "corpus/w21",
+      "corpus/w22"
+    ]
+  },
+  "results": [
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "high"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": true,
+      "expected_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "expected_map": {
+        "l1": "e0",
+        "l2": "e0",
+        "l3": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l1",
+          "l2"
+        ],
+        [
+          "l1",
+          "l3"
+        ],
+        [
+          "l2",
+          "l3"
+        ]
+      ],
+      "id": "lock_unseen_connected",
+      "latency_ms": 394.569,
+      "observed_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "predicted_map": {
+        "l1": "c0",
+        "l2": "c0",
+        "l3": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l1",
+          "l2"
+        ],
+        [
+          "l1",
+          "l3"
+        ],
+        [
+          "l2",
+          "l3"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "strongly_suspicious_campaign",
+          "campaign_id": null,
+          "confidence": "high",
+          "groups": 3
+        }
+      ],
+      "title": "previously unseen three-message campaign"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "high"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "confirmed_malicious_infrastructure"
+      ],
+      "expected_map": {
+        "l4": "e0",
+        "l5": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l4",
+          "l5"
+        ]
+      ],
+      "id": "lock_verified_multi_domain",
+      "latency_ms": 169.881,
+      "observed_assessments": [
+        "confirmed_malicious_infrastructure"
+      ],
+      "predicted_map": {
+        "l4": "c0",
+        "l5": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l4",
+          "l5"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "confirmed_malicious_infrastructure",
+          "campaign_id": null,
+          "confidence": "high",
+          "groups": 2
+        }
+      ],
+      "title": "two domains same verified payment campaign"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "low"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "possible_relationship"
+      ],
+      "expected_map": {
+        "l6": "e0",
+        "l7": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l6",
+          "l7"
+        ]
+      ],
+      "id": "lock_verified_phone_only",
+      "latency_ms": 169.753,
+      "observed_assessments": [
+        "possible_relationship"
+      ],
+      "predicted_map": {
+        "l6": "c0",
+        "l7": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l6",
+          "l7"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "possible_relationship",
+          "campaign_id": null,
+          "confidence": "low",
+          "groups": 2
+        }
+      ],
+      "title": "shared phone alone is weak"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "low"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "possible_relationship"
+      ],
+      "expected_map": {
+        "l8": "e0",
+        "l9": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l8",
+          "l9"
+        ]
+      ],
+      "id": "lock_template_reuse",
+      "latency_ms": 197.234,
+      "observed_assessments": [
+        "possible_relationship"
+      ],
+      "predicted_map": {
+        "l8": "c0",
+        "l9": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l8",
+          "l9"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "possible_relationship",
+          "campaign_id": null,
+          "confidence": "low",
+          "groups": 2
+        }
+      ],
+      "title": "template reuse across different destinations"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [],
+      "expected_map": {
+        "l10": "e0",
+        "l11": "e1"
+      },
+      "expected_pairs": [],
+      "id": "lock_shared_hosting_false",
+      "latency_ms": 145.133,
+      "observed_assessments": [],
+      "predicted_map": {
+        "l10": "single-l10",
+        "l11": "single-l11"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "unrelated shared hosting must not connect"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [],
+      "expected_map": {
+        "l12": "e0",
+        "l13": "e1"
+      },
+      "expected_pairs": [],
+      "id": "lock_poison_reports",
+      "latency_ms": 76.259,
+      "observed_assessments": [],
+      "predicted_map": {
+        "l12": "single-l12",
+        "l13": "single-l13"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "unverified poisoned reports ignored"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "low"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "insufficient_evidence"
+      ],
+      "expected_map": {
+        "l14": "e0",
+        "l15": "e1"
+      },
+      "expected_pairs": [],
+      "id": "lock_conflicting_reports",
+      "latency_ms": 125.629,
+      "observed_assessments": [
+        "insufficient_evidence"
+      ],
+      "predicted_map": {
+        "l14": "c0",
+        "l15": "single-l15"
+      },
+      "predicted_pairs": [],
+      "reports": [
+        {
+          "assessment": "insufficient_evidence",
+          "campaign_id": null,
+          "confidence": "low",
+          "groups": 1
+        }
+      ],
+      "title": "verified report plus conflicting unverified report"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "medium"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "expected_map": {
+        "l16": "e0",
+        "l17": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l16",
+          "l17"
+        ]
+      ],
+      "id": "lock_temporal_ended",
+      "latency_ms": 163.296,
+      "observed_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "predicted_map": {
+        "l16": "c0",
+        "l17": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l16",
+          "l17"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "strongly_suspicious_campaign",
+          "campaign_id": null,
+          "confidence": "medium",
+          "groups": 2
+        }
+      ],
+      "title": "old campaign evidence decays to ended"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [],
+      "expected_map": {
+        "l18": "e0",
+        "l19": "e0"
+      },
+      "expected_pairs": [
+        [
+          "l18",
+          "l19"
+        ]
+      ],
+      "id": "lock_withdrawn",
+      "latency_ms": 205.098,
+      "observed_assessments": [],
+      "predicted_map": {
+        "l18": "c0",
+        "l19": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "l18",
+          "l19"
+        ]
+      ],
+      "reports": [],
+      "title": "withdrawn indicators retire campaign"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": true,
+      "expected_assessments": [],
+      "expected_map": {
+        "l20": "e0"
+      },
+      "expected_pairs": [],
+      "id": "lock_duplicate_replay",
+      "latency_ms": 139.623,
+      "observed_assessments": [],
+      "predicted_map": {
+        "l20": "single-l20"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "repeated replay of same evidence is deduplicated"
+    }
+  ],
+  "ruleset_version": "ecg-1.0.0",
+  "schema": "phase3-ecg-eval-report-1",
+  "summary": {
+    "activity_accuracy": 1.0,
+    "assessment_accuracy": 1.0,
+    "calibration_note": "Ordinal bands only; no numeric probability calibration claim.",
+    "confidence_assessment_alignment": 1.0,
+    "confidence_levels_are_ordinal": true,
+    "dedup_accuracy": 1.0,
+    "false_relationship_rate": 0.0,
+    "latency_p50_ms": 169.753,
+    "latency_p95_ms": 205.098,
+    "mean_ari": 1.0,
+    "relationship_f1": 1.0,
+    "relationship_precision": 1.0,
+    "relationship_recall": 1.0,
+    "scenarios": 10,
+    "tracemalloc_peak_bytes": 2867821
+  }
+}

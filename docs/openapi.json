@@ -1407,6 +1407,813 @@
         }
       }
     },
+    "/api/v1/ecg/submissions": {
+      "post": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Submit Report",
+        "operationId": "submit_report_api_v1_ecg_submissions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ecg/submissions/{submission_id}": {
+      "get": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Get Submission",
+        "operationId": "get_submission_api_v1_ecg_submissions__submission_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ecg/campaigns": {
+      "get": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "List Campaigns",
+        "operationId": "list_campaigns_api_v1_ecg_campaigns_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "assessment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Assessment"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CampaignSummary"
+                  },
+                  "title": "Response List Campaigns Api V1 Ecg Campaigns Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ecg/campaigns/{campaign_id}": {
+      "get": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Get Campaign",
+        "operationId": "get_campaign_api_v1_ecg_campaigns__campaign_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Campaign Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampaignReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ecg/campaigns/recompute": {
+      "post": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Recompute Own",
+        "operationId": "recompute_own_api_v1_ecg_campaigns_recompute_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecomputeResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/ecg/graph": {
+      "get": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Query Graph",
+        "operationId": "query_graph_api_v1_ecg_graph_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(tenant|global)$",
+              "default": "tenant",
+              "title": "Scope"
+            }
+          },
+          {
+            "name": "node_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "depth",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 4,
+              "minimum": 1,
+              "default": 2,
+              "title": "Depth"
+            }
+          },
+          {
+            "name": "since_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 3650,
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Since Days"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQueryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ecg/evidence/{evidence_id}/withdraw": {
+      "post": {
+        "tags": [
+          "ecg"
+        ],
+        "summary": "Withdraw Evidence",
+        "operationId": "withdraw_evidence_api_v1_ecg_evidence__evidence_id__withdraw_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "evidence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Evidence Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Withdraw Evidence Api V1 Ecg Evidence  Evidence Id  Withdraw Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/ecg/submissions": {
+      "get": {
+        "tags": [
+          "security",
+          "ecg"
+        ],
+        "summary": "Review Submissions",
+        "operationId": "review_submissions_api_v1_security_ecg_submissions_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(unverified|verified|rejected|revoked)$",
+              "default": "unverified",
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "X-Reviewer-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Key"
+            }
+          },
+          {
+            "name": "X-Reviewer-TOTP",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Totp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SubmissionRead"
+                  },
+                  "title": "Response Review Submissions Api V1 Security Ecg Submissions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/ecg/submissions/{submission_id}/verify": {
+      "post": {
+        "tags": [
+          "security",
+          "ecg"
+        ],
+        "summary": "Review Verify Submission",
+        "operationId": "review_verify_submission_api_v1_security_ecg_submissions__submission_id__verify_post",
+        "parameters": [
+          {
+            "name": "submission_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Submission Id"
+            }
+          },
+          {
+            "name": "X-Reviewer-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Key"
+            }
+          },
+          {
+            "name": "X-Reviewer-TOTP",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Totp"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmissionVerifyBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmissionRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/ecg/campaigns/recompute": {
+      "post": {
+        "tags": [
+          "security",
+          "ecg"
+        ],
+        "summary": "Review Recompute Global",
+        "operationId": "review_recompute_global_api_v1_security_ecg_campaigns_recompute_post",
+        "parameters": [
+          {
+            "name": "X-Reviewer-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Key"
+            }
+          },
+          {
+            "name": "X-Reviewer-TOTP",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Totp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecomputeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/ecg/evidence/{evidence_id}/status": {
+      "post": {
+        "tags": [
+          "security",
+          "ecg"
+        ],
+        "summary": "Review Evidence Status",
+        "operationId": "review_evidence_status_api_v1_security_ecg_evidence__evidence_id__status_post",
+        "parameters": [
+          {
+            "name": "evidence_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Evidence Id"
+            }
+          },
+          {
+            "name": "X-Reviewer-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Key"
+            }
+          },
+          {
+            "name": "X-Reviewer-TOTP",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Totp"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Review Evidence Status Api V1 Security Ecg Evidence  Evidence Id  Status Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/security/ecg/expire": {
+      "post": {
+        "tags": [
+          "security",
+          "ecg"
+        ],
+        "summary": "Review Expire",
+        "operationId": "review_expire_api_v1_security_ecg_expire_post",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 3650,
+              "minimum": 1,
+              "default": 90,
+              "title": "Days"
+            }
+          },
+          {
+            "name": "X-Reviewer-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Key"
+            }
+          },
+          {
+            "name": "X-Reviewer-TOTP",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Reviewer-Totp"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Review Expire Api V1 Security Ecg Expire Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/healthz": {
       "get": {
         "tags": [
@@ -1454,6 +2261,16 @@
   },
   "components": {
     "schemas": {
+      "ActivityStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "dormant",
+          "ended",
+          "unknown"
+        ],
+        "title": "ActivityStatus"
+      },
       "AddedIndicator": {
         "properties": {
           "kind": {
@@ -1629,6 +2446,296 @@
         ],
         "title": "BlocklistDelta"
       },
+      "CampaignAssessment": {
+        "type": "string",
+        "enum": [
+          "confirmed_malicious_infrastructure",
+          "strongly_suspicious_campaign",
+          "possible_relationship",
+          "insufficient_evidence"
+        ],
+        "title": "CampaignAssessment"
+      },
+      "CampaignReport": {
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "title": "Campaign Id"
+          },
+          "campaign_key": {
+            "type": "string",
+            "title": "Campaign Key"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/CampaignAssessment"
+          },
+          "activity_status": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceOrdinal"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "first_observed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Observed"
+          },
+          "last_observed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed"
+          },
+          "independent_report_count": {
+            "type": "integer",
+            "title": "Independent Report Count"
+          },
+          "evidence_count": {
+            "type": "integer",
+            "title": "Evidence Count"
+          },
+          "independent_group_count": {
+            "type": "integer",
+            "title": "Independent Group Count"
+          },
+          "correlated_signal_count": {
+            "type": "integer",
+            "title": "Correlated Signal Count"
+          },
+          "deduplicated_finding_count": {
+            "type": "integer",
+            "title": "Deduplicated Finding Count"
+          },
+          "related_domains": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Related Domains"
+          },
+          "related_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Related Urls"
+          },
+          "message_patterns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Message Patterns"
+          },
+          "website_findings": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Website Findings"
+          },
+          "phone_indicators": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Phone Indicators"
+          },
+          "payment_indicators": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Payment Indicators"
+          },
+          "known_relationships": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Known Relationships"
+          },
+          "unknown_relationships": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unknown Relationships"
+          },
+          "independent_evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Independent Evidence"
+          },
+          "correlated_evidence": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Correlated Evidence"
+          },
+          "uncertainty": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Uncertainty"
+          },
+          "attribution_status": {
+            "type": "string",
+            "title": "Attribution Status",
+            "default": "not_assigned"
+          },
+          "attribution_note": {
+            "type": "string",
+            "title": "Attribution Note",
+            "default": "Graph association is not proof of criminal identity or ownership."
+          },
+          "explanation": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Explanation"
+          },
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence Ids"
+          },
+          "indicator_verification": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Indicator Verification"
+          },
+          "ruleset_version": {
+            "type": "string",
+            "title": "Ruleset Version",
+            "default": "ecg-1.0.0"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campaign_id",
+          "campaign_key",
+          "assessment",
+          "activity_status",
+          "confidence",
+          "title",
+          "first_observed",
+          "last_observed",
+          "independent_report_count",
+          "evidence_count",
+          "independent_group_count",
+          "correlated_signal_count",
+          "deduplicated_finding_count",
+          "generated_at"
+        ],
+        "title": "CampaignReport"
+      },
+      "CampaignSummary": {
+        "properties": {
+          "campaign_id": {
+            "type": "string",
+            "title": "Campaign Id"
+          },
+          "campaign_key": {
+            "type": "string",
+            "title": "Campaign Key"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/CampaignAssessment"
+          },
+          "activity_status": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceOrdinal"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "first_observed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Observed"
+          },
+          "last_observed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed"
+          },
+          "independent_report_count": {
+            "type": "integer",
+            "title": "Independent Report Count"
+          },
+          "evidence_count": {
+            "type": "integer",
+            "title": "Evidence Count"
+          },
+          "related_domain_count": {
+            "type": "integer",
+            "title": "Related Domain Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "campaign_id",
+          "campaign_key",
+          "assessment",
+          "activity_status",
+          "confidence",
+          "title",
+          "first_observed",
+          "last_observed",
+          "independent_report_count",
+          "evidence_count",
+          "related_domain_count"
+        ],
+        "title": "CampaignSummary"
+      },
       "CheckKind": {
         "type": "string",
         "enum": [
@@ -1688,6 +2795,15 @@
           "kind"
         ],
         "title": "CheckRequest"
+      },
+      "ConfidenceOrdinal": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "ConfidenceOrdinal"
       },
       "DecisionRecord": {
         "properties": {
@@ -2036,6 +3152,26 @@
         ],
         "title": "DeviceRegisterRequest"
       },
+      "EdgeType": {
+        "type": "string",
+        "enum": [
+          "message_contains_url",
+          "url_targets_domain",
+          "url_redirects_to",
+          "website_presents_form",
+          "form_submits_to",
+          "website_claims_brand",
+          "message_requests_phone",
+          "message_requests_payment",
+          "message_matches_template",
+          "screenshot_supports_report",
+          "transaction_references_beneficiary",
+          "report_describes_indicator",
+          "indicator_verified_malicious",
+          "campaign_has_indicator"
+        ],
+        "title": "EdgeType"
+      },
       "EvidenceRead": {
         "properties": {
           "id": {
@@ -2224,6 +3360,185 @@
         "title": "Finding",
         "description": "Independent, explainable evidence item (layer + provenance + confidence)."
       },
+      "GraphEdgeRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "src_id": {
+            "type": "string",
+            "title": "Src Id"
+          },
+          "dst_id": {
+            "type": "string",
+            "title": "Dst Id"
+          },
+          "edge_type": {
+            "$ref": "#/components/schemas/EdgeType"
+          },
+          "evidence_ref": {
+            "type": "string",
+            "title": "Evidence Ref"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance"
+          },
+          "observed_at": {
+            "type": "string",
+            "title": "Observed At"
+          },
+          "first_seen_at": {
+            "type": "string",
+            "title": "First Seen At"
+          },
+          "last_seen_at": {
+            "type": "string",
+            "title": "Last Seen At"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          },
+          "independence_group": {
+            "type": "string",
+            "title": "Independence Group"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/ConfidenceOrdinal"
+          },
+          "rule_version": {
+            "type": "string",
+            "title": "Rule Version"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "attributes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Attributes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "src_id",
+          "dst_id",
+          "edge_type",
+          "evidence_ref",
+          "provenance",
+          "observed_at",
+          "first_seen_at",
+          "last_seen_at",
+          "valid_to",
+          "independence_group",
+          "confidence",
+          "rule_version",
+          "verified"
+        ],
+        "title": "GraphEdgeRead"
+      },
+      "GraphNodeRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "node_type": {
+            "$ref": "#/components/schemas/NodeType"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "identity_hash": {
+            "type": "string",
+            "title": "Identity Hash"
+          },
+          "first_seen_at": {
+            "type": "string",
+            "title": "First Seen At"
+          },
+          "last_seen_at": {
+            "type": "string",
+            "title": "Last Seen At"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "node_type",
+          "label",
+          "identity_hash",
+          "first_seen_at",
+          "last_seen_at",
+          "status"
+        ],
+        "title": "GraphNodeRead"
+      },
+      "GraphQueryResponse": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "node_count": {
+            "type": "integer",
+            "title": "Node Count"
+          },
+          "edge_count": {
+            "type": "integer",
+            "title": "Edge Count"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/GraphNodeRead"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/GraphEdgeRead"
+            },
+            "type": "array",
+            "title": "Edges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "node_count",
+          "edge_count",
+          "truncated",
+          "nodes",
+          "edges"
+        ],
+        "title": "GraphQueryResponse"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -2236,6 +3551,41 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "IndicatorInput": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 2,
+            "title": "Kind"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 2048,
+            "minLength": 2,
+            "title": "Value"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "value"
+        ],
+        "title": "IndicatorInput"
       },
       "MeResponse": {
         "properties": {
@@ -2254,6 +3604,26 @@
           "session_id"
         ],
         "title": "MeResponse"
+      },
+      "NodeType": {
+        "type": "string",
+        "enum": [
+          "message",
+          "url",
+          "domain",
+          "redirect_destination",
+          "website",
+          "website_form",
+          "brand_identity",
+          "phone_indicator",
+          "payment_beneficiary",
+          "screenshot_finding",
+          "transaction_evidence",
+          "scam_report",
+          "potential_campaign",
+          "message_template"
+        ],
+        "title": "NodeType"
       },
       "Reason": {
         "properties": {
@@ -2323,6 +3693,32 @@
           "website_content_inconsistency"
         ],
         "title": "ReasonCode"
+      },
+      "RecomputeResponse": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "campaign_count": {
+            "type": "integer",
+            "title": "Campaign Count"
+          },
+          "campaigns": {
+            "items": {
+              "$ref": "#/components/schemas/CampaignSummary"
+            },
+            "type": "array",
+            "title": "Campaigns"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "campaign_count",
+          "campaigns"
+        ],
+        "title": "RecomputeResponse"
       },
       "RefreshRequest": {
         "properties": {
@@ -2519,6 +3915,163 @@
           "created_at"
         ],
         "title": "SecurityEventRead"
+      },
+      "StatusUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "StatusUpdate"
+      },
+      "SubmissionCreate": {
+        "properties": {
+          "report_kind": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Report Kind",
+            "default": "scam_report"
+          },
+          "indicators": {
+            "items": {
+              "$ref": "#/components/schemas/IndicatorInput"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Indicators"
+          },
+          "message_fingerprint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Fingerprint"
+          },
+          "narrative": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Narrative"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SubmissionCreate"
+      },
+      "SubmissionRead": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "report_kind": {
+            "type": "string",
+            "title": "Report Kind"
+          },
+          "indicators": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Indicators"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "verified_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verified At"
+          },
+          "verification_notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verification Notes"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "report_kind",
+          "indicators",
+          "created_at",
+          "verified_at",
+          "verification_notes",
+          "message"
+        ],
+        "title": "SubmissionRead"
+      },
+      "SubmissionVerifyBody": {
+        "properties": {
+          "confirm": {
+            "type": "boolean",
+            "title": "Confirm",
+            "default": true
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "title": "SubmissionVerifyBody"
       },
       "ThreatCategory": {
         "type": "string",

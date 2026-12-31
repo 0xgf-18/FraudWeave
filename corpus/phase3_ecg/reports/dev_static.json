@@ -1,0 +1,228 @@
+{
+  "results": [
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "high"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": true,
+      "expected_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "expected_map": {
+        "d1": "e0",
+        "d2": "e0"
+      },
+      "expected_pairs": [
+        [
+          "d1",
+          "d2"
+        ]
+      ],
+      "id": "dev_connected_url",
+      "latency_ms": 358.892,
+      "observed_assessments": [
+        "strongly_suspicious_campaign"
+      ],
+      "predicted_map": {
+        "d1": "c0",
+        "d2": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "d1",
+          "d2"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "strongly_suspicious_campaign",
+          "campaign_id": null,
+          "confidence": "high",
+          "groups": 2
+        }
+      ],
+      "title": "same destination across messages"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "low"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [
+        "possible_relationship"
+      ],
+      "expected_map": {
+        "d3": "e0",
+        "d4": "e0"
+      },
+      "expected_pairs": [
+        [
+          "d3",
+          "d4"
+        ]
+      ],
+      "id": "dev_template_only",
+      "latency_ms": 193.293,
+      "observed_assessments": [
+        "possible_relationship"
+      ],
+      "predicted_map": {
+        "d3": "c0",
+        "d4": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "d3",
+          "d4"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "possible_relationship",
+          "campaign_id": null,
+          "confidence": "low",
+          "groups": 2
+        }
+      ],
+      "title": "reused template with different destinations"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [],
+      "expected_map": {
+        "d5": "e0",
+        "d6": "e1"
+      },
+      "expected_pairs": [],
+      "id": "dev_shared_hosting",
+      "latency_ms": 145.966,
+      "observed_assessments": [],
+      "predicted_map": {
+        "d5": "single-d5",
+        "d6": "single-d6"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "unrelated sites on shared hosting"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [
+        "high"
+      ],
+      "confidence_ok": true,
+      "dedup_ok": true,
+      "expected_assessments": [
+        "confirmed_malicious_infrastructure"
+      ],
+      "expected_map": {
+        "d7": "e0",
+        "d8": "e0"
+      },
+      "expected_pairs": [
+        [
+          "d7",
+          "d8"
+        ]
+      ],
+      "id": "dev_verified_payment",
+      "latency_ms": 197.937,
+      "observed_assessments": [
+        "confirmed_malicious_infrastructure"
+      ],
+      "predicted_map": {
+        "d7": "c0",
+        "d8": "c0"
+      },
+      "predicted_pairs": [
+        [
+          "d7",
+          "d8"
+        ]
+      ],
+      "reports": [
+        {
+          "assessment": "confirmed_malicious_infrastructure",
+          "campaign_id": null,
+          "confidence": "high",
+          "groups": 2
+        }
+      ],
+      "title": "different domains same verified payment"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": null,
+      "expected_assessments": [],
+      "expected_map": {
+        "d10": "e1",
+        "d9": "e0"
+      },
+      "expected_pairs": [],
+      "id": "dev_poison_unverified",
+      "latency_ms": 82.462,
+      "observed_assessments": [],
+      "predicted_map": {
+        "d10": "single-d10",
+        "d9": "single-d9"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "unverified community reports quarantined"
+    },
+    {
+      "activity_ok": true,
+      "assessment_ok": true,
+      "confidence": [],
+      "confidence_ok": true,
+      "dedup_ok": true,
+      "expected_assessments": [],
+      "expected_map": {
+        "d11": "e0"
+      },
+      "expected_pairs": [],
+      "id": "dev_duplicate_evidence",
+      "latency_ms": 148.302,
+      "observed_assessments": [],
+      "predicted_map": {
+        "d11": "single-d11"
+      },
+      "predicted_pairs": [],
+      "reports": [],
+      "title": "replayed duplicate observation"
+    }
+  ],
+  "ruleset_version": "ecg-1.0.0",
+  "schema": "phase3-ecg-eval-report-1",
+  "summary": {
+    "activity_accuracy": 1.0,
+    "assessment_accuracy": 1.0,
+    "calibration_note": "Ordinal bands only; no numeric probability calibration claim.",
+    "confidence_assessment_alignment": 1.0,
+    "confidence_levels_are_ordinal": true,
+    "dedup_accuracy": 1.0,
+    "false_relationship_rate": 0.0,
+    "latency_p50_ms": 193.293,
+    "latency_p95_ms": 197.937,
+    "mean_ari": 1.0,
+    "relationship_f1": 1.0,
+    "relationship_precision": 1.0,
+    "relationship_recall": 1.0,
+    "scenarios": 6,
+    "tracemalloc_peak_bytes": 2723424
+  }
+}

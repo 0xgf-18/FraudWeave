@@ -1,10 +1,14 @@
 """ECG domain contracts: typed nodes, relationships, ordinal confidence, explainable reports."""
+
 from __future__ import annotations
+
 from enum import StrEnum
 from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 ECG_RULESET_VERSION = "ecg-1.0.0"
+
 
 class NodeType(StrEnum):
     MESSAGE = "message"
@@ -22,6 +26,7 @@ class NodeType(StrEnum):
     POTENTIAL_CAMPAIGN = "potential_campaign"
     MESSAGE_TEMPLATE = "message_template"
 
+
 class EdgeType(StrEnum):
     MESSAGE_CONTAINS_URL = "message_contains_url"
     URL_TARGETS_DOMAIN = "url_targets_domain"
@@ -38,10 +43,12 @@ class EdgeType(StrEnum):
     INDICATOR_VERIFIED_MALICIOUS = "indicator_verified_malicious"
     CAMPAIGN_HAS_INDICATOR = "campaign_has_indicator"
 
+
 class ConfidenceOrdinal(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+
 
 class CampaignAssessment(StrEnum):
     CONFIRMED_MALICIOUS_INFRASTRUCTURE = "confirmed_malicious_infrastructure"
@@ -49,11 +56,13 @@ class CampaignAssessment(StrEnum):
     POSSIBLE_RELATIONSHIP = "possible_relationship"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
 
+
 class ActivityStatus(StrEnum):
     ACTIVE = "active"
     DORMANT = "dormant"
     ENDED = "ended"
     UNKNOWN = "unknown"
+
 
 class SubmissionStatus(StrEnum):
     UNVERIFIED = "unverified"
@@ -61,12 +70,14 @@ class SubmissionStatus(StrEnum):
     REJECTED = "rejected"
     REVOKED = "revoked"
 
+
 class EvidenceStatus(StrEnum):
     ACTIVE = "active"
     WITHDRAWN = "withdrawn"
     EXPIRED = "expired"
     CORRECTED = "corrected"
     REVOKED = "revoked"
+
 
 class OrdinalEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -78,6 +89,7 @@ class OrdinalEvidence(BaseModel):
     rule_version: str = "unknown"
     verified: bool = False
 
+
 class GraphNodeRead(BaseModel):
     id: str
     node_type: NodeType
@@ -87,6 +99,7 @@ class GraphNodeRead(BaseModel):
     last_seen_at: str
     status: str
     metadata: dict[str, Any] = Field(default_factory=dict)
+
 
 class GraphEdgeRead(BaseModel):
     id: str
@@ -105,11 +118,13 @@ class GraphEdgeRead(BaseModel):
     verified: bool
     attributes: dict[str, Any] = Field(default_factory=dict)
 
+
 class IndicatorInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: str = Field(min_length=2, max_length=32)
     value: str = Field(min_length=2, max_length=2048)
     context: str | None = Field(default=None, max_length=500)
+
 
 class SubmissionCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -117,6 +132,7 @@ class SubmissionCreate(BaseModel):
     indicators: list[IndicatorInput] = Field(default_factory=list, max_length=50)
     message_fingerprint: str | None = Field(default=None, max_length=128)
     narrative: str | None = Field(default=None, max_length=1000)
+
 
 class SubmissionRead(BaseModel):
     id: str
@@ -127,6 +143,8 @@ class SubmissionRead(BaseModel):
     verified_at: str | None
     verification_notes: str | None
     message: str
+
+
 class CampaignReport(BaseModel):
     campaign_id: str
     campaign_key: str
@@ -160,6 +178,7 @@ class CampaignReport(BaseModel):
     ruleset_version: str = ECG_RULESET_VERSION
     generated_at: str
 
+
 class CampaignSummary(BaseModel):
     campaign_id: str
     campaign_key: str
@@ -173,6 +192,9 @@ class CampaignSummary(BaseModel):
     evidence_count: int
     related_domain_count: int
 
+
 class ErrorMessage(BaseModel):
     detail: str
+
+
 # END2
