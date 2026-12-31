@@ -214,6 +214,7 @@ def analyze_url(
     timeout = max(0.5, min(float(timeout), 10.0))
     current = url
     redirect_hosts: list[str] = []
+    redirect_chain: list[dict[str, Any]] = []
     used_http = False
     first: Target | None = None
     try:
@@ -239,6 +240,16 @@ def analyze_url(
                 raise LinkError("fetch_failed") from exc
             if len(response.body) > max_bytes:
                 raise LinkError("response_too_large")
+            redirect_chain.append(
+                {
+                    "url": current,
+                    "host": target.host,
+                    "status": response.status,
+                    "scheme": target.scheme,
+                    "is_punycode": target.is_punycode,
+                    "is_ip_literal": target.is_ip_literal,
+                }
+            )
             location = response.headers.get("location")
             if response.status in {301, 302, 303, 307, 308} and location:
                 if hop >= max_redirects:
@@ -260,6 +271,7 @@ def analyze_url(
                 "final_host": host,
                 "redirect_count": len(redirect_hosts),
                 "redirect_hosts": redirect_hosts,
+                "redirect_chain": redirect_chain,
                 "status_code": response.status,
                 "content_type": content_type,
                 "title": _extract_title(body),

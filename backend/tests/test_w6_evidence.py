@@ -312,3 +312,60 @@ def test_worker_parsers_cover_all_supported_formats(tmp_path: Path) -> None:
     assert analyze_bytes(b"x", "application/zip")["reason"] == "unsupported_media_type"
     assert analyze_file(tmp_path / "missing.bin", "text/plain")["reason"] == "file_missing"
     assert worker_main(["only-one-arg"]) == 2
+
+
+def test_phase0_artifact_provenance_backward_compatible(client: TestClient) -> None:
+    headers = register(client)
+    legacy = upload(client, headers, b"Invoice 99", filename="invoice.txt")
+    assert legacy.status_code == 201
+    legacy_body = legacy.json()
+    assert legacy_body["artifact_role"] == "original"
+    assert legacy_body["original_sha256"] == legacy_body["sha256"]
+    assert legacy_body["original_media_type"] == "text/plain"
+    assert legacy_body["original_size_bytes"] == len(b"Invoice 99")
+    assert legacy_body["normalization"] is None
+
+    original = b"RIFF\x00\x00\x00\x00WEBP-LIKE-ORIGINAL"
+    derived = b"derived-jpeg-bytes"
+    response = client.post(
+        "/api/v1/evidence",
+        headers={
+            **headers,
+            "X-Evidence-Media-Type": "text/plain",
+            "X-Evidence-Filename": "photo.jpg",
+            "X-Evidence-Artifact-Role": "derived",
+            "X-Evidence-Original-Sha256": hashlib.sha256(original).hexdigest(),
+            "X-Evidence-Original-Media-Type": "image/webp",
+            "X-Evidence-Original-Size-Bytes": str(len(original)),
+            "X-Evidence-Normalization": "jpeg_transcode_2048",
+        },
+        content=derived,
+    )
+    assert response.status_code == 201
+    body = response.json()
+    assert body["sha256"] == hashlib.sha256(derived).hexdigest()
+    assert body["artifact_role"] == "derived"
+    assert body["original_sha256"] == hashlib.sha256(original).hexdigest()
+    assert body["original_media_type"] == "image/webp"
+    assert body["original_size_bytes"] == len(original)
+    assert body["normalization"] == "jpeg_transcode_2048"
+    assert client.get(f"/api/v1/evidence/{body['id']}", headers=headers).json()["artifact_role"] == "derived"
+
+    bad = client.post(
+        "/api/v1/evidence",
+        headers={
+            **headers,
+            "X-Evidence-Media-Type": "text/plain",
+            "X-Evidence-Artifact-Role": "derived",
+            "X-Evidence-Original-Sha256": hashlib.sha256(derived).hexdigest(),
+        },
+        content=derived,
+    )
+    assert bad.status_code == 422
+    assert bad.json()["error"]["code"] == "invalid_artifact_metadata"
+    invalid_role = client.post(
+        "/api/v1/evidence",
+        headers={**headers, "X-Evidence-Media-Type": "text/plain", "X-Evidence-Artifact-Role": "proxy"},
+        content=b"x",
+    )
+    assert invalid_role.status_code == 422

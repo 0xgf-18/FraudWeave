@@ -46,6 +46,11 @@ class EvidenceRead(BaseModel):
     original_filename: str | None
     size_bytes: int
     sha256: str
+    artifact_role: str = "original"
+    original_sha256: str | None = None
+    original_media_type: str | None = None
+    original_size_bytes: int | None = None
+    normalization: str | None = None
     status: str
     analysis: dict[str, Any] | None
     created_at: datetime
@@ -59,6 +64,11 @@ def _to_read(item: EvidenceItem) -> EvidenceRead:
         original_filename=item.original_filename,
         size_bytes=item.size_bytes,
         sha256=item.sha256,
+        artifact_role=item.artifact_role,
+        original_sha256=item.original_sha256,
+        original_media_type=item.original_media_type,
+        original_size_bytes=item.original_size_bytes,
+        normalization=item.normalization,
         status=item.status,
         analysis=item.analysis,
         created_at=item.created_at,
@@ -83,6 +93,35 @@ async def _owned_item(db: AsyncSession, ctx: AuthContext, raw_id: str) -> Eviden
 
 def _item_path(settings: Settings, item: EvidenceItem) -> Path:
     return vault_dir(settings) / "quarantine" / Path(item.storage_name).name
+
+
+def _artifact_headers(
+    request: Request, default_sha: str, default_media: str, default_size: int
+) -> tuple[str, str, str, int, str | None]:
+    role = (request.headers.get("X-Evidence-Artifact-Role") or "original").strip().lower()
+    if role not in {"original", "derived"}:
+        raise AppError("invalid_artifact_metadata", "Unsupported artifact role", 422)
+    orig_sha = (request.headers.get("X-Evidence-Original-Sha256") or default_sha).strip().lower()
+    if len(orig_sha) != 64 or any(ch not in "0123456789abcdef" for ch in orig_sha):
+        raise AppError("invalid_artifact_metadata", "Invalid original SHA-256", 422)
+    orig_media = (request.headers.get("X-Evidence-Original-Media-Type") or default_media).strip().lower()
+    if not orig_media or len(orig_media) > 64:
+        raise AppError("invalid_artifact_metadata", "Invalid original media type", 422)
+    raw_size = request.headers.get("X-Evidence-Original-Size-Bytes")
+    try:
+        orig_size = int(raw_size) if raw_size is not None else default_size
+    except ValueError as exc:
+        raise AppError("invalid_artifact_metadata", "Invalid original size", 422) from exc
+    if orig_size < 0 or orig_size > settings_evidence_hard_cap():
+        raise AppError("invalid_artifact_metadata", "Invalid original size", 422)
+    normalization = (request.headers.get("X-Evidence-Normalization") or "").strip().lower() or None
+    if normalization is not None and (len(normalization) > 64 or not normalization.replace("_", "").replace("-", "").isalnum()):
+        raise AppError("invalid_artifact_metadata", "Invalid normalization tag", 422)
+    return role, orig_sha, orig_media, orig_size, normalization
+
+
+def settings_evidence_hard_cap() -> int:
+    return 32 * 1024 * 1024
 
 
 @router.post("", response_model=EvidenceRead, status_code=status.HTTP_201_CREATED)
@@ -121,6 +160,15 @@ async def upload_evidence(
                 handle.write(chunk)
         if size == 0:
             raise AppError("empty_upload", "Evidence file is empty", 422)
+        role, orig_sha, orig_media, orig_size, normalization = _artifact_headers(
+            request, hasher.hexdigest(), media_type, size
+        )
+        if role == "derived" and orig_sha == hasher.hexdigest():
+            raise AppError(
+                "invalid_artifact_metadata",
+                "Derived artifact must reference a distinct original hash",
+                422,
+            )
         item = EvidenceItem(
             id=new_id,
             device_id=ctx.device_id,
@@ -128,6 +176,11 @@ async def upload_evidence(
             original_filename=safe_filename(request.headers.get("X-Evidence-Filename")),
             size_bytes=size,
             sha256=hasher.hexdigest(),
+            artifact_role=role,
+            original_sha256=orig_sha,
+            original_media_type=orig_media,
+            original_size_bytes=orig_size,
+            normalization=normalization,
             status="quarantined",
             storage_name=storage_name,
         )
@@ -138,7 +191,20 @@ async def upload_evidence(
             actor_id=str(ctx.device_id),
             action="evidence.uploaded",
             resource=f"evidence:{new_id}",
-            payload={"sha256": item.sha256, "size_bytes": size, "media_type": media_type},
+            payload={
+                "sha256": item.sha256,
+                "size_bytes": size,
+                "media_type": media_type,
+                **(
+                    {
+                        "artifact_role": role,
+                        "original_sha256": orig_sha,
+                        "normalization": normalization,
+                    }
+                    if role == "derived" or orig_sha != item.sha256
+                    else {}
+                ),
+            },
         )
         await record_security_event(
             db,

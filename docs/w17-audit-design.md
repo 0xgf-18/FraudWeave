@@ -199,3 +199,20 @@ version needs regression gate before enabling.
   OCR prototype (release build compiles, debug APK 63.1 MB vs 18.3 MB baseline)
   before starting Phase 1; then implement Phase 1 message/URL strengthening and
   the image result schema server-side. No broad rewrite until Phase 1 gates pass.
+
+## 7. Implementation status — Phase 0 + Phase 1 complete (2026-12-31)
+
+- Phase 0: ML Kit prototype reverted from Android and archived in
+  `docs/research/screenshot-ocr-prototype/`; debug APK back to 18.3 MB; original
+  bytes preserved beside normalized artifacts; additive artifact provenance
+  schema (API headers/response/export, DB migration 0006, Room v3, sync).
+- Phase 1: deterministic message intent intelligence (action recognition,
+  multilingual English/Roman Urdu/Urdu, intent chains, benign-notice
+  suppression) and URL intelligence (bounded canonicalization/decode,
+  mixed-script/punycode, brand-vs-official-domain, visible-vs-href, deceptive
+  structure, redirect chain recording/assessment, reputation adapter interface
+  + cache). Findings are additive (`DecisionRecord.findings`) with layer,
+  confidence, evidence_ref, provenance and rule_version.
+- Acceptance results and fixture metrics: `docs/reports/w17-phase0-phase1-acceptance.md`.
+  Phase 2 (website intelligence) has not started; it requires explicit go after
+  Phase 1 acceptance.

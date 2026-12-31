@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.scamstop.app.data.local.EvidenceDao
+import com.scamstop.app.data.local.EvidenceArtifactRole
 import com.scamstop.app.data.local.EvidenceEntity
 import com.scamstop.app.data.local.EvidenceStatus
 import com.scamstop.app.data.sync.SyncScheduler
@@ -122,10 +123,21 @@ class AndroidScreenshotImporter(
         val id = UUID.randomUUID().toString()
         val dir = File(context.filesDir, "evidence").apply { mkdirs() }
         val target = File(dir, "$id.bin")
-        val digest = MessageDigest.getInstance("SHA-256").digest(transcoded)
-        val sha256 = digest.joinToString("") { "%02x".format(it) }
-        val written = runCatching { target.writeBytes(transcoded) }.isSuccess
-        if (!written) return@withContext ImportResult.Failure("screenshot_storage_failed")
+        val normalized = transcoded !== bytes
+        val originalTarget = if (normalized) File(dir, "$id.original.bin") else target
+        val sha256 = sha256Hex(transcoded)
+        val originalSha = sha256Hex(bytes)
+        val originalMedia = (declaredType?.substringBefore(';')?.trim()?.lowercase()
+            ?.takeIf { it.isNotBlank() } ?: if (normalized) "application/octet-stream" else mediaType).take(64)
+        val stored = runCatching {
+            target.writeBytes(transcoded)
+            if (normalized) originalTarget.writeBytes(bytes)
+        }.isSuccess
+        if (!stored) {
+            target.delete()
+            if (normalized) originalTarget.delete()
+            return@withContext ImportResult.Failure("screenshot_storage_failed")
+        }
         val now = clock()
         evidenceDao.upsert(
             EvidenceEntity(
@@ -135,6 +147,12 @@ class AndroidScreenshotImporter(
                 localPath = target.absolutePath,
                 sizeBytes = transcoded.size.toLong(),
                 sha256 = sha256,
+                originalPath = originalTarget.absolutePath,
+                originalSha256 = originalSha,
+                originalMediaType = originalMedia,
+                originalSizeBytes = bytes.size.toLong(),
+                artifactRole = if (normalized) EvidenceArtifactRole.DERIVED else EvidenceArtifactRole.ORIGINAL,
+                normalization = if (normalized) "jpeg_transcode_2048" else null,
                 status = EvidenceStatus.QUEUED,
                 createdAt = now,
                 updatedAt = now,
@@ -151,6 +169,9 @@ class AndroidScreenshotImporter(
             ),
         )
     }
+
+    private fun sha256Hex(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
     private fun normalizeToJpeg(bytes: ByteArray): ByteArray? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

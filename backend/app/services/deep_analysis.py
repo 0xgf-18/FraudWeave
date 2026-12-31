@@ -11,12 +11,14 @@ from typing import Any
 from app.domain.decisions import (
     DecisionRecord,
     DecisionStatus,
+    Finding,
     Reason,
     ReasonCode,
     RiskBand,
     transition,
 )
 from app.services.evidence_vault import BACKEND_ROOT, worker_env
+from app.services.url_intel import assess_redirect_chain
 
 _BAND_RANK = {RiskBand.LOW: 0, RiskBand.SUSPICIOUS: 1, RiskBand.HIGH: 2, RiskBand.UNKNOWN: 0}
 _DEEP_WEIGHTS = {
@@ -108,7 +110,15 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
             ),
         )
     reasons = list(record.reasons)
+    findings = list(record.findings)
     deep_score = 0
+    chain_score, chain_hits, chain_findings = assess_redirect_chain(
+        list(result.get("redirect_chain") or [])
+    )
+    for code, weight, _conf, _why, ref in chain_hits:
+        reasons = _with_reason(reasons, code, ref)
+        deep_score += weight
+    findings.extend(chain_findings)
     if bool(result.get("has_password_form")):
         reasons = _with_reason(reasons, ReasonCode.CREDENTIAL_REQUEST, "deep:link:form")
         deep_score += _DEEP_WEIGHTS[ReasonCode.CREDENTIAL_REQUEST]
@@ -144,6 +154,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
             DecisionStatus.CONFIRMED,
             risk_band=combined,
             reasons=reasons,
+            findings=findings,
             pending_jobs=[],
             limits=limits,
             recommended_next_step=(
@@ -156,6 +167,7 @@ def apply_job_result(record: DecisionRecord, result: dict[str, Any]) -> Decision
         DecisionStatus.REJECTED,
         risk_band=RiskBand.LOW,
         reasons=reasons,
+        findings=findings,
         pending_jobs=[],
         limits=limits,
         recommended_next_step=(

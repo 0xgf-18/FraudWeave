@@ -34,6 +34,12 @@ data class EvidenceEntity(
     val localPath: String,
     val sizeBytes: Long,
     val sha256: String?,
+    val originalPath: String? = null,
+    val originalSha256: String? = null,
+    val originalMediaType: String? = null,
+    val originalSizeBytes: Long? = null,
+    val artifactRole: String = EvidenceArtifactRole.ORIGINAL,
+    val normalization: String? = null,
     val status: String = EvidenceStatus.QUEUED,
     val analysisSummary: String? = null,
     val attemptCount: Int = 0,
@@ -41,6 +47,11 @@ data class EvidenceEntity(
     val createdAt: Long,
     val updatedAt: Long,
 )
+
+object EvidenceArtifactRole {
+    const val ORIGINAL = "original"
+    const val DERIVED = "derived"
+}
 
 object EvidenceStatus {
     const val QUEUED = "QUEUED"

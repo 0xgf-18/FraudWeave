@@ -1735,6 +1735,13 @@
             "type": "array",
             "title": "Reasons"
           },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
           "evidence_refs": {
             "items": {
               "type": "string"
@@ -2051,6 +2058,55 @@
             "type": "string",
             "title": "Sha256"
           },
+          "artifact_role": {
+            "type": "string",
+            "title": "Artifact Role",
+            "default": "original"
+          },
+          "original_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Sha256"
+          },
+          "original_media_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Media Type"
+          },
+          "original_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Size Bytes"
+          },
+          "normalization": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Normalization"
+          },
           "status": {
             "type": "string",
             "title": "Status"
@@ -2098,6 +2154,68 @@
           "analyzed_at"
         ],
         "title": "EvidenceRead"
+      },
+      "Finding": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ReasonCode"
+          },
+          "layer": {
+            "type": "string",
+            "title": "Layer"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity",
+            "default": "suspicious"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "evidence_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Ref"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance",
+            "default": "derived"
+          },
+          "rule_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "layer",
+          "confidence",
+          "explanation"
+        ],
+        "title": "Finding",
+        "description": "Independent, explainable evidence item (layer + provenance + confidence)."
       },
       "HTTPValidationError": {
         "properties": {
@@ -2179,7 +2297,14 @@
           "insufficient_evidence",
           "analyzer_unavailable",
           "manual_review_required",
-          "model_uncertain"
+          "model_uncertain",
+          "intent_chain_social_engineering",
+          "homoglyph_multiscript",
+          "deceptive_url_structure",
+          "redirect_cross_domain",
+          "redirect_chain_excessive",
+          "domain_reputation_match",
+          "brand_impersonation_domain"
         ],
         "title": "ReasonCode"
       },

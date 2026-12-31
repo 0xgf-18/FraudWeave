@@ -55,6 +55,13 @@ class ReasonCode(StrEnum):
     ANALYZER_UNAVAILABLE = "analyzer_unavailable"
     MANUAL_REVIEW_REQUIRED = "manual_review_required"
     MODEL_UNCERTAIN = "model_uncertain"
+    INTENT_CHAIN_SOCIAL_ENGINEERING = "intent_chain_social_engineering"
+    HOMOGLYPH_MULTISCRIPT = "homoglyph_multiscript"
+    DECEPTIVE_URL_STRUCTURE = "deceptive_url_structure"
+    REDIRECT_CROSS_DOMAIN = "redirect_cross_domain"
+    REDIRECT_CHAIN_EXCESSIVE = "redirect_chain_excessive"
+    DOMAIN_REPUTATION_MATCH = "domain_reputation_match"
+    BRAND_IMPERSONATION_DOMAIN = "brand_impersonation_domain"
 
 
 TERMINAL_STATUSES = frozenset(
@@ -78,6 +85,21 @@ class Reason(BaseModel):
     evidence_ref: str | None = None
 
 
+class Finding(BaseModel):
+    """Independent, explainable evidence item (layer + provenance + confidence)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    code: ReasonCode
+    layer: str
+    severity: str = "suspicious"
+    confidence: float = Field(ge=0.0, le=1.0)
+    evidence_ref: str | None = None
+    explanation: str
+    provenance: str = "derived"
+    rule_version: str | None = None
+
+
 class DecisionRecord(BaseModel):
     """Stable contract returned by /api/v1/checks and stored for replay."""
 
@@ -89,6 +111,7 @@ class DecisionRecord(BaseModel):
     risk_band: RiskBand = RiskBand.UNKNOWN
     confidence: float | None = Field(default=None, ge=0.0, le=1.0)
     reasons: list[Reason] = Field(default_factory=list)
+    findings: list[Finding] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     recommended_next_step: str | None = None
     limits: list[str] = Field(default_factory=list)
@@ -121,6 +144,7 @@ def transition(
     risk_band: RiskBand | None = None,
     confidence: float | None = None,
     reasons: list[Reason] | None = None,
+    findings: list[Finding] | None = None,
     recommended_next_step: str | None = None,
     limits: list[str] | None = None,
     pending_jobs: list[str] | None = None,
@@ -137,6 +161,8 @@ def transition(
         data["confidence"] = confidence
     if reasons is not None:
         data["reasons"] = reasons
+    if findings is not None:
+        data["findings"] = findings
     if recommended_next_step is not None:
         data["recommended_next_step"] = recommended_next_step
     if limits is not None:

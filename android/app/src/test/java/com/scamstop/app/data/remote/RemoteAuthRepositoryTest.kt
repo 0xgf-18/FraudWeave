@@ -71,6 +71,11 @@ private class FakeApi : ScamStopApi {
         authorization: String,
         mediaType: String,
         filename: String,
+        artifactRole: String?,
+        originalSha256: String?,
+        originalMediaType: String?,
+        originalSizeBytes: Long?,
+        normalization: String?,
         body: okhttp3.RequestBody,
     ): RemoteEvidence = throw UnsupportedOperationException()
 

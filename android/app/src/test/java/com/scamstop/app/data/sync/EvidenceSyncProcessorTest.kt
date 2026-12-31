@@ -3,6 +3,7 @@ package com.scamstop.app.data.sync
 import com.scamstop.app.data.local.EvidenceDao
 import com.scamstop.app.data.local.EvidenceEntity
 import com.scamstop.app.data.local.EvidenceStatus
+import com.scamstop.app.data.remote.EvidenceArtifactMeta
 import com.scamstop.app.data.remote.EvidenceRemoteGateway
 import com.scamstop.app.data.remote.RemoteCallException
 import com.scamstop.app.data.remote.RemoteEvidence
@@ -47,10 +48,17 @@ internal class FakeEvidenceGateway : EvidenceRemoteGateway {
     var analyzeError: RemoteCallException? = null
     var analyzeStatus = "verified"
     val uploaded = mutableListOf<Pair<String, ByteArray>>()
+    val uploadedArtifacts = mutableListOf<EvidenceArtifactMeta>()
 
-    override suspend fun upload(mediaType: String, filename: String?, bytes: ByteArray): RemoteEvidence {
+    override suspend fun upload(
+        mediaType: String,
+        filename: String?,
+        bytes: ByteArray,
+        artifact: EvidenceArtifactMeta,
+    ): RemoteEvidence {
         uploadCalls += 1
         uploaded += mediaType to bytes
+        uploadedArtifacts += artifact
         uploadError?.let { throw it }
         return RemoteEvidence(
             id = "remote-$uploadCalls",
@@ -202,6 +210,26 @@ class EvidenceSyncProcessorTest {
         assertEquals(EvidenceStatus.FAILED, dao.rows.getValue("ev-1").status)
         assertEquals("payload_too_large", dao.rows.getValue("ev-1").lastErrorKey)
         assertEquals(0, gateway.uploadCalls)
+    }
+
+    @Test
+    fun derivedArtifactProvenanceIsForwarded() = runTest {
+        val entity = queued().copy(
+            artifactRole = "derived",
+            originalSha256 = "orig-sha",
+            originalMediaType = "image/heic",
+            originalSizeBytes = 99L,
+            normalization = "jpeg_transcode_2048",
+        )
+        val dao = InMemoryEvidenceDao(listOf(entity))
+        val gateway = FakeEvidenceGateway()
+        processor(dao, gateway).syncPending()
+        val sent = gateway.uploadedArtifacts.single()
+        assertEquals("derived", sent.artifactRole)
+        assertEquals("orig-sha", sent.originalSha256)
+        assertEquals("image/heic", sent.originalMediaType)
+        assertEquals(99L, sent.originalSizeBytes)
+        assertEquals("jpeg_transcode_2048", sent.normalization)
     }
 
     @Test

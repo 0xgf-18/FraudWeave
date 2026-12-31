@@ -39,6 +39,7 @@ async def create_check(
             body,
             blocklist=blocklist,
             identifiers=request.app.state.intel_identifiers,
+            reputation_adapter=getattr(request.app.state, "reputation_adapter", None),
         )
         cache.set(key, record)
     else:

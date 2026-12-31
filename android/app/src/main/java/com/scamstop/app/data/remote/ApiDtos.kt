@@ -77,8 +77,21 @@ class AuthUnavailableException(message: String) : Exception(message)
  * Implementations never throw raw HttpException leaks: transport and HTTP errors
  * are normalized to RemoteCallException with a stable code.
  */
+data class EvidenceArtifactMeta(
+    val artifactRole: String = "original",
+    val originalSha256: String? = null,
+    val originalMediaType: String? = null,
+    val originalSizeBytes: Long? = null,
+    val normalization: String? = null,
+)
+
 interface EvidenceRemoteGateway {
-    suspend fun upload(mediaType: String, filename: String?, bytes: ByteArray): RemoteEvidence
+    suspend fun upload(
+        mediaType: String,
+        filename: String?,
+        bytes: ByteArray,
+        artifact: EvidenceArtifactMeta = EvidenceArtifactMeta(),
+    ): RemoteEvidence
     suspend fun analyze(remoteId: String): RemoteEvidenceVerdict
     suspend fun downloadExport(remoteId: String): ByteArray
 }

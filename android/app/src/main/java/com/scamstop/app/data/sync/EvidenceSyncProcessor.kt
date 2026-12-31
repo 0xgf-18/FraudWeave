@@ -3,6 +3,7 @@ package com.scamstop.app.data.sync
 import com.scamstop.app.data.local.EvidenceDao
 import com.scamstop.app.data.local.EvidenceEntity
 import com.scamstop.app.data.local.EvidenceStatus
+import com.scamstop.app.data.remote.EvidenceArtifactMeta
 import com.scamstop.app.data.remote.AuthUnavailableException
 import com.scamstop.app.data.remote.EvidenceRemoteGateway
 import com.scamstop.app.data.remote.RemoteCallException
@@ -55,6 +56,13 @@ class EvidenceSyncProcessor(
                     mediaType = current.mediaType,
                     filename = current.originalFilename,
                     bytes = bytes,
+                    artifact = EvidenceArtifactMeta(
+                        artifactRole = current.artifactRole,
+                        originalSha256 = current.originalSha256,
+                        originalMediaType = current.originalMediaType,
+                        originalSizeBytes = current.originalSizeBytes,
+                        normalization = current.normalization,
+                    ),
                 )
                 current.copy(
                     remoteId = remote.id,

@@ -27,12 +27,18 @@ class RetrofitRemoteGateway @Inject constructor(
         mediaType: String,
         filename: String?,
         bytes: ByteArray,
+        artifact: EvidenceArtifactMeta,
     ): RemoteEvidence = authorized { token ->
         api.uploadEvidence(
             authorization = "Bearer $token",
             mediaType = mediaType,
             filename = filename ?: "screenshot.bin",
             body = bytes.toRequestBody("application/octet-stream".toMediaType()),
+            artifactRole = artifact.artifactRole,
+            originalSha256 = artifact.originalSha256,
+            originalMediaType = artifact.originalMediaType,
+            originalSizeBytes = artifact.originalSizeBytes,
+            normalization = artifact.normalization,
         )
     }
 

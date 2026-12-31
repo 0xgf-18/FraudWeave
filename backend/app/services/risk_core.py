@@ -9,10 +9,14 @@ from app.domain.checks import CheckRequest
 from app.domain.decisions import (
     DecisionRecord,
     DecisionStatus,
+    Finding,
     Reason,
     ReasonCode,
     RiskBand,
 )
+from app.services.message_intel import analyze_message
+from app.services.reputation import DomainReputationAdapter, apply_reputation
+from app.services.url_intel import analyze_url
 from app.security.identifiers import HmacIdentifierService, IdentifierKind
 from app.services.blocklist import BlocklistStore
 from app.services.risk_fastpath import (
@@ -149,19 +153,45 @@ def evaluate_risk_core(
     *,
     blocklist: BlocklistStore | None = None,
     identifiers: HmacIdentifierService | None = None,
+    reputation_adapter: DomainReputationAdapter | None = None,
 ) -> DecisionRecord:
     payload = _payload(request)
     base_hits, url_score, url_reasons = score_components(request)
     weights: dict[ReasonCode, int] = {}
     for code, weight in base_hits:
         weights[code] = max(weights.get(code, 0), weight)
+    findings: list[Finding] = []
     if request.kind.value in ("message", "screenshot"):
         text_forms = variants(strip_safe_context(payload))
         for code, weight, pattern in _EXTRA_RULES:
             if any(pattern.search(form) for form in text_forms):
                 weights[code] = max(weights.get(code, 0), weight)
-    score = sum(weights.values()) + url_score
-    reasons = [Reason(code=code, evidence_ref="text:rule") for code in weights] + url_reasons
+        message_intel = analyze_message(payload)
+        for code in message_intel.suppressed:
+            weights.pop(ReasonCode(code), None)
+        for code, weight, _conf, _why, _ref in message_intel.hits:
+            weights[code] = max(weights.get(code, 0), weight)
+        findings.extend(message_intel.findings)
+    url_target = payload if request.kind.value == "link" else next(iter(extract_urls(payload)), None)
+    url_extra_reasons: list[Reason] = []
+    extra_score = 0
+    if url_target:
+        intel = analyze_url(url_target, visible_text=payload)
+        for code, weight, _conf, _why, ref in intel.hits:
+            weights[code] = max(weights.get(code, 0), weight)
+            url_extra_reasons.append(Reason(code=code, evidence_ref=ref))
+        findings.extend(intel.findings)
+        rep_weight, rep_finding, _detail = apply_reputation(intel.host, reputation_adapter)
+        if rep_finding is not None:
+            extra_score += rep_weight
+            findings.append(rep_finding)
+            url_extra_reasons.append(Reason(code=rep_finding.code, evidence_ref=rep_finding.evidence_ref))
+    score = sum(weights.values()) + url_score + extra_score
+    reasons = (
+        [Reason(code=code, evidence_ref="text:rule") for code in weights]
+        + url_reasons
+        + url_extra_reasons
+    )
     candidates = _candidates(request)
     if blocklist is not None and identifiers is not None:
         for kind, value in candidates:
@@ -202,6 +232,7 @@ def evaluate_risk_core(
             risk_band=RiskBand.UNKNOWN,
             confidence=None,
             reasons=[Reason(code=abstain_code)],
+            findings=findings,
             recommended_next_step=step,
             limits=limits,
             ruleset_version=RULESET_VERSION,
@@ -229,6 +260,7 @@ def evaluate_risk_core(
         risk_band=band,
         confidence=None,
         reasons=reasons,
+        findings=findings,
         recommended_next_step=step,
         limits=limits + ([] if reasons else ["no indicators matched"]),
         ruleset_version=RULESET_VERSION,

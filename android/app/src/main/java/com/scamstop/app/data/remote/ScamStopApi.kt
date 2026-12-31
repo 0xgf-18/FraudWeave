@@ -27,6 +27,11 @@ interface ScamStopApi {
         @Header("Authorization") authorization: String,
         @Header("X-Evidence-Media-Type") mediaType: String,
         @Header("X-Evidence-Filename") filename: String,
+        @Header("X-Evidence-Artifact-Role") artifactRole: String?,
+        @Header("X-Evidence-Original-Sha256") originalSha256: String?,
+        @Header("X-Evidence-Original-Media-Type") originalMediaType: String?,
+        @Header("X-Evidence-Original-Size-Bytes") originalSizeBytes: Long?,
+        @Header("X-Evidence-Normalization") normalization: String?,
         @Body body: RequestBody,
     ): RemoteEvidence
 

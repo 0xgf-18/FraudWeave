@@ -7,7 +7,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [CheckHistoryEntity::class, EvidenceEntity::class, AppStateEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -50,6 +50,29 @@ abstract class AppDatabase : RoomDatabase() {
                         "lastErrorKey TEXT, " +
                         "createdAt INTEGER NOT NULL, " +
                         "updatedAt INTEGER NOT NULL)",
+                )
+            }
+        }
+
+        /** v3 adds original-artifact preservation and provenance metadata. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                for (column in listOf(
+                    "originalPath TEXT",
+                    "originalSha256 TEXT",
+                    "originalMediaType TEXT",
+                    "originalSizeBytes INTEGER",
+                    "normalization TEXT",
+                )) {
+                    db.execSQL("ALTER TABLE evidence_uploads ADD COLUMN $column")
+                }
+                db.execSQL(
+                    "ALTER TABLE evidence_uploads ADD COLUMN artifactRole TEXT NOT NULL DEFAULT 'original'",
+                )
+                db.execSQL(
+                    "UPDATE evidence_uploads SET originalPath = localPath, originalSha256 = sha256, " +
+                        "originalMediaType = mediaType, originalSizeBytes = sizeBytes " +
+                        "WHERE originalPath IS NULL",
                 )
             }
         }
