@@ -1,1 +1,1 @@
-9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23  FraudWeave-0.2.3.apk
+23efc31b40c3b2274c571bd6b355e5ead45e57a3908d2197ec2e38b81ac395ef  FraudWeave-0.2.4.apk

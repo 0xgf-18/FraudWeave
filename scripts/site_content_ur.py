@@ -242,7 +242,7 @@ PAGES = {
 <section class="section section-alt"><div class="wrap">
 <h2>اپ ڈیٹ کیسے کریں</h2>
 <div class="grid g2">
-<div class="card"><h3>ایپ کے اندر سے</h3><ol><li><strong>About → App updates → Check for updates</strong> کھولیں۔</li><li>ایپ GitHub Releases سے تازہ ورژن پوچھتی ہے اور ریلیز صفحہ کھولتی ہے۔</li><li>نیا APK موجودہ ایپ کے اوپر انسٹال کریں۔ دستخطی شناخت وہی ہے، اس لیے مقامی ڈیٹا محفوظ رہتا ہے۔</li></ol><p class="muted">ایپ خود APK ڈاؤن لوڈ یا انسٹال نہیں کرتی؛ ہر انسٹالیشن اینڈرائیڈ کا پیکیج انسٹالر تصدیق کرتا ہے۔</p></div>
+<div class="card"><h3>ایپ کے اندر سے</h3><ol><li><strong>About → App updates → Check for updates</strong> کھولیں۔</li><li><strong>Download &amp; install</strong> دبائیں — APK ایپ میں ڈاؤن لوڈ ہوتی ہے، SHA-256 تصدیق ہونے کے بعد Android انسٹالر تصدیق کے لیے کھلتا ہے۔</li><li>دستخطی کلید وہی ہے، اس لیے اپ ڈیٹ موجودہ ایپ کے اوپر ہو جاتی ہے: ان انسٹال ضروری نہیں، مقامی تاریخ محفوظ رہتی ہے۔ Obtainium میں بھی <code>https://github.com/0xgf-18/FraudWeave</code> شامل کر سکتے ہیں۔</li></ol><p class="muted">ایپ خود اپ ڈیٹ ڈاؤن لوڈ اور تصدیق کرتی ہے؛ انسٹال سے پہلے Android ہمیشہ تصدیق مانگتا ہے۔</p></div>
 <div class="card"><h3>Obtainium یا GitHub Releases</h3><ul><li>Obtainium میں <code>https://github.com/0xgf-18/FraudWeave</code> بطور سورس شامل کریں؛ یہ سیدھا GitHub Releases پڑھتا ہے۔</li><li>یا <a href="https://github.com/0xgf-18/FraudWeave/releases">GitHub Releases</a> سے نیا APK ڈاؤن لوڈ کر کے موجودہ ایپ کے اوپر انسٹال کریں۔</li></ul><p class="muted">اختیاری چیک سم: <code>certutil -hashfile FraudWeave-{{VERSION}}.apk SHA256</code></p></div>
 </div>
 </div></section>
@@ -251,7 +251,8 @@ PAGES = {
 <div class="table-wrap"><table class="data">
 <thead><tr><th>ورژن</th><th>تفصیل</th></tr></thead>
 <tbody>
-<tr><td><strong>v0.2.3</strong> · {{RELEASE_DATE}}</td><td>«About the Developer» کارڈ میں Fahad کا GitHub پروفائل اوتار؛ ورژن کی تازہ کاری۔</td></tr>
+<tr><td><strong>v0.2.4</strong> · {{RELEASE_DATE}}</td><td>ایپ کے اندر اپ ڈیٹ ڈاؤن لوڈ اور انسٹال: APK ایپ میں آتی ہے، SHA-256 تصدیق کے بعد Android انسٹالر کھلتا ہے۔</td></tr>
+<tr><td><strong>v0.2.3</strong> · دسمبر 2026</td><td>«About the Developer» کارڈ میں Fahad کا GitHub پروفائل اوتار؛ ورژن کی تازہ کاری۔</td></tr>
 <tr><td><strong>v0.2.2</strong> · دسمبر 2026</td><td>«About the Developer» سیکشن، ایپ اپ ڈیٹس کو About میں منتقل کیا گیا، اور لے آؤٹ کی درستی۔</td></tr>
 <tr><td><strong>v0.2.1</strong> · دسمبر 2026</td><td>پہلی عوامی ریلیز: آف لائن پیغام، لنک اور اسکرین شاٹ کیپشن جانچ؛ تاریخ؛ شکایت برآمد؛ انگریزی/اردو؛ ایپ میں اپ ڈیٹ جانچ؛ دستخط شدہ ریلیز APK۔</td></tr>
 </tbody></table></div>

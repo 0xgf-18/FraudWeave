@@ -17,8 +17,8 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 # Config constants
 # ---------------------------------------------------------------------------
-VERSION = "0.2.3"
-VERSION_CODE = 5
+VERSION = "0.2.4"
+VERSION_CODE = 6
 APK_NAME = f"FraudWeave-{VERSION}.apk"
 REPO_URL = "https://github.com/0xgf-18/FraudWeave"
 PROFILE_URL = "https://github.com/0xgf-18"
@@ -27,11 +27,11 @@ RELEASES_URL = f"{REPO_URL}/releases"
 APK_URL = f"{REPO_URL}/releases/latest/download/{APK_NAME}"
 DOWNLOAD_URL = APK_URL
 
-# Release artifact facts for v0.2.3 (versionCode 5).
+# Release artifact facts for v0.2.4 (versionCode 6).
 # Source: android/app/build/outputs/apk/release/app-release.apk (built 2026-12-31).
-APK_BYTES = 1_587_241
-APK_SHA256 = "9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23"
-APK_SIZE_LABEL = "1.51 MiB"
+APK_BYTES = 1_608_561
+APK_SHA256 = "23efc31b40c3b2274c571bd6b355e5ead45e57a3908d2197ec2e38b81ac395ef"
+APK_SIZE_LABEL = "1.53 MiB"
 RELEASE_DATE = "2026-12-31"
 SIGNING_CERT = (
     "9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:"

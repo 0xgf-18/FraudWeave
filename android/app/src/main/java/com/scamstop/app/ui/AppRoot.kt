@@ -85,6 +85,7 @@ fun ScamStopRoot(
                         updateState = updateState,
                         onLanguageSelected = mainViewModel::onLanguageSelected,
                         onCheckUpdates = mainViewModel::checkForUpdates,
+                        onDownloadUpdate = mainViewModel::downloadAndInstallUpdate,
                         onOpenUrl = { url ->
                             runCatching {
                                 context.startActivity(
@@ -118,6 +119,7 @@ private fun MainScaffold(
     updateState: UpdateUiState,
     onLanguageSelected: (AppLanguage) -> Unit,
     onCheckUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
     onOpenUrl: (String) -> Unit,
     onKindSelected: (CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
@@ -162,6 +164,7 @@ private fun MainScaffold(
                     versionName = BuildConfig.VERSION_NAME,
                     updateState = updateState,
                     onCheckUpdates = onCheckUpdates,
+                    onDownloadUpdate = onDownloadUpdate,
                     onOpenUrl = onOpenUrl,
                 )
             }

@@ -45,6 +45,7 @@ fun AboutScreen(
     versionName: String,
     updateState: UpdateUiState,
     onCheckUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
     onOpenUrl: (String) -> Unit,
 ) {
     Column(
@@ -68,7 +69,7 @@ fun AboutScreen(
         Spacer(Modifier.height(14.dp))
         DeveloperCard(onOpenUrl)
         Spacer(Modifier.height(14.dp))
-        UpdateCard(updateState, onCheckUpdates, onOpenUrl)
+        UpdateCard(updateState, onCheckUpdates, onDownloadUpdate, onOpenUrl)
         Spacer(Modifier.height(14.dp))
         LicensingCard(onOpenUrl)
     }
@@ -236,6 +237,7 @@ private fun LinkButton(
 private fun UpdateCard(
     updateState: UpdateUiState,
     onCheckUpdates: () -> Unit,
+    onDownloadUpdate: () -> Unit,
     onOpenUrl: (String) -> Unit,
 ) {
     CreamCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp)) {
@@ -257,7 +259,17 @@ private fun UpdateCard(
                 )
             }
             Spacer(Modifier.height(6.dp))
+            val errorText = when (updateState.downloadError) {
+                UpdateDownloadError.NO_APK -> stringResource(R.string.update_error_no_apk)
+                UpdateDownloadError.CHECKSUM -> stringResource(R.string.update_error_checksum)
+                UpdateDownloadError.NETWORK -> stringResource(R.string.update_error_network)
+                UpdateDownloadError.INSTALLER -> stringResource(R.string.update_error_installer)
+                null -> null
+            }
             val status = when {
+                updateState.downloading -> stringResource(R.string.update_downloading, updateState.progress ?: 0)
+                errorText != null -> errorText
+                updateState.installReady -> stringResource(R.string.update_ready_install, updateState.availableVersion.orEmpty())
                 updateState.checking -> stringResource(R.string.update_checking)
                 updateState.availableVersion != null -> stringResource(R.string.update_available, updateState.availableVersion)
                 updateState.upToDate -> stringResource(R.string.update_up_to_date, com.scamstop.app.BuildConfig.VERSION_NAME)
@@ -265,8 +277,38 @@ private fun UpdateCard(
                 else -> stringResource(R.string.update_note)
             }
             Text(status, style = MaterialTheme.typography.bodySmall, color = ScamStopColors.InkMuted)
+            if (updateState.downloading) {
+                Spacer(Modifier.height(8.dp))
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().height(4.dp),
+                    color = ScamStopColors.EmeraldDark,
+                )
+            }
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (updateState.availableVersion != null && updateState.canInstallDirectly) {
+                    Surface(
+                        onClick = onDownloadUpdate,
+                        enabled = !updateState.downloading,
+                        shape = RoundedCornerShape(13.dp),
+                        color = ScamStopColors.EmeraldDark,
+                    ) {
+                        Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.SystemUpdate, null, tint = ScamStopColors.Cream, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = when {
+                                    updateState.downloading -> stringResource(R.string.update_downloading, updateState.progress ?: 0)
+                                    updateState.installReady -> stringResource(R.string.update_install)
+                                    else -> stringResource(R.string.update_download_install)
+                                },
+                                style = MaterialTheme.typography.labelMedium,
+                                color = ScamStopColors.Cream,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                }
                 if (updateState.releaseUrl != null) {
                     Surface(
                         onClick = { onOpenUrl(updateState.releaseUrl) },
@@ -286,6 +328,7 @@ private fun UpdateCard(
                     shape = RoundedCornerShape(13.dp),
                     color = ScamStopColors.EmeraldWash,
                     border = BorderStroke(1.dp, ScamStopColors.Emerald.copy(alpha = 0.18f)),
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.Refresh, null, tint = ScamStopColors.EmeraldDark, modifier = Modifier.size(15.dp))

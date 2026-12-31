@@ -1,16 +1,17 @@
-# FraudWeave v0.2.3 — Developer Avatar & Maintenance Update
+# FraudWeave v0.2.4 — In-App Update Download & Install
 
 **Connect the Signals. Stop the Scam.**
 
-FraudWeave is an offline-first Android scam shield. This release adds Fahad's GitHub profile avatar to the About screen and updates the version metadata.
+FraudWeave is an offline-first Android scam shield. v0.2.4 removes the browser from updates: the app downloads the new APK itself, checks it, and hands it straight to Android's installer.
 
-## What's new in 0.2.3
+## What's new in 0.2.4
 
-- **About → Developer card** now shows Fahad's (0xGF18) GitHub profile avatar instead of the "0x" placeholder tile, with localized accessibility text in English and Urdu.
-- **Version update** — 0.2.3 (versionCode 5), same package `com.scamstop.app` and signing identity, so it installs over 0.2.1 and 0.2.2 with local history kept.
-- **No APK weight to speak of** — +4,709 bytes (+0.30%) over v0.2.2, mostly the optimized 240×240 WebP avatar.
+- **In-app update download & install** — tap **Check for updates** → **Download & install**. The APK downloads inside the app with a live progress bar, its published SHA-256 digest is verified, then Android's package installer opens with its normal confirmation. No browser, no manual file hunting.
+- **In-place upgrade** — same package (`com.scamstop.app`) and same signing certificate as 0.2.1–0.2.3, so Android updates the app over itself. **No uninstall needed**; local history stays.
+- **Offline/error handling** — the update flow reports network failure, checksum mismatch (nothing installed) or missing APK clearly, and keeps the release page as a fallback link.
+- The new `REQUEST_INSTALL_PACKAGES` permission is used only to open Android's installer for the downloaded update. Android may ask you to allow installs from FraudWeave the first time.
 
-Everything from 0.2.2 is included: About tab with developer links, GitHub mark, App updates moved to About, screenshot-check layout fix, message/link/screenshot-caption checks, explainable verdicts, local history, complaint export, English/Urdu UI and optional update check.
+Everything from 0.2.3 is included: About → Developer card with Fahad's GitHub avatar, About tab with developer links, local message/link/screenshot-caption checks, explainable verdicts, local history, complaint export, English/Urdu UI.
 
 ## Not included (requires a backend server)
 
@@ -20,17 +21,17 @@ No public backend is deployed and the release APK has **no API endpoint configur
 
 - Android 8.0+ (API 26), target API 35.
 - Package: `com.scamstop.app`.
-- Version: 0.2.3 (versionCode 5).
-- Install the APK and allow installation from that source when Android asks.
-- Updates install over the existing app; local data survives.
+- Version: 0.2.4 (versionCode 6).
+- From 0.2.3 or earlier: open **About → App updates → Check for updates → Download & install**, then confirm in Android's installer. No uninstall.
+- Fresh install: install the APK and allow installation from that source when Android asks.
 - Obtainium: add `https://github.com/0xgf-18/FraudWeave` as a source.
 
 ## Integrity
 
-- APK: `FraudWeave-0.2.3.apk`
-- Size: 1.51 MiB (1,587,241 bytes); +4,709 bytes (+0.30%) vs v0.2.2 (1,582,532 bytes)
-- SHA-256: `9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23`
+- APK: `FraudWeave-0.2.4.apk`
+- Built from the v0.2.4 tag of this repository; same release signing key.
 - Signing certificate SHA-256: `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19`
+- Exact size and APK SHA-256 are published as the release assets (`SHA256SUMS.txt`), on the website Download section and in the README.
 
 ## Known limitations
 

@@ -20,19 +20,19 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 
 | Item | Link |
 |---|---|
-| Download APK (v0.2.3) | [FraudWeave-0.2.3.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.3.apk) |
+| Download APK (v0.2.4) | [FraudWeave-0.2.4.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.4.apk) |
 | Website | [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/) |
 | Source repository | [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave) |
 | Issues & support | [github.com/0xgf-18/FraudWeave/issues](https://github.com/0xgf-18/FraudWeave/issues) |
 | Releases | [github.com/0xgf-18/FraudWeave/releases](https://github.com/0xgf-18/FraudWeave/releases) |
 
-**Latest release:** v0.2.3 (versionCode 5), released 2026-12-31.
+**Latest release:** v0.2.4 (versionCode 6), released 2026-12-31.
 
 | Release fact | Value |
 |---|---|
 | Package | `com.scamstop.app` |
-| Size | 1.51 MiB (1,587,241 bytes) |
-| APK SHA-256 | `9ed5ba2cbc162f5e1a2d8d5da54f5e4337920a8c57df3dc264d37d2e0a4b5c23` |
+| Size | 1.53 MiB (1,608,561 bytes) |
+| APK SHA-256 | `23efc31b40c3b2274c571bd6b355e5ead45e57a3908d2197ec2e38b81ac395ef` |
 | Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
 ## 5. Screenshots
@@ -102,13 +102,13 @@ The interface supports English and Urdu, with right-to-left layout for Urdu. Mes
 
 ## 15. Installation
 
-1. Download `FraudWeave-0.2.3.apk` from the release link in section 4.
+1. Download `FraudWeave-0.2.4.apk` from the release link in section 4.
 2. Open the file. When Android asks, allow installation from that source.
 3. Install and open FraudWeave, choose your language, and run a check.
 4. Optional checksum check on Windows:
 
 ```powershell
-certutil -hashfile FraudWeave-0.2.3.apk SHA256
+certutil -hashfile FraudWeave-0.2.4.apk SHA256
 ```
 
 Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.

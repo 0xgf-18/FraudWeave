@@ -8,15 +8,19 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 sealed interface UpdateCheckResult {
-    data class Available(val version: String, val url: String) : UpdateCheckResult
+    data class Available(
+        val version: String,
+        val url: String,
+        val apkUrl: String?,
+        val apkSha256: String?,
+    ) : UpdateCheckResult
     data object UpToDate : UpdateCheckResult
     data object Failed : UpdateCheckResult
 }
 
 /**
- * Reads the latest public GitHub release and tells the user when a newer version exists.
- * It never downloads or installs anything: the user is sent to the release page and Android's
- * package installer handles the update with its normal confirmation.
+ * Reads the latest public GitHub release: version, APK asset URL and its published SHA-256 digest.
+ * Downloading and installation are handled by UpdateDownloader with Android's system installer.
  */
 @Singleton
 class UpdateChecker @Inject constructor(
@@ -31,17 +35,41 @@ class UpdateChecker @Inject constructor(
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) return UpdateCheckResult.Failed
             val body = response.body?.string().orEmpty()
-            val json = JsonParser.parseString(body).asJsonObject
-            val tag = json.get("tag_name")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
-            val url = json.get("html_url")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
-            if (tag.isEmpty() || url.isEmpty()) return UpdateCheckResult.Failed
-            if (isNewer(tag, BuildConfig.VERSION_NAME)) {
-                UpdateCheckResult.Available(version = tag.removePrefix("v").removePrefix("V"), url = url)
-            } else {
-                UpdateCheckResult.UpToDate
-            }
+            parseRelease(body)
         }
     }.getOrDefault(UpdateCheckResult.Failed)
+
+    private fun parseRelease(body: String): UpdateCheckResult {
+        val json = JsonParser.parseString(body).asJsonObject
+        val tag = json.get("tag_name")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+        val url = json.get("html_url")?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+        if (tag.isEmpty() || url.isEmpty()) return UpdateCheckResult.Failed
+        if (!isNewer(tag, BuildConfig.VERSION_NAME)) return UpdateCheckResult.UpToDate
+        val assets = json.get("assets")?.takeIf { it.isJsonArray }?.asJsonArray
+        var apkUrl: String? = null
+        var digest: String? = null
+        if (assets != null) {
+            for (element in assets) {
+                val asset = element.asJsonObject
+                val name = asset.get("name")?.takeIf { !it.isJsonNull }?.asString.orEmpty()
+                if (!name.endsWith(".apk", ignoreCase = true)) continue
+                val download = asset.get("browser_download_url")
+                    ?.takeIf { !it.isJsonNull }?.asString?.trim().orEmpty()
+                if (download.startsWith("https://")) {
+                    apkUrl = download
+                    digest = asset.get("digest")?.takeIf { !it.isJsonNull }?.asString
+                        ?.trim()?.removePrefix("sha256:")?.takeIf { it.length == 64 }
+                    break
+                }
+            }
+        }
+        return UpdateCheckResult.Available(
+            version = tag.removePrefix("v").removePrefix("V"),
+            url = url,
+            apkUrl = apkUrl,
+            apkSha256 = digest,
+        )
+    }
 
     companion object {
         const val LATEST_RELEASE_URL =
