@@ -4,12 +4,14 @@ import argparse, csv, hashlib, io, json, re, sys, urllib.request, zipfile
 from pathlib import Path
 from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CORPUS_ROOT, RAW_DIR, near_duplicate_key, rel, sha256_bytes, sha256_file, stable_id, write_jsonl  # noqa: E402
+from common import CORPUS_ROOT, RAW_DIR, host_group_key, near_duplicate_key, rel, sha256_bytes, sha256_file, stable_id, write_jsonl  # noqa: E402
 
 IMPORTED_DIR = CORPUS_ROOT / "imported"
 ENDPOINTS = {
     "uci_sms_spam": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
     "openphish": "https://openphish.com/feed.txt",
+    "zenodo_roman_urdu_phishing": "https://zenodo.org/records/21810885/files/phishing_dataset_1000.xlsx?download=1",
+    "tranco": "https://tranco-list.eu/download/WNVV9/1000000",
 }
 URL_RE = re.compile(r"https?://[^\s<>\"',]+", re.I)
 
@@ -35,7 +37,10 @@ def read_texts(raw: Path) -> list[tuple[str, str]]:
         if p.suffix.lower() == ".zip":
             with zipfile.ZipFile(p) as z:
                 for name in z.namelist():
-                    if name.lower().endswith((".txt", ".tsv", ".csv")):
+                    base_name = Path(name).name.lower()
+                    if base_name in {"smsspamcollection", "readme"} and base_name == "readme":
+                        continue
+                    if base_name.endswith((".txt", ".tsv", ".csv")) or base_name == "smsspamcollection":
                         out.append((name, z.read(name).decode("utf-8", "replace")))
         elif p.suffix.lower() in {".txt", ".tsv", ".csv", ".jsonl"}:
             out.append((p.name, p.read_text(encoding="utf-8", errors="replace")))
@@ -48,6 +53,30 @@ def _label(value: str, benign_words: set[str]) -> str:
 def import_messages(source_id: str, raw: Path, limit: int) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     benign = {"ham", "0", "benign", "legit", "legitimate", "false", "not_spam"}
+    if source_id == "zenodo_roman_urdu_phishing" and any(raw.rglob("*.xlsx")):
+        import openpyxl
+        for xp in sorted(raw.rglob("*.xlsx")):
+            wb = openpyxl.load_workbook(xp, read_only=True, data_only=True)
+            ws = wb[wb.sheetnames[0]]
+            header = [str(c or "").strip().casefold() for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+            ti = header.index("raw_text") if "raw_text" in header else 0
+            li = header.index("labels") if "labels" in header else 1
+            si = header.index("source_type") if "source_type" in header else None
+            for rec in ws.iter_rows(min_row=2, values_only=True):
+                if len(rows) >= limit or rec is None:
+                    break
+                msg = " ".join(str(rec[ti] or "").split())
+                if not msg:
+                    continue
+                lab = _label(str(rec[li]), benign) if str(rec[li]).strip() not in {"1", "1.0"} else "scam"
+                category = str(rec[si]).strip() if si is not None and si < len(rec) and rec[si] else "roman_urdu_phishing"
+                key = near_duplicate_key(msg)
+                group = "tpl_" + hashlib.sha256(" ".join(key.split()[:6]).encode()).hexdigest()[:10]
+                rows.append(row("messages", source_id, group, f"{xp.name}:{rec[0]}:{msg}", doc=xp.name, text=msg,
+                                label=lab, language="roman_urdu", category=category, dedupe_key=key,
+                                license="CC BY 4.0 (Zenodo 21810885)",
+                                provenance="imported:zenodo_roman_urdu_phishing:CC-BY-4.0:not_redistributed"))
+        return rows
     for name, text in read_texts(raw):
         if source_id == "uci_sms_spam":
             pairs = []
@@ -120,7 +149,7 @@ def import_urls(source_id: str, raw: Path, limit: int) -> list[dict[str, Any]]:
             label = "benign" if source_id == "tranco" else "malicious"
             dm = re.search(r"(20\d\d)[-/](\d\d)[-/]\d\d", line)
             month = f"{dm.group(1)}-{dm.group(2)}" if dm else "unknown"
-            rows.append(row("urls", source_id, registrable(host), url, doc=name, url=url, label=label,
+            rows.append(row("urls", source_id, host_group_key(host), url, doc=name, url=url, label=label,
                             category=f"{source_id}_{'legit' if label == 'benign' else 'threat'}",
                             first_seen=month, provenance=f"imported:{source_id}:raw_not_redistributed",
                             license="see corpus/sources.json"))
@@ -188,12 +217,19 @@ def main(argv: list[str] | None = None) -> int:
         import os
         if os.environ.get("CORPUS_ZENODO_URL"):
             endpoints["zenodo_roman_urdu_phishing"] = os.environ["CORPUS_ZENODO_URL"]
+        if os.environ.get("CORPUS_TRANCO_URL"):
+            endpoints["tranco"] = os.environ["CORPUS_TRANCO_URL"]
         if not any(raw.iterdir()) and args.allow_network and args.accept_licenses and source in endpoints:
             req = urllib.request.Request(endpoints[source], headers={"User-Agent": "ScamStopCorpusImporter/1.0 (data-only; no page rendering)"})
             with urllib.request.urlopen(req, timeout=60) as resp:  # noqa: S310 - allow-listed data endpoints
                 data = resp.read(32 * 1024 * 1024)
-            target = raw / ("download.zip" if data[:2] == b"PK" else "download.txt")
-            target.write_bytes(data)
+            if ".xlsx" in endpoints[source].lower():
+                filename = "download.xlsx"
+            elif source == "tranco":
+                filename = "download.csv"
+            else:
+                filename = "download.zip" if data[:2] == b"PK" else "download.txt"
+            (raw / filename).write_bytes(data)
         if not any(raw.iterdir()):
             print(f"{source}: raw directory empty; drop licensed files into {raw} (network disabled or not allow-listed)")
             summary[source] = 0

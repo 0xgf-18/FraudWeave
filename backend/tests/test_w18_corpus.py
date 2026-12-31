@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "corpus" / "scripts"))
 import build_manifest as bm  # noqa: E402
 import evaluate_corpus as ec  # noqa: E402
 import import_public as ip  # noqa: E402
+from common import host_group_key  # noqa: E402
 
 
 def test_manifest_lock_integrity_and_no_leakage() -> None:
@@ -45,12 +46,18 @@ def test_dedup_and_leakage_guards() -> None:
     assert len(kept) == 2
     assert sum(1 for d in report["dropped_duplicates"] if d["reason"] == "near_duplicate_text") == 1
     assert sum(1 for d in report["dropped_duplicates"] if d["reason"] == "exact_duplicate") == 1
-    leaked = [
+    host_rows = [
         {"item_id": "a", "track": "urls", "split": "train", "group_id": "g1", "source_id": "x", "url": "https://bank.example/a"},
-        {"item_id": "b", "track": "urls", "split": "locked_eval", "group_id": "g2", "source_id": "x", "url": "https://bank.example/b"},
+        {"item_id": "b", "track": "urls", "split": "locked_eval", "group_id": "g2", "source_id": "x", "url": "https://www.bank.example/b"},
+    ]
+    reconciled, _ = bm.process(host_rows)
+    assert len({i["split"] for i in reconciled}) == 1
+    same_group = [
+        {"item_id": "c", "track": "messages", "split": "train", "group_id": "shared_group", "source_id": "x", "text": "Send OTP now", "label": "scam"},
+        {"item_id": "d", "track": "messages", "split": "locked_eval", "group_id": "shared_group", "source_id": "x", "text": "Different message text", "label": "benign"},
     ]
     with pytest.raises(ValueError, match="leakage"):
-        bm.process(leaked)
+        bm.process(same_group)
 def test_metric_functions_are_reproducible() -> None:
     m = ec.binary_metrics([True, True, False, False], [True, False, False, True])
     assert m == {"n": 4, "tp": 1, "fn": 1, "fp": 1, "tn": 1, "precision": 0.5, "recall": 0.5, "f1": 0.5, "fpr": 0.5}
@@ -116,6 +123,9 @@ def test_website_mock_evaluation_is_offline_and_sane() -> None:
     assert rep["mock_analyzer_sanity"]["password_form_matches"] == len(sites)
     assert rep["detector_available"] is False and rep["metrics"] is None
 def test_public_importers_work_offline(tmp_path: Path) -> None:
+    assert host_group_key("www.hbl.com") == "hbl.com"
+    assert host_group_key("a.blogspot.com") != host_group_key("b.blogspot.com")
+    assert host_group_key("shop.example.co.uk") == "example.co.uk"
     uci = tmp_path / "uci"
     uci.mkdir()
     (uci / "SMSSpamCollection.tsv").write_text("ham\tHello friend\nspam\tWin a prize now\n", encoding="utf-8")

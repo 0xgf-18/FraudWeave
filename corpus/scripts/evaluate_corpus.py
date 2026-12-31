@@ -61,12 +61,12 @@ def bbox_iou(a: list[float], b: list[float]) -> float:
     area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
     union = area_a + area_b - inter
     return inter / union if union > 0 else 0.0
-def load_verified_manifest(split: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+def load_verified_manifest(split: str, manifest_path: Path = MANIFEST, lock_path: Path = LOCK_FILE) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     recomputed = sha256_bytes("\n".join(canonical_item(i) for i in manifest["items"]).encode("utf-8"))
     if recomputed != manifest.get("dataset_sha256"):
         raise RuntimeError("manifest dataset_sha256 mismatch; rebuild manifest")
-    lock = json.loads(LOCK_FILE.read_text(encoding="utf-8"))
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     current_locked = {i["item_id"]: item_hash(i) for i in manifest["items"] if i["split"] == "locked_eval"}
     if current_locked != lock.get("items"):
         raise RuntimeError("locked_eval hashes differ from lock; refusing to evaluate")
@@ -283,9 +283,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--split", choices=["locked_eval", "validation", "train", "all"], default="locked_eval")
     ap.add_argument("--predictions", type=Path, default=None)
     ap.add_argument("--out-dir", type=Path, default=REPORTS_DIR)
+    ap.add_argument("--manifest", type=Path, default=MANIFEST)
+    ap.add_argument("--lock", type=Path, default=LOCK_FILE)
     ap.add_argument("--gate", action="store_true", help="fail on evaluation errors or missed W0 recall/FPR targets")
     args = ap.parse_args(argv)
-    manifest, items = load_verified_manifest(args.split)
+    manifest, items = load_verified_manifest(args.split, args.manifest, args.lock)
     preds = load_predictions(args.predictions)
     by_track: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for item in items:
@@ -299,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     args.out_dir.mkdir(parents=True, exist_ok=True)
     meta = {"split": args.split, "dataset_sha256": manifest["dataset_sha256"],
-            "locked_digest": json.loads(LOCK_FILE.read_text(encoding="utf-8"))["locked_digest"],
+            "locked_digest": json.loads(args.lock.read_text(encoding="utf-8"))["locked_digest"],
             "item_count": len(items), "predictions_supplied": bool(preds)}
     for name, rep in reports.items():
         (args.out_dir / f"{name}.json").write_text(json.dumps({**meta, **rep}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

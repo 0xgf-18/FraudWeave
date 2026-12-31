@@ -35,6 +35,23 @@ def stable_id(prefix: str, *parts: str) -> str:
     return f"{prefix}_{digest}"
 
 
+def host_group_key(host: str) -> str:
+    """Domain-leakage grouping key; multi-tenant hosting subdomains stay distinct."""
+    h = (host or "").lower().strip(".")
+    if h.startswith("www."):
+        h = h[4:]
+    parts = h.split(".")
+    multi_tenant = {"blogspot.com", "github.io", "gitbook.io", "pages.dev", "vercel.app", "netlify.app",
+                    "web.app", "firebaseapp.com", "appspot.com", "herokuapp.com", "wordpress.com", "weebly.com"}
+    for suffix in multi_tenant:
+        if h.endswith("." + suffix):
+            return h
+    cc2 = {"co.uk", "co.jp", "com.pk", "org.pk", "gov.pk", "edu.pk", "com.au", "co.in", "com.br", "co.za", "com.sg", "com.my"}
+    if len(parts) >= 3 and ".".join(parts[-2:]) in cc2:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else h
+
+
 def write_jsonl(path: Path, rows: Iterable[dict[str, Any]]) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     count = 0

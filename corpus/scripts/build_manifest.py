@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CORPUS_ROOT, LOCK_FILE, REPORTS_DIR, TRUTH_DIR, canonical_text, near_duplicate_key, read_jsonl, rel, sha256_bytes, write_jsonl  # noqa: E402
+from common import CORPUS_ROOT, LOCK_FILE, REPORTS_DIR, TRUTH_DIR, canonical_text, host_group_key, near_duplicate_key, read_jsonl, rel, sha256_bytes, write_jsonl  # noqa: E402
 
 IMPORTED_DIR = CORPUS_ROOT / "imported"
 MANIFEST = CORPUS_ROOT / "manifest.json"
@@ -20,9 +20,12 @@ def item_hash(item: dict[str, Any]) -> str:
     return sha256_bytes(canonical_item(item).encode("utf-8"))
 
 
-def load_items() -> list[dict[str, Any]]:
+def load_items(include_imported: bool = False) -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
-    for path in sorted(TRUTH_DIR.glob("*.jsonl")) + sorted(IMPORTED_DIR.glob("*.jsonl")):
+    paths = sorted(TRUTH_DIR.glob("*.jsonl"))
+    if include_imported:
+        paths += sorted(IMPORTED_DIR.glob("*.jsonl"))
+    for path in paths:
         for row in read_jsonl(path):
             row.setdefault("license", "see corpus/sources.json")
             row.setdefault("provenance", "unknown")
@@ -60,7 +63,36 @@ def hamming(a: str, b: str) -> int:
 SPLIT_PRIORITY = {"locked_eval": 0, "validation": 1, "train": 2}
 
 
+def reconcile_host_splits(items: list[dict[str, Any]]) -> None:
+    """Keep host/domain in one split across feeds and local fixtures; local fixture split wins."""
+    from urllib.parse import urlsplit
+    local_host_splits: dict[str, set[str]] = defaultdict(set)
+    for item in items:
+        if item.get("track") in {"urls", "websites"} and str(item.get("source_id", "")).startswith("local_"):
+            host = host_group_key(urlsplit(str(item.get("url") or "")).hostname or "")
+            if host:
+                local_host_splits[host].add(item["split"])
+    target: dict[str, str] = {}
+    for item in items:
+        if item.get("track") not in {"urls", "websites"}:
+            continue
+        host = host_group_key(urlsplit(str(item.get("url") or "")).hostname or "")
+        if not host:
+            continue
+        if host in local_host_splits and len(local_host_splits[host]) == 1:
+            target[host] = next(iter(local_host_splits[host]))
+        elif host not in target:
+            bucket = int(hashlib.sha256(f"host|{host}".encode()).hexdigest()[:8], 16) % 100
+            target[host] = "train" if bucket < 70 else "validation" if bucket < 85 else "locked_eval"
+    for item in items:
+        if item.get("track") in {"urls", "websites"}:
+            host = host_group_key(urlsplit(str(item.get("url") or "")).hostname or "")
+            if host in target:
+                item["split"] = target[host]
+
+
 def process(items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    reconcile_host_splits(items)
     items = sorted(items, key=lambda r: (r["track"], SPLIT_PRIORITY.get(r["split"], 9), r["item_id"]))
     kept: list[dict[str, Any]] = []
     dropped: list[dict[str, str]] = []
@@ -108,7 +140,7 @@ def process(items: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str
         if not target and item["track"] in {"urls", "websites"}:
             target = item.get("url")
         if target and item["track"] in {"urls", "websites"}:
-            host = (urlsplit(target).hostname or "").lower()
+            host = host_group_key(urlsplit(target).hostname or "")
             if host:
                 host_splits[host].add(item["split"])
     for key, splits in list(group_splits.items()) + list(host_splits.items()):
@@ -129,17 +161,18 @@ def locked_map(items: list[dict[str, Any]]) -> dict[str, str]:
     return {i["item_id"]: item_hash(i) for i in sorted(items, key=lambda x: x["item_id"]) if i["split"] == "locked_eval"}
 
 
-def verify_or_freeze_lock(locked: dict[str, str], freeze: bool, refreeze: bool) -> str:
-    if LOCK_FILE.exists() and not refreeze:
-        data = json.loads(LOCK_FILE.read_text(encoding="utf-8"))
+def verify_or_freeze_lock(locked: dict[str, str], freeze: bool, refreeze: bool, lock_path: Path = LOCK_FILE) -> str:
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    if lock_path.exists() and not refreeze:
+        data = json.loads(lock_path.read_text(encoding="utf-8"))
         if data.get("items") != locked:
-            raise RuntimeError("locked_eval changed or differs from locked_eval.sha256.json; refusing. Do not tune on locked set.")
+            raise RuntimeError(f"locked_eval changed or differs from {lock_path.name}; refusing. Do not tune on locked set.")
         return "verified_existing_lock"
-    if LOCK_FILE.exists() and not freeze:
+    if lock_path.exists() and not freeze:
         return "unlocked_build_lock_present"
-    payload = {"schema": "corpus-lock-v1", "split": "locked_eval", "items": locked,
+    payload = {"schema": "corpus-lock-v2", "split": "locked_eval", "items": locked,
                "locked_digest": sha256_bytes(canonical_item(locked).encode())}
-    LOCK_FILE.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    lock_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return "frozen" if freeze else "lock_created"
 
 
@@ -147,18 +180,24 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--freeze", action="store_true", help="freeze locked_eval hashes on first build")
     ap.add_argument("--refreeze", action="store_true")
+    ap.add_argument("--include-imported", action="store_true", help="merge licensed raw imports; writes gitignored external manifest+lock")
     args = ap.parse_args(argv)
-    items = load_items()
+    items = load_items(include_imported=args.include_imported)
     kept, report = process(items)
     locked = locked_map(kept)
-    lock_state = verify_or_freeze_lock(locked, args.freeze, args.refreeze)
+    manifest_path = IMPORTED_DIR / "manifest_external.json" if args.include_imported else MANIFEST
+    lock_path = IMPORTED_DIR / "locked_eval_external.sha256.json" if args.include_imported else LOCK_FILE
+    IMPORTED_DIR.mkdir(parents=True, exist_ok=True)
+    lock_state = verify_or_freeze_lock(locked, args.freeze, args.refreeze, lock_path)
     digest = sha256_bytes("\n".join(canonical_item(i) for i in kept).encode("utf-8"))
     manifest = {"schema_version": "scamstop-corpus-v1", "dataset_sha256": digest, "item_count": len(kept),
                 "splits": ["train", "validation", "locked_eval"], "items": kept}
-    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     report.update({"manifest_sha256": digest, "item_count": len(kept), "lock_state": lock_state,
-                   "locked_eval_items": len(locked), "locked_eval_digest": sha256_bytes(canonical_item(locked).encode())})
-    write_jsonl(REPORTS_DIR / "corpus_build.jsonl", [report])
+                   "locked_eval_items": len(locked), "locked_eval_digest": sha256_bytes(canonical_item(locked).encode()),
+                   "include_imported": args.include_imported})
+    report_path = (IMPORTED_DIR / "corpus_build_external.jsonl") if args.include_imported else (REPORTS_DIR / "corpus_build.jsonl")
+    write_jsonl(report_path, [report])
     print(json.dumps(report, indent=2))
     return 0
 

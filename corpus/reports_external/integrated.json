@@ -1,0 +1,64 @@
+{
+  "split": "locked_eval",
+  "dataset_sha256": "b459664a4e01acda68ed3f6cf32a2ee1c28e21c612613877868c18c429cc6194",
+  "locked_digest": "0b76dbbfc0c74b02acbff57c08470fed090db07da338d3ee3ac7cd12bf67be9a",
+  "item_count": 1157,
+  "predictions_supplied": false,
+  "reports": {
+    "messages": {
+      "status": "evaluated",
+      "metrics": {
+        "n": 885,
+        "tp": 29,
+        "fn": 119,
+        "fp": 20,
+        "tn": 717,
+        "precision": 0.5918,
+        "recall": 0.1959,
+        "f1": 0.2944,
+        "fpr": 0.0271
+      }
+    },
+    "urls": {
+      "status": "evaluated",
+      "metrics": {
+        "n": 238,
+        "tp": 4,
+        "fn": 30,
+        "fp": 0,
+        "tn": 204,
+        "precision": 1.0,
+        "recall": 0.1176,
+        "f1": 0.2105,
+        "fpr": 0.0
+      }
+    },
+    "websites": {
+      "status": "corpus_ready_detector_pending_phase2_no_accuracy_claimed",
+      "metrics": null
+    },
+    "images": {
+      "status": "corpus_ready_detector_pending_phase4_no_accuracy_claimed",
+      "metrics": null
+    },
+    "payment_screenshots": {
+      "status": "corpus_ready_detector_pending_phase4_no_accuracy_claimed",
+      "metrics": null
+    }
+  },
+  "availability": {
+    "messages": true,
+    "urls": true,
+    "websites": false,
+    "images": false,
+    "payment_screenshots": false
+  },
+  "regression_gate_targets": {
+    "message_recall_ge_0.97": false,
+    "message_fpr_le_0.02": false,
+    "url_recall_ge_0.97": false,
+    "url_fpr_le_0.02": true
+  },
+  "errors": {},
+  "all_targets_met": false
+}
