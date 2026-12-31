@@ -1,6 +1,8 @@
 package com.scamstop.app.data.evidence
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.scamstop.app.data.local.EvidenceDao
@@ -93,29 +95,45 @@ class AndroidScreenshotImporter(
             return@withContext ImportResult.Failure("payload_too_large")
         }
         val validated = ScreenshotBytes.validate(declaredType, bytes)
-        if (validated.isFailure) {
-            return@withContext ImportResult.Failure(
-                validated.exceptionOrNull()?.message ?: "unsupported_media_type",
-            )
+        val transcoded: ByteArray
+        val mediaType: String
+        if (validated.isSuccess) {
+            transcoded = bytes
+            mediaType = validated.getOrThrow()
+        } else {
+            val failureCode = validated.exceptionOrNull()?.message ?: "unsupported_media_type"
+            if (failureCode != "unsupported_media_type" && failureCode != "media_type_mismatch") {
+                return@withContext ImportResult.Failure(failureCode)
+            }
+            // Gallery photos arrive as HEIC/WebP/AVIF/BMP/GIF; normalize to JPEG
+            // so the evidence pipeline keeps its PNG/JPEG-only contract.
+            val normalized = normalizeToJpeg(bytes)
+                ?: return@withContext ImportResult.Failure("unsupported_media_type")
+            transcoded = normalized
+            mediaType = "image/jpeg"
         }
-        val mediaType = validated.getOrThrow()
-        val displayName = queryDisplayName(parsed) ?: "screenshot.${if (mediaType == "image/png") "png" else "jpg"}"
-        val safeName = ScreenshotBytes.safeFilename(displayName) ?: "screenshot.bin"
+        val rawName = queryDisplayName(parsed) ?: "screenshot.${if (mediaType == "image/png") "png" else "jpg"}"
+        val safeName = ScreenshotBytes.safeFilename(rawName) ?: "screenshot.bin"
+        val displayName = if (transcoded === bytes) {
+            safeName
+        } else {
+            "${safeName.substringBeforeLast('.', safeName)}.jpg"
+        }
         val id = UUID.randomUUID().toString()
         val dir = File(context.filesDir, "evidence").apply { mkdirs() }
         val target = File(dir, "$id.bin")
-        val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
+        val digest = MessageDigest.getInstance("SHA-256").digest(transcoded)
         val sha256 = digest.joinToString("") { "%02x".format(it) }
-        val written = runCatching { target.writeBytes(bytes) }.isSuccess
+        val written = runCatching { target.writeBytes(transcoded) }.isSuccess
         if (!written) return@withContext ImportResult.Failure("screenshot_storage_failed")
         val now = clock()
         evidenceDao.upsert(
             EvidenceEntity(
                 id = id,
                 mediaType = mediaType,
-                originalFilename = safeName,
+                originalFilename = displayName,
                 localPath = target.absolutePath,
-                sizeBytes = bytes.size.toLong(),
+                sizeBytes = transcoded.size.toLong(),
                 sha256 = sha256,
                 status = EvidenceStatus.QUEUED,
                 createdAt = now,
@@ -126,12 +144,55 @@ class AndroidScreenshotImporter(
         ImportResult.Success(
             ImportedScreenshot(
                 id = id,
-                displayName = safeName,
+                displayName = displayName,
                 mediaType = mediaType,
-                sizeBytes = bytes.size.toLong(),
+                sizeBytes = transcoded.size.toLong(),
                 sha256 = sha256,
             ),
         )
+    }
+
+    private fun normalizeToJpeg(bytes: ByteArray): ByteArray? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        var sample = 1
+        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 2048) sample *= 2
+        val options = BitmapFactory.Options().apply {
+            inSampleSize = sample
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        val decoded = runCatching {
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+        }.getOrNull() ?: return null
+        try {
+            val maxDim = maxOf(decoded.width, decoded.height)
+            val scaled = if (maxDim > 2048) {
+                val ratio = 2048f / maxDim
+                Bitmap.createScaledBitmap(
+                    decoded,
+                    (decoded.width * ratio).toInt().coerceAtLeast(1),
+                    (decoded.height * ratio).toInt().coerceAtLeast(1),
+                    true,
+                )
+            } else {
+                decoded
+            }
+            try {
+                for (quality in intArrayOf(86, 72, 55)) {
+                    val stream = java.io.ByteArrayOutputStream()
+                    if (scaled.compress(Bitmap.CompressFormat.JPEG, quality, stream)) {
+                        val out = stream.toByteArray()
+                        if (ScreenshotBytes.validate("image/jpeg", out).isSuccess) return out
+                    }
+                }
+                return null
+            } finally {
+                if (scaled !== decoded) scaled.recycle()
+            }
+        } finally {
+            decoded.recycle()
+        }
     }
 
     private fun queryDisplayName(uri: Uri): String? = runCatching {
