@@ -98,4 +98,15 @@ def test_dynamic_browser_blocks_auto_submit_and_fetch_and_disposes_profile() -> 
     if res.get("status") != "rendered": pytest.skip(f"browser unavailable: {res.get('error')}")
     assert res["status"] == "rendered" and res["profile_disposed"] is True
     assert res["egress_blocked"] >= 1 and res["egress_allowed"] >= 1
-# ENDT2
+def test_w22_locked_digest_is_frozen() -> None:
+    import hashlib, json
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    base = root / "corpus" / "w22"
+    rows = [json.loads(x) for x in (base / "locked" / "websites.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    lock = json.loads((base / "locked_eval.sha256.json").read_text(encoding="utf-8"))
+    canon = [json.dumps(r, sort_keys=True, separators=(",", ":")) for r in rows]
+    digest = hashlib.sha256("\n".join(canon).encode("utf-8")).hexdigest()
+    assert digest == lock["locked_digest"] == "e586ea658c65d26754d6c9c564cdb7ddf758060ac312b4c6c20bd9080f1be46a"
+    assert len(rows) == 190 and lock["frozen_before_scoring"] is True
+    assert {r["item_id"]: hashlib.sha256(c.encode()).hexdigest() for r, c in zip(rows, canon)} == lock["items"]

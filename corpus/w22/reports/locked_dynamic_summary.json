@@ -1,0 +1,448 @@
+{
+  "split": "locked",
+  "mode": "dynamic",
+  "locked_digest": "e586ea658c65d26754d6c9c564cdb7ddf758060ac312b4c6c20bd9080f1be46a",
+  "item_count": 70,
+  "only_curated": false,
+  "dynamic_subset_only": true,
+  "metrics": {
+    "n": 70,
+    "tp": 28,
+    "fn": 8,
+    "fp": 2,
+    "tn": 32,
+    "precision": 0.9333,
+    "recall": 0.7778,
+    "f1": 0.8485,
+    "fpr": 0.0588
+  },
+  "real_metrics": {
+    "n": 40,
+    "tp": 10,
+    "fn": 8,
+    "fp": 2,
+    "tn": 20,
+    "precision": 0.8333,
+    "recall": 0.5556,
+    "f1": 0.6667,
+    "fpr": 0.0909
+  },
+  "curated_binary_metrics": {
+    "n": 30,
+    "tp": 18,
+    "fn": 0,
+    "fp": 0,
+    "tn": 12,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "per_category": {
+    "benign": {
+      "labeled": 10,
+      "evaluated": 30,
+      "n": 10,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "brand_impersonation": {
+      "labeled": 4,
+      "evaluated": 30,
+      "n": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 26,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "compromised_website": {
+      "labeled": 1,
+      "evaluated": 30,
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "credential_harvesting": {
+      "labeled": 7,
+      "evaluated": 30,
+      "n": 7,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 23,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "tn": 23,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "financial_phishing": {
+      "labeled": 3,
+      "evaluated": 30,
+      "n": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 27,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "malicious_redirect": {
+      "labeled": 3,
+      "evaluated": 30,
+      "n": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 27,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 27,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "malware_distribution": {
+      "labeled": 1,
+      "evaluated": 30,
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "otp_harvesting": {
+      "labeled": 2,
+      "evaluated": 30,
+      "n": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "payment_investment_scam": {
+      "labeled": 2,
+      "evaluated": 30,
+      "n": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 28,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "spam_seo": {
+      "labeled": 1,
+      "evaluated": 30,
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "unknown": {
+      "labeled": 1,
+      "evaluated": 30,
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    },
+    "unwanted_promotional": {
+      "labeled": 1,
+      "evaluated": 30,
+      "n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "rows_expected": "positive|negative",
+        "cols_predicted": "positive|negative"
+      }
+    }
+  },
+  "family_metrics": {
+    "phishing": {
+      "labeled_positive": 10,
+      "evaluated": 30,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "financial_fraud": {
+      "labeled_positive": 2,
+      "evaluated": 30,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "malware": {
+      "labeled_positive": 1,
+      "evaluated": 30,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "spam_or_promotional": {
+      "labeled_positive": 2,
+      "evaluated": 30,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 28,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "redirect_or_compromise": {
+      "labeled_positive": 4,
+      "evaluated": 30,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 26,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "benign": {
+      "labeled_positive": 10,
+      "evaluated": 30,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "unknown": {
+      "labeled_positive": 1,
+      "evaluated": 30,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 29,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    }
+  },
+  "hard_negatives": {
+    "n": 11,
+    "predicted_positive": 0,
+    "fpr": 0.0,
+    "false_positives": []
+  },
+  "classification_distribution": {
+    "benign": 31,
+    "credential_harvesting": 11,
+    "brand_impersonation": 8,
+    "financial_phishing": 6,
+    "malicious_redirect": 6,
+    "spam_seo": 5,
+    "unwanted_promotional": 5,
+    "payment_investment_scam": 3,
+    "otp_harvesting": 2,
+    "malware_distribution": 1,
+    "compromised_website": 1,
+    "unknown": 1
+  },
+  "calibration": {
+    "bins": {
+      "0.0-0.2": {
+        "n": 16,
+        "avg_confidence": 0.08,
+        "positive_rate": 0.25
+      },
+      "0.2-0.4": {
+        "n": 22,
+        "avg_confidence": 0.3773,
+        "positive_rate": 0.0909
+      },
+      "0.4-0.6": {
+        "n": 2,
+        "avg_confidence": 0.45,
+        "positive_rate": 1.0
+      },
+      "0.6-0.8": {
+        "n": 14,
+        "avg_confidence": 0.7229,
+        "positive_rate": 0.8571
+      },
+      "0.8-1.0": {
+        "n": 16,
+        "avg_confidence": 0.8463,
+        "positive_rate": 1.0
+      }
+    },
+    "ece": 0.2066,
+    "mean_abs_error": 0.3106
+  },
+  "latency_ms": {
+    "p50": 2093.708,
+    "p95": 2881.17,
+    "max": 11169.883,
+    "total": 162728.536
+  },
+  "errors": [],
+  "dynamic_resources": {
+    "n": 69,
+    "statuses": {
+      "rendered": 68,
+      "error": 1
+    },
+    "total_rendered_bytes": 7806858,
+    "total_egress_blocked": 1936
+  }
+}
