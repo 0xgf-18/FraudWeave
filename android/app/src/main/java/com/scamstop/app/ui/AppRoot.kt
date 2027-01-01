@@ -88,6 +88,7 @@ fun ScamStopRoot(
                         updateState = updateState,
                         imageForensicsState = imageForensicsState,
                         onLanguageSelected = mainViewModel::onLanguageSelected,
+                        onImageForensicsUrlChanged = mainViewModel::onImageForensicsUrlChanged,
                         onCheckUpdates = mainViewModel::checkForUpdates,
                         onDownloadUpdate = mainViewModel::downloadAndInstallUpdate,
                         onOpenUrl = { url ->
@@ -127,6 +128,7 @@ private fun MainScaffold(
     updateState: UpdateUiState,
     imageForensicsState: ImageForensicsUiState,
     onLanguageSelected: (AppLanguage) -> Unit,
+    onImageForensicsUrlChanged: (String?) -> Unit,
     onCheckUpdates: () -> Unit,
     onDownloadUpdate: () -> Unit,
     onOpenUrl: (String) -> Unit,
@@ -161,7 +163,8 @@ private fun MainScaffold(
                 0 -> CheckScreen(
                     state = checkState,
                     imageForensicsState = imageForensicsState,
-                    forensicsConfigured = BuildConfig.IMAGE_FORENSICS_CONFIGURED,
+                    forensicsConfigured = BuildConfig.IMAGE_FORENSICS_CONFIGURED ||
+                        !mainState.imageForensicsUrl.isNullOrBlank(),
                     onKindSelected = onKindSelected,
                     onInputChanged = onInputChanged,
                     onScreenshotPicked = onScreenshotPicked,
@@ -176,6 +179,8 @@ private fun MainScaffold(
                 else -> AboutScreen(
                     versionName = BuildConfig.VERSION_NAME,
                     updateState = updateState,
+                    imageForensicsUrl = mainState.imageForensicsUrl,
+                    onImageForensicsUrlChanged = onImageForensicsUrlChanged,
                     onCheckUpdates = onCheckUpdates,
                     onDownloadUpdate = onDownloadUpdate,
                     onOpenUrl = onOpenUrl,

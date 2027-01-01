@@ -17,6 +17,10 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,6 +48,8 @@ private object AboutLinks {
 fun AboutScreen(
     versionName: String,
     updateState: UpdateUiState,
+    imageForensicsUrl: String?,
+    onImageForensicsUrlChanged: (String?) -> Unit,
     onCheckUpdates: () -> Unit,
     onDownloadUpdate: () -> Unit,
     onOpenUrl: (String) -> Unit,
@@ -70,6 +76,8 @@ fun AboutScreen(
         DeveloperCard(onOpenUrl)
         Spacer(Modifier.height(14.dp))
         UpdateCard(updateState, onCheckUpdates, onDownloadUpdate, onOpenUrl)
+        Spacer(Modifier.height(14.dp))
+        ImageForensicsSettingsCard(imageForensicsUrl, onImageForensicsUrlChanged)
         Spacer(Modifier.height(14.dp))
         LicensingCard(onOpenUrl)
     }
@@ -182,6 +190,43 @@ private fun DeveloperCard(onOpenUrl: (String) -> Unit) {
             LinkButton(Icons.Rounded.Code, stringResource(R.string.about_link_repo), AboutLinks.REPOSITORY, onOpenUrl)
             Spacer(Modifier.height(8.dp))
             LinkButton(Icons.Rounded.BugReport, stringResource(R.string.about_link_issues), AboutLinks.ISSUES, onOpenUrl)
+        }
+    }
+}
+
+@Composable
+private fun ImageForensicsSettingsCard(
+    currentUrl: String?,
+    onSave: (String?) -> Unit,
+) {
+    var text by remember(currentUrl) { mutableStateOf(currentUrl.orEmpty()) }
+    CreamCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(26.dp)) {
+        Column(modifier = Modifier.fillMaxWidth().padding(18.dp)) {
+            SectionLabel(stringResource(R.string.forensics_settings_title))
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.forensics_settings_body), style = MaterialTheme.typography.bodyMedium, color = ScamStopColors.Ink)
+            Spacer(Modifier.height(10.dp))
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it.take(300) },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.forensics_settings_label)) },
+                placeholder = { Text(stringResource(R.string.forensics_settings_hint)) },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+            )
+            Spacer(Modifier.height(10.dp))
+            Button(
+                onClick = { onSave(text.trim().ifBlank { null }) },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ScamStopColors.EmeraldDark,
+                    contentColor = ScamStopColors.White,
+                ),
+            ) {
+                Text(stringResource(R.string.forensics_settings_save), fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

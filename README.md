@@ -18,19 +18,19 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 
 | Item | Link |
 |---|---|
-| Download APK (v0.2.4) | [FraudWeave-0.2.4.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.4.apk) |
+| Download APK (v0.2.5) | [FraudWeave-0.2.5.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.5.apk) |
 | Website | [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/) |
 | Source repository | [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave) |
 | Issues & support | [github.com/0xgf-18/FraudWeave/issues](https://github.com/0xgf-18/FraudWeave/issues) |
 | Releases | [github.com/0xgf-18/FraudWeave/releases](https://github.com/0xgf-18/FraudWeave/releases) |
 
-**Latest release:** v0.2.4 (versionCode 6), released 2026-12-31.
+**Latest release:** v0.2.5 (versionCode 7), released 2027-01-01.
 
 | Release fact | Value |
 |---|---|
 | Package | `com.scamstop.app` |
-| Size | 1.53 MiB (1,608,561 bytes) |
-| APK SHA-256 | `23efc31b40c3b2274c571bd6b355e5ead45e57a3908d2197ec2e38b81ac395ef` |
+| Size | 1.56 MiB (1,639,181 bytes) |
+| APK SHA-256 | `07c1560a89952b144841d229c9e63f96dcb1e7176261e977e6c22e3e6c7cef4d` |
 | Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
 ## 5. Main Features
@@ -40,7 +40,8 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 - Private on-device check history.
 - Plain-text complaint evidence export through Android's share sheet.
 - English and Urdu interface, including right-to-left layout.
-- No account, no ads, no analytics, and no backend endpoint in the release APK.
+- Optional screenshot image forensics via a self-hosted HTTPS server URL saved in About.
+- No account, no ads, no analytics, and no backend endpoint bundled by default.
 - Optional update check against GitHub Releases.
 
 ## 6. Message Scanner
@@ -83,18 +84,18 @@ The interface supports English and Urdu, with right-to-left layout for Urdu. Mes
 - Checks run on the device; message and link input is not uploaded.
 - Screenshot files and their SHA-256 stay in the app's private storage.
 - No accounts, no analytics, no advertising SDKs, no telemetry.
-- The release APK has no backend endpoint configured and contacts no FraudWeave server for detection.
-- The only network request is the optional update check to `api.github.com` when you tap it in About → App updates. GitHub may see your IP address as part of that request.
+- The release APK bundles no backend endpoint. If you save a self-hosted image-forensics URL in About and tap **Analyze image on server**, a copy of the screenshot is sent to that server.
+- Other network requests are the optional update check to `api.github.com` when you tap it in About → App updates. GitHub may see your IP address as part of that request.
 
 ## 14. Installation
 
-1. Download `FraudWeave-0.2.4.apk` from the release link in section 4.
+1. Download `FraudWeave-0.2.5.apk` from the release link in section 4.
 2. Open the file. When Android asks, allow installation from that source.
 3. Install and open FraudWeave, choose your language, and run a check.
 4. Optional checksum check on Windows:
 
 ```powershell
-certutil -hashfile FraudWeave-0.2.4.apk SHA256
+certutil -hashfile FraudWeave-0.2.5.apk SHA256
 ```
 
 Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.
@@ -105,10 +106,9 @@ Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`
 
 ## 16. Current Limitations
 
-- The APK performs no OCR; you type the text shown in a screenshot.
-- No image forensics, image tampering analysis, or AI-generated image detection in the app.
+- The APK performs no OCR; you type the text shown in a screenshot. Image forensics requires a self-hosted HTTPS server URL configured in About; no public server is bundled.
 - No live phishing reputation lookup and no website scanning.
-- No deployed backend. OCR, image forensics, payment verification, website intelligence, Evidence Vault, correlation graph, and reviewer dashboard exist only as self-hosted backend research code and are not available in the APK.
+- No deployed public backend. OCR/image forensics, payment verification, website intelligence, Evidence Vault, correlation graph, and reviewer dashboard require a self-hosted backend; the APK only includes the optional image-forensics client and server URL setting.
 - Rule-based checks can miss new scam wording; the rule sets and evaluation sets are small.
 - A Low or Inconclusive result is not proof of safety.
 

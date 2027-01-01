@@ -941,8 +941,8 @@ def run_audit(args) -> dict:
         install_steps = len(list(dl.find_all("li"))) if dl is not None else 0
         hc("download_sha256",
            dl is not None and ("sha-256" in dl_text.lower()) and bool(dl_sha) and
-           ("0.2.4" in dl_text) and ("1,608,561" in dl_text),
-           f"#download with version 0.2.4, size 1,608,561 and SHA-256 (sha={'present' if dl_sha else 'missing'})")
+           ("0.2.5" in dl_text) and ("1,639,181" in dl_text),
+           f"#download with version 0.2.5, size 1,639,181 and SHA-256 (sha={'present' if dl_sha else 'missing'})")
         home_info["download_sha256"] = dl_sha
         home_info["install_steps"] = install_steps
 
@@ -1321,7 +1321,7 @@ def run_audit(args) -> dict:
     # ------------------------------------------------------------------
     # APK comparison
     # ------------------------------------------------------------------
-    new_apk_path = Path(args.apk) if args.apk else ROOT / "release" / "android" / "FraudWeave-0.2.4.apk"
+    new_apk_path = Path(args.apk) if args.apk else ROOT / "release" / "android" / "FraudWeave-0.2.5.apk"
     old_apk_path = Path(args.old_apk) if args.old_apk else ROOT / "release" / "android" / "scamstop-0.2.0-release-unsigned.apk"
     apk = {
         "new": {"path": str(new_apk_path), "exists": new_apk_path.is_file(),

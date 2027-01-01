@@ -5,16 +5,17 @@ import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Url
 
-/** FraudWeave image-forensics Space API (base URL ends with /). */
+/** FraudWeave image-forensics service API; each call supplies its resolved base URL. */
 interface ImageForensicsApi {
-    @GET("health")
-    suspend fun health(): ImageForensicsHealth
+    @GET
+    suspend fun health(@Url url: String): ImageForensicsHealth
 
-    @GET("models")
-    suspend fun models(): ImageForensicsModels
+    @GET
+    suspend fun models(@Url url: String): ImageForensicsModels
 
     @Multipart
-    @POST("analyze")
-    suspend fun analyze(@Part image: MultipartBody.Part): ImageForensicsResponse
+    @POST
+    suspend fun analyze(@Url url: String, @Part image: MultipartBody.Part): ImageForensicsResponse
 }

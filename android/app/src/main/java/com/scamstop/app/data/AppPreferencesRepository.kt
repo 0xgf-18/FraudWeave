@@ -19,12 +19,14 @@ enum class AppLanguage(val tag: String) {
 data class AppPreferences(
     val onboardingCompleted: Boolean = false,
     val language: AppLanguage = AppLanguage.ENGLISH,
+    val imageForensicsUrl: String? = null,
 )
 
 interface AppPreferencesRepository {
     val preferences: Flow<AppPreferences>
     suspend fun completeOnboarding(language: AppLanguage)
     suspend fun setLanguage(language: AppLanguage)
+    suspend fun setImageForensicsUrl(url: String?)
 }
 
 @Singleton
@@ -36,6 +38,7 @@ class RoomAppPreferencesRepository @Inject constructor(
         AppPreferences(
             onboardingCompleted = values[KEY_ONBOARDING] == "true",
             language = AppLanguage.fromTag(values[KEY_LANGUAGE]),
+            imageForensicsUrl = values[KEY_FORENSICS_URL]?.takeIf { it.isNotBlank() },
         )
     }
 
@@ -48,8 +51,13 @@ class RoomAppPreferencesRepository @Inject constructor(
         dao.put(AppStateEntity(KEY_LANGUAGE, language.tag))
     }
 
+    override suspend fun setImageForensicsUrl(url: String?) {
+        dao.put(AppStateEntity(KEY_FORENSICS_URL, url?.trim().orEmpty()))
+    }
+
     private companion object {
         const val KEY_ONBOARDING = "onboarding_completed"
         const val KEY_LANGUAGE = "language"
+        const val KEY_FORENSICS_URL = "image_forensics_url"
     }
 }

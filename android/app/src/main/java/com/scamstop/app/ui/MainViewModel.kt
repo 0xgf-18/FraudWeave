@@ -26,6 +26,7 @@ data class MainUiState(
     val onboardingCompleted: Boolean = false,
     val language: AppLanguage = AppLanguage.ENGLISH,
     val onboardingPage: Int = 0,
+    val imageForensicsUrl: String? = null,
 )
 
 enum class UpdateDownloadError { NO_APK, CHECKSUM, NETWORK, INSTALLER }
@@ -155,6 +156,7 @@ class MainViewModel @Inject constructor(
             onboardingCompleted = prefs.onboardingCompleted,
             language = prefs.language,
             onboardingPage = currentPage,
+            imageForensicsUrl = prefs.imageForensicsUrl,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MainUiState())
 
@@ -168,6 +170,10 @@ class MainViewModel @Inject constructor(
 
     fun onLanguageSelected(language: AppLanguage) {
         viewModelScope.launch { preferencesRepository.setLanguage(language) }
+    }
+
+    fun onImageForensicsUrlChanged(url: String?) {
+        viewModelScope.launch { preferencesRepository.setImageForensicsUrl(url) }
     }
 
     fun finishOnboarding() {

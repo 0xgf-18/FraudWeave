@@ -1,7 +1,6 @@
 package com.scamstop.app.data.remote
 
 import com.google.gson.Gson
-import com.scamstop.app.BuildConfig
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.SocketTimeoutException
@@ -16,17 +15,17 @@ import retrofit2.HttpException
 class ImageForensicsRepository @Inject constructor(
     private val api: ImageForensicsApi,
     private val gson: Gson,
+    private val serverConfig: ImageForensicsServerConfig,
 ) {
     suspend fun analyze(
         imageBytes: ByteArray,
         filename: String = "screenshot.jpg",
         mimeType: String = "image/jpeg",
     ): ImageForensicsOutcome {
-        if (!BuildConfig.IMAGE_FORENSICS_CONFIGURED) {
-            return ImageForensicsOutcome.ServerUnavailable(
-                "Image-forensics service URL is not configured in this build.",
+        val baseUrl = serverConfig.resolveBaseUrl()
+            ?: return ImageForensicsOutcome.ServerUnavailable(
+                "Image-forensics service URL is not configured. Add an HTTPS server URL in About.",
             )
-        }
         if (imageBytes.isEmpty()) {
             return ImageForensicsOutcome.UnsupportedInput("empty_file", "Image is empty.")
         }
@@ -36,7 +35,7 @@ class ImageForensicsRepository @Inject constructor(
             imageBytes.toRequestBody(mimeType.toMediaTypeOrNull()),
         )
         return try {
-            mapResponse(api.analyze(part))
+            mapResponse(api.analyze("$baseUrl/analyze", part))
         } catch (error: HttpException) {
             mapHttpError(error)
         } catch (error: SocketTimeoutException) {

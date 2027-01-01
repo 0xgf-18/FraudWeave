@@ -103,28 +103,34 @@ Added without changing existing local-check behavior:
   receipt fields, payment status, findings and limits; failures stay distinct.
 - `ui/CheckScreen.kt` — Screenshot tab shows “Analyze image on server” once an
   image is selected; result card appears below the local result. The button is
-  only rendered when `IMAGE_FORENSICS_CONFIGURED` is true.
+  rendered when a build URL or a saved in-app server URL is configured.
+- `ui/AboutScreen.kt` + `data/remote/ImageForensicsServerConfig.kt` — optional
+  in-app **Image forensics server** HTTPS base URL stored in Room preferences.
+  Release builds reject plain HTTP; debug builds allow local HTTP for testing.
 - `di/AppModule.kt` — named `imageForensics` Retrofit with Gson and BASIC-only
   debug logging (never bodies).
 - `data/remote/ImageForensicsRepositoryTest.kt`,
   `data/evidence/ImageForensicsLoaderTest.kt`,
   `ui/ImageForensicsViewModelTest.kt` — outcome, loader and state tests.
 
-Base URL is a Gradle property; release builds stay unconfigured unless passed:
+The server URL can be set at runtime in **About → Image forensics server** (saved
+in Room preferences; HTTPS required in release, plain HTTP allowed only in debug).
+It can also be baked in as a Gradle property:
 
 ```powershell
 .\gradlew.bat :app:assembleRelease -Pfraudweave.forensicsBaseUrl=https://<owner>-fraudweave-image-forensics.hf.space/
 ```
 
 Debug defaults to `http://10.0.2.2:7860/` (local Space/uvicorn from the Android
-emulator). For a physical device point it at the host LAN address:
+emulator). For a physical device use the About field with an HTTPS tunnel or
+build with the host address:
 
 ```powershell
 .\gradlew.bat :app:assembleDebug -Pfraudweave.forensicsBaseUrl=http://<host-ip>:7860/
 ```
 
-When no URL is configured the button is hidden in the UI and the repository
-returns `ServerUnavailable` without making a request.
+When neither a build URL nor a saved URL exists the button is hidden and the
+repository returns `ServerUnavailable` without making a request.
 
 ## Model/dependency notes and limitations
 
@@ -138,5 +144,6 @@ returns `ServerUnavailable` without making a request.
   not evidence of manipulation.
 - OCR confidence is extraction confidence only; receipt text/appearance never
   proves payment or fraud.
-- No Docker Space build/runtime exists yet because the token account is not PRO;
-  Android release APK therefore ships with the remote URL disabled by default.
+- No public Docker Space runtime exists yet because the token account is not PRO;
+  the Android release includes the in-app HTTPS server URL setting so a user can
+  connect a self-hosted instance, but no public endpoint is bundled by default.

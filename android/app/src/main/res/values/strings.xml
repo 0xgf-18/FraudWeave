@@ -159,4 +159,9 @@
     <string name="forensics_limits_note">Image forensics is triage only and can miss edits or misclassify images. It is not a fraud verdict.</string>
     <string name="forensics_model_unavailable">The AI-image model is unavailable on the server; no score was fabricated.</string>
     <string name="forensics_unavailable">Image-forensics service is unavailable.</string>
+    <string name="forensics_settings_title">Image forensics server</string>
+    <string name="forensics_settings_body">Optional self-hosted service for server-side image analysis. Enter an HTTPS base URL, for example https://your-service.hf.space/. Leave empty to disable. Release builds reject plain HTTP.</string>
+    <string name="forensics_settings_label">Server URL</string>
+    <string name="forensics_settings_hint">https://your-service.hf.space/</string>
+    <string name="forensics_settings_save">Save server URL</string>
 </resources>

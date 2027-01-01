@@ -11,6 +11,7 @@ import com.scamstop.app.data.remote.ImageForensicsModels
 import com.scamstop.app.data.remote.ImageForensicsOutcome
 import com.scamstop.app.data.remote.ImageForensicsRepository
 import com.scamstop.app.data.remote.ImageForensicsResponse
+import com.scamstop.app.data.remote.ImageForensicsServerConfig
 import com.scamstop.app.data.remote.ImageForensicsUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -44,14 +45,18 @@ class ImageForensicsViewModelTest {
     }
 
     private class FakeApi : ImageForensicsApi {
-        override suspend fun health(): ImageForensicsHealth = ImageForensicsHealth()
-        override suspend fun models(): ImageForensicsModels = ImageForensicsModels()
-        override suspend fun analyze(image: okhttp3.MultipartBody.Part): ImageForensicsResponse =
+        override suspend fun health(url: String): ImageForensicsHealth = ImageForensicsHealth()
+        override suspend fun models(url: String): ImageForensicsModels = ImageForensicsModels()
+        override suspend fun analyze(url: String, image: okhttp3.MultipartBody.Part): ImageForensicsResponse =
             ImageForensicsResponse(assessment = ImageForensicsAssessment(category = "inconclusive"))
     }
 
+    private val config = object : ImageForensicsServerConfig {
+        override suspend fun resolveBaseUrl(): String = "https://forensics.invalid"
+    }
+
     private fun viewModel(loader: ImageForensicsLoader): ImageForensicsViewModel =
-        ImageForensicsViewModel(ImageForensicsRepository(FakeApi(), Gson()), loader)
+        ImageForensicsViewModel(ImageForensicsRepository(FakeApi(), Gson(), config), loader)
 
     @Test
     fun `analyze uri uploads loaded image and stores outcome`() = runTest(dispatcher) {

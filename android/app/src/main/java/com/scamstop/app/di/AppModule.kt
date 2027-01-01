@@ -21,6 +21,8 @@ import com.scamstop.app.data.remote.AuthRepository
 import com.scamstop.app.data.remote.CheckRemoteGateway
 import com.scamstop.app.data.remote.EvidenceRemoteGateway
 import com.scamstop.app.data.remote.ImageForensicsApi
+import com.scamstop.app.data.remote.ImageForensicsServerConfig
+import com.scamstop.app.data.remote.PreferenceImageForensicsServerConfig
 import com.scamstop.app.data.remote.RemoteAuthRepository
 import com.scamstop.app.data.remote.RetrofitRemoteGateway
 import com.scamstop.app.data.remote.ScamStopApi
@@ -58,6 +60,11 @@ abstract class BindingsModule {
 
     @Binds
     abstract fun bindImageForensicsLoader(impl: AndroidImageForensicsLoader): ImageForensicsLoader
+
+    @Binds
+    abstract fun bindImageForensicsServerConfig(
+        impl: PreferenceImageForensicsServerConfig,
+    ): ImageForensicsServerConfig
 
     @Binds
     abstract fun bindSyncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler
