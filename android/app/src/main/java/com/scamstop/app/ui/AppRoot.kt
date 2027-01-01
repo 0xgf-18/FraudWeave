@@ -30,6 +30,7 @@ import com.scamstop.app.core.CheckKind
 import com.scamstop.app.data.AppLanguage
 import com.scamstop.app.data.export.ComplaintSharer
 import com.scamstop.app.data.local.CheckHistoryEntity
+import com.scamstop.app.data.remote.ImageForensicsUiState
 import com.scamstop.app.ui.theme.ScamStopColors
 import com.scamstop.app.ui.theme.ScamStopTheme
 
@@ -37,9 +38,11 @@ import com.scamstop.app.ui.theme.ScamStopTheme
 fun ScamStopRoot(
     mainViewModel: MainViewModel = hiltViewModel(),
     checkViewModel: CheckViewModel = hiltViewModel(),
+    imageForensicsViewModel: ImageForensicsViewModel = hiltViewModel(),
 ) {
     val mainState by mainViewModel.uiState.collectAsStateWithLifecycle()
     val checkState by checkViewModel.uiState.collectAsStateWithLifecycle()
+    val imageForensicsState by imageForensicsViewModel.state.collectAsStateWithLifecycle()
     val updateState by mainViewModel.updateState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     ProvideAppLocale(mainState.language) {
@@ -83,6 +86,7 @@ fun ScamStopRoot(
                         mainState = mainState,
                         checkState = checkState,
                         updateState = updateState,
+                        imageForensicsState = imageForensicsState,
                         onLanguageSelected = mainViewModel::onLanguageSelected,
                         onCheckUpdates = mainViewModel::checkForUpdates,
                         onDownloadUpdate = mainViewModel::downloadAndInstallUpdate,
@@ -95,7 +99,11 @@ fun ScamStopRoot(
                         },
                         onKindSelected = checkViewModel::onKindSelected,
                         onInputChanged = checkViewModel::onInputChanged,
-                        onScreenshotPicked = checkViewModel::onScreenshotPicked,
+                        onScreenshotPicked = { uri ->
+                            imageForensicsViewModel.reset()
+                            checkViewModel.onScreenshotPicked(uri)
+                        },
+                        onAnalyzeImage = imageForensicsViewModel::analyze,
                         onSubmit = checkViewModel::onSubmit,
                         onClearHistory = checkViewModel::clearHistory,
                         onExportComplaint = { item ->
@@ -117,6 +125,7 @@ private fun MainScaffold(
     mainState: MainUiState,
     checkState: CheckUiState,
     updateState: UpdateUiState,
+    imageForensicsState: ImageForensicsUiState,
     onLanguageSelected: (AppLanguage) -> Unit,
     onCheckUpdates: () -> Unit,
     onDownloadUpdate: () -> Unit,
@@ -124,6 +133,7 @@ private fun MainScaffold(
     onKindSelected: (CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
     onScreenshotPicked: (String) -> Unit,
+    onAnalyzeImage: (String) -> Unit,
     onSubmit: () -> Unit,
     onClearHistory: () -> Unit,
     onExportComplaint: (CheckHistoryEntity) -> Unit,
@@ -150,9 +160,12 @@ private fun MainScaffold(
             when (tab) {
                 0 -> CheckScreen(
                     state = checkState,
+                    imageForensicsState = imageForensicsState,
+                    forensicsConfigured = BuildConfig.IMAGE_FORENSICS_CONFIGURED,
                     onKindSelected = onKindSelected,
                     onInputChanged = onInputChanged,
                     onScreenshotPicked = onScreenshotPicked,
+                    onAnalyzeImage = onAnalyzeImage,
                     onSubmit = onSubmit,
                 )
                 1 -> HistoryScreen(

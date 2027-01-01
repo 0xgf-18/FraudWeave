@@ -28,6 +28,7 @@ data class CheckUiState(
     val errorKey: String? = null,
     val isImportingScreenshot: Boolean = false,
     val screenshotEvidenceId: String? = null,
+    val screenshotUri: String? = null,
     val screenshotLabel: String? = null,
     val evidenceStatusKey: String? = null,
     val evidenceStatuses: Map<String, String> = emptyMap(),
@@ -85,6 +86,7 @@ class CheckViewModel @Inject constructor(
                     it.copy(
                         isImportingScreenshot = false,
                         screenshotEvidenceId = outcome.screenshot.id,
+                        screenshotUri = uri,
                         screenshotLabel = outcome.screenshot.displayName,
                         errorKey = null,
                     )

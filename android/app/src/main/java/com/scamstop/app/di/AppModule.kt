@@ -9,7 +9,9 @@ import com.scamstop.app.data.CheckRepository
 import com.scamstop.app.data.EvidenceRepository
 import com.scamstop.app.data.LocalCheckRepository
 import com.scamstop.app.data.RoomAppPreferencesRepository
+import com.scamstop.app.data.evidence.AndroidImageForensicsLoader
 import com.scamstop.app.data.evidence.AndroidScreenshotImporter
+import com.scamstop.app.data.evidence.ImageForensicsLoader
 import com.scamstop.app.data.evidence.ScreenshotImporter
 import com.scamstop.app.data.local.AppDatabase
 import com.scamstop.app.data.local.AppStateDao
@@ -53,6 +55,9 @@ abstract class BindingsModule {
 
     @Binds
     abstract fun bindEvidenceRepository(impl: LocalCheckRepository): EvidenceRepository
+
+    @Binds
+    abstract fun bindImageForensicsLoader(impl: AndroidImageForensicsLoader): ImageForensicsLoader
 
     @Binds
     abstract fun bindSyncScheduler(impl: WorkManagerSyncScheduler): SyncScheduler

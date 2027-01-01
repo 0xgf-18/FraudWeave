@@ -137,4 +137,26 @@
     <string name="about_licensing_title">Source and licensing</string>
     <string name="about_licensing_body">FraudWeave source code is publicly available on GitHub. No open-source license has been published yet; all rights reserved by the developer. Built with open-source Android libraries including AndroidX, Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit and WorkManager.</string>
     <string name="about_privacy_note">Local checks stay on this device. No accounts, no analytics, no telemetry.</string>
+    <string name="forensics_button">Analyze image on server</string>
+    <string name="forensics_button_note">Sends a copy to the configured image-forensics service. Triage only, not proof of fraud.</string>
+    <string name="forensics_analyzing">Analyzing image on server…</string>
+    <string name="forensics_title">Image forensics</string>
+    <string name="forensics_category_likely_authentic">No strong manipulation or AI signal</string>
+    <string name="forensics_category_potentially_manipulated">Possible manipulation signals</string>
+    <string name="forensics_category_potentially_ai_generated">Possible AI-generated image</string>
+    <string name="forensics_category_inconclusive">Inconclusive image analysis</string>
+    <string name="forensics_category_analysis_failed">Image analysis failed</string>
+    <string name="forensics_ai_score">AI-generated signal: %1$s</string>
+    <string name="forensics_manipulation">Manipulation: %1$s</string>
+    <string name="forensics_manipulation_suspected">localized anomaly suspected</string>
+    <string name="forensics_manipulation_none">no manipulation evidence</string>
+    <string name="forensics_amount">Amount: %1$s</string>
+    <string name="forensics_currency">Currency: %1$s</string>
+    <string name="forensics_payment_status">Payment verification: %1$s</string>
+    <string name="forensics_payment_not_verified">not verified (needs authorized provider)</string>
+    <string name="forensics_findings">Findings</string>
+    <string name="forensics_inconclusive_note">The server could not reach a confident category. Treat this as triage only.</string>
+    <string name="forensics_limits_note">Image forensics is triage only and can miss edits or misclassify images. It is not a fraud verdict.</string>
+    <string name="forensics_model_unavailable">The AI-image model is unavailable on the server; no score was fabricated.</string>
+    <string name="forensics_unavailable">Image-forensics service is unavailable.</string>
 </resources>

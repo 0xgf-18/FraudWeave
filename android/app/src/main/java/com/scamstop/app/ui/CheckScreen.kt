@@ -44,14 +44,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.scamstop.app.R
 import com.scamstop.app.core.CheckKind
+import com.scamstop.app.data.remote.ImageForensicsUiState
 import com.scamstop.app.ui.theme.ScamStopColors
 
 @Composable
 fun CheckScreen(
     state: CheckUiState,
+    imageForensicsState: ImageForensicsUiState,
+    forensicsConfigured: Boolean,
     onKindSelected: (CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
     onScreenshotPicked: (String) -> Unit,
+    onAnalyzeImage: (String) -> Unit,
     onSubmit: () -> Unit,
 ) {
     val screenshotPicker = rememberLauncherForActivityResult(
@@ -119,6 +123,20 @@ fun CheckScreen(
                         TextInput(state = state, onInputChanged = onInputChanged)
                     }
                 }
+                if (
+                    state.kind == CheckKind.SCREENSHOT &&
+                    forensicsConfigured &&
+                    state.screenshotEvidenceId != null &&
+                    state.screenshotUri != null
+                ) {
+                    Spacer(Modifier.height(10.dp))
+                    ForensicsActionButton(
+                        loading = imageForensicsState == ImageForensicsUiState.Loading,
+                        enabled = !state.isImportingScreenshot && !state.isChecking &&
+                            imageForensicsState != ImageForensicsUiState.Loading,
+                        onClick = { state.screenshotUri?.let(onAnalyzeImage) },
+                    )
+                }
                 state.errorKey?.let { key ->
                     Spacer(Modifier.height(10.dp))
                     Row(
@@ -148,6 +166,10 @@ fun CheckScreen(
                 state.result?.let { ResultCard(it) }
             }
         }
+        if (state.kind == CheckKind.SCREENSHOT && imageForensicsState != ImageForensicsUiState.Idle) {
+            Spacer(Modifier.height(14.dp))
+            ImageForensicsCard(imageForensicsState)
+        }
         Spacer(Modifier.height(16.dp))
         Row(
             modifier = Modifier.fillMaxWidth()
@@ -164,6 +186,41 @@ fun CheckScreen(
             Icon(Icons.Rounded.Lock, null, tint = ScamStopColors.Peach.copy(alpha = 0.72f), modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(7.dp))
             Text(stringResource(R.string.disclaimer), style = MaterialTheme.typography.bodySmall, color = ScamStopColors.White.copy(alpha = 0.62f))
+        }
+    }
+}
+
+@Composable
+private fun ForensicsActionButton(loading: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        color = ScamStopColors.CreamHigh,
+        border = BorderStroke(1.dp, ScamStopColors.PeachDeep.copy(alpha = 0.35f)),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (loading) {
+                    CircularProgressIndicator(Modifier.size(18.dp), color = ScamStopColors.EmeraldDark, strokeWidth = 2.dp)
+                } else {
+                    Icon(Icons.Rounded.ImageSearch, null, tint = ScamStopColors.EmeraldDark, modifier = Modifier.size(19.dp))
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    stringResource(if (loading) R.string.forensics_analyzing else R.string.forensics_button),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = ScamStopColors.EmeraldDark,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.forensics_button_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = ScamStopColors.InkMuted,
+            )
         }
     }
 }

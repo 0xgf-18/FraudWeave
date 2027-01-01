@@ -9,6 +9,7 @@
 | Real ONNX model inference (Tamarillo guard-small) | Tested locally |
 | Local API tests (`hf_space/test_app.py`) | 5 passed |
 | Android Retrofit client + outcome states | Implemented and unit-tested |
+| Android screenshot image-forensics UI | Wired in debug builds; button hidden when no URL is configured |
 | Hugging Face Docker Space deployment | **Blocked: HF account `opencode2323` is not PRO** |
 | Public remote URL verification | **Blocked until Docker Space is hosted** |
 
@@ -96,9 +97,18 @@ Added without changing existing local-check behavior:
   `Inconclusive`, `UnsupportedInput`, `ModelUnavailable`, `ServerUnavailable`,
   `Timeout`, `Failed`.
 - `ui/ImageForensicsViewModel.kt` — `Idle` / `Loading` / `Done(outcome)` state flow.
+- `data/evidence/ImageForensicsLoader.kt` — bounded 10 MB URI read, PNG/JPEG/WebP
+  signature validation, original bytes preserved, safe filename.
+- `ui/ImageForensicsCard.kt` — renders assessment, AI signal, manipulation,
+  receipt fields, payment status, findings and limits; failures stay distinct.
+- `ui/CheckScreen.kt` — Screenshot tab shows “Analyze image on server” once an
+  image is selected; result card appears below the local result. The button is
+  only rendered when `IMAGE_FORENSICS_CONFIGURED` is true.
 - `di/AppModule.kt` — named `imageForensics` Retrofit with Gson and BASIC-only
   debug logging (never bodies).
-- `data/remote/ImageForensicsRepositoryTest.kt` — outcome mapping tests.
+- `data/remote/ImageForensicsRepositoryTest.kt`,
+  `data/evidence/ImageForensicsLoaderTest.kt`,
+  `ui/ImageForensicsViewModelTest.kt` — outcome, loader and state tests.
 
 Base URL is a Gradle property; release builds stay unconfigured unless passed:
 
@@ -106,8 +116,15 @@ Base URL is a Gradle property; release builds stay unconfigured unless passed:
 .\gradlew.bat :app:assembleRelease -Pfraudweave.forensicsBaseUrl=https://<owner>-fraudweave-image-forensics.hf.space/
 ```
 
-Debug defaults to `http://10.0.2.2:7860/` (local Space/uvicorn). When no URL is
-configured the repository returns `ServerUnavailable` without making a request.
+Debug defaults to `http://10.0.2.2:7860/` (local Space/uvicorn from the Android
+emulator). For a physical device point it at the host LAN address:
+
+```powershell
+.\gradlew.bat :app:assembleDebug -Pfraudweave.forensicsBaseUrl=http://<host-ip>:7860/
+```
+
+When no URL is configured the button is hidden in the UI and the repository
+returns `ServerUnavailable` without making a request.
 
 ## Model/dependency notes and limitations
 

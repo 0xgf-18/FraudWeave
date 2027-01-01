@@ -169,6 +169,7 @@ class CheckViewModelTest {
         advanceUntilIdle()
         val imported = vm.uiState.first { it.screenshotEvidenceId != null }
         assertEquals("shot.png", imported.screenshotLabel)
+        assertEquals("content://test/shot.png", imported.screenshotUri)
         assertEquals(1, importer.calls)
 
         evidenceRepo.evidence.value = listOf(
