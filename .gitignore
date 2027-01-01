@@ -50,3 +50,7 @@ backend/data/evidence/
 /corpus/phase4b_image/
 
 hf_space/models/
+# ZeroGPU prototype: torch weights come from the Hub at build time; the parity
+# report is regenerated locally and must never be committed as a stale pass.
+hf_space/zerogpu/weights/
+hf_space/zerogpu/parity_report.json

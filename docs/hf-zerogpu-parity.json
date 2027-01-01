@@ -1,0 +1,1221 @@
+{
+  "schema": "fraudweave-parity-1",
+  "onnx_model": "Tamarillo/ai-image-forensics-guard-small",
+  "onnx_detector_version": "tamarillo-guard-small-v4-onnx-fp32",
+  "torch_state": {
+    "loaded": true,
+    "reason": null,
+    "device": "cpu",
+    "dtype": "fp32",
+    "model": "Tamarillo/ai-image-forensics-guard-small",
+    "detector_version": "tamarillo-guard-small-v4-torch",
+    "load_ms": 6844
+  },
+  "tolerance": 0.02,
+  "samples": [
+    {
+      "file": "ai_synthetic_0.png",
+      "onnx_score": 0.923343,
+      "torch_score": 0.923344,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 2750,
+      "torch_ms": 479
+    },
+    {
+      "file": "ai_synthetic_1.png",
+      "onnx_score": 0.921362,
+      "torch_score": 0.92136,
+      "delta": 2.0000000000575113e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 694,
+      "torch_ms": 367
+    },
+    {
+      "file": "ai_synthetic_2.png",
+      "onnx_score": 0.916033,
+      "torch_score": 0.916034,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 614,
+      "torch_ms": 330
+    },
+    {
+      "file": "ai_synthetic_3.png",
+      "onnx_score": 0.928064,
+      "torch_score": 0.928064,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 572,
+      "torch_ms": 366
+    },
+    {
+      "file": "pay_template_0_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 641,
+      "torch_ms": 467
+    },
+    {
+      "file": "pay_template_1_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 670,
+      "torch_ms": 396
+    },
+    {
+      "file": "pay_template_2_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 675,
+      "torch_ms": 373
+    },
+    {
+      "file": "pay_template_3_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 568,
+      "torch_ms": 310
+    },
+    {
+      "file": "pay_template_4_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 650,
+      "torch_ms": 300
+    },
+    {
+      "file": "pay_template_5_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 558,
+      "torch_ms": 303
+    },
+    {
+      "file": "pay_template_6_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 563,
+      "torch_ms": 320
+    },
+    {
+      "file": "pay_template_7_manipulated_amount_mask.png",
+      "onnx_score": 0.744245,
+      "torch_score": 0.744244,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 592,
+      "torch_ms": 308
+    },
+    {
+      "file": "pay_template_0.png",
+      "onnx_score": 0.980928,
+      "torch_score": 0.980928,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 763,
+      "torch_ms": 476
+    },
+    {
+      "file": "pay_template_1.png",
+      "onnx_score": 0.974853,
+      "torch_score": 0.974853,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 734,
+      "torch_ms": 463
+    },
+    {
+      "file": "pay_template_2.png",
+      "onnx_score": 0.954779,
+      "torch_score": 0.954779,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 831,
+      "torch_ms": 453
+    },
+    {
+      "file": "pay_template_3.png",
+      "onnx_score": 0.978149,
+      "torch_score": 0.978149,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 735,
+      "torch_ms": 392
+    },
+    {
+      "file": "pay_template_4.png",
+      "onnx_score": 0.975552,
+      "torch_score": 0.975552,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 664,
+      "torch_ms": 364
+    },
+    {
+      "file": "pay_template_5.png",
+      "onnx_score": 0.972152,
+      "torch_score": 0.972152,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 806,
+      "torch_ms": 363
+    },
+    {
+      "file": "pay_template_6.png",
+      "onnx_score": 0.984124,
+      "torch_score": 0.984124,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 658,
+      "torch_ms": 363
+    },
+    {
+      "file": "pay_template_7.png",
+      "onnx_score": 0.967317,
+      "torch_score": 0.967317,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 779,
+      "torch_ms": 375
+    },
+    {
+      "file": "pay_template_0_cropped.png",
+      "onnx_score": 0.978678,
+      "torch_score": 0.978678,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 613,
+      "torch_ms": 358
+    },
+    {
+      "file": "pay_template_0_jpeg_q35.jpg",
+      "onnx_score": 0.979062,
+      "torch_score": 0.979062,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 548,
+      "torch_ms": 327
+    },
+    {
+      "file": "pay_template_0_manipulated_amount.png",
+      "onnx_score": 0.982233,
+      "torch_score": 0.982233,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 620,
+      "torch_ms": 356
+    },
+    {
+      "file": "pay_template_0_reencoded_png.png",
+      "onnx_score": 0.976861,
+      "torch_score": 0.976861,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 596,
+      "torch_ms": 350
+    },
+    {
+      "file": "pay_template_0_resized_50.png",
+      "onnx_score": 0.98006,
+      "torch_score": 0.98006,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 551,
+      "torch_ms": 327
+    },
+    {
+      "file": "pay_template_1_cropped.png",
+      "onnx_score": 0.960376,
+      "torch_score": 0.960376,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 543,
+      "torch_ms": 297
+    },
+    {
+      "file": "pay_template_1_jpeg_q35.jpg",
+      "onnx_score": 0.96935,
+      "torch_score": 0.96935,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 559,
+      "torch_ms": 450
+    },
+    {
+      "file": "pay_template_1_manipulated_amount.png",
+      "onnx_score": 0.972935,
+      "torch_score": 0.972935,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 665,
+      "torch_ms": 364
+    },
+    {
+      "file": "pay_template_1_reencoded_png.png",
+      "onnx_score": 0.96743,
+      "torch_score": 0.96743,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 787,
+      "torch_ms": 373
+    },
+    {
+      "file": "pay_template_1_resized_50.png",
+      "onnx_score": 0.975113,
+      "torch_score": 0.975113,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 643,
+      "torch_ms": 282
+    },
+    {
+      "file": "pay_template_2_cropped.png",
+      "onnx_score": 0.908946,
+      "torch_score": 0.908946,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 547,
+      "torch_ms": 286
+    },
+    {
+      "file": "pay_template_2_jpeg_q35.jpg",
+      "onnx_score": 0.945346,
+      "torch_score": 0.945346,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 586,
+      "torch_ms": 309
+    },
+    {
+      "file": "pay_template_2_manipulated_amount.png",
+      "onnx_score": 0.954991,
+      "torch_score": 0.954991,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 571,
+      "torch_ms": 354
+    },
+    {
+      "file": "pay_template_2_reencoded_png.png",
+      "onnx_score": 0.943932,
+      "torch_score": 0.943931,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 617,
+      "torch_ms": 348
+    },
+    {
+      "file": "pay_template_2_resized_50.png",
+      "onnx_score": 0.954553,
+      "torch_score": 0.954553,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 663,
+      "torch_ms": 284
+    },
+    {
+      "file": "pay_template_3_cropped.png",
+      "onnx_score": 0.97382,
+      "torch_score": 0.97382,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 564,
+      "torch_ms": 312
+    },
+    {
+      "file": "pay_template_3_jpeg_q35.jpg",
+      "onnx_score": 0.972587,
+      "torch_score": 0.972587,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 543,
+      "torch_ms": 301
+    },
+    {
+      "file": "pay_template_3_manipulated_amount.png",
+      "onnx_score": 0.97825,
+      "torch_score": 0.97825,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 591,
+      "torch_ms": 338
+    },
+    {
+      "file": "pay_template_3_reencoded_png.png",
+      "onnx_score": 0.974073,
+      "torch_score": 0.974073,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 552,
+      "torch_ms": 297
+    },
+    {
+      "file": "pay_template_3_resized_50.png",
+      "onnx_score": 0.977637,
+      "torch_score": 0.977638,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 567,
+      "torch_ms": 383
+    },
+    {
+      "file": "pay_template_4_cropped.png",
+      "onnx_score": 0.960434,
+      "torch_score": 0.960434,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 613,
+      "torch_ms": 359
+    },
+    {
+      "file": "pay_template_4_jpeg_q35.jpg",
+      "onnx_score": 0.969828,
+      "torch_score": 0.969828,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 628,
+      "torch_ms": 369
+    },
+    {
+      "file": "pay_template_4_manipulated_amount.png",
+      "onnx_score": 0.976919,
+      "torch_score": 0.976919,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 625,
+      "torch_ms": 362
+    },
+    {
+      "file": "pay_template_4_reencoded_png.png",
+      "onnx_score": 0.971564,
+      "torch_score": 0.971563,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 631,
+      "torch_ms": 371
+    },
+    {
+      "file": "pay_template_4_resized_50.png",
+      "onnx_score": 0.973746,
+      "torch_score": 0.973747,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 658,
+      "torch_ms": 341
+    },
+    {
+      "file": "pay_template_5_cropped.png",
+      "onnx_score": 0.947225,
+      "torch_score": 0.947225,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 625,
+      "torch_ms": 418
+    },
+    {
+      "file": "pay_template_5_jpeg_q35.jpg",
+      "onnx_score": 0.968857,
+      "torch_score": 0.968857,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 621,
+      "torch_ms": 355
+    },
+    {
+      "file": "pay_template_5_manipulated_amount.png",
+      "onnx_score": 0.968693,
+      "torch_score": 0.968693,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 610,
+      "torch_ms": 358
+    },
+    {
+      "file": "pay_template_5_reencoded_png.png",
+      "onnx_score": 0.965066,
+      "torch_score": 0.965066,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 627,
+      "torch_ms": 368
+    },
+    {
+      "file": "pay_template_5_resized_50.png",
+      "onnx_score": 0.974168,
+      "torch_score": 0.974168,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 619,
+      "torch_ms": 349
+    },
+    {
+      "file": "pay_template_6_cropped.png",
+      "onnx_score": 0.976889,
+      "torch_score": 0.976889,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 612,
+      "torch_ms": 335
+    },
+    {
+      "file": "pay_template_6_jpeg_q35.jpg",
+      "onnx_score": 0.980106,
+      "torch_score": 0.980106,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 598,
+      "torch_ms": 374
+    },
+    {
+      "file": "pay_template_6_manipulated_amount.png",
+      "onnx_score": 0.984781,
+      "torch_score": 0.984782,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 669,
+      "torch_ms": 435
+    },
+    {
+      "file": "pay_template_6_reencoded_png.png",
+      "onnx_score": 0.979667,
+      "torch_score": 0.979667,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 631,
+      "torch_ms": 378
+    },
+    {
+      "file": "pay_template_6_resized_50.png",
+      "onnx_score": 0.982264,
+      "torch_score": 0.982264,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 623,
+      "torch_ms": 352
+    },
+    {
+      "file": "pay_template_7_cropped.png",
+      "onnx_score": 0.962143,
+      "torch_score": 0.962143,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 665,
+      "torch_ms": 327
+    },
+    {
+      "file": "pay_template_7_jpeg_q35.jpg",
+      "onnx_score": 0.960382,
+      "torch_score": 0.960382,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 666,
+      "torch_ms": 375
+    },
+    {
+      "file": "pay_template_7_manipulated_amount.png",
+      "onnx_score": 0.970832,
+      "torch_score": 0.970831,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 658,
+      "torch_ms": 489
+    },
+    {
+      "file": "pay_template_7_reencoded_png.png",
+      "onnx_score": 0.959988,
+      "torch_score": 0.959987,
+      "delta": 9.999999999177334e-07,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 675,
+      "torch_ms": 366
+    },
+    {
+      "file": "pay_template_7_resized_50.png",
+      "onnx_score": 0.965139,
+      "torch_score": 0.965139,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 669,
+      "torch_ms": 368
+    },
+    {
+      "file": "000000000139.jpg",
+      "onnx_score": 0.001251,
+      "torch_score": 0.001251,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 779,
+      "torch_ms": 487
+    },
+    {
+      "file": "000000000285.jpg",
+      "onnx_score": 0.019258,
+      "torch_score": 0.019258,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 737,
+      "torch_ms": 429
+    },
+    {
+      "file": "000000000632.jpg",
+      "onnx_score": 0.001706,
+      "torch_score": 0.001706,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 753,
+      "torch_ms": 399
+    },
+    {
+      "file": "000000000724.jpg",
+      "onnx_score": 0.002358,
+      "torch_score": 0.002358,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 1000,
+      "torch_ms": 518
+    },
+    {
+      "file": "000000000776.jpg",
+      "onnx_score": 0.004017,
+      "torch_score": 0.004017,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 738,
+      "torch_ms": 496
+    },
+    {
+      "file": "000000000785.jpg",
+      "onnx_score": 0.001205,
+      "torch_score": 0.001205,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 800,
+      "torch_ms": 412
+    },
+    {
+      "file": "000000000802.jpg",
+      "onnx_score": 0.003911,
+      "torch_score": 0.003911,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 689,
+      "torch_ms": 467
+    },
+    {
+      "file": "000000000872.jpg",
+      "onnx_score": 0.001587,
+      "torch_score": 0.001587,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 845,
+      "torch_ms": 485
+    },
+    {
+      "file": "000000000885.jpg",
+      "onnx_score": 0.002498,
+      "torch_score": 0.002498,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 785,
+      "torch_ms": 452
+    },
+    {
+      "file": "000000001000.jpg",
+      "onnx_score": 0.000961,
+      "torch_score": 0.000961,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 1265,
+      "torch_ms": 550
+    },
+    {
+      "file": "000000001268.jpg",
+      "onnx_score": 0.000647,
+      "torch_score": 0.000647,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 807,
+      "torch_ms": 450
+    },
+    {
+      "file": "000000001296.jpg",
+      "onnx_score": 0.000511,
+      "torch_score": 0.000511,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 755,
+      "torch_ms": 396
+    },
+    {
+      "file": "000000001425.jpg",
+      "onnx_score": 0.002713,
+      "torch_score": 0.002713,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 781,
+      "torch_ms": 419
+    },
+    {
+      "file": "000000001490.jpg",
+      "onnx_score": 0.003687,
+      "torch_score": 0.003687,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 797,
+      "torch_ms": 396
+    },
+    {
+      "file": "000000001503.jpg",
+      "onnx_score": 0.001917,
+      "torch_score": 0.001917,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 790,
+      "torch_ms": 400
+    },
+    {
+      "file": "000000001532.jpg",
+      "onnx_score": 0.001191,
+      "torch_score": 0.001191,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 785,
+      "torch_ms": 407
+    },
+    {
+      "file": "000000001584.jpg",
+      "onnx_score": 0.001605,
+      "torch_score": 0.001605,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 769,
+      "torch_ms": 410
+    },
+    {
+      "file": "000000001675.jpg",
+      "onnx_score": 0.000965,
+      "torch_score": 0.000965,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 710,
+      "torch_ms": 418
+    },
+    {
+      "file": "r035ef2c2t.png",
+      "onnx_score": 0.008329,
+      "torch_score": 0.008329,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 759,
+      "torch_ms": 433
+    },
+    {
+      "file": "r03640e97t.png",
+      "onnx_score": 0.009085,
+      "torch_score": 0.009085,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 750,
+      "torch_ms": 491
+    },
+    {
+      "file": "r036e2a9at.png",
+      "onnx_score": 0.003227,
+      "torch_score": 0.003227,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 1032,
+      "torch_ms": 1128
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.684005,
+      "torch_score": 0.684007,
+      "delta": 2.0000000000575113e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 1288,
+      "torch_ms": 723
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.001737,
+      "torch_score": 0.001737,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 1292,
+      "torch_ms": 664
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.999566,
+      "torch_score": 0.999566,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 1310,
+      "torch_ms": 575
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.999697,
+      "torch_score": 0.999697,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 953,
+      "torch_ms": 569
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.999765,
+      "torch_score": 0.999765,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 713,
+      "torch_ms": 427
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.999844,
+      "torch_score": 0.999844,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 941,
+      "torch_ms": 416
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.999678,
+      "torch_score": 0.999678,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 890,
+      "torch_ms": 546
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.006068,
+      "torch_score": 0.006068,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 951,
+      "torch_ms": 535
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.004102,
+      "torch_score": 0.004102,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 811,
+      "torch_ms": 472
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.059518,
+      "torch_score": 0.059519,
+      "delta": 1.000000000001e-06,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 758,
+      "torch_ms": 439
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.231847,
+      "torch_score": 0.231851,
+      "delta": 4.000000000004e-06,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 893,
+      "torch_ms": 416
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.00234,
+      "torch_score": 0.00234,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 674,
+      "torch_ms": 406
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.274538,
+      "torch_score": 0.274528,
+      "delta": 1.0000000000010001e-05,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 744,
+      "torch_ms": 356
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.005353,
+      "torch_score": 0.005354,
+      "delta": 1.0000000000001327e-06,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 731,
+      "torch_ms": 474
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.003217,
+      "torch_score": 0.003217,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 682,
+      "torch_ms": 335
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.01154,
+      "torch_score": 0.01154,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 650,
+      "torch_ms": 324
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.008606,
+      "torch_score": 0.008606,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 634,
+      "torch_ms": 332
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.997935,
+      "torch_score": 0.997935,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 760,
+      "torch_ms": 402
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.983667,
+      "torch_score": 0.983667,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 691,
+      "torch_ms": 390
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.043122,
+      "torch_score": 0.043122,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 841,
+      "torch_ms": 415
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.974601,
+      "torch_score": 0.974601,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 661,
+      "torch_ms": 393
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.99316,
+      "torch_score": 0.99316,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 718,
+      "torch_ms": 383
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.99338,
+      "torch_score": 0.99338,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 639,
+      "torch_ms": 340
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.992536,
+      "torch_score": 0.992536,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 623,
+      "torch_ms": 339
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.995764,
+      "torch_score": 0.995764,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 690,
+      "torch_ms": 468
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.004544,
+      "torch_score": 0.004544,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 868,
+      "torch_ms": 533
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.996904,
+      "torch_score": 0.996904,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 1101,
+      "torch_ms": 610
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.295124,
+      "torch_score": 0.295123,
+      "delta": 9.999999999732445e-07,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 881,
+      "torch_ms": 412
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.997624,
+      "torch_score": 0.997624,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 736,
+      "torch_ms": 416
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.322276,
+      "torch_score": 0.322271,
+      "delta": 5.000000000032756e-06,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 746,
+      "torch_ms": 398
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.005132,
+      "torch_score": 0.005132,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 685,
+      "torch_ms": 363
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.981162,
+      "torch_score": 0.981162,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 701,
+      "torch_ms": 355
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.502583,
+      "torch_score": 0.502584,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "inconclusive",
+      "torch_classification": "inconclusive",
+      "onnx_ms": 704,
+      "torch_ms": 383
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.600356,
+      "torch_score": 0.600353,
+      "delta": 2.9999999999752447e-06,
+      "onnx_classification": "inconclusive",
+      "torch_classification": "inconclusive",
+      "onnx_ms": 694,
+      "torch_ms": 403
+    },
+    {
+      "file": "r0383e9c3t.png",
+      "onnx_score": 0.061978,
+      "torch_score": 0.061977,
+      "delta": 1.000000000001e-06,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 712,
+      "torch_ms": 469
+    },
+    {
+      "file": "r038422cft.png",
+      "onnx_score": 0.009798,
+      "torch_score": 0.009798,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 982,
+      "torch_ms": 502
+    },
+    {
+      "file": "r038922cbt.png",
+      "onnx_score": 0.074084,
+      "torch_score": 0.074084,
+      "delta": 0.0,
+      "onnx_classification": "human_or_non_ai_likely",
+      "torch_classification": "human_or_non_ai_likely",
+      "onnx_ms": 886,
+      "torch_ms": 488
+    },
+    {
+      "file": "r0372042dt.png",
+      "onnx_score": 0.99848,
+      "torch_score": 0.99848,
+      "delta": 0.0,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 878,
+      "torch_ms": 500
+    },
+    {
+      "file": "r037a250ft.png",
+      "onnx_score": 0.995997,
+      "torch_score": 0.995996,
+      "delta": 1.0000000000287557e-06,
+      "onnx_classification": "ai_generated_likely",
+      "torch_classification": "ai_generated_likely",
+      "onnx_ms": 822,
+      "torch_ms": 493
+    }
+  ],
+  "sample_count": 120,
+  "worst_delta": 1e-05,
+  "mismatches": 0,
+  "ok": true
+}

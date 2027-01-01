@@ -223,14 +223,21 @@ def _derive_assessment(results: dict[str, Any]) -> dict[str, Any]:
 
 
 def analyze_file(path: Path, media_type: str, models_dir: str | None = None,
-                 ocr_languages: str | None = None) -> dict[str, Any]:
+                 ocr_languages: str | None = None,
+                 ai_override: dict[str, Any] | None = None) -> dict[str, Any]:
     started = time.perf_counter()
     root = models_dir or DEFAULT_MODELS_DIR
     lang = ocr_languages or OCR_LANGUAGES
     metadata = _run_module("metadata", image_metadata.analyze_image, path, media_type)
     forensics = _run_module("forensics", image_forensics.analyze_forensics, path)
     ocr = _run_module("ocr", image_ocr.analyze_ocr, path, lang, root)
-    ai_detection = _run_module("ai", ai_image_detector.analyze_ai_image, path, root)
+    # A caller that already ran a detector (e.g. the ZeroGPU torch runner) passes
+    # its result here so the ONNX session is not loaded a second time.
+    ai_detection = (
+        ai_override
+        if isinstance(ai_override, dict)
+        else _run_module("ai", ai_image_detector.analyze_ai_image, path, root)
+    )
     payment = asyncio.run(baseline_payment_result())
     results: dict[str, Any] = {
         "failed": not metadata.get("valid"),
