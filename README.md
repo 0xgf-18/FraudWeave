@@ -18,19 +18,19 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 
 | Item | Link |
 |---|---|
-| Download APK (v0.2.5) | [FraudWeave-0.2.5.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.5.apk) |
+| Download APK (v0.2.6) | [FraudWeave-0.2.6.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.6.apk) |
 | Website | [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/) |
 | Source repository | [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave) |
 | Issues & support | [github.com/0xgf-18/FraudWeave/issues](https://github.com/0xgf-18/FraudWeave/issues) |
 | Releases | [github.com/0xgf-18/FraudWeave/releases](https://github.com/0xgf-18/FraudWeave/releases) |
 
-**Latest release:** v0.2.5 (versionCode 7), released 2027-01-01.
+**Latest release:** v0.2.6 (versionCode 8), released 2027-01-01.
 
 | Release fact | Value |
 |---|---|
 | Package | `com.scamstop.app` |
-| Size | 1.56 MiB (1,639,181 bytes) |
-| APK SHA-256 | `07c1560a89952b144841d229c9e63f96dcb1e7176261e977e6c22e3e6c7cef4d` |
+| Size | 1.58 MiB (1,655,837 bytes) |
+| APK SHA-256 | `687e535308d2fd46b7bd6e1c80d95c6ff4b7be139e4b0449687e770889d27e84` |
 | Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
 ## 5. Main Features
@@ -40,7 +40,8 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 - Private on-device check history.
 - Plain-text complaint evidence export through Android's share sheet.
 - English and Urdu interface, including right-to-left layout.
-- Optional screenshot image forensics via a self-hosted HTTPS server URL saved in About.
+- On-device screenshot forensics (container, EXIF metadata, ELA, noise residual, blockiness) with no server required.
+- Optional full server-side image forensics via a self-hosted HTTPS server URL saved in About.
 - No account, no ads, no analytics, and no backend endpoint bundled by default.
 - Optional update check against GitHub Releases.
 
@@ -89,13 +90,13 @@ The interface supports English and Urdu, with right-to-left layout for Urdu. Mes
 
 ## 14. Installation
 
-1. Download `FraudWeave-0.2.5.apk` from the release link in section 4.
+1. Download `FraudWeave-0.2.6.apk` from the release link in section 4.
 2. Open the file. When Android asks, allow installation from that source.
 3. Install and open FraudWeave, choose your language, and run a check.
 4. Optional checksum check on Windows:
 
 ```powershell
-certutil -hashfile FraudWeave-0.2.5.apk SHA256
+certutil -hashfile FraudWeave-0.2.6.apk SHA256
 ```
 
 Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.
@@ -106,9 +107,9 @@ Android 8.0 and newer (API 26+), with target API 35. Package: `com.scamstop.app`
 
 ## 16. Current Limitations
 
-- The APK performs no OCR; you type the text shown in a screenshot. Image forensics requires a self-hosted HTTPS server URL configured in About; no public server is bundled.
+- The APK performs no OCR; you type the text shown in a screenshot. On-device image forensics covers container, EXIF metadata and classical pixel signals only; AI-image detection, OCR/receipt extraction and payment verification require a self-hosted HTTPS server URL configured in About. No public server is bundled.
 - No live phishing reputation lookup and no website scanning.
-- No deployed public backend. OCR/image forensics, payment verification, website intelligence, Evidence Vault, correlation graph, and reviewer dashboard require a self-hosted backend; the APK only includes the optional image-forensics client and server URL setting.
+- No deployed public backend. AI-image detection, OCR/payment verification, website intelligence, Evidence Vault, correlation graph, and reviewer dashboard require a self-hosted backend; the APK includes local triage plus the optional server client and URL setting.
 - Rule-based checks can miss new scam wording; the rule sets and evaluation sets are small.
 - A Low or Inconclusive result is not proof of safety.
 

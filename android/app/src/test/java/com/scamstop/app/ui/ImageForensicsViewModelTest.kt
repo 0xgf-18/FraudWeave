@@ -4,6 +4,7 @@ import com.google.gson.Gson
 import com.scamstop.app.data.evidence.ForensicsImage
 import com.scamstop.app.data.evidence.ForensicsImageLoadResult
 import com.scamstop.app.data.evidence.ImageForensicsLoader
+import com.scamstop.app.data.evidence.LocalImageForensicsAnalyzer
 import com.scamstop.app.data.remote.ImageForensicsApi
 import com.scamstop.app.data.remote.ImageForensicsAssessment
 import com.scamstop.app.data.remote.ImageForensicsHealth
@@ -55,8 +56,15 @@ class ImageForensicsViewModelTest {
         override suspend fun resolveBaseUrl(): String = "https://forensics.invalid"
     }
 
-    private fun viewModel(loader: ImageForensicsLoader): ImageForensicsViewModel =
-        ImageForensicsViewModel(ImageForensicsRepository(FakeApi(), Gson(), config), loader)
+    private fun viewModel(
+        loader: ImageForensicsLoader,
+        serverConfig: ImageForensicsServerConfig = config,
+    ): ImageForensicsViewModel =
+        ImageForensicsViewModel(
+            ImageForensicsRepository(FakeApi(), Gson(), serverConfig),
+            loader,
+            LocalImageForensicsAnalyzer(),
+        )
 
     @Test
     fun `analyze uri uploads loaded image and stores outcome`() = runTest(dispatcher) {
@@ -81,6 +89,24 @@ class ImageForensicsViewModelTest {
         val state = vm.state.value as ImageForensicsUiState.Done
         val outcome = state.outcome as ImageForensicsOutcome.UnsupportedInput
         assertEquals("file_too_large", outcome.code)
+    }
+
+    @Test
+    fun `unconfigured server falls back to on-device triage`() = runTest(dispatcher) {
+        val noServer = object : ImageForensicsServerConfig {
+            override suspend fun resolveBaseUrl(): String? = null
+        }
+        val loader = FakeLoader(
+            ForensicsImageLoadResult.Success(
+                ForensicsImage(byteArrayOf(1, 2, 3), "receipt.png", "image/png"),
+            ),
+        )
+        val vm = viewModel(loader, noServer)
+        vm.analyze("content://test/receipt.png")
+        advanceUntilIdle()
+        val state = vm.state.value as ImageForensicsUiState.Done
+        val outcome = state.outcome as ImageForensicsOutcome.UnsupportedInput
+        assertEquals("unsupported_type", outcome.code)
     }
 
     @Test

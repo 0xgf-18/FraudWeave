@@ -163,8 +163,6 @@ private fun MainScaffold(
                 0 -> CheckScreen(
                     state = checkState,
                     imageForensicsState = imageForensicsState,
-                    forensicsConfigured = BuildConfig.IMAGE_FORENSICS_CONFIGURED ||
-                        !mainState.imageForensicsUrl.isNullOrBlank(),
                     onKindSelected = onKindSelected,
                     onInputChanged = onInputChanged,
                     onScreenshotPicked = onScreenshotPicked,

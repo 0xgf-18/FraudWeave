@@ -51,7 +51,6 @@ import com.scamstop.app.ui.theme.ScamStopColors
 fun CheckScreen(
     state: CheckUiState,
     imageForensicsState: ImageForensicsUiState,
-    forensicsConfigured: Boolean,
     onKindSelected: (CheckKind) -> Unit,
     onInputChanged: (String) -> Unit,
     onScreenshotPicked: (String) -> Unit,
@@ -125,7 +124,6 @@ fun CheckScreen(
                 }
                 if (
                     state.kind == CheckKind.SCREENSHOT &&
-                    forensicsConfigured &&
                     state.screenshotEvidenceId != null &&
                     state.screenshotUri != null
                 ) {

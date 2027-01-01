@@ -137,9 +137,9 @@
     <string name="about_licensing_title">سورس اور لائسنسنگ</string>
     <string name="about_licensing_body">FraudWeave کا سورس کوڈ GitHub پر عوامی طور پر دستیاب ہے۔ ابھی کوئی اوپن سورس لائسنس شائع نہیں ہوا؛ تمام حقوق ڈویلپر کے محفوظ ہیں۔ AndroidX، Kotlin، Jetpack Compose، Material 3، Hilt، Room، Retrofit اور WorkManager سمیت اوپن سورس اینڈرائیڈ لائبریریوں سے تعمیر کیا گیا۔</string>
     <string name="about_privacy_note">مقامی جانچ اسی فون پر رہتی ہے۔ کوئی اکاؤنٹ، اینالیٹکس یا ٹیلی میٹری نہیں۔</string>
-    <string name="forensics_button">سرور پر تصویر کا تجزیہ کریں</string>
-    <string name="forensics_button_note">مقرر کردہ امیج فرانزکس سروس کو ایک کاپی بھیجی جاتی ہے۔ یہ صرف ابتدائی جانچ ہے، فراڈ کا ثبوت نہیں۔</string>
-    <string name="forensics_analyzing">سرور پر تصویر کا تجزیہ ہو رہا ہے…</string>
+    <string name="forensics_button">تصویر کا تجزیہ کریں</string>
+    <string name="forensics_button_note">میٹاڈیٹا، کمپریشن اور چھیڑ چھاڑ کے اشاروں کی جانچ اسی ڈیوائس پر ہوتی ہے۔ اگر About میں سرور URL محفوظ ہے تو مکمل تجزیے کے لیے وہی سرور استعمال ہوتا ہے۔ صرف ابتدائی جانچ، فراڈ کا ثبوت نہیں۔</string>
+    <string name="forensics_analyzing">تصویر کا تجزیہ ہو رہا ہے…</string>
     <string name="forensics_title">امیج فرانزکس</string>
     <string name="forensics_category_likely_authentic">چھیڑ چھاڑ یا AI کی واضح علامت نہیں</string>
     <string name="forensics_category_potentially_manipulated">چھیڑ چھاڑ کی ممکنہ علامات</string>
@@ -155,12 +155,12 @@
     <string name="forensics_payment_status">ادائیگی کی تصدیق: %1$s</string>
     <string name="forensics_payment_not_verified">تصدیق نہیں ہوئی (مجاز فراہم کنندہ درکار ہے)</string>
     <string name="forensics_findings">نتائج</string>
-    <string name="forensics_inconclusive_note">سرور کسی حتمی زمرے پر نہیں پہنچ سکا۔ اسے صرف ابتدائی جانچ سمجھیں۔</string>
+    <string name="forensics_inconclusive_note">کوئی حتمی زمرہ طے نہیں ہوا۔ اسے صرف ابتدائی جانچ سمجھیں۔</string>
     <string name="forensics_limits_note">امیج فرانزکس صرف ابتدائی جانچ ہے؛ یہ تبدیلیاں نظر انداز کر سکتی ہے یا تصویر کو غلط درجہ دے سکتی ہے۔ یہ فراڈ کا فیصلہ نہیں۔</string>
     <string name="forensics_model_unavailable">سرور پر AI امیج ماڈل دستیاب نہیں؛ کوئی سکور گھڑا نہیں گیا۔</string>
     <string name="forensics_unavailable">امیج فرانزکس سروس دستیاب نہیں۔</string>
     <string name="forensics_settings_title">امیج فرانزکس سرور</string>
-    <string name="forensics_settings_body">سرور پر تصویر کے تجزیے کے لیے اختیاری خود میزبان سروس۔ HTTPS بنیادی URL درج کریں، مثلاً https://your-service.hf.space/۔ بند کرنے کے لیے خالی چھوڑ دیں۔ ریلیز بلڈ سادہ HTTP قبول نہیں کرتی۔</string>
+    <string name="forensics_settings_body">مکمل سرور تجزیے (AI امیج ماڈل، OCR، ادائیگی جانچ) کے لیے اختیاری خود میزبان سروس۔ HTTPS بنیادی URL درج کریں، مثلاً https://your-service.hf.space/۔ ڈیوائس پر جانچ کے لیے خالی چھوڑ دیں۔ ریلیز بلڈ سادہ HTTP قبول نہیں کرتی۔</string>
     <string name="forensics_settings_label">سرور URL</string>
     <string name="forensics_settings_hint">https://your-service.hf.space/</string>
     <string name="forensics_settings_save">سرور URL محفوظ کریں</string>

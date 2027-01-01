@@ -131,7 +131,7 @@ private fun ForensicsResponseBody(response: ImageForensicsResponse, inconclusive
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.forensics_findings), style = MaterialTheme.typography.labelLarge, color = ScamStopColors.EmeraldDark, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(4.dp))
-        response.findings.mapNotNull { it.message }.distinct().take(8).forEach { message ->
+        response.findings.mapNotNull { it.message }.distinct().take(12).forEach { message ->
             Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.Top) {
                 Box(Modifier.padding(top = 7.dp).size(5.dp).clip(CircleShape).background(ScamStopColors.PeachDeep))
                 Spacer(Modifier.width(7.dp))
