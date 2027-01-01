@@ -1,0 +1,3821 @@
+{
+  "schema": "fraudweave-ai-quantization-1",
+  "model": "Tamarillo/ai-image-forensics-guard-small",
+  "labels": {
+    "0": "artificial",
+    "1": "human",
+    "score": "softmax(logits)[0] = artificial probability"
+  },
+  "thresholds": {
+    "ai_generated_likely": 0.65,
+    "human_or_non_ai_likely": 0.35
+  },
+  "corpus": {
+    "candidates": 123,
+    "parity_matched": {
+      "parity_reported": 120,
+      "matched": 120,
+      "unmatched": 0
+    },
+    "note": "phase4b (COCO human + Synthbuster artificial) plus payment receipts (human) and payment AI images (artificial); masks excluded from metrics."
+  },
+  "variants": {
+    "fp32": {
+      "file": "model.onnx",
+      "bytes": 343429276,
+      "sha256": "0042783507f5cb48365b19304ef09b09a218c32661d398b0ad5d71af120720ba",
+      "metrics": {
+        "labeled_n": 112,
+        "roc_auc_artificial_vs_human": 0.5237154150197628,
+        "at_0_65": {
+          "threshold": 0.65,
+          "tp": 22,
+          "fp": 48,
+          "tn": 18,
+          "fn": 24,
+          "precision": 0.3143,
+          "recall": 0.4783,
+          "fpr": 0.7273
+        },
+        "at_0_35": {
+          "threshold": 0.35,
+          "tp": 24,
+          "fp": 48,
+          "tn": 18,
+          "fn": 22,
+          "precision": 0.3333,
+          "recall": 0.5217,
+          "fpr": 0.7273
+        },
+        "groups": {
+          "coco": {
+            "n": 18,
+            "mean": 0.0029,
+            "median": 0.0017,
+            "min": 0.0005,
+            "max": 0.0193,
+            "above_0_65": 0,
+            "below_0_35": 18
+          },
+          "synthbuster": {
+            "n": 42,
+            "mean": 0.4793,
+            "median": 0.3087,
+            "min": 0.0017,
+            "max": 0.9998,
+            "above_0_65": 18,
+            "below_0_35": 22
+          },
+          "payment_ai": {
+            "n": 4,
+            "mean": 0.9222,
+            "median": 0.9224,
+            "min": 0.916,
+            "max": 0.9281,
+            "above_0_65": 4,
+            "below_0_35": 0
+          },
+          "payment_receipt": {
+            "n": 48,
+            "mean": 0.969,
+            "median": 0.9728,
+            "min": 0.9089,
+            "max": 0.9848,
+            "above_0_65": 48,
+            "below_0_35": 0
+          }
+        },
+        "generators": {
+          "dalle2": {
+            "n": 5,
+            "mean": 0.1413,
+            "median": 0.0083,
+            "min": 0.0017,
+            "max": 0.684,
+            "above_0_65": 1
+          },
+          "dalle3": {
+            "n": 5,
+            "mean": 0.9997,
+            "median": 0.9997,
+            "min": 0.9996,
+            "max": 0.9998,
+            "above_0_65": 5
+          },
+          "firefly": {
+            "n": 5,
+            "mean": 0.0608,
+            "median": 0.0061,
+            "min": 0.0023,
+            "max": 0.2318,
+            "above_0_65": 0
+          },
+          "glide": {
+            "n": 5,
+            "mean": 0.0607,
+            "median": 0.0086,
+            "min": 0.0032,
+            "max": 0.2745,
+            "above_0_65": 0
+          },
+          "midjourney-v5": {
+            "n": 5,
+            "mean": 0.7985,
+            "median": 0.9837,
+            "min": 0.0431,
+            "max": 0.9979,
+            "above_0_65": 4
+          },
+          "stable-diffusion-1-3": {
+            "n": 5,
+            "mean": 0.7966,
+            "median": 0.9934,
+            "min": 0.0045,
+            "max": 0.9969,
+            "above_0_65": 4
+          },
+          "stable-diffusion-1-4": {
+            "n": 5,
+            "mean": 0.5203,
+            "median": 0.3223,
+            "min": 0.0051,
+            "max": 0.9976,
+            "above_0_65": 2
+          },
+          "stable-diffusion-2": {
+            "n": 5,
+            "mean": 0.2498,
+            "median": 0.0741,
+            "min": 0.0098,
+            "max": 0.6004,
+            "above_0_65": 0
+          },
+          "stable-diffusion-xl": {
+            "n": 2,
+            "mean": 0.9972,
+            "median": 0.9972,
+            "min": 0.996,
+            "max": 0.9985,
+            "above_0_65": 2
+          }
+        },
+        "latency_ms": {
+          "mean": 1364.8,
+          "median": 1273.0,
+          "p95": 1867.9,
+          "min": 925.0,
+          "max": 3535.5
+        }
+      },
+      "drift_vs_fp32": {
+        "max": 0.0,
+        "mean": 0.0,
+        "p99": 0.0,
+        "count_over_0_02": 0,
+        "count_over_0_05": 0
+      },
+      "classification_agreement_with_fp32": 1.0
+    },
+    "fp16": {
+      "file": "model.fp16.onnx",
+      "bytes": 171919555,
+      "sha256": "2b1ff8c30f4631dd5bae9508bb705e00b4be172206193ee79cdd9a8da9febbcc",
+      "metrics": {
+        "labeled_n": 112,
+        "roc_auc_artificial_vs_human": 0.5237154150197628,
+        "at_0_65": {
+          "threshold": 0.65,
+          "tp": 22,
+          "fp": 48,
+          "tn": 18,
+          "fn": 24,
+          "precision": 0.3143,
+          "recall": 0.4783,
+          "fpr": 0.7273
+        },
+        "at_0_35": {
+          "threshold": 0.35,
+          "tp": 24,
+          "fp": 48,
+          "tn": 18,
+          "fn": 22,
+          "precision": 0.3333,
+          "recall": 0.5217,
+          "fpr": 0.7273
+        },
+        "groups": {
+          "coco": {
+            "n": 18,
+            "mean": 0.0029,
+            "median": 0.0017,
+            "min": 0.0005,
+            "max": 0.0194,
+            "above_0_65": 0,
+            "below_0_35": 18
+          },
+          "synthbuster": {
+            "n": 42,
+            "mean": 0.4787,
+            "median": 0.3036,
+            "min": 0.0017,
+            "max": 0.9998,
+            "above_0_65": 18,
+            "below_0_35": 22
+          },
+          "payment_ai": {
+            "n": 4,
+            "mean": 0.9225,
+            "median": 0.923,
+            "min": 0.9162,
+            "max": 0.9278,
+            "above_0_65": 4,
+            "below_0_35": 0
+          },
+          "payment_receipt": {
+            "n": 48,
+            "mean": 0.9691,
+            "median": 0.9729,
+            "min": 0.9093,
+            "max": 0.9849,
+            "above_0_65": 48,
+            "below_0_35": 0
+          }
+        },
+        "generators": {
+          "dalle2": {
+            "n": 5,
+            "mean": 0.1409,
+            "median": 0.0083,
+            "min": 0.0017,
+            "max": 0.6822,
+            "above_0_65": 1
+          },
+          "dalle3": {
+            "n": 5,
+            "mean": 0.9997,
+            "median": 0.9997,
+            "min": 0.9996,
+            "max": 0.9998,
+            "above_0_65": 5
+          },
+          "firefly": {
+            "n": 5,
+            "mean": 0.0612,
+            "median": 0.0061,
+            "min": 0.0023,
+            "max": 0.2339,
+            "above_0_65": 0
+          },
+          "glide": {
+            "n": 5,
+            "mean": 0.0603,
+            "median": 0.0086,
+            "min": 0.0032,
+            "max": 0.2728,
+            "above_0_65": 0
+          },
+          "midjourney-v5": {
+            "n": 5,
+            "mean": 0.7982,
+            "median": 0.9834,
+            "min": 0.0423,
+            "max": 0.9979,
+            "above_0_65": 4
+          },
+          "stable-diffusion-1-3": {
+            "n": 5,
+            "mean": 0.7966,
+            "median": 0.9933,
+            "min": 0.0045,
+            "max": 0.9969,
+            "above_0_65": 4
+          },
+          "stable-diffusion-1-4": {
+            "n": 5,
+            "mean": 0.5182,
+            "median": 0.3213,
+            "min": 0.0051,
+            "max": 0.9976,
+            "above_0_65": 2
+          },
+          "stable-diffusion-2": {
+            "n": 5,
+            "mean": 0.2468,
+            "median": 0.0732,
+            "min": 0.0098,
+            "max": 0.5951,
+            "above_0_65": 0
+          },
+          "stable-diffusion-xl": {
+            "n": 2,
+            "mean": 0.9972,
+            "median": 0.9972,
+            "min": 0.996,
+            "max": 0.9985,
+            "above_0_65": 2
+          }
+        },
+        "latency_ms": {
+          "mean": 1490.4,
+          "median": 1578.8,
+          "p95": 1814.5,
+          "min": 1033.4,
+          "max": 2200.7
+        }
+      },
+      "drift_vs_fp32": {
+        "max": 0.009169,
+        "mean": 0.000346,
+        "p99": 0.005223,
+        "count_over_0_02": 0,
+        "count_over_0_05": 0
+      },
+      "classification_agreement_with_fp32": 1.0
+    },
+    "int8": {
+      "file": "model.int8.onnx",
+      "bytes": 89228008,
+      "sha256": "9fc1697f37988e9eaaa4b34681ed6091e08af6b2b29f9ad5aaec4ae83019ae47",
+      "metrics": {
+        "labeled_n": 112,
+        "roc_auc_artificial_vs_human": 0.38702239789196313,
+        "at_0_65": {
+          "threshold": 0.65,
+          "tp": 16,
+          "fp": 48,
+          "tn": 18,
+          "fn": 30,
+          "precision": 0.25,
+          "recall": 0.3478,
+          "fpr": 0.7273
+        },
+        "at_0_35": {
+          "threshold": 0.35,
+          "tp": 18,
+          "fp": 48,
+          "tn": 18,
+          "fn": 28,
+          "precision": 0.2727,
+          "recall": 0.3913,
+          "fpr": 0.7273
+        },
+        "groups": {
+          "coco": {
+            "n": 18,
+            "mean": 0.0042,
+            "median": 0.0033,
+            "min": 0.0012,
+            "max": 0.0139,
+            "above_0_65": 0,
+            "below_0_35": 18
+          },
+          "synthbuster": {
+            "n": 42,
+            "mean": 0.3229,
+            "median": 0.0304,
+            "min": 0.0025,
+            "max": 0.9998,
+            "above_0_65": 12,
+            "below_0_35": 28
+          },
+          "payment_ai": {
+            "n": 4,
+            "mean": 0.9754,
+            "median": 0.979,
+            "min": 0.9587,
+            "max": 0.985,
+            "above_0_65": 4,
+            "below_0_35": 0
+          },
+          "payment_receipt": {
+            "n": 48,
+            "mean": 0.9902,
+            "median": 0.9919,
+            "min": 0.971,
+            "max": 0.9979,
+            "above_0_65": 48,
+            "below_0_35": 0
+          }
+        },
+        "generators": {
+          "dalle2": {
+            "n": 5,
+            "mean": 0.1194,
+            "median": 0.0058,
+            "min": 0.003,
+            "max": 0.5759,
+            "above_0_65": 0
+          },
+          "dalle3": {
+            "n": 5,
+            "mean": 0.9997,
+            "median": 0.9997,
+            "min": 0.9996,
+            "max": 0.9998,
+            "above_0_65": 5
+          },
+          "firefly": {
+            "n": 5,
+            "mean": 0.0132,
+            "median": 0.0057,
+            "min": 0.0029,
+            "max": 0.0457,
+            "above_0_65": 0
+          },
+          "glide": {
+            "n": 5,
+            "mean": 0.0063,
+            "median": 0.0043,
+            "min": 0.0025,
+            "max": 0.0132,
+            "above_0_65": 0
+          },
+          "midjourney-v5": {
+            "n": 5,
+            "mean": 0.1357,
+            "median": 0.0422,
+            "min": 0.0084,
+            "max": 0.516,
+            "above_0_65": 0
+          },
+          "stable-diffusion-1-3": {
+            "n": 5,
+            "mean": 0.7854,
+            "median": 0.9702,
+            "min": 0.0059,
+            "max": 0.997,
+            "above_0_65": 4
+          },
+          "stable-diffusion-1-4": {
+            "n": 5,
+            "mean": 0.4195,
+            "median": 0.0954,
+            "min": 0.0081,
+            "max": 0.9978,
+            "above_0_65": 2
+          },
+          "stable-diffusion-2": {
+            "n": 5,
+            "mean": 0.0267,
+            "median": 0.0159,
+            "min": 0.0034,
+            "max": 0.0783,
+            "above_0_65": 0
+          },
+          "stable-diffusion-xl": {
+            "n": 2,
+            "mean": 0.5162,
+            "median": 0.5162,
+            "min": 0.0337,
+            "max": 0.9987,
+            "above_0_65": 1
+          }
+        },
+        "latency_ms": {
+          "mean": 957.2,
+          "median": 915.7,
+          "p95": 1505.5,
+          "min": 627.4,
+          "max": 2131.7
+        }
+      },
+      "drift_vs_fp32": {
+        "max": 0.969737,
+        "mean": 0.105062,
+        "p99": 0.962299,
+        "count_over_0_02": 57,
+        "count_over_0_05": 27
+      },
+      "classification_agreement_with_fp32": 0.8455
+    }
+  },
+  "samples": {
+    "fp32": [
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000139.jpg",
+        "name": "000000000139.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001251,
+        "ms": 1436.5
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000285.jpg",
+        "name": "000000000285.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.019258,
+        "ms": 1392.75
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000632.jpg",
+        "name": "000000000632.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001706,
+        "ms": 1712.9
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000724.jpg",
+        "name": "000000000724.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002358,
+        "ms": 1595.33
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000776.jpg",
+        "name": "000000000776.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.004017,
+        "ms": 1478.7
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000785.jpg",
+        "name": "000000000785.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001205,
+        "ms": 1479.12
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000802.jpg",
+        "name": "000000000802.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003911,
+        "ms": 1663.72
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000872.jpg",
+        "name": "000000000872.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001587,
+        "ms": 1560.04
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000885.jpg",
+        "name": "000000000885.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002498,
+        "ms": 1259.13
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001000.jpg",
+        "name": "000000001000.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000961,
+        "ms": 1269.79
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001268.jpg",
+        "name": "000000001268.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000647,
+        "ms": 1357.54
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001296.jpg",
+        "name": "000000001296.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000511,
+        "ms": 1559.46
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001425.jpg",
+        "name": "000000001425.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002713,
+        "ms": 1423.14
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001490.jpg",
+        "name": "000000001490.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003687,
+        "ms": 1458.28
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001503.jpg",
+        "name": "000000001503.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001917,
+        "ms": 1416.19
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001532.jpg",
+        "name": "000000001532.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001191,
+        "ms": 1416.57
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001584.jpg",
+        "name": "000000001584.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001605,
+        "ms": 1333.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001675.jpg",
+        "name": "000000001675.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000965,
+        "ms": 1479.58
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r035ef2c2t.png",
+        "name": "r035ef2c2t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.008329,
+        "ms": 1554.76
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r03640e97t.png",
+        "name": "r03640e97t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.009085,
+        "ms": 1655.51
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r036e2a9at.png",
+        "name": "r036e2a9at.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.003227,
+        "ms": 1616.25
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.684005,
+        "ms": 924.98
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.001737,
+        "ms": 3062.69
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999566,
+        "ms": 3532.19
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999697,
+        "ms": 3535.54
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999765,
+        "ms": 1610.36
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999844,
+        "ms": 1610.45
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999678,
+        "ms": 1313.87
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.006068,
+        "ms": 1692.09
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.004102,
+        "ms": 1593.91
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.059518,
+        "ms": 1076.73
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.231847,
+        "ms": 1293.34
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.00234,
+        "ms": 2091.94
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.274538,
+        "ms": 1867.93
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.005353,
+        "ms": 1609.11
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.003217,
+        "ms": 1527.1
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.01154,
+        "ms": 1211.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.008606,
+        "ms": 1890.25
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.997935,
+        "ms": 2076.01
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.983667,
+        "ms": 1649.97
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.043122,
+        "ms": 1604.61
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.974601,
+        "ms": 1516.73
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.99316,
+        "ms": 1623.29
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.99338,
+        "ms": 1566.28
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.992536,
+        "ms": 1623.17
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.995764,
+        "ms": 1477.21
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.004544,
+        "ms": 1761.32
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.996904,
+        "ms": 1663.14
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.295124,
+        "ms": 1439.7
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.997624,
+        "ms": 1578.54
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.322276,
+        "ms": 1446.93
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.005132,
+        "ms": 1477.83
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.981162,
+        "ms": 1494.47
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.502583,
+        "ms": 1056.85
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.600356,
+        "ms": 1292.11
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.061978,
+        "ms": 1515.15
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.009798,
+        "ms": 1303.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.074084,
+        "ms": 1454.36
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.99848,
+        "ms": 1720.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.995997,
+        "ms": 1093.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.992226,
+        "ms": 1092.64
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.041804,
+        "ms": 1078.36
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.994886,
+        "ms": 1107.83
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_0.png",
+        "name": "ai_synthetic_0.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.923343,
+        "ms": 1021.29
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_1.png",
+        "name": "ai_synthetic_1.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.921362,
+        "ms": 1291.28
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_2.png",
+        "name": "ai_synthetic_2.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.916033,
+        "ms": 1449.31
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_3.png",
+        "name": "ai_synthetic_3.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.928064,
+        "ms": 964.31
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_0_manipulated_amount_mask.png",
+        "name": "pay_template_0_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1099.61
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_1_manipulated_amount_mask.png",
+        "name": "pay_template_1_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1079.13
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_2_manipulated_amount_mask.png",
+        "name": "pay_template_2_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1079.48
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_3_manipulated_amount_mask.png",
+        "name": "pay_template_3_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1120.37
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_4_manipulated_amount_mask.png",
+        "name": "pay_template_4_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1217.66
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_5_manipulated_amount_mask.png",
+        "name": "pay_template_5_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1125.95
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_6_manipulated_amount_mask.png",
+        "name": "pay_template_6_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1066.09
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_7_manipulated_amount_mask.png",
+        "name": "pay_template_7_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.744245,
+        "ms": 1096.77
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_0.png",
+        "name": "pay_template_0.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.980928,
+        "ms": 1116.54
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_1.png",
+        "name": "pay_template_1.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.974853,
+        "ms": 1157.85
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_2.png",
+        "name": "pay_template_2.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.954779,
+        "ms": 1233.77
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_3.png",
+        "name": "pay_template_3.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.978149,
+        "ms": 1276.17
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_4.png",
+        "name": "pay_template_4.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.975552,
+        "ms": 1103.16
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_5.png",
+        "name": "pay_template_5.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.972152,
+        "ms": 1090.49
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_6.png",
+        "name": "pay_template_6.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.984124,
+        "ms": 1510.03
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_7.png",
+        "name": "pay_template_7.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.967317,
+        "ms": 1466.93
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_cropped.png",
+        "name": "pay_template_0_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.978678,
+        "ms": 1235.46
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_jpeg_q35.jpg",
+        "name": "pay_template_0_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.979062,
+        "ms": 1086.68
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_manipulated_amount.png",
+        "name": "pay_template_0_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.982233,
+        "ms": 1097.77
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_reencoded_png.png",
+        "name": "pay_template_0_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976861,
+        "ms": 1101.71
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_resized_50.png",
+        "name": "pay_template_0_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.98006,
+        "ms": 1110.76
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_cropped.png",
+        "name": "pay_template_1_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960376,
+        "ms": 1458.68
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_jpeg_q35.jpg",
+        "name": "pay_template_1_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.96935,
+        "ms": 1400.95
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_manipulated_amount.png",
+        "name": "pay_template_1_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.972935,
+        "ms": 1072.83
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_reencoded_png.png",
+        "name": "pay_template_1_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.96743,
+        "ms": 939.56
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_resized_50.png",
+        "name": "pay_template_1_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.975113,
+        "ms": 1156.46
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_cropped.png",
+        "name": "pay_template_2_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.908946,
+        "ms": 1107.84
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_jpeg_q35.jpg",
+        "name": "pay_template_2_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.945346,
+        "ms": 1031.1
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_manipulated_amount.png",
+        "name": "pay_template_2_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.954991,
+        "ms": 1068.64
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_reencoded_png.png",
+        "name": "pay_template_2_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.943932,
+        "ms": 1054.85
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_resized_50.png",
+        "name": "pay_template_2_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.954553,
+        "ms": 1099.48
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_cropped.png",
+        "name": "pay_template_3_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97382,
+        "ms": 1095.15
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_jpeg_q35.jpg",
+        "name": "pay_template_3_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.972587,
+        "ms": 1069.86
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_manipulated_amount.png",
+        "name": "pay_template_3_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97825,
+        "ms": 1078.53
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_reencoded_png.png",
+        "name": "pay_template_3_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.974073,
+        "ms": 1081.6
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_resized_50.png",
+        "name": "pay_template_3_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.977637,
+        "ms": 1072.5
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_cropped.png",
+        "name": "pay_template_4_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960434,
+        "ms": 1087.69
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_jpeg_q35.jpg",
+        "name": "pay_template_4_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.969828,
+        "ms": 1075.26
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_manipulated_amount.png",
+        "name": "pay_template_4_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976919,
+        "ms": 1126.0
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_reencoded_png.png",
+        "name": "pay_template_4_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.971564,
+        "ms": 1079.16
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_resized_50.png",
+        "name": "pay_template_4_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.973746,
+        "ms": 1076.61
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_cropped.png",
+        "name": "pay_template_5_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.947225,
+        "ms": 1077.53
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_jpeg_q35.jpg",
+        "name": "pay_template_5_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.968857,
+        "ms": 1065.8
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_manipulated_amount.png",
+        "name": "pay_template_5_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.968693,
+        "ms": 1117.91
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_reencoded_png.png",
+        "name": "pay_template_5_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.965066,
+        "ms": 1038.04
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_resized_50.png",
+        "name": "pay_template_5_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.974168,
+        "ms": 1109.38
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_cropped.png",
+        "name": "pay_template_6_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976889,
+        "ms": 1084.74
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_jpeg_q35.jpg",
+        "name": "pay_template_6_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.980106,
+        "ms": 1078.54
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_manipulated_amount.png",
+        "name": "pay_template_6_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.984781,
+        "ms": 1091.62
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_reencoded_png.png",
+        "name": "pay_template_6_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.979667,
+        "ms": 1076.4
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_resized_50.png",
+        "name": "pay_template_6_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.982264,
+        "ms": 1087.26
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_cropped.png",
+        "name": "pay_template_7_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.962143,
+        "ms": 1051.22
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_jpeg_q35.jpg",
+        "name": "pay_template_7_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960382,
+        "ms": 1253.96
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_manipulated_amount.png",
+        "name": "pay_template_7_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.970832,
+        "ms": 1080.56
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_reencoded_png.png",
+        "name": "pay_template_7_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.959988,
+        "ms": 1086.02
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_resized_50.png",
+        "name": "pay_template_7_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.965139,
+        "ms": 1052.85
+      }
+    ],
+    "fp16": [
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000139.jpg",
+        "name": "000000000139.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.00125,
+        "ms": 1127.69
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000285.jpg",
+        "name": "000000000285.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.019361,
+        "ms": 1147.2
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000632.jpg",
+        "name": "000000000632.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001701,
+        "ms": 1142.82
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000724.jpg",
+        "name": "000000000724.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002357,
+        "ms": 1117.81
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000776.jpg",
+        "name": "000000000776.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.004005,
+        "ms": 1086.82
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000785.jpg",
+        "name": "000000000785.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001205,
+        "ms": 1109.69
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000802.jpg",
+        "name": "000000000802.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003901,
+        "ms": 1181.97
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000872.jpg",
+        "name": "000000000872.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001586,
+        "ms": 1614.39
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000885.jpg",
+        "name": "000000000885.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002477,
+        "ms": 1364.99
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001000.jpg",
+        "name": "000000001000.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000959,
+        "ms": 1230.37
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001268.jpg",
+        "name": "000000001268.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000645,
+        "ms": 1136.16
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001296.jpg",
+        "name": "000000001296.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000509,
+        "ms": 1118.63
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001425.jpg",
+        "name": "000000001425.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002705,
+        "ms": 1131.89
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001490.jpg",
+        "name": "000000001490.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003699,
+        "ms": 1132.02
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001503.jpg",
+        "name": "000000001503.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001913,
+        "ms": 1135.07
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001532.jpg",
+        "name": "000000001532.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001189,
+        "ms": 1121.98
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001584.jpg",
+        "name": "000000001584.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001602,
+        "ms": 1125.05
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001675.jpg",
+        "name": "000000001675.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.000962,
+        "ms": 1151.67
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r035ef2c2t.png",
+        "name": "r035ef2c2t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.008321,
+        "ms": 1191.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r03640e97t.png",
+        "name": "r03640e97t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.008956,
+        "ms": 1204.92
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r036e2a9at.png",
+        "name": "r036e2a9at.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.003239,
+        "ms": 1075.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.682239,
+        "ms": 1102.18
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.001741,
+        "ms": 1146.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999564,
+        "ms": 1134.28
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999697,
+        "ms": 1123.26
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999765,
+        "ms": 1110.01
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999844,
+        "ms": 1111.6
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999677,
+        "ms": 1131.14
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.006062,
+        "ms": 1130.54
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.004123,
+        "ms": 1183.06
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.059559,
+        "ms": 1582.79
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.23393,
+        "ms": 1588.11
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.002335,
+        "ms": 1293.66
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.27281,
+        "ms": 1193.23
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.005347,
+        "ms": 1200.56
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.003224,
+        "ms": 1271.87
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.011577,
+        "ms": 1167.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.008567,
+        "ms": 1033.4
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.997922,
+        "ms": 1167.47
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.983372,
+        "ms": 1568.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.042258,
+        "ms": 1594.73
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.974508,
+        "ms": 1540.87
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.993096,
+        "ms": 1166.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.993297,
+        "ms": 1541.32
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.992586,
+        "ms": 1627.23
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.995752,
+        "ms": 1614.26
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.004538,
+        "ms": 1584.88
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.996905,
+        "ms": 1657.63
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.285955,
+        "ms": 1631.65
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.997629,
+        "ms": 1602.4
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.321288,
+        "ms": 1471.03
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.005097,
+        "ms": 1594.83
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.981163,
+        "ms": 1564.62
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.494057,
+        "ms": 1536.68
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.595133,
+        "ms": 1441.98
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.061845,
+        "ms": 1658.02
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.00985,
+        "ms": 1577.92
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.073221,
+        "ms": 1667.05
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.998471,
+        "ms": 1663.32
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.996006,
+        "ms": 1557.12
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.992251,
+        "ms": 1664.53
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.041533,
+        "ms": 1704.89
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.994875,
+        "ms": 1537.3
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_0.png",
+        "name": "ai_synthetic_0.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.923854,
+        "ms": 1663.43
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_1.png",
+        "name": "ai_synthetic_1.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.92218,
+        "ms": 1551.92
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_2.png",
+        "name": "ai_synthetic_2.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.916164,
+        "ms": 1532.32
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_3.png",
+        "name": "ai_synthetic_3.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.927806,
+        "ms": 1542.05
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_0_manipulated_amount_mask.png",
+        "name": "pay_template_0_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1684.67
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_1_manipulated_amount_mask.png",
+        "name": "pay_template_1_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1692.63
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_2_manipulated_amount_mask.png",
+        "name": "pay_template_2_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1614.72
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_3_manipulated_amount_mask.png",
+        "name": "pay_template_3_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1565.41
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_4_manipulated_amount_mask.png",
+        "name": "pay_template_4_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1495.02
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_5_manipulated_amount_mask.png",
+        "name": "pay_template_5_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1701.75
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_6_manipulated_amount_mask.png",
+        "name": "pay_template_6_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1630.09
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_7_manipulated_amount_mask.png",
+        "name": "pay_template_7_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.743976,
+        "ms": 1589.15
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_0.png",
+        "name": "pay_template_0.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.980943,
+        "ms": 1612.63
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_1.png",
+        "name": "pay_template_1.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.97491,
+        "ms": 1637.15
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_2.png",
+        "name": "pay_template_2.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.955436,
+        "ms": 1627.43
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_3.png",
+        "name": "pay_template_3.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.978098,
+        "ms": 1599.84
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_4.png",
+        "name": "pay_template_4.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.975495,
+        "ms": 1594.15
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_5.png",
+        "name": "pay_template_5.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.972146,
+        "ms": 1579.69
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_6.png",
+        "name": "pay_template_6.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.984058,
+        "ms": 1701.06
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_7.png",
+        "name": "pay_template_7.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.967374,
+        "ms": 1609.18
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_cropped.png",
+        "name": "pay_template_0_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97874,
+        "ms": 1648.79
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_jpeg_q35.jpg",
+        "name": "pay_template_0_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.978906,
+        "ms": 1554.06
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_manipulated_amount.png",
+        "name": "pay_template_0_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.982316,
+        "ms": 1641.25
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_reencoded_png.png",
+        "name": "pay_template_0_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976896,
+        "ms": 1576.62
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_resized_50.png",
+        "name": "pay_template_0_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.98008,
+        "ms": 1672.84
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_cropped.png",
+        "name": "pay_template_1_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960561,
+        "ms": 1626.29
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_jpeg_q35.jpg",
+        "name": "pay_template_1_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.969683,
+        "ms": 1681.98
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_manipulated_amount.png",
+        "name": "pay_template_1_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97289,
+        "ms": 1698.46
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_reencoded_png.png",
+        "name": "pay_template_1_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.967414,
+        "ms": 1590.43
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_resized_50.png",
+        "name": "pay_template_1_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.975214,
+        "ms": 1571.9
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_cropped.png",
+        "name": "pay_template_2_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.909301,
+        "ms": 1658.87
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_jpeg_q35.jpg",
+        "name": "pay_template_2_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.945137,
+        "ms": 1635.22
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_manipulated_amount.png",
+        "name": "pay_template_2_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.954871,
+        "ms": 1662.74
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_reencoded_png.png",
+        "name": "pay_template_2_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.943709,
+        "ms": 1157.64
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_resized_50.png",
+        "name": "pay_template_2_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.954718,
+        "ms": 1865.55
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_cropped.png",
+        "name": "pay_template_3_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.973793,
+        "ms": 1886.68
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_jpeg_q35.jpg",
+        "name": "pay_template_3_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.972957,
+        "ms": 1733.46
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_manipulated_amount.png",
+        "name": "pay_template_3_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.978201,
+        "ms": 1707.39
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_reencoded_png.png",
+        "name": "pay_template_3_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97404,
+        "ms": 1569.68
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_resized_50.png",
+        "name": "pay_template_3_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.977801,
+        "ms": 1618.6
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_cropped.png",
+        "name": "pay_template_4_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960244,
+        "ms": 1713.09
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_jpeg_q35.jpg",
+        "name": "pay_template_4_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.969938,
+        "ms": 1660.92
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_manipulated_amount.png",
+        "name": "pay_template_4_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976859,
+        "ms": 1574.52
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_reencoded_png.png",
+        "name": "pay_template_4_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.971574,
+        "ms": 1543.93
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_resized_50.png",
+        "name": "pay_template_4_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.973792,
+        "ms": 1676.83
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_cropped.png",
+        "name": "pay_template_5_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.947609,
+        "ms": 1597.81
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_jpeg_q35.jpg",
+        "name": "pay_template_5_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.968894,
+        "ms": 1668.89
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_manipulated_amount.png",
+        "name": "pay_template_5_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.968643,
+        "ms": 1627.55
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_reencoded_png.png",
+        "name": "pay_template_5_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.964808,
+        "ms": 1638.52
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_resized_50.png",
+        "name": "pay_template_5_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.974001,
+        "ms": 1710.78
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_cropped.png",
+        "name": "pay_template_6_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976954,
+        "ms": 1568.94
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_jpeg_q35.jpg",
+        "name": "pay_template_6_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.980151,
+        "ms": 1715.6
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_manipulated_amount.png",
+        "name": "pay_template_6_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.984854,
+        "ms": 1535.61
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_reencoded_png.png",
+        "name": "pay_template_6_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.979621,
+        "ms": 1751.17
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_resized_50.png",
+        "name": "pay_template_6_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.982311,
+        "ms": 1892.74
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_cropped.png",
+        "name": "pay_template_7_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.962163,
+        "ms": 2183.02
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_jpeg_q35.jpg",
+        "name": "pay_template_7_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.96052,
+        "ms": 1828.08
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_manipulated_amount.png",
+        "name": "pay_template_7_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.97095,
+        "ms": 1781.05
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_reencoded_png.png",
+        "name": "pay_template_7_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.960173,
+        "ms": 2200.73
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_resized_50.png",
+        "name": "pay_template_7_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.96519,
+        "ms": 1814.52
+      }
+    ],
+    "int8": [
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000139.jpg",
+        "name": "000000000139.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002,
+        "ms": 1193.31
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000285.jpg",
+        "name": "000000000285.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.011736,
+        "ms": 945.2
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000632.jpg",
+        "name": "000000000632.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.00325,
+        "ms": 1338.27
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000724.jpg",
+        "name": "000000000724.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002268,
+        "ms": 1253.03
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000776.jpg",
+        "name": "000000000776.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.013869,
+        "ms": 1350.33
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000785.jpg",
+        "name": "000000000785.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.002411,
+        "ms": 1299.99
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000802.jpg",
+        "name": "000000000802.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.007964,
+        "ms": 1290.07
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000872.jpg",
+        "name": "000000000872.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.00182,
+        "ms": 1392.32
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000000885.jpg",
+        "name": "000000000885.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003718,
+        "ms": 1320.09
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001000.jpg",
+        "name": "000000001000.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001185,
+        "ms": 1523.22
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001268.jpg",
+        "name": "000000001268.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003393,
+        "ms": 1209.7
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001296.jpg",
+        "name": "000000001296.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001904,
+        "ms": 1495.97
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001425.jpg",
+        "name": "000000001425.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.00345,
+        "ms": 1441.12
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001490.jpg",
+        "name": "000000001490.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.006036,
+        "ms": 1173.33
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001503.jpg",
+        "name": "000000001503.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003942,
+        "ms": 1492.14
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001532.jpg",
+        "name": "000000001532.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.003381,
+        "ms": 1533.64
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001584.jpg",
+        "name": "000000001584.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001787,
+        "ms": 1129.36
+      },
+      {
+        "rel": "corpus\\phase4b_image\\coco\\000000001675.jpg",
+        "name": "000000001675.jpg",
+        "dataset": "coco",
+        "generator": "coco",
+        "label": "human",
+        "score": 0.001544,
+        "ms": 1505.53
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r035ef2c2t.png",
+        "name": "r035ef2c2t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.002962,
+        "ms": 1379.66
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r03640e97t.png",
+        "name": "r03640e97t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.008886,
+        "ms": 1402.12
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r036e2a9at.png",
+        "name": "r036e2a9at.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.005829,
+        "ms": 1249.6
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.575915,
+        "ms": 1069.32
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle2",
+        "label": "artificial",
+        "score": 0.003533,
+        "ms": 1052.08
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999843,
+        "ms": 1143.98
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999662,
+        "ms": 718.13
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.99983,
+        "ms": 1532.34
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.999571,
+        "ms": 2131.74
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\dalle3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "dalle3",
+        "label": "artificial",
+        "score": 0.99967,
+        "ms": 1839.67
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.006535,
+        "ms": 1864.7
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.005009,
+        "ms": 1105.67
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.045686,
+        "ms": 1004.38
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.005695,
+        "ms": 917.95
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\firefly\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "firefly",
+        "label": "artificial",
+        "score": 0.00287,
+        "ms": 919.13
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.013207,
+        "ms": 928.3
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.002507,
+        "ms": 973.17
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.007589,
+        "ms": 950.02
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.004335,
+        "ms": 869.89
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\glide\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "glide",
+        "label": "artificial",
+        "score": 0.003865,
+        "ms": 627.68
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.100265,
+        "ms": 913.53
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.042152,
+        "ms": 813.01
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.008373,
+        "ms": 897.13
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.011866,
+        "ms": 864.05
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\midjourney-v5\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "midjourney-v5",
+        "label": "artificial",
+        "score": 0.515994,
+        "ms": 1044.25
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.996953,
+        "ms": 922.18
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.959969,
+        "ms": 684.28
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.970178,
+        "ms": 1093.51
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.005883,
+        "ms": 912.43
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-3\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-3",
+        "label": "artificial",
+        "score": 0.994126,
+        "ms": 975.97
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.997801,
+        "ms": 952.28
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.095368,
+        "ms": 1031.48
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.05436,
+        "ms": 974.84
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.008103,
+        "ms": 966.62
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-1-4\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-1-4",
+        "label": "artificial",
+        "score": 0.941811,
+        "ms": 1031.22
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.078288,
+        "ms": 946.7
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.003394,
+        "ms": 967.27
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.027048,
+        "ms": 918.92
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.00891,
+        "ms": 886.73
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-2\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-2",
+        "label": "artificial",
+        "score": 0.015872,
+        "ms": 994.39
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0372042dt.png",
+        "name": "r0372042dt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.998689,
+        "ms": 946.39
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r037a250ft.png",
+        "name": "r037a250ft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.033698,
+        "ms": 1066.8
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r0383e9c3t.png",
+        "name": "r0383e9c3t.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.022489,
+        "ms": 949.5
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038422cft.png",
+        "name": "r038422cft.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.006609,
+        "ms": 901.26
+      },
+      {
+        "rel": "corpus\\phase4b_image\\synthbuster\\stable-diffusion-xl\\r038922cbt.png",
+        "name": "r038922cbt.png",
+        "dataset": "synthbuster",
+        "generator": "stable-diffusion-xl",
+        "label": "artificial",
+        "score": 0.988491,
+        "ms": 986.0
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_0.png",
+        "name": "ai_synthetic_0.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.984976,
+        "ms": 971.56
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_1.png",
+        "name": "ai_synthetic_1.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.978441,
+        "ms": 962.06
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_2.png",
+        "name": "ai_synthetic_2.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.979502,
+        "ms": 939.35
+      },
+      {
+        "rel": "corpus\\data\\payments\\ai_generated\\ai_synthetic_3.png",
+        "name": "ai_synthetic_3.png",
+        "dataset": "payment_ai",
+        "generator": "ai_generated",
+        "label": "artificial",
+        "score": 0.95871,
+        "ms": 907.43
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_0_manipulated_amount_mask.png",
+        "name": "pay_template_0_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 751.2
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_1_manipulated_amount_mask.png",
+        "name": "pay_template_1_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 713.01
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_2_manipulated_amount_mask.png",
+        "name": "pay_template_2_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 671.01
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_3_manipulated_amount_mask.png",
+        "name": "pay_template_3_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 627.41
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_4_manipulated_amount_mask.png",
+        "name": "pay_template_4_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 667.61
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_5_manipulated_amount_mask.png",
+        "name": "pay_template_5_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 1001.34
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_6_manipulated_amount_mask.png",
+        "name": "pay_template_6_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 1007.74
+      },
+      {
+        "rel": "corpus\\data\\payments\\masks\\pay_template_7_manipulated_amount_mask.png",
+        "name": "pay_template_7_manipulated_amount_mask.png",
+        "dataset": "payment_mask",
+        "generator": "masks",
+        "label": null,
+        "score": 0.415648,
+        "ms": 994.36
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_0.png",
+        "name": "pay_template_0.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.995818,
+        "ms": 1060.37
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_1.png",
+        "name": "pay_template_1.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.990013,
+        "ms": 1069.9
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_2.png",
+        "name": "pay_template_2.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.990028,
+        "ms": 943.57
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_3.png",
+        "name": "pay_template_3.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.993532,
+        "ms": 707.36
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_4.png",
+        "name": "pay_template_4.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.993037,
+        "ms": 715.67
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_5.png",
+        "name": "pay_template_5.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.992305,
+        "ms": 734.47
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_6.png",
+        "name": "pay_template_6.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.991297,
+        "ms": 757.76
+      },
+      {
+        "rel": "corpus\\data\\payments\\originals\\pay_template_7.png",
+        "name": "pay_template_7.png",
+        "dataset": "payment_receipt",
+        "generator": "originals",
+        "label": "human",
+        "score": 0.995385,
+        "ms": 728.78
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_cropped.png",
+        "name": "pay_template_0_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.992794,
+        "ms": 747.29
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_jpeg_q35.jpg",
+        "name": "pay_template_0_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.997421,
+        "ms": 741.5
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_manipulated_amount.png",
+        "name": "pay_template_0_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.994315,
+        "ms": 732.73
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_reencoded_png.png",
+        "name": "pay_template_0_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.989461,
+        "ms": 740.21
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_0_resized_50.png",
+        "name": "pay_template_0_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.994407,
+        "ms": 726.92
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_cropped.png",
+        "name": "pay_template_1_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.994372,
+        "ms": 740.69
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_jpeg_q35.jpg",
+        "name": "pay_template_1_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.990869,
+        "ms": 753.65
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_manipulated_amount.png",
+        "name": "pay_template_1_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.992614,
+        "ms": 725.69
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_reencoded_png.png",
+        "name": "pay_template_1_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.988213,
+        "ms": 730.94
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_1_resized_50.png",
+        "name": "pay_template_1_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.996686,
+        "ms": 740.55
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_cropped.png",
+        "name": "pay_template_2_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.976002,
+        "ms": 719.99
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_jpeg_q35.jpg",
+        "name": "pay_template_2_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.975899,
+        "ms": 720.67
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_manipulated_amount.png",
+        "name": "pay_template_2_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.992513,
+        "ms": 716.2
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_reencoded_png.png",
+        "name": "pay_template_2_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.970969,
+        "ms": 719.28
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_2_resized_50.png",
+        "name": "pay_template_2_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.978853,
+        "ms": 721.21
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_cropped.png",
+        "name": "pay_template_3_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.979323,
+        "ms": 723.58
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_jpeg_q35.jpg",
+        "name": "pay_template_3_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.992915,
+        "ms": 726.48
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_manipulated_amount.png",
+        "name": "pay_template_3_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.995926,
+        "ms": 722.71
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_reencoded_png.png",
+        "name": "pay_template_3_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.994367,
+        "ms": 732.29
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_3_resized_50.png",
+        "name": "pay_template_3_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.997922,
+        "ms": 715.15
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_cropped.png",
+        "name": "pay_template_4_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.989589,
+        "ms": 723.8
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_jpeg_q35.jpg",
+        "name": "pay_template_4_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.995395,
+        "ms": 708.18
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_manipulated_amount.png",
+        "name": "pay_template_4_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.994948,
+        "ms": 701.12
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_reencoded_png.png",
+        "name": "pay_template_4_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.98851,
+        "ms": 723.27
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_4_resized_50.png",
+        "name": "pay_template_4_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.99057,
+        "ms": 735.71
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_cropped.png",
+        "name": "pay_template_5_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.986835,
+        "ms": 727.81
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_jpeg_q35.jpg",
+        "name": "pay_template_5_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.991961,
+        "ms": 708.32
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_manipulated_amount.png",
+        "name": "pay_template_5_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.987266,
+        "ms": 702.21
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_reencoded_png.png",
+        "name": "pay_template_5_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.980472,
+        "ms": 734.27
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_5_resized_50.png",
+        "name": "pay_template_5_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.98653,
+        "ms": 735.82
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_cropped.png",
+        "name": "pay_template_6_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.988583,
+        "ms": 735.1
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_jpeg_q35.jpg",
+        "name": "pay_template_6_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.991818,
+        "ms": 762.35
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_manipulated_amount.png",
+        "name": "pay_template_6_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.993885,
+        "ms": 949.22
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_reencoded_png.png",
+        "name": "pay_template_6_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.988812,
+        "ms": 875.83
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_6_resized_50.png",
+        "name": "pay_template_6_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.993065,
+        "ms": 833.3
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_cropped.png",
+        "name": "pay_template_7_cropped.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.985918,
+        "ms": 694.48
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_jpeg_q35.jpg",
+        "name": "pay_template_7_jpeg_q35.jpg",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.993251,
+        "ms": 752.19
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_manipulated_amount.png",
+        "name": "pay_template_7_manipulated_amount.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.993267,
+        "ms": 710.98
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_reencoded_png.png",
+        "name": "pay_template_7_reencoded_png.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.99097,
+        "ms": 733.08
+      },
+      {
+        "rel": "corpus\\data\\payments\\variants\\pay_template_7_resized_50.png",
+        "name": "pay_template_7_resized_50.png",
+        "dataset": "payment_receipt",
+        "generator": "variants",
+        "label": "human",
+        "score": 0.990991,
+        "ms": 717.19
+      }
+    ]
+  }
+}
