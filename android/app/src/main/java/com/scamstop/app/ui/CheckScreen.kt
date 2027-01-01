@@ -26,8 +26,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,9 +62,29 @@ fun CheckScreen(
     val screenshotPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent(),
     ) { uri -> if (uri != null) onScreenshotPicked(uri.toString()) }
+    val scrollState = rememberScrollState()
+
+    LaunchedEffect(imageForensicsState) {
+        if (imageForensicsState is ImageForensicsUiState.Done) {
+            withFrameNanos { }
+            scrollState.animateScrollTo(scrollState.maxValue)
+        }
+    }
+
+    LaunchedEffect(state.screenshotUri, state.screenshotEvidenceId) {
+        val uri = state.screenshotUri
+        if (
+            state.kind == CheckKind.SCREENSHOT &&
+            state.screenshotEvidenceId != null &&
+            uri != null &&
+            imageForensicsState is ImageForensicsUiState.Idle
+        ) {
+            onAnalyzeImage(uri)
+        }
+    }
 
     Column(
-        modifier = Modifier.fillMaxWidth().imePadding().verticalScroll(rememberScrollState())
+        modifier = Modifier.fillMaxWidth().imePadding().verticalScroll(scrollState)
             .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 26.dp),
     ) {
         Box(
@@ -117,23 +139,10 @@ fun CheckScreen(
                     label = "inputMode",
                 ) { kind ->
                     if (kind == CheckKind.SCREENSHOT) {
-                        ScreenshotInput(state = state, onInputChanged = onInputChanged, onPick = { screenshotPicker.launch("image/*") })
+                        ScreenshotInput(state = state, onPick = { screenshotPicker.launch("image/*") })
                     } else {
                         TextInput(state = state, onInputChanged = onInputChanged)
                     }
-                }
-                if (
-                    state.kind == CheckKind.SCREENSHOT &&
-                    state.screenshotEvidenceId != null &&
-                    state.screenshotUri != null
-                ) {
-                    Spacer(Modifier.height(10.dp))
-                    ForensicsActionButton(
-                        loading = imageForensicsState == ImageForensicsUiState.Loading,
-                        enabled = !state.isImportingScreenshot && !state.isChecking &&
-                            imageForensicsState != ImageForensicsUiState.Loading,
-                        onClick = { state.screenshotUri?.let(onAnalyzeImage) },
-                    )
                 }
                 state.errorKey?.let { key ->
                     Spacer(Modifier.height(10.dp))
@@ -146,12 +155,14 @@ fun CheckScreen(
                         Text(errorLabel(key), style = MaterialTheme.typography.bodySmall, color = ScamStopColors.Danger)
                     }
                 }
-                Spacer(Modifier.height(14.dp))
-                CheckButton(
-                    loading = state.isChecking,
-                    enabled = !state.isChecking && !state.isImportingScreenshot,
-                    onClick = onSubmit,
-                )
+                if (state.kind != CheckKind.SCREENSHOT) {
+                    Spacer(Modifier.height(14.dp))
+                    CheckButton(
+                        loading = state.isChecking,
+                        enabled = !state.isChecking && !state.isImportingScreenshot,
+                        onClick = onSubmit,
+                    )
+                }
             }
         }
         AnimatedVisibility(
@@ -184,41 +195,6 @@ fun CheckScreen(
             Icon(Icons.Rounded.Lock, null, tint = ScamStopColors.Peach.copy(alpha = 0.72f), modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(7.dp))
             Text(stringResource(R.string.disclaimer), style = MaterialTheme.typography.bodySmall, color = ScamStopColors.White.copy(alpha = 0.62f))
-        }
-    }
-}
-
-@Composable
-private fun ForensicsActionButton(loading: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        color = ScamStopColors.CreamHigh,
-        border = BorderStroke(1.dp, ScamStopColors.PeachDeep.copy(alpha = 0.35f)),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (loading) {
-                    CircularProgressIndicator(Modifier.size(18.dp), color = ScamStopColors.EmeraldDark, strokeWidth = 2.dp)
-                } else {
-                    Icon(Icons.Rounded.ImageSearch, null, tint = ScamStopColors.EmeraldDark, modifier = Modifier.size(19.dp))
-                }
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    stringResource(if (loading) R.string.forensics_analyzing else R.string.forensics_button),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = ScamStopColors.EmeraldDark,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            Text(
-                stringResource(R.string.forensics_button_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = ScamStopColors.InkMuted,
-            )
         }
     }
 }
@@ -422,7 +398,7 @@ private fun TextInput(state: CheckUiState, onInputChanged: (String) -> Unit) {
 }
 
 @Composable
-private fun ScreenshotInput(state: CheckUiState, onInputChanged: (String) -> Unit, onPick: () -> Unit) {
+private fun ScreenshotInput(state: CheckUiState, onPick: () -> Unit) {
     val hasImage = state.screenshotEvidenceId != null
     val enabled = !state.isImportingScreenshot && !state.isChecking
     val interaction = remember { MutableInteractionSource() }
@@ -513,18 +489,5 @@ private fun ScreenshotInput(state: CheckUiState, onInputChanged: (String) -> Uni
             Text(evidenceStatusLabel(key), style = MaterialTheme.typography.bodySmall, color = ScamStopColors.InkMuted)
         }
     }
-    Spacer(Modifier.height(10.dp))
-    OutlinedTextField(
-        value = state.input,
-        onValueChange = onInputChanged,
-        modifier = Modifier.fillMaxWidth(),
-        textStyle = MaterialTheme.typography.bodyMedium.copy(color = ScamStopColors.Ink),
-        label = { Text(stringResource(R.string.screenshot_caption_hint), style = MaterialTheme.typography.labelMedium) },
-        leadingIcon = { Icon(Icons.Rounded.Description, null, modifier = Modifier.size(19.dp)) },
-        minLines = 2,
-        maxLines = 4,
-        shape = RoundedCornerShape(18.dp),
-        colors = fieldColors(),
-    )
     }
 }

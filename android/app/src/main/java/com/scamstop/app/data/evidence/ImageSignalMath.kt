@@ -26,9 +26,11 @@ internal object ImageSignalMath {
                 var count = 0
                 val y0 = row * block
                 val x0 = col * block
-                for (y in y0 until y0 + block) {
-                    val base = y * width + x0
-                    for (x in 0 until block) {
+                val yEnd = minOf(y0 + block, height)
+                val xEnd = minOf(x0 + block, width)
+                for (y in y0 until yEnd) {
+                    val base = y * width
+                    for (x in x0 until xEnd) {
                         sum += values[base + x].toDouble()
                         count++
                     }

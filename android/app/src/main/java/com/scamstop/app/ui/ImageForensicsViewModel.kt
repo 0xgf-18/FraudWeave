@@ -10,10 +10,13 @@ import com.scamstop.app.data.remote.ImageForensicsRepository
 import com.scamstop.app.data.remote.ImageForensicsUiState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.CoroutineContext
 
 @HiltViewModel
 class ImageForensicsViewModel @Inject constructor(
@@ -23,6 +26,7 @@ class ImageForensicsViewModel @Inject constructor(
 ) : ViewModel() {
     private val _state = MutableStateFlow<ImageForensicsUiState>(ImageForensicsUiState.Idle)
     val state: StateFlow<ImageForensicsUiState> = _state.asStateFlow()
+    internal var computeContext: CoroutineContext = Dispatchers.Default
 
     fun analyze(uri: String) {
         if (_state.value == ImageForensicsUiState.Loading) return
@@ -36,11 +40,13 @@ class ImageForensicsViewModel @Inject constructor(
                         loaded.image.mimeType,
                     )
                     if (remote is ImageForensicsOutcome.ServerUnavailable) {
-                        localAnalyzer.analyze(
-                            loaded.image.bytes,
-                            loaded.image.filename,
-                            loaded.image.mimeType,
-                        )
+                        withContext(computeContext) {
+                            localAnalyzer.analyze(
+                                loaded.image.bytes,
+                                loaded.image.filename,
+                                loaded.image.mimeType,
+                            )
+                        }
                     } else {
                         remote
                     }
@@ -60,7 +66,9 @@ class ImageForensicsViewModel @Inject constructor(
         viewModelScope.launch {
             val remote = repository.analyze(imageBytes, filename, mimeType)
             val outcome = if (remote is ImageForensicsOutcome.ServerUnavailable) {
-                localAnalyzer.analyze(imageBytes, filename, mimeType)
+                withContext(computeContext) {
+                    localAnalyzer.analyze(imageBytes, filename, mimeType)
+                }
             } else {
                 remote
             }

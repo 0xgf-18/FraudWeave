@@ -7,7 +7,7 @@ FraudWeave is a privacy-first Android scam checker with an optional self-hosted 
 ## 1. Public Android application (`android/`)
 
 - Kotlin, Jetpack Compose Material 3, Hilt, Room, Coroutines/StateFlow, WorkManager, Retrofit/OkHttp.
-- Package `com.scamstop.app`; version 0.2.6 (versionCode 8); Android 8.0+ (API 26), target API 35.
+- Package `com.scamstop.app`; version 0.2.7 (versionCode 9); Android 8.0+ (API 26), target API 35.
 - Available on-device: message check (English, Roman Urdu, Urdu rule scoring), structural link check, screenshot-caption check, explainable verdicts, local history, complaint export, English/Urdu RTL UI, optional GitHub release update check.
 - No backend endpoint is configured in release builds (`BACKEND_CONFIGURED=false`). No OCR, image forensics, live reputation lookup or account system.
 - Build: `cd android && ./gradlew :app:testDebugUnitTest :app:assembleRelease`.

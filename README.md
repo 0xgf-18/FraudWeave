@@ -18,29 +18,29 @@ FraudWeave is a free, privacy-first Android scam checker. Paste a suspicious mes
 
 | Item | Link |
 |---|---|
-| Download APK (v0.2.6) | [FraudWeave-0.2.6.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.6.apk) |
+| Download APK (v0.2.7) | [FraudWeave-0.2.7.apk](https://github.com/0xgf-18/FraudWeave/releases/latest/download/FraudWeave-0.2.7.apk) |
 | Website | [0xgf-18.github.io/FraudWeave](https://0xgf-18.github.io/FraudWeave/) |
 | Source repository | [github.com/0xgf-18/FraudWeave](https://github.com/0xgf-18/FraudWeave) |
 | Issues & support | [github.com/0xgf-18/FraudWeave/issues](https://github.com/0xgf-18/FraudWeave/issues) |
 | Releases | [github.com/0xgf-18/FraudWeave/releases](https://github.com/0xgf-18/FraudWeave/releases) |
 
-**Latest release:** v0.2.6 (versionCode 8), released 2027-01-01.
+**Latest release:** v0.2.7 (versionCode 9), released 2027-01-01.
 
 | Release fact | Value |
 |---|---|
 | Package | `com.scamstop.app` |
-| Size | 1.58 MiB (1,655,837 bytes) |
-| APK SHA-256 | `687e535308d2fd46b7bd6e1c80d95c6ff4b7be139e4b0449687e770889d27e84` |
+| Size | 1.58 MiB (1,654,949 bytes) |
+| APK SHA-256 | `3457ea3da79f97a1a6789dd899474c5a5f01a7828fa53e8c72991139afee4488` |
 | Signing certificate SHA-256 | `9C:44:9E:2D:B8:64:66:58:CB:D6:8F:81:F1:CF:DC:CC:78:60:70:33:3B:2E:34:5C:AB:12:41:1F:6F:6E:AD:19` |
 
 ## 5. Main Features
 
-- Three local checks: message, link, and screenshot caption.
+- Three checks: message, link, and automatic screenshot image analysis.
 - Clear verdicts with the exact reasons behind them.
 - Private on-device check history.
 - Plain-text complaint evidence export through Android's share sheet.
 - English and Urdu interface, including right-to-left layout.
-- On-device screenshot forensics (container, EXIF metadata, ELA, noise residual, blockiness) with no server required.
+- Automatic on-device screenshot forensics on image pick (container, EXIF, ELA, noise, blockiness) with no caption, no server, no typing.
 - Optional full server-side image forensics via a self-hosted HTTPS server URL saved in About.
 - No account, no ads, no analytics, and no backend endpoint bundled by default.
 - Optional update check against GitHub Releases.
@@ -90,13 +90,13 @@ The interface supports English and Urdu, with right-to-left layout for Urdu. Mes
 
 ## 14. Installation
 
-1. Download `FraudWeave-0.2.6.apk` from the release link in section 4.
+1. Download `FraudWeave-0.2.7.apk` from the release link in section 4.
 2. Open the file. When Android asks, allow installation from that source.
 3. Install and open FraudWeave, choose your language, and run a check.
 4. Optional checksum check on Windows:
 
 ```powershell
-certutil -hashfile FraudWeave-0.2.6.apk SHA256
+certutil -hashfile FraudWeave-0.2.7.apk SHA256
 ```
 
 Compare the output with the APK SHA-256 in section 4. Updates install over the existing app, and local data is kept.

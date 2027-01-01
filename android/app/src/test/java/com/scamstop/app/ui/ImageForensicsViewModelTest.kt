@@ -64,7 +64,7 @@ class ImageForensicsViewModelTest {
             ImageForensicsRepository(FakeApi(), Gson(), serverConfig),
             loader,
             LocalImageForensicsAnalyzer(),
-        )
+        ).also { it.computeContext = dispatcher }
 
     @Test
     fun `analyze uri uploads loaded image and stores outcome`() = runTest(dispatcher) {
